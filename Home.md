@@ -5,4 +5,4 @@ I devised a log2 selection method that pick up log2N elements, and choose the me
 When N becomes small, algorithm is switched to a double index merge sort I devised, because merge sort is hardly depend on data sequence. Space complexity is smaller than O(N).  
 When N becomes 16 or less, array subscript can be stored in a nibble, and 16 nibbles can be stored in a 64 bit unsigned long integer. I devised a nibble insertion sort to insert a new subscript in one statement.  
 
-Wait a several hour.
+[More ...](https://sites.google.com/site/qmisort)
