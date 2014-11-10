@@ -1,6 +1,6 @@
 Welcome to the qmisort wiki!
 
-I devised to make conventional quicksort faster.  　
+I devised to make conventional quicksort faster.  
 The conventional swapping method require three times of copies to change two elements. I devised a hole method that moves one element by one copying. As a result, the copy number of times becomes about two-thirds.  
 I devised a log2 selection method that pick up log2(N) elements, and choose the median element as a pivot where a number of element is N. In most cases while N is big, this method can get a good pivot.  
 When N becomes small, algorithm is switched to a double index merge sort I devised, because merge sort is hardly depend on data sequence. Space complexity is smaller than O(N).  
