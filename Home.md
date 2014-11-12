@@ -4,6 +4,6 @@ I devised an algorithm to make conventional quicksort faster.
 The conventional swapping method require three times of copies to exchange two elements. I devised a hole method that move one element by one copying. As a result, the copy number of times decreased in about two-thirds.  
 I devised a log2 selection method that pick up log2(N) elements, and choose the median element as a pivot where a number of element is N. In most cases while N is big, this method can get a good pivot.  
 When N becomes small, sorting algorithm is switched to a double index merge sort I devised, because merge sort is hardly depend on data sequence. Space complexity is smaller than O(N).  
-When N becomes 16 or less, array subscript can be stored in a nibble, and 16 nibbles can be stored in a 64 bit unsigned long integer. I devised a nibble insertion sort to insert a new subscript in one statement.  
+When N becomes 16 or less, subscript of array can be stored in a nibble, and 16 nibbles can be stored in a 64 bit unsigned long integer. I devised a nibble insertion sort to insert a new subscript in one statement.  
 
 [More ...](https://sites.google.com/site/qmisort)
