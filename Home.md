@@ -10,8 +10,8 @@ The following code is a pseudo-code of quicksort with hole method, instead of sw
     quicksort(A, i, k)  
         if i < k  
             p := partition(A, i, k)  
-        quicksort(A, i, p - 1)  
-        quicksort(A, p + 1, k)  
+            quicksort(A, i, p - 1)  
+            quicksort(A, p + 1, k)  
 
     partition(array, left, right)  
         hole := choosePivot(Array, left, right)  
