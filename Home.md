@@ -29,6 +29,6 @@ The following code is a pseudo-code of quicksort with hole method, instead of sw
                     right := right - 1  
             left := left + 1  
         array[hole] := pivot        // bury the hole  
-        return hole`
+        return hole
 
 [More ...](https://sites.google.com/site/qmisort)
