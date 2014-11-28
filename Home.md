@@ -23,7 +23,7 @@ The following is a pseudo-code of quicksort with hole method, instead of swappin
                 array[hole] := array[left]  
                 hole := left  
                 while right > hole  
-                    if array[right] < pivot  
+                    if array[right] < pivot   // asymmetric comparison  
                         array[hole] := array[right]  
                         hole := right  
                     right := right - 1  
