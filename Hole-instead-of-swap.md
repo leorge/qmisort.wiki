@@ -1,25 +1,27 @@
-The following is a pseudo-code of quicksort with hole method, instead of swapping method written in wikipedia.
+
+
+The following is a pseudo-code instead of wikipedia.
 
     quicksort(A, i, k)  
         if i < k  
             p := partition(A, i, k)  
             quicksort(A, i, p - 1)  
             quicksort(A, p + 1, k)  
-
-partition(array, left, right)  
-    hole := choosePivot(Array, left, right)  
-    pivot := array[hole]        // dig a hole  
-    array[hole] := array[right]  
-    hole := right               // move the hole  
-    while left < hole  
-        if array[left] >= pivot  
-            array[hole] := array[left]  
-            hole := left  
-            while right > hole  
-                if array[right] < pivot   // asymmetric comparison  
-                    array[hole] := array[right]  
-                    hole := right  
-                right := right - 1  
-        left := left + 1  
-    array[hole] := pivot        // bury the hole  
-    return hole
+    
+    partition(array, left, right)  
+        hole := choosePivot(Array, left, right)  
+        pivot := array[hole]        // dig a hole  
+        array[hole] := array[right]  
+        hole := right               // move the hole  
+        while left < hole  
+            if array[left] >= pivot  
+                array[hole] := array[left]  
+                hole := left  
+                while right > hole  
+                    if array[right] < pivot   // asymmetric comparison  
+                        array[hole] := array[right]  
+                        hole := right  
+                    right := right - 1  
+            left := left + 1  
+        array[hole] := pivot        // bury the hole  
+        return hole
