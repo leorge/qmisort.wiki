@@ -18,12 +18,12 @@ This name is liken to the "Positive hole" in the electric current.
 The following code is written in C.  
 
     char *hole = last;  // Select a last element as a pivot.    
-    copy(pivot, hole);  // Copy the last element to a temporary area to dig a hole    
+    copy(pivot, hole);  // Dig a hole    
     char *lo = first, *hi = hole - length;    
     for (; lo < hole; lo += length) {    
     if (comp(lo, pivot) >= 0) {    
-        copy(hole, lo);  // bury the hole  
-        hole = lo;       // new hole  
+        copy(hole, lo);  // Bury the hole  
+        hole = lo;       // New hole  
         for (; hi > hole; hi -= length) {    
             if (comp(hi, pivot) < 0) {	// asymmetric comparison    
                 copy(hole, hi);    
