@@ -1,8 +1,12 @@
 The conventional swap needs three copies to exchange two elements.
 The operation is  t <-- a, a <-- b, b <-- t.
 I think this is a waste of time and space.
+When a pivot is saved in another place,
+the place of pivot in the array is allowed to be overwritten by another element.
 
-[writing now]
+
+
+[Writing now...]
 
 The following is a pseudo-code instead of wikipedia.
 
