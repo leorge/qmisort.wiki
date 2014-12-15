@@ -1,3 +1,5 @@
+[Writing now...]  
+
 The conventional swap needs three copies to exchange two elements.
 The operation is  t <-- a, a <-- b, b <-- t.
 I think this is a waste of time and space.
@@ -9,7 +11,6 @@ that is searched forward from the first element.
 
 
 
-[Writing now...]
 
 The following is a pseudo-code instead of wikipedia.
 
