@@ -20,11 +20,11 @@ The following code is written in C.
     copy(pivot, hole);  // Dig a hole
     char *lo = first, *hi = hole - length; // length : size of an element
     for (; lo < hole; lo += length) {
-    if (comp(lo, pivot) >= 0) {
+    if (compare(lo, pivot) >= 0) {
         copy(hole, lo);  // Bury the hole
         hole = lo;       // New hole
         for (; hi > hole; hi -= length) {
-            if (comp(hi, pivot) < 0) {     // Asymmetric comparison
+            if (compare(hi, pivot) < 0) {     // Asymmetric comparison
                 copy(hole, hi);
                 hole = hi;
             }
