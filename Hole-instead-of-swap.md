@@ -9,7 +9,7 @@ This name is liken to the "Positive hole" in the electric current.
 1. Choose a last element as a pivot.  
 2. Copy a pivot to a temporary area. Then a hole is dug.  
 3. Copy a last element to a hole. Then the last position is a new hole.  
-4. Search forward an element greater than a pivot until a hole.  
+4. Search forward an element greater than or equal to a pivot until a hole.  
 5. Copy the element to the hole. Then the found position is a new hole.  
 6. Search backward an element greater than a pivot until a hole.  
 7. Copy the element to the hole. Then the found position is a new hole.  
