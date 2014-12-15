@@ -1,4 +1,8 @@
+The conventional swap needs three copies to exchange two elements,
+such as t <-- a, a <-- b, b <-- t.
+I think this is a waste of time and space.
 
+[writing now]
 
 The following is a pseudo-code instead of wikipedia.
 
