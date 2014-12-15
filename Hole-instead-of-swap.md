@@ -5,7 +5,7 @@ I think this is a waste of time and space.
 I suggest **hole** method instead of swapping method.
 This name is liken to the "Positive hole" in the electric current.  
 
-1. Choose a last element as a pivot.  
+1. Choose an element as a pivot.  
 1. Copy a pivot to a temporary area. Then a hole is dug.  
 1. Copy a last element to the hole. Then the last position is a new hole.  
 1. Search forward an element greater than or equal to a pivot until a hole.  
