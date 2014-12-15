@@ -18,7 +18,7 @@ This name is liken to the "Positive hole" in the electric current.
 The following code is written in C.  
 
     char *hole = last;  // Select a last element as a pivot.    
-    copy(pivot, hole);  // dig a hole    
+    copy(pivot, hole);  // Copy the last element to a temporary area to dig a hole    
     char *lo = first, *hi = hole - length;    
     for (; lo < hole; lo += length) {    
     if (comp(lo, pivot) >= 0) {    
