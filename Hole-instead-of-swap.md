@@ -24,8 +24,8 @@ The following code is written in C.
     if (comp(lo, pivot) >= 0) {    
         copy(hole, lo);  // Bury the hole  
         hole = lo;       // New hole  
-        for (; hi > hole; hi -= length) {    
-            if (comp(hi, pivot) < 0) {	// asymmetric comparison    
+        for (; hi > hole; hi -= length) {  // length : size of element  
+            if (comp(hi, pivot) < 0) {     // asymmetric comparison    
                 copy(hole, hi);    
                 hole = hi;    
             }    
