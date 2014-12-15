@@ -17,12 +17,12 @@ The following code is written in C.
 
     char *hole = last;  // Select a last element as a pivot to simplify.
     copy(pivot, hole);  // Dig a hole
-    char *lo = first, *hi = hole - length;
+    char *lo = first, *hi = hole - length; // length : size of an element
     for (; lo < hole; lo += length) {
     if (comp(lo, pivot) >= 0) {
         copy(hole, lo);  // Bury the hole
         hole = lo;       // New hole
-        for (; hi > hole; hi -= length) {  // length : size of an element
+        for (; hi > hole; hi -= length) {
             if (comp(hi, pivot) < 0) {     // Asymmetric comparison
                 copy(hole, hi);
                 hole = hi;
@@ -32,10 +32,10 @@ The following code is written in C.
 
 As a result, number of copies are decreased in about 2/3. N=10000.
 
-    qsort(3)      usec = 4150    call = 0      compare = 120404   copy = 0
-    qsort_trad()  usec = 20374   call = 9999   compare = 204579   copy = 109428
-    qsort_tail()  usec = 4832    call = 6787   compare = 156026   copy = 66886
+    qsort(3)      usec = 2779    call = 0      compare = 120404   copy = 0
+    qsort_trad()  usec = 3354    call = 9999   compare = 204579   copy = 109428
+    qsort_tail()  usec = 2335    call = 6787   compare = 156026   copy = 66886
 
-qsort(3)     : merge sort in GNU C library.  
-qsort_trad() : conventional median of 3 quicksort.  
-qsort_tail() : hole method quicksort.  
+qsort(3) : merge sort in GNU C library.  
+[qsort_trad()](https://github.com/leorge/qmisort/blob/master/qsort_trad.c) : conventional median-of-3 quicksort.  
+[qsort_tail()](https://github.com/leorge/qmisort/blob/master/qsort_tail.c) : hole method quicksort.  
