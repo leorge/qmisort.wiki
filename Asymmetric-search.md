@@ -1,7 +1,6 @@
 [Writing now]
-
-    copy(pivot, tail);     // dig a hole
-    hole = tail;
+    char *hole = last;
+    copy(pivot, last);
     char *lo = head, *hi = tail - length, *hi_head = NULL;
     for (; lo < hole; lo += length) {
         if (compare(lo, pivot) >= 0) {
