@@ -30,6 +30,7 @@ The following code is written in C.
             }
         }
     }
+    copy(hole, pivot);	// restore
 
 As a result, number of copies are decreased in about 2/3. N=10000.
 
