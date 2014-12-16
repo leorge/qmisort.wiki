@@ -2,7 +2,7 @@ The conventional swap needs three copies to exchange two elements.
 The operation is  t <-- a, a <-- b, b <-- t.
 Here, a and b is the elements to exchange, and t is a temporary area.
 I think this is a waste of time and space.  
-I suggest **hole** method instead of swapping method.
+I suggest **hole** method in the following instead of swapping method.
 This name is liken to the "Positive hole" in the electric current.  
 
 1. Choose an element as a pivot.  
