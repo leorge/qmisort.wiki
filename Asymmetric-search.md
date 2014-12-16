@@ -9,7 +9,7 @@
         hole = lo;
         for (; hi > hole; hi -= length) {
             int sign;
-	    if ((sign = compare(hi, pivot)) < 0) {
+            if ((sign = compare(hi, pivot)) < 0) {
                 copy(hole, hi);
                 hole = hi;
                 hi_head = NULL;	// not equivalent then reset
