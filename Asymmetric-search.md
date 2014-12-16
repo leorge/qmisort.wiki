@@ -1,4 +1,5 @@
 [Writing now]
+
     char *hole = last;
     copy(pivot, last);
     char *lo = head, *hi = tail - length, *hi_head = NULL;
