@@ -10,7 +10,7 @@ first is big, last is small, zigzag (n,1,n,1,...) and so on.
     copy(pivot, random);  // save a pivot element
     copy(random, last);   // dig a hole at the tail of array
     char *hole = last;
-    char *lo = first, *hi = tail - length, *hi_head = NULL;
+    char *lo = first, *hi = last - length, *hi_head = NULL;
     for (; lo < hole; lo += length) {
         if (compare(lo, pivot) >= 0) {
         copy(hole, lo);
