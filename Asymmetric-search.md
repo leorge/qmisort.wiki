@@ -1,8 +1,9 @@
 [Writing now ...]  
 Quicksort search elements to move.
 I suggest asymmetric search in nested loop.
-Outer loop search a greater or equal element,
-and inner loop search a less element and watch continuous equal elements to exclude from partitioning.
+Outer loop search forward a greater or equal element,
+and inner loop search backward a less element
+and watch continuous equal elements to exclude from partitioning.
 This works good for few data pattern, such as all elements are equal,
 first is big, last is small, zigzag (n,1,n,1,...) and so on.
 
