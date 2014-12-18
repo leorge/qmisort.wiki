@@ -31,7 +31,7 @@ first is big, last is small, zigzag (n,1,n,1,...) and so on.
     if (hi_head == NULL) hi_head = hole;
 Elements from hole to hi_head are excluded from partitioning.  
 
-Inspection result:  
+Inspection result: N=100000  
 [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) : n, n, ..., n  
 
     qsort(3)        usec = 18396  call = 0   compare = 815024   copy = 0
