@@ -61,4 +61,4 @@ qsort(3) : merge sort in GNU C library.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] [Hole instead of swap](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swap)  
-[Next] : 
+[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
