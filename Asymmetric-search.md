@@ -58,6 +58,6 @@ Inspection result:
 qsort(3) : merge sort in GNU C library.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) : random pivot quicksort
 ***
-[up] : [Home](https://github.com/leorge/qmisort/wiki)  
+[up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] [Hole instead of swap](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swap)  
 [Next] : 
