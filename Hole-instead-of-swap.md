@@ -41,3 +41,6 @@ As a result, number of copies are decreased in about 2/3. N=10000.
 qsort(3) : merge sort in GNU C library.  
 [qsort_trad()](https://github.com/leorge/qmisort/blob/master/qsort_trad.c) : conventional median-of-3 quicksort.  
 [qsort_tail()](https://github.com/leorge/qmisort/blob/master/qsort_tail.c) : hole method quicksort.  
+***
+[up] : [Home](https://github.com/leorge/qmisort/wiki)  
+[Next] : [Asymmetric searrch](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
