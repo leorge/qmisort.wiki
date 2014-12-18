@@ -42,5 +42,5 @@ qsort(3) : merge sort in GNU C library.
 [qsort_trad()](https://github.com/leorge/qmisort/blob/master/qsort_trad.c) : conventional median-of-3 quicksort.  
 [qsort_tail()](https://github.com/leorge/qmisort/blob/master/qsort_tail.c) : hole method quicksort.  
 ***
-[up] : [Home](https://github.com/leorge/qmisort/Abstract)  
+[up] : [Abstract](https://github.com/leorge/qmisort/Abstract)  
 [Next] : [Asymmetric searrch](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
