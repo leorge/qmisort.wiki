@@ -28,5 +28,40 @@ first is big, last is small, zigzag (n,1,n,1,...) and so on.
     }
     copy(hole, pivot);  // bury the hole
     if (hi_head == NULL) hi_head = hole;
-Elements from hole to hi_head are excluded from partitioning.
+Elements from hole to hi_head are excluded from partitioning.  
+
+Inspection result:  
+[same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) : n, n, ..., n  
+
+    qsort(3)        usec = 18396  call = 0   compare = 815024   copy = 0
+    qsort_random()  usec = 1380   call = 1   compare = 99999    copy = 4
+[last is small](https://github.com/leorge/qmisort/blob/master/nnn1.awk) : n, n, ..., n, 1  
+
+    qsort(3)        usec = 13194  call = 0   compare = 815040   copy = 0
+    qsort_random()  usec = 2497   call = 2   compare = 156236   copy = 10
+[few data](https://github.com/leorge/qmisort/blob/master/nn11.awk) : n, ..., n, 1, ..., 1  
+
+    qsort(3)        usec = 12460  call = 0   compare = 815024   copy = 0
+    qsort_random()  usec = 3327   call = 3   compare = 199996   copy = 100009
+[first is big](https://github.com/leorge/qmisort/blob/master/n111.awk) : n, 1, 1, 1, ..., 1  
+
+    qsort(3)        usec = 20091  call = 0   compare = 915007   copy = 0
+    qsort_random()  usec = 1421   call = 1   compare = 99999    copy = 4
+[first and last is big](https://github.com/leorge/qmisort/blob/master/n11n.awk) : n, 1, ..., 1, n  
+
+    qsort(3)        usec = 14198  call = 0   compare = 915007   copy = 0
+    qsort_random()  usec = 3132   call = 12  compare = 248022   copy = 48
+[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) : n, 1, n, 1, ..., n, 1  
+
+    qsort(3)        usec = 18081  call = 0   compare = 1209216  copy = 0
+    qsort_random()  usec = 3781   call = 3   compare = 199996   copy = 50012
+
+
+
+
+
+
+
+
+
 
