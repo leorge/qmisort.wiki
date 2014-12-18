@@ -4,7 +4,8 @@ I suggest asymmetric search in nested loop.
 Outer loop search forward a greater or equal element,
 and inner loop search backward a less element
 and watch continuous equal elements to exclude from partitioning.
-This works good for few data pattern, such as all elements are equal,
+This works good for few data pattern, 
+such as [all elements are equal](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements),
 first is big, last is small, zigzag (n,1,n,1,...) and so on.
 
     copy(pivot, random);  // save a pivot element
