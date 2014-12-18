@@ -57,5 +57,5 @@ Inspection result:
     qsort_random()  usec = 3781   call = 3   compare = 199996   copy = 50012
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] [Hole instead of swap](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swap)
+[Prev] [Hole instead of swap](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swap)  
 [Next] : 
