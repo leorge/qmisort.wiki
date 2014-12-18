@@ -55,13 +55,7 @@ Inspection result:
 
     qsort(3)        usec = 18081  call = 0   compare = 1209216  copy = 0
     qsort_random()  usec = 3781   call = 3   compare = 199996   copy = 50012
-
-
-
-
-
-
-
-
-
-
+***
+[up] : [Home](https://github.com/leorge/qmisort/wiki)  
+[Prev] [Hole instead of swap](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swap)
+[Next] : 
