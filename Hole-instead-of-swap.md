@@ -38,7 +38,7 @@ As a result, number of copies are decreased in about 2/3. N=10000.
     qsort_trad()  usec = 3354    call = 9999   compare = 204579   copy = 109428
     qsort_tail()  usec = 2335    call = 6787   compare = 156026   copy = 66886
 
-qsort(3) : merge sort in GNU C library.  
+qsort(3) : GNU C library.  
 [qsort_trad()](https://github.com/leorge/qmisort/blob/master/qsort_trad.c) :
 conventional median-of-3 quicksort.  
 [qsort_tail()](https://github.com/leorge/qmisort/blob/master/qsort_tail.c) :
