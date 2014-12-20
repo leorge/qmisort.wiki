@@ -1,3 +1,4 @@
+[Writing now...]  
 While N is big, loss by bad pivot is big.
 So, I suggest to choose a median of log2(N) elements as a pivot.
 First element is chosen from first floor(N/log2(N)) elements at random.
