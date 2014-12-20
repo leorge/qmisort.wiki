@@ -17,7 +17,8 @@ Pivot is median of log2(N) elements while N>8.
 qsort_log2() is faster than qsort_trad().  
 
 The followings are histogram of left/(left+right) in elements.
-Left index is log2(N).  
+Left index is log2(n).
+N=2^21=2,097,152=2Mega  
 
     qsort_trad() 0.0    0.1    0.2    0.3    0.4    0.5    0.6    0.7    0.8    0.9    1
     01                                251512        800991        101977
