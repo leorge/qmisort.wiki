@@ -71,8 +71,8 @@ Left index is log2(n).
     17                                         3      4      6       2
     18                                         3      2
     19                                         2      1
-    20                                                       2                               
-qsort_log2() is more effective than qsort_trad().  
+    20                                                       2
+Log2 method of qsort_log2() is more effective than median-of-3 of qsort_trad().  
 
 ***
 [Up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
