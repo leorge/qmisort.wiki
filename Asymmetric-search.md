@@ -56,7 +56,7 @@ Inspection result: N=100000
 
     qsort(3)        usec = 18081  call = 0   compare = 1209216  copy = 0
     qsort_random()  usec = 3781   call = 3   compare = 199996   copy = 50012
-qsort(3) : merge sort in GNU C library.  
+qsort(3) : GNU C library.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) : random pivot quicksort
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
