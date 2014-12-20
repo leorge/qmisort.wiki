@@ -67,9 +67,12 @@ N=2^21=2,097,152
     20                                                       2                               
 qsort_log2() is more effective than qsort_trad().
 However, qsort_log2() is slower than qsort_random().
-N of the evaluation above is 2^21.
+The following qsort_log2() use log2(N) while N>16384=2^14.  
 
-
+    qsort(3)        usec = 1428645  call = 0        compare = 41387363  copy = 0
+    qsort_trad()    usec = 1752347  call = 2097151  compare = 61408370  copy = 34693495
+    qsort_random()  usec = 1542463  call = 1318867  compare = 53925695  copy = 22707941
+    qsort_log2()    usec = 1521434  call = 1308263  compare = 45011643  copy = 23647659
 
 ***
 [Up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
