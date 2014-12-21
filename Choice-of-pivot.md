@@ -15,7 +15,8 @@ Random pivot quicksort.
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) :
 Pivot is median of log2(N) elements while N>8.  
 
-qsort_log2() is slower than qsort_random() when N=2^21=2,097,152.  
+qsort_log2() is faster than qsort_trad(),
+but is slower than qsort_random() when N=2^21=2,097,152.  
 The following qsort_log2() use log2(N) while N>2^14=16384,
 and use middle element as a pivot while N<=16384.
 That is 1/3 depth is log2 method.  
