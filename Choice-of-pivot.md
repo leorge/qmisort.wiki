@@ -1,5 +1,4 @@
-[Writing now...]  
-While N is big, loss by bad pivot is big.
+I think that loss by bad pivot is big while N is big.
 So, I suggest to choose a median of log2(N) elements as a pivot.
 First element is chosen from first floor(N/log2(N)) elements at random.
 Distance between elements is floor(N/log2(N)).  
@@ -8,8 +7,9 @@ Distance between elements is floor(N/log2(N)).
     qsort_trad()    usec = 1710461  call = 2097151  compare = 61408370  copy = 34693495
     qsort_random()  usec = 1464750  call = 1318612  compare = 54622634  copy = 22644135
     qsort_log2()    usec = 1508720  call = 1307460  compare = 44744844  copy = 23676214
+qsort(3) : GNU C lilbrary.  
 [qsort_trad.c](https://github.com/leorge/qmisort/blob/master/qsort_trad.c) :
-Conventional median-of-3 quicksort  
+Conventional median-of-3 quicksort.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
 Random pivot quicksort.  
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) :
@@ -17,13 +17,32 @@ Pivot is median of log2(N) elements while N>8.
 
 qsort_log2() is slower than qsort_random() when N=2^21=2,097,152.  
 The following qsort_log2() use log2(N) while N>2^14=16384,
-and use middle element as a pivot while N<=16384.  
+and use middle element as a pivot while N<=16384.
+That is 1/3 depth is log2 method.  
 
     qsort(3)        usec = 1428645  call = 0        compare = 41387363  copy = 0
     qsort_trad()    usec = 1752347  call = 2097151  compare = 61408370  copy = 34693495
     qsort_random()  usec = 1542463  call = 1318867  compare = 53925695  copy = 22707941
     qsort_log2()    usec = 1521434  call = 1308263  compare = 45011643  copy = 23647659
 qsort_log2() is **not** slower than qsort_random().  
+[Valley pattern](https://github.com/leorge/qmisort/blob/master/valley.awk)
+(n-1, n-3, ..., 4, 2, 0, 1, 3, 5, ..., n-4, n-2 or
+n-1, n-3, ..., 5, 3, 1, 0, 2, 4, ..., n-4, n-2)
+is a bad case for most pivot choice.  
+
+    qsort(3)        usec = 19440   call = 0      compare = 884463    copy = 0
+    qsort_head()    usec = 117636  call = 99999  compare = 8120991   copy = 1214397
+    qsort_middle()  usec = 676805  call = 99999  compare = 52928111  copy = 1036047
+    qsort_trad()    usec = 101793  call = 99999  compare = 6476025   copy = 1337523
+    qsort_tail()    usec = 100621  call = 66568  compare = 6747586   copy = 830234
+    qsort_random()  usec = 674023  call = 57763  compare = 48860289  copy = 716111
+    qsort_log2()    usec = 42580   call = 65041  compare = 1605144   copy = 942369
+[qsort_head()](https://github.com/leorge/qmisort/blob/master/qsort_head.c) :
+Pivot is a first element.  
+[qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
+Pivot is a middle element.  
+[qsort_tail()](https://github.com/leorge/qmisort/blob/master/qsort_tail.c) :
+Pivot is a last element.  
 
 The followings are histogram of left/(left+right) in elements.
 Left index is log2(n).  
@@ -73,9 +92,9 @@ Left index is log2(n).
     18                                         3      2
     19                                         2      1
     20                                                       2
-Log2 method of qsort_log2() is more effective than median-of-3 of qsort_trad().  
-
+Log2 method of qsort_log2() is more effective than median-of-3 of qsort_trad()
+while N is big.  
 ***
 [Up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
-[Next] : 
+[Next] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)
