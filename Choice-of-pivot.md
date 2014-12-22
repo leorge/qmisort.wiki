@@ -29,7 +29,7 @@ qsort_log2() is **not** slower than qsort_random().
 [Valley pattern](https://github.com/leorge/qmisort/blob/master/valley.awk)
 (n-1, n-3, ..., 4, 2, 0, 1, 3, 5, ..., n-4, n-2 or
 n-1, n-3, ..., 5, 3, 1, 0, 2, 4, ..., n-4, n-2)
-is a bad case for most pivot choice.  
+is a bad case for most pivot choice except qsort_log2().  
 
     qsort(3)        usec = 19440   call = 0      compare = 884463    copy = 0
     qsort_head()    usec = 117636  call = 99999  compare = 8120991   copy = 1214397
