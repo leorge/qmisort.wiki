@@ -27,7 +27,7 @@ and choose middle element while N<=16384.
     qsort_log2()    usec = 1521434  call = 1308263  compare = 45011643  copy = 23647659
 qsort_log2() is **not** slower than qsort_random().  
 [Valley pattern](https://github.com/leorge/qmisort/blob/master/valley.awk)
-(n-1, n-3, ..., 4, 2, 0, 1, 3, 5, ..., n-4, n-2 or
+(n-1, n-3, ..., 4, 2, 0, 1, 3, 5, ..., n-4, n-2 or  
 n-1, n-3, ..., 5, 3, 1, 0, 2, 4, ..., n-4, n-2)
 is a bad case for most pivot choice except qsort_log2().  
 
