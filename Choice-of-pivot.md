@@ -1,4 +1,4 @@
-I think that loss by bad pivot is big while N is big.
+I think that loss by bad pivot is xxxxxx while N is big.
 So, I suggest to choose a median of log2(N) elements as a pivot.
 First element is chosen from first floor(N/log2(N)) elements at random.
 Distance between elements is floor(N/log2(N)).  
