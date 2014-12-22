@@ -1,4 +1,3 @@
-[Writing now...]  
 Random choice of pivot prevent from most bad cases. N=10000  
 
 [Sorted data](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 0, 1, 2, ..., 9998, 9999  
