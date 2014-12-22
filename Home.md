@@ -5,3 +5,4 @@ Welcome to the qmisort wiki!
 1. [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
 1. [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
 1. [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
+1. [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)
