@@ -1,7 +1,7 @@
 Welcome to the qmisort wiki!
 
 1. [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-1. [Hole instead of swap](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swap)  
+1. [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swap)  
 1. [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
 1. [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
 1. [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
