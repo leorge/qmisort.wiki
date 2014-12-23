@@ -63,5 +63,5 @@ qsort(3) : GNU C library.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) : random pivot quicksort
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] [Hole instead of swap](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swap)  
+[Prev] [Hole instead of swap](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
