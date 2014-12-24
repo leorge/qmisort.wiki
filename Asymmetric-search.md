@@ -62,6 +62,6 @@ Inspection result: N=100000
 qsort(3) : GNU C library.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) : random pivot quicksort
 ***
-[up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
+[up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
