@@ -1,4 +1,3 @@
-[Writing now...]  
 I suggest to copy an source array and use them alternatively in merge sort.  
 
     A : (4, 3, 2, 1)        Source array A
@@ -39,4 +38,4 @@ This result prove that qsort(3) is merge sort.
 ***
 [Up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
-[Next] : 
+[Next] : [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
