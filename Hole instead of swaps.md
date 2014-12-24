@@ -45,4 +45,5 @@ conventional median-of-3 quicksort.
 hole method quicksort, pivot is a last element.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
+[Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Next] : [Asymmetric searrch](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
