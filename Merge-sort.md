@@ -37,6 +37,6 @@ double array merge sort
 double index merge sort  
 This result prove that qsort(3) is merge sort.
 ***
-[Up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
+[Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
 [Next] : [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
