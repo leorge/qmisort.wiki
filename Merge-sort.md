@@ -21,8 +21,8 @@ I named this **double index merge sort**.
 Procedure of index sorting is.  
 
 1. make an index
-2. sort index (pointer sorting)
-3. reorder array with index
+1. sort index (pointer sorting)
+1. reorder array with index
 
 Inspection result : N=10000, size of element is 64 bytes.  
 
