@@ -24,11 +24,11 @@ Procedure of index sorting is.
 2. sort index (pointer sorting)
 3. reorder array with index
 
-Inspection result : N=1000, size of element is 64 bytes.  
+Inspection result : N=10000, size of element is 64 bytes.  
 
-    qsort(3)       usec = 52603  call = 0      compare = 1536231  copy = 0
-    merge_sort()   usec = 58162  call = 99999  compare = 1536232  copy = 1636231
-    imerge_sort()  usec = 54159  call = 99999  compare = 1536232  copy = 100013
+    qsort(3)       usec = 32124  call = 0      compare = 1536231  copy = 0
+    merge_sort()   usec = 32624  call = 99999  compare = 1536232  copy = 1636231
+    imerge_sort()  usec = 31283  call = 99999  compare = 1536232  copy = 100013
 
 qsort(3) : GNU C library  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
@@ -36,7 +36,6 @@ double array merge sort
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 double index merge sort  
 This result prove that qsort(3) is merge sort.
-
 ***
 [Up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
