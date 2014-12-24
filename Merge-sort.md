@@ -17,7 +17,7 @@ I think that B is the minimum working space.
 I named this **double array merge sort**.
 If size of element is greater than 8 bytes(=`sizeof(void *)`)
 then index sorting is better.
-I named this **double index merge sort**.  
+I named it **double index merge sort**.  
 Procedure of index sorting is.  
 
 1. make an index
