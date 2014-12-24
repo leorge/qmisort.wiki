@@ -31,5 +31,5 @@ The following is a pseudo-code instead of [wikipedia](https://en.wikipedia.org/w
         return hole
 
 ***
-[Up] : [Home](https://github.com/leorge/qmisort/wiki)
+[Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [How to build](https://sites.google.com/site/qmisort/qmisort/ubuntu)
