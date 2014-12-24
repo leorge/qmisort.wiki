@@ -97,6 +97,6 @@ Log2 method of qsort_log2() is more effective than median-of-3 of qsort_trad()
 while N is big.
 I guess 1/3 depth is a good chance to change other algorithm.  
 ***
-[Up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
+[Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
 [Next] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)
