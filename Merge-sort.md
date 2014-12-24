@@ -22,15 +22,19 @@ Procedure of index sorting is.
 
 1. make an index
 2. sort index (pointer sorting)
-3. reorder array with index  
-The following result is N=10000 and size of element is 64 bytes.  
+3. reorder array with index
 
-     qsort(3)        usec = 58879    call = 0        compare = 1536328       copy = 0
-     merge_sort()    usec = 54831    call = 99999    compare = 1536322       copy = 1636321
-     imerge_sort()   usec = 57913    call = 99999    compare = 1536322       copy = 100009
+Inspection result : N=1000, size of element is 64 bytes.  
 
-
-
+    qsort(3)        usec = 5809     call = 0        compare = 120411        copy = 0
+    merge_sort()    usec = 5378     call = 9999     compare = 120414        copy = 130413
+    imerge_sort()   usec = 3306     call = 9999     compare = 120414        copy = 10009
+qsort(3) : GNU C library  
+[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c)
+double array merge sort  
+[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c)
+double index merge sort  
+This result prove that qsort(3) is merge sort.
 
 ***
 [Up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
