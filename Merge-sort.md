@@ -31,9 +31,9 @@ Inspection result : N=1000, size of element is 64 bytes.
     imerge_sort()  usec = 54159  call = 99999  compare = 1536232  copy = 100013
 
 qsort(3) : GNU C library  
-[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c)
+[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 double array merge sort  
-[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c)
+[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 double index merge sort  
 This result prove that qsort(3) is merge sort.
 
