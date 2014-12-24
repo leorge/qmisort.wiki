@@ -26,9 +26,10 @@ Procedure of index sorting is.
 
 Inspection result : N=1000, size of element is 64 bytes.  
 
-    qsort(3)        usec = 5809     call = 0        compare = 120411        copy = 0
-    merge_sort()    usec = 5378     call = 9999     compare = 120414        copy = 130413
-    imerge_sort()   usec = 3306     call = 9999     compare = 120414        copy = 10009
+    qsort(3)       usec = 52603  call = 0      compare = 1536231  copy = 0
+    merge_sort()   usec = 58162  call = 99999  compare = 1536232  copy = 1636231
+    imerge_sort()  usec = 54159  call = 99999  compare = 1536232  copy = 100013
+
 qsort(3) : GNU C library  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c)
 double array merge sort  
