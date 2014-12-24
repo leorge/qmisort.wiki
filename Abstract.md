@@ -29,4 +29,7 @@ The following is a pseudo-code instead of [wikipedia](https://en.wikipedia.org/w
             left := left + 1  
         array[hole] := pivot        // bury the hole  
         return hole
-[More ...](https://sites.google.com/site/qmisort)
+
+***
+[Up] : [Home](https://github.com/leorge/qmisort/wiki)
+[How to build](https://sites.google.com/site/qmisort/qmisort/ubuntu)
