@@ -13,7 +13,7 @@ I suggest to copy an source array and use them alternatively in merge sort.
 
     A : (1, 2, 3, 4)        Merge B to A
     B : (3, 4), (1, 2)
-I think that B is the minimum working space.
+I think that B is the smalles working space.
 I named this **double array merge sort**.
 If size of element is greater than 8 bytes(=`sizeof(void *)`)
 then index sorting is better.
