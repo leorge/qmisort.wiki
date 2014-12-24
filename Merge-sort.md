@@ -3,7 +3,7 @@ I suggest to copy an source array and use them alternatively in merge sort.
     A : (4, 3, 2, 1)        Source array A
 
     A : (4, 3, 2, 1)
-    B : (4, 3), (2, 1)      Copy A and divide to B
+    B : (4, 3), (2, 1)      Divide A to B
 
     A : (4), (3), (2), (1)  Divide B to A
     B : (4, 3), (2, 1)
@@ -13,7 +13,7 @@ I suggest to copy an source array and use them alternatively in merge sort.
 
     A : (1, 2, 3, 4)        Merge B to A
     B : (3, 4), (1, 2)
-The final merge means that B is the least size of working space.
+I think that B is the minimum working space.
 I named this **double array merge sort**.
 If size of element is greater than 8 bytes(=`sizeof(void *)`)
 then index sorting is better.
