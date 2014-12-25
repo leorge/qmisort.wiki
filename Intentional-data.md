@@ -38,10 +38,11 @@ Pivot is median of first, middle and last elements.
     qsort_trad()    usec = 8679   call = 9999	compare = 425702  copy = 105273
     qsort_tail()    usec = 7496   call = 6649	compare = 403154  copy = 67196
     qsort_random()  usec = 18410  call = 5985	compare = 943200  copy = 63326
-qsort_random() is the slowest.  
+This is a bad case for most of quicksort.
+And qsort_random() is the slowest.  
 
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
-for few data such as same, zigzag, and so on  
+for few data such as same, zigzag etc  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
