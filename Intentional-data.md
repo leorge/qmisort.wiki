@@ -9,7 +9,7 @@ Random choice of pivot prevent from most bad cases. N=10000
 qsort(3) : merge sort in GNU C library.  
 [qsort_head()](https://github.com/leorge/qmisort/blob/master/qsort_head.c) : Pivot is a first element.  
 [qsort_tail()](https://github.com/leorge/qmisort/blob/master/qsort_tail.pl) : Pivot is a last element.  
-[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) : Pivot is chosen at random.  
+[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) : Pivot is chosen at random or middle.  
 
 [Data for middle pivot](https://github.com/leorge/qmisort/blob/master/middle.pl) :
 2, 5002, 4, 7502, 6, 5004, ..., 4998, 7500, 5000, 9376, 1, 3, 5, 7, ... , 9995, 9997, 9999  
