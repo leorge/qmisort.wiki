@@ -63,6 +63,7 @@ qsort(3) : GNU C library.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
 random or middle pivot quicksort.
 When the depth of division is 6th, choice of pivot is changed from random to middle.
+rand() is called about 32 times.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
