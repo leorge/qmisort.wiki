@@ -11,7 +11,7 @@ zigzag (n,1,n,1,...)
 and so on.
 
     copy(pivot, random);  // save a random or middle element as a pivot
-    copy(random, last);   // dig a hole at the tail of array
+    copy(random, last);   // dig a hole at the rightmost of array
     char *hole = last;
     char *lo = first, *hi = last - length, *hi_head = NULL;
     for (; lo < hole; lo += length) {
