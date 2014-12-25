@@ -11,7 +11,7 @@ qsort(3) : GNU C lilbrary.
 [qsort_trad.c](https://github.com/leorge/qmisort/blob/master/qsort_trad.c) :
 Conventional median-of-3 quicksort.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
-Random pivot quicksort.  
+Random or middle pivot quicksort.  
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) :
 Pivot is median of log2(N) elements while N>8.  
 
