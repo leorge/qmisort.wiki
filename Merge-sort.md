@@ -1,3 +1,4 @@
+[Editing now...]  
 I suggest to copy an source array and use them alternatively in merge sort.  
 
     A : (4, 3, 2, 1)        Source array A
