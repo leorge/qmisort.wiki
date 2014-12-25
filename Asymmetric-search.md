@@ -11,7 +11,7 @@ last is small,
 zigzag (n,1,n,1,...)
 and so on.
 
-    copy(pivot, random);  // save a pivot element
+    copy(pivot, random);  // save a random or middle element as a pivot
     copy(random, last);   // dig a hole at the tail of array
     char *hole = last;
     char *lo = first, *hi = last - length, *hi_head = NULL;
@@ -60,7 +60,9 @@ Inspection result: N=100000
     qsort(3)        usec = 18081  call = 0   compare = 1209216  copy = 0
     qsort_random()  usec = 3781   call = 3   compare = 199996   copy = 50012
 qsort(3) : GNU C library.  
-[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) : random pivot quicksort
+[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
+random or middle pivot quicksort.
+When the depth of division is 6th, choice of pivot is changed from random to middle.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
