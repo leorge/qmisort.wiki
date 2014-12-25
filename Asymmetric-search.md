@@ -1,4 +1,3 @@
-[Writing now ...]  
 Quicksort search elements to move.
 I suggest asymmetric search in nested loop.
 Outer loop search forward a greater or equal element,
