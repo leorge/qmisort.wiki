@@ -23,7 +23,7 @@ Procedure of index sorting is.
 
 1. make an index
 1. sort index (pointer sorting)
-1. cyclic permutation of array
+1. cyclic permutation on array
 
 Inspection result : N=10000, size of element is 64 bytes.  
 
