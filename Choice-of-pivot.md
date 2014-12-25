@@ -95,7 +95,7 @@ Left index is log2(n).
     20                                                       2
 Log2 method of qsort_log2() is more effective than median-of-3 of qsort_trad()
 while N is big.
-I guess 1/3 depth is a good chance to change other algorithm.  
+I guess 1/3 depth is a good chance to change to other algorithm.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
