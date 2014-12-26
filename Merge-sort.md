@@ -39,7 +39,7 @@ double array merge sort
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 double index merge sort  
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
-Hybrid sorting of quicksort and double index merge sort.  
+**Hybrid sorting** of quicksort and double index merge sort.  
 Comparisons and copies of array_sort() are smaller than qsort_log2(),
 and array_sort() is the fastest.  
 ***
