@@ -94,7 +94,8 @@ Left index is log2(n).
     19                                         2      1
     20                                                       2
 Log2 selection is more effective than median-of-3 while N is big.
-I guess 1/3 depth is a good chance to change to other algorithm.  
+I guess 1/3 depth is a good chance to change to other algorithm
+before efficiency decreased.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
