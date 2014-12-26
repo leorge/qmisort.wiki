@@ -21,7 +21,7 @@ Procedure of index sorting is.
 
 1. make an index
 1. sort index (pointer sorting)
-1. cyclic permutation on the array (Approximately N copies)
+1. cyclic permutation on the array (approximately N copies)
 
 Inspection result : N=10000  
 
