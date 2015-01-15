@@ -1,4 +1,6 @@
-I suggest to copy an source array and use them alternatively in merge sort.  
+[**Robert Sedgewick**](http://www.cs.princeton.edu/~rs)
+suggests to copy an source array and use them alternatively in
+[MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html).  
 
     A : (4, 3, 2, 1)        Source array A
 
