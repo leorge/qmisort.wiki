@@ -7,7 +7,7 @@ I have devised a log2 selection that picks up random log2(N) elements,
 and chooses a median element as a pivot where an array is N elements.
 In most cases while N is big, this method can get a good pivot and escape from bad case.  
 When N becomes small,
-sorting algorithm is changed to a double index merge sort I have devised,
+sorting algorithm is changed to a double index merge sort,
 because merge sort is hardly depend on data sequence.
 Space complexity of the hybrid algorithm is smaller than O(N).  
 When N becomes 16 or less,
