@@ -1,6 +1,7 @@
-[**Robert Sedgewick**](http://www.cs.princeton.edu/~rs)
-copies an source array and use them alternatively in
-[MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html).  
+[MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
+copies an source array and use them alternatively,
+written by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
+and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
 
     A : (4, 3, 2, 1)        Source array A
 
