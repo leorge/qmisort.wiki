@@ -15,7 +15,8 @@ array index can be stored in a nibble,
 and 16 nibbles can be stored in a 64 bit unsigned long integer.
 I have devised a nibble insertion sort to insert a new nibble in one statement.  
 
-The following is a pseudo-code instead of [wikipedia](https://en.wikipedia.org/wiki/Quicksort#Algorithm).  
+The following code is a pseudo-code like in
+[wikipedia](https://en.wikipedia.org/wiki/Quicksort#Algorithm).  
 
     quicksort(A, i, k)  
         if i < k  
