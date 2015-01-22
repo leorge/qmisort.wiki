@@ -1,7 +1,8 @@
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 copies an source array and use them alternatively,
 written by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
-and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
+and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
+It copies a source array to another array and use them alternatively.    
 
     A : (4, 3, 2, 1)        Source array A
 
@@ -20,7 +21,9 @@ I think that B is the smallest working space.
 I named this **double array merge sort**.
 Index sorting is better.
 I named it **double index merge sort**.  
-Procedure of index sorting is.  
+Procedure of
+[Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
+is  
 
 1. make an index
 1. sort index (pointer sorting)
