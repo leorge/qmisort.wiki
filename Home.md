@@ -9,4 +9,4 @@ Welcome to the qmisort wiki!
 1. [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort) Writing now
 
 ***
-[[Code](https://github.com/leorge/qmisort)]
+[Java version](https://github.com/leorge/QuickJava/wiki)
