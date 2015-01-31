@@ -1,4 +1,5 @@
-Welcome to the qmisort wiki!
+Welcome to the qmisort wiki!  
+Rewriting now.
 
 1. [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 1. [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swap)  
