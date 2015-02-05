@@ -31,11 +31,10 @@ is
 
 Inspection result : N=10000  
 
-    qsort(3)       usec = 35909  call = 0       compare = 1536690  copy = 0
-    qsort_log2()   usec = 32662  call = 62264   compare = 1690207  copy = 909219
-    merge_sort()   usec = 35163  call = 99999   compare = 1536695  copy = 1636694
-    imerge_sort()  usec = 34738  call = 99999   compare = 1536695  copy = 100011
-
+    qsort(3)      usec = 55579 call = 0     compare = 1536591 copy = 0
+    qsort_log2()  usec = 53241 call = 62265 compare = 1683163 copy = 910355
+    merge_sort()  usec = 57482 call = 99999 compare = 1536591 copy = 1636590
+    imerge_sort() usec = 51064 call = 99999 compare = 1536591 copy = 100008
 qsort(3) : GNU C library. Merge sort.  
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) : 
 Pivot is median of log2(N) elements while N>8.  
