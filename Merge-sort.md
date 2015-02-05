@@ -7,7 +7,7 @@ It copies a source array to another array and use them alternatively.
     A : (4, 3, 2, 1)        Source array A
 
     A : (4, 3, 2, 1)
-    B : (4, 3), (2, 1)      Divide A to B
+    B : (4, 3), (2, 1)      Copy and divide A to B
 
     A : (4), (3), (2), (1)  Divide B to A
     B : (4, 3), (2, 1)
@@ -17,6 +17,8 @@ It copies a source array to another array and use them alternatively.
 
     A : (1, 2, 3, 4)        Merge B to A
     B : (3, 4), (1, 2)
+
+    A : (1, 2, 3, 4)        Discard B
 I think that B is the smallest working space.
 I named this **double array merge sort**.
 Index sorting is better if size of element is bigger than sizeof(void\*).
