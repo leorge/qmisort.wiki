@@ -10,4 +10,5 @@ Welcome to the qmisort wiki!
 1. [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort) Writing now
 
 ***
+[How to build](https://sites.google.com/site/qmisort/qmisort/ubuntu)  
 [Java version](https://github.com/leorge/QuickJava/wiki)
