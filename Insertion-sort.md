@@ -1,4 +1,3 @@
-[Writing now...]  
 There is 2 way to find a location to insert element.
 Scan can make
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm)
@@ -20,7 +19,7 @@ And, Insertion can be described in one statement as below.
 'subs' is an index of an array.
 'pos' is a positon to insert,
 and is changed from nibble position to bit position in the first statement.
-'DIGIT_WIDTH' is bit width.
+'DIGIT_WIDTH' is bit width 4.
 Thus, time complexity of nibble insertion sort with binary search is *O*(*n* log*n*).  
 Nibble insertion sort is used with merge sort.  
 
@@ -72,9 +71,8 @@ The following table is a elapsed time in various size and N.
     merge_pointer 729 1756 4284 10134 23643 53428 120914 268249 602374
     mi_psort      707 1625 4015 9508  22373 51216 116084 259001 576723
     mi_pbin       721 1678 4103 9876  22808 52012 117845 263385 583357
-Hybrid sorting is faster than simple merge sort.
-Scan is a bit faster than binary search.
+mi_psort() is the fastest.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)  
-[Next] : 
+[Next] : Hybrid sorting
