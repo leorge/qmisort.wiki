@@ -19,7 +19,7 @@ It copies a source array to another array and use them alternatively.
     B : (3, 4), (1, 2)
 I think that B is the smallest working space.
 I named this **double array merge sort**.
-Index sorting is better.
+Index sorting is better if size of element is bigger than sizeof(void\*).
 I named it **double index merge sort**.  
 Procedure of
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
@@ -35,7 +35,6 @@ Inspection result : N=10000
     qsort_log2()   usec = 32662  call = 62264   compare = 1690207  copy = 909219
     merge_sort()   usec = 35163  call = 99999   compare = 1536695  copy = 1636694
     imerge_sort()  usec = 34738  call = 99999   compare = 1536695  copy = 100011
-    array_sort()   usec = 32491  call = 100754  compare = 1581420  copy = 398620
 
 qsort(3) : GNU C library. Merge sort.  
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) : 
@@ -44,10 +43,7 @@ Pivot is median of log2(N) elements while N>8.
 double array merge sort  
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 double index merge sort  
-[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
-**Hybrid sorting** of quicksort and double index merge sort.  
-Comparisons and copies of array_sort() are smaller than qsort_log2(),
-and array_sort() is the fastest.  
+Comparisons and copies of array_sort() are smaller than qsort_log2().
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
