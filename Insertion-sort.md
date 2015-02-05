@@ -30,10 +30,11 @@ Nibble insertion sort is used with merge sort.
     mi_psort(*)      usec = 4698 call = 2047 compare = 127072 copy = 10009
     mi_pbin(*)       usec = 3430 call = 2047 compare = 120022 copy = 10009
 Comparisons of qsort(3) and merge_pointer(\*) is the same.
-mi_psort is hybrid sorting of merge sort and nibble insertion sort with scan.
-mi_pbin use binary search like mi_psort.
+merge_pointer(\*) is a simple merge sort.
+mi_psort(\*) is hybrid sorting of merge sort and nibble insertion sort with scan.
+mi_pbin(\*) use binary search like mi_psort.
 Comparisons of mi_pbin(\*) is the least.
-
+Elapsed time (usec =) is unreliable.  
 The following table is a elapsed time in various size and N.
 
     $ src/evaluate.sh 10 20 -GkK | src/evaluate.awk | grep -v qsort
