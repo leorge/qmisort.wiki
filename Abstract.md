@@ -45,4 +45,3 @@ The following code is a pseudo-code like in
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Next] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
-[How to build](https://sites.google.com/site/qmisort/qmisort/ubuntu)
