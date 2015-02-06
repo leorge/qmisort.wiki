@@ -21,8 +21,12 @@ And, Insertion can be described in one statement as below.
 'pos' is a positon to insert,
 and is changed from nibble position to bit position in the first statement.
 'DIGIT_WIDTH' is bit width 4.
+The following code is reordering.  
+
+    for (size_t i = nmemb; i > 0; index >>= DIGIT_WIDTH) store[--i] = load[index & MASK_DIGIT];
+Time complexity of reordering is *O*(*n*).
 Thus, time complexity of nibble insertion sort with binary search is *O*(*n* log*n*).  
-Nibble insertion sort is used with merge sort.  
+Insertion sort is used with merge sort.  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -kKV 1
     arguments : -N 10000 -GkKV 1
