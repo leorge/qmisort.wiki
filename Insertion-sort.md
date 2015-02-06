@@ -1,4 +1,4 @@
-[**Editing now**]
+[**Editing now**]  
 There is 2 way to find a location to insert element.
 Scan can make
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm)
