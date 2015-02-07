@@ -20,8 +20,7 @@ It copies a source array to another array and use them alternatively.
 
     A : (1, 2, 3, 4)        Discard B
 I think that B is the smallest working space.
-I named this **double array merge sort**.
-Index sorting is better if size of element is bigger than sizeof(void\*).
+Index sorting is better if size of element is larger than sizeof(void\*).
 I named it **double index merge sort**.  
 Procedure of
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
@@ -31,20 +30,80 @@ is
 1. sort index (pointer sorting)
 1. cyclic permutation on the array (approximately N copies)
 
-Inspection result : N=10000  
+Inspection result : N=10000 size of element = 64  
 
-    qsort(3)      usec = 55579 call = 0     compare = 1536591 copy = 0
-    qsort_log2()  usec = 53241 call = 62265 compare = 1683163 copy = 910355
-    merge_sort()  usec = 57482 call = 99999 compare = 1536591 copy = 1636590
-    imerge_sort() usec = 51064 call = 99999 compare = 1536591 copy = 100008
+    $ N=100000;src/random.awk $N | Debug/Sort -N $N -2mMV 1 -Z 64 | tee tmp$$
+    arguments : -N 100000 -2mMGV 1 -Z 64
+    qsort(3)         usec = 50315 call = 0     compare = 1536392 copy = 0
+    qsort_log2()     usec = 46922 call = 62374 compare = 1676190 copy = 912296
+    merge_sort()     usec = 51167 call = 99999 compare = 1536392 copy = 1636391
+    imerge_sort()    usec = 50410 call = 99999 compare = 1536392 copy = 100004
 qsort(3) : GNU C library. Merge sort.  
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) : 
 Pivot is median of log2(N) elements while N>8.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-double array merge sort  
+merge sort  
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 double index merge sort  
-Comparisons and copies of array_sort() are smaller than qsort_log2().
+Comparisons of merge sort is smaller than qsort_log2().
+However, copies of merge sort is larger than qsort_log2().
+Because probability of copy to comparison is 0.5 in quicksort.
+Copies of imerge_sort() is approximately N.  
+
+The following table is accurate elapsed time.  
+
+    size=16       12   13    14    15    16     17     18     19      20
+    qsort         739  1593  3279  7335  15345  33090  71979  151389  319823
+    qsort_log2    841  1671  3515  7582  16239  34722  74747  153543  324474
+    merge_sort    780  1613  3394  7307  15742  33928  74972  152539  321968
+    imerge_sort   771  1392  3005  6590  14540  31893  72318  166443  397242
+    merge_pointer 598  1263  2736  5951  13292  28921  64663  141791  323564
+    
+    size=32       12   13    14    15    16     17     18     19      20
+    qsort         831  1741  3960  8356  18495  38475  83066  177800  389099
+    qsort_log2    761  1558  3338  7203  15188  32736  68773  145587  301155
+    merge_sort    708  1468  3375  6934  15010  32278  70360  147655  323981
+    imerge_sort   676  1415  3116  6801  15258  33746  77831  188768  445109
+    merge_pointer 611  1280  2825  6168  13834  29908  68290  157329  362716
+    
+    size=64       12   13    14    15    16     17     18     19      20
+    qsort         741  1607  3444  7865  17112  38506  99258  229382  523687
+    qsort_log2    802  1731  3780  7682  17112  35379  75551  155722  337973
+    merge_sort    788  1741  3862  8135  17908  39497  85300  179950  384977
+    imerge_sort   671  1520  3358  7248  16420  36646  91248  218043  500979
+    merge_pointer 605  1383  3035  6541  14739  32188  77991  179455  410951
+    
+    size=128      12   13    14    15    16     17     18     19      20
+    qsort         784  1652  3827  8586  18942  49564  118779 270520  599155
+    qsort_log2    826  1775  3918  8359  18282  42674  92143  205201  437784
+    merge_sort    873  1933  4532  10100 23654  52940  113794 247950  622791
+    imerge_sort   724  1554  3596  7745  17878  44471  104990 240402  545187
+    merge_pointer 651  1390  3207  6801  15085  35795  85475  196744  444477
+    
+    size=256      12   13    14    15    16     17     18     19      20
+    qsort         876  2041  4491  10411 27111  64979  148472 329034  726855
+    qsort_log2    992  2402  4809  11291 26250  60501  134044 296670  649550
+    merge_sort    1353 3183  7373  18725 45333  94638  207273 457157  1131320
+    imerge_sort   820  1874  4128  9735  23948  56143  127353 285383  625038
+    merge_pointer 708  1548  3456  7634  17963  42332  96432  220968  492870
+    
+    size=512      12   13    14    15    16     17     18     19      20
+    qsort         1058 2375  5751  14653 34192  78188  172853 376539  820675
+    qsort_log2    1402 3203  7697  18974 44702  101052 227252 507748  1122718
+    merge_sort    2521 6236  17722 41386 92080  204627 453157 993162  2289838
+    imerge_sort   972  2148  5453  13659 32523  74188  164408 360822  789581
+    merge_pointer 730  1590  3620  8737  20302  46914  106587 240700  533573
+    
+    size=1024     12   13    14    15    16     17     18     19      20
+    qsort         1361 3496  8762  20288 45070  100310 216203 464626  995103
+    qsort_log2    2290 5713  13782 32833 76666  174489 378913 833095  1800431
+    merge_sort    5561 16057 38846 85184 190750 424038 931193 2010080 4527329
+    imerge_sort   1248 3176  8080  18498 42493  95297  208349 447426  970149
+    merge_pointer 774  1753  4352  10264 23742  54033  122284 273701  600268
+![Graph of 64 bytes](https://drive.google.com/file/d/0B_IvYEfKwARVTF92T3JFOUxWQms/view?usp=sharing)
+
+
+
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
