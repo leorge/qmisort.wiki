@@ -51,9 +51,9 @@ However, copies of merge sort is larger than qsort_log2().
 Because probability of copy to comparison is 0.5 in quicksort.
 Copies of merge_sort() is comparisons + calls,
 because when a sub array is empty,
-remained sub array is copied.
+remained sub array is copied.  
 Copies of imerge_sort() is approximately N.  
-![Graph of 64 bytes/element](https://drive.google.com/open?id=0B_IvYEfKwARVTF92T3JFOUxWQms&authuser=0)
+![Graph of 64 bytes/element](https://drive.google.com/file/d/0B_IvYEfKwARVTF92T3JFOUxWQms/view?usp=sharing)
 
 
 
