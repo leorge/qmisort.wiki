@@ -8,7 +8,9 @@ such as all elements are equal,
 first is big,
 last is small,
 zigzag (n,1,n,1,...)
-and so on.
+and so on.  
+The following code is a pseudo-code like in
+[wikipedia](https://en.wikipedia.org/wiki/Quicksort#Algorithm).  
 
     copy(pivot, random);  // save a random or middle element as a pivot
     copy(random, last);   // dig a hole at the rightmost of array
