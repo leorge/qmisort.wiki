@@ -11,9 +11,7 @@ sorting algorithm is changed to a double index merge sort,
 because merge sort is hardly depend on data sequence.
 Space complexity of the hybrid algorithm is smaller than O(N).  
 When N becomes 16 or less,
-array index can be stored in a nibble,
-and 16 nibbles can be stored in a 64 bit unsigned long integer.
-I have devised a nibble insertion sort to insert a new nibble in one statement.  
+merge sort is changed to insertion sort.
 
 The following code is a pseudo-code like in
 [wikipedia](https://en.wikipedia.org/wiki/Quicksort#Algorithm).  
