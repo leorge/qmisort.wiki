@@ -20,11 +20,11 @@ It copies a source array to another array and use them alternatively.
 
     A : (1, 2, 3, 4)        Discard B
 I think that B is the smallest working space.
-Index sorting is better if size of element is larger than sizeof(void\*).
+Index sorting may be better if size of element is larger than sizeof(void\*).
 It use 2 indexes,
 and I named it **double index merge sort**.  
 Procedure of
-[Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
+[index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 is  
 
 1. make an index
@@ -51,10 +51,11 @@ However, copies of merge sort is larger than qsort_log2().
 Because probability of copy to comparison is 0.5 in quicksort.
 Copies of merge_sort() is comparisons + calls,
 because when a sub array is empty,
-remained sub array is copied.  
-Copies of imerge_sort() is approximately N.  
+remained sub array is copied.
+Copies of imerge_sort() is nearly N.  
 
-Accurate elapsed time in various N and element size is below.  
+Accurate elapsed time in various element size and N is below.  
+N is shown as log2(N).  
 
     size=16       12   13    14    15    16     17     18     19      20
     qsort         739  1593  3279  7335  15345  33090  71979  151389  319823
@@ -109,19 +110,17 @@ The following graph is in the case of 64 bytes/element.
 ![merge64](https://cloud.githubusercontent.com/assets/9203919/6094149/59e2453c-af61-11e4-8a10-b92d87994384.png)  
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time in N=2^20(=1Mega) of qsort(3) is 1.  
-When N > 2^17 index sorting(qsort, imerge_sort and merge_pointer) have a positive slope.
-I guess the reason that
+where elapsed time of qsort(3) in N=2^20(=1Mega) is 1.  
+When N > 2^17 index sorting(qsort, imerge_sort and merge_pointer) has a positive slope.
+I guess,
 my PC have 9MiB cache memory and sizeof(void \*)=8
 then log2(9\*1024\*1024/(64+8))=17,
 therefore all of data can stay in cache memory,
 and when N > 2^17 memory stall would be encountered.  
-The following graph is a result of my secondary PC with 6MiB cache.
-![image](https://cloud.githubusercontent.com/assets/9203919/6096623/0e0be95a-afdf-11e4-8aa3-feeb87379fdd.png)
-
-
-
-
+The following graph is a result of my another PC with 6MiB cache.
+![image](https://cloud.githubusercontent.com/assets/9203919/6096623/0e0be95a-afdf-11e4-8aa3-feeb87379fdd.png)  
+log2(6\*1024\*1024/72)=16.4.
+Therefore, when N > 2^16 index sorting has a steep slope.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
