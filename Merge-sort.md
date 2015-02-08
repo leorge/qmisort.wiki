@@ -121,7 +121,7 @@ then log2(9\*1024\*1024/(64+8))=17,
 therefore all of data can stay in cache memory while N <= 2^17,
 and when N > 2^17 memory stall would be encountered.  
 The following graph is a result of my another PC with 6MiB cache.
-![image](https://cloud.githubusercontent.com/assets/9203919/6096623/0e0be95a-afdf-11e4-8aa3-feeb87379fdd.png)  
+![image](https://github.com/leorge/qmisort/wiki/images/Cache6MiB.png)  
 log2(6\*1024\*1024/72)=16.4.
 Therefore, when N > 2^16 index sorting has a steep slope.  
 ***
