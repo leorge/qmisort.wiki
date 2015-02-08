@@ -44,7 +44,7 @@ merge_pointer(\*) is a simple merge sort.
 **mi_pbin(\*)** use nibble insertion sort with binary search.  
 Comparisons of mi_pbin(\*) is the least.
 Elapsed time (usec =) is unreliable.  
-The following table is accurate elapsed time in various size and N.
+The following list is accurate elapsed time in various size and N.
 
     $ src/evaluate.sh 10 20 -Gknb | src/evaluate.awk
     size=16       12   13   14   15    16    17     18     19     20
