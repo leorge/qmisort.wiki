@@ -12,34 +12,6 @@ because merge sort is hardly depend on data sequence.
 Space complexity of the hybrid algorithm is smaller than O(N).  
 When N becomes 16 or less,
 merge sort is changed to insertion sort.
-
-The following code is a pseudo-code like in
-[wikipedia](https://en.wikipedia.org/wiki/Quicksort#Algorithm).  
-
-    quicksort(A, i, k)  
-        if i < k  
-            p := partition(A, i, k)  
-            quicksort(A, i, p - 1)  
-            quicksort(A, p + 1, k)  
-    
-    partition(array, left, right)  
-        hole := choosePivot(Array, left, right)  
-        pivot := array[hole]        // dig a hole  
-        array[hole] := array[right]  
-        hole := right               // move the hole  
-        while left < hole  
-            if array[left] >= pivot  
-                array[hole] := array[left]  
-                hole := left  
-                while right > hole  
-                    if array[right] < pivot   // asymmetric comparison  
-                        array[hole] := array[right]  
-                        hole := right  
-                    right := right - 1  
-            left := left + 1  
-        array[hole] := pivot        // bury the hole  
-        return hole
-
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Next] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
