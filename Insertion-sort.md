@@ -17,7 +17,7 @@ And, Insertion can be described in one statement as below.
     index = ((index & mask) << DIGIT_WIDTH)     // make a gap
           | (idx << pos)                        // insert idx
           | (index & ~mask);                    // remained part
-'idx' is index of array.
+'idx' is index of array to insert.
 'pos' is a positon to insert,
 and is changed from nibble position to bit position in the first statement.
 'DIGIT_WIDTH' is bit width 4.
