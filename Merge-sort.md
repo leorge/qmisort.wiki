@@ -109,7 +109,18 @@ The following graph is in the case of 64 bytes/element.
 ![merge64](https://cloud.githubusercontent.com/assets/9203919/6094149/59e2453c-af61-11e4-8a10-b92d87994384.png)  
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time in N=2^20(=1Mega) of qsort(3) is 1.
+where elapsed time in N=2^20(=1Mega) of qsort(3) is 1.  
+When N > 2^17 index sorting(qsort, imerge_sort and merge_pointer) have a positive slope.
+I guess the reason that
+my PC have 9MiB cache memory and sizeof(void \*)=8
+then log2(9\*1024\*1024/(64+8))=17,
+therefore all of data can stay in cache memory,
+and when N > 2^17 memory stall would be encountered.  
+The following graph is a result of my secondary PC with 6MiB cache.
+![image](https://cloud.githubusercontent.com/assets/9203919/6096623/0e0be95a-afdf-11e4-8aa3-feeb87379fdd.png)
+
+
+
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
