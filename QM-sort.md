@@ -54,7 +54,7 @@ Thus, hybrid sorting of qsort_log2() and merge sort may be faster.
     imerge_sort 1216 3202  7974  18501 41798  94091  205595 441375  945469
     array_sort  1679 4240  10581 25984 61044  139712 317484 681608  1467112
     index_sort  1226 3147  7867  18188 41647  93191  208033 440450  954369
-
+![home](https://github.com/leorge/qmisort.wiki.git/hybrid64.png)
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)  
