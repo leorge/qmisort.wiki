@@ -20,6 +20,7 @@ It copies a source array to another array and use them alternatively.
 
     A : (1, 2, 3, 4)        Discard B
 I think that B is the smallest working space.
+Because amount of 2 sub-arrays at a final merge is same to the size of a final array.
 Index sorting may be better if size of element is larger than sizeof(void\*).
 It use 2 indexes,
 and I named it **double index merge sort**.  
@@ -124,6 +125,8 @@ The following graph is a result of my another PC with 6MiB cache.
 ![image](https://github.com/leorge/qmisort/wiki/images/Cache6MiB.png)  
 log2(6\*1024\*1024/72)=16.4.
 Therefore, when N > 2^16 index sorting has a steep slope.  
+In these graphs, merge_sort() seems better.
+However, merge_sort() require require another array as a work space.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
