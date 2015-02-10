@@ -95,11 +95,13 @@ The following list is accurate elapsed time in various size and N.
     mi_psort      696  1622 3939 9487  22205 50714  116626 260476 577954
     mi_pnibble    703  1638 4016 9535  22267 51206  116876 260331 579968
     mi_pbin       761  1862 4557 10837 24648 56628  126258 285462 621991
-Binary search of mi_pbin is slow.
+**mi_pbin** with binary search is slow.
 Other **MI**(Merge and Insertion) sorts are faster than merge sort.
-**Conventional insertion sort is the fastest**.
+**mi_psort**,
+conventional insertion sort,
+is the fastest.
 The following graph is in the case of 64 bytes/elements.
-![merge_insert](https://github.com/leorge/qmisort.wikigit/images/merge-insert.png)
+![merge_insert](https://cloud.githubusercontent.com/assets/9203919/6127662/e4abdd48-b170-11e4-8c04-e5c7c6cc942c.png)
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)  
