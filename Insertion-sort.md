@@ -99,7 +99,7 @@ Binary search of mi_pbin is slow.
 Other **MI**(Merge and Insertion) sorts are faster than merge sort.
 **Conventional insertion sort is the fastest**.
 The following graph is in the case of 64 bytes/elements.
-![merge_insert](https://cloud.githubusercontent.com/assets/9203919/6097782/69ae2b8c-b00d-11e4-9323-2fe6738af95d.png)
+![merge_insert](https://github.com/leorge/qmisort/wiki/images/merge-insert.png)
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)  
