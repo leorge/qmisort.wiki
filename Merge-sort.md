@@ -130,4 +130,4 @@ However, merge_sort() require require another array as a work space.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
-[Next] : [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
+[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
