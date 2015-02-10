@@ -50,7 +50,7 @@ double index merge sort
 Comparisons of merge sort,
 merge_sort() and imerge_sort(),
 is sames to qsort(3)
-and is **smaller** than qsort_log2().
+and is **less 10 %** than qsort_log2().
 However, copies of merge sort is larger than qsort_log2().
 Because probability of copy to comparison is 0.5 in quicksort.
 Copies of merge_sort() is comparisons + calls,
