@@ -145,7 +145,7 @@ N is shown as log2(N).
     merge_pointer 774  1753  4352  10264 23742  54033  122284 273701  600268
 merge_pointer is a part of pointer sorting in imerge_sort().  
 The following graph is in the case of 64 bytes/element.  
-![merge64](https://www.dropbox.com/s/mibfnk9gew5rxhx/merge64.png?dl=0)  
+![merge64](https://github.com/leorge/qmisort/wiki/images/merge64.png)  
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in N=2^20(=1Mega) is 1.  
