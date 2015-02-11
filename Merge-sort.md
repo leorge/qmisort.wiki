@@ -1,29 +1,62 @@
 [**Editing now**]  
+Time complexity of
+[merge sort](https://en.wikipedia.org/wiki/Merge_sort)
+in a worst case is *O*(*n* log*n*).
+[merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl)
+generate data of worst case.  
+
+    $ src/merge.pl 3 | xargs echo
+    7 3 5 1 6 2 4 0
+
+Data is merged as below.
+
+    (7), (3), (5), (1), (6), (2), (4), (0)
+    (3, 7), (1, 5), (2, 6), (0, 4)
+    (1, 3, 5, 7), (0, 2, 4, 6)
+    (0, 1, 2, 3, 4, 5, 6, 7)
+Elements are compared in every merge,
+and copied one by one.
+This is an example of worst case.  
+Try merge sort in N=2^10.
+
+    $ src/merge.pl 10 | Debug/Sort -N 1024 -mV 1    
+    arguments : -N 1024 -mV 1
+    qsort(3)     usec = 812   call = 0    compare = 9217 copy = 0
+    merge_sort() usec = 280   call = 1023 compare = 9217 copy = 10240
+Copies is just *n*(log*n*)=1024*10.  
+Compare in a case of random data.  
+
+    $ N=1024; src/random.awk $N | Debug/Sort -N $N -mV 1
+    arguments : -N 1024 -mV 1
+    qsort(3)     usec = 1074  call = 0    compare = 8967 copy = 0
+    merge_sort() usec = 398   call = 1023 compare = 8967 copy = 9990
+Number of copies in the worst case is not so bad.  
+However, space complexity is *O*(*n*),
+and is a weak point of merge sort.  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 copies an source array and use them alternatively,
 written by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
-and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
-It copies a source array to another array and use them alternatively.    
+and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
 
     A : (4, 3, 2, 1)        Source array A
 
-    A : (4, 3, 2, 1)
-    B : (4, 3), (2, 1)      Copy and divide A to B
-
-    A : (4), (3), (2), (1)  Divide B to A
+    A : (4, 3, 2, 1)        Copy and divide A to B
     B : (4, 3), (2, 1)
 
-    A : (4), (3), (2), (1)  
-    B : (3, 4), (1, 2)      Merge A to B
+    A : (4), (3), (2), (1)
+    B : (4, 3), (2, 1)      Divide B to A
 
-    A : (1, 2, 3, 4)        Merge B to A
-    B : (3, 4), (1, 2)
+    A : (4), (3), (2), (1)  Merge A to B
+    B : (3, 4), (1, 2)      
+
+    A : (1, 2, 3, 4)        
+    B : (3, 4), (1, 2)      Merge B to A
 
     A : (1, 2, 3, 4)        Discard B
 I think that B is the smallest working space.
 Because amount of 2 sub-arrays at a final merge is same to the size of a final array.
 Index sorting may be better if size of element is larger than sizeof(void\*).
-It use 2 indexes,
+That uses 2 indexes,
 and I named it **double index merge sort**.  
 Procedure of
 [index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
@@ -57,7 +90,7 @@ Because probability of copy to comparison is 0.5 in quicksort.
 Copies of merge_sort() is comparisons + calls,
 because when a sub array is empty,
 remained sub array is copied.
-Copies of imerge_sort() is nearly N.  
+Copies of imerge_sort() is nearly N because elements are moved by cyclic permutation.  
 
 Accurate elapsed time in various element size and N is below.  
 N is shown as log2(N).  
