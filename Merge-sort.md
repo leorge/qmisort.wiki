@@ -1,3 +1,4 @@
+[**Editing now**]  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 copies an source array and use them alternatively,
 written by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
