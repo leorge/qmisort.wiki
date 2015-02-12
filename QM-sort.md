@@ -76,7 +76,9 @@ Because probability of copy to comparison is 0.5 in quicksort.
 Copies of merge_sort() are comparisons + calls,
 This is another **weak point** of merge sort.  
 qsort_log2() and merge_sort() are complementary to each other.
-Therefore, hybrid sorting of them is a good idea.  
+Therefore, hybrid sorting of them is a good idea.
+When a depth of recursion call is reached to 1/3,
+quicksort is changed to merge sort.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1 -A a -P 3 | tee tmp$$
     arguments : -N 100000 -2maV 1 -A a -P 3
@@ -87,8 +89,8 @@ Therefore, hybrid sorting of them is a good idea.
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)
 : hybrid sorting of quicksort and merge sort.  
 Comparisons and copies of array_sort() are both between qsort_log2() and merge_sort().
-array_sort() is faster than qsort_log2() and merge_sort() at a glance.
-**QM sort** is abbreviation of **Q**uick sort and **M**erge **sort**.  
+array_sort() is faster than them at a glance.
+**QM sort** is an abbreviation of **Q**uick sort and **M**erge **sort**.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)  
