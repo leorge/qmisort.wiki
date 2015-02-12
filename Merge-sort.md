@@ -25,7 +25,7 @@ Try merge sort in N=2^10.
 qsort(3) : GNU C library. Merge sort.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort  
-Copies are just *n*(log*n*)=1024*10.  
+Copies are just *n*log2(*n*)=1024*10.  
 
 Compare in a case of random data.  
 
@@ -65,20 +65,17 @@ Compare merge sort to quicksort.
     qsort(3)     usec = 55411 call = 0     compare = 1536304 copy = 0
     qsort_log2() usec = 55158 call = 62470 compare = 1685698 copy = 913125
     merge_sort() usec = 58030 call = 99999 compare = 1536304 copy = 1636303
-Comparisons of merge_sort() are less than qsort_log2().
+Number of times of comparison in merge_sort() is equal to qsort(3).
+This means that qsort(3) is a merge sort.
+And that is less than qsort_log2().
 However, copies of merge_sort() are larger than qsort_log2().
 Because probability of copy to comparison is 0.5 in quicksort.
 Copies of merge_sort() is comparisons + calls,
 because when a sub array is empty,
 remained sub array is copied.
 This is another **weak point** of merge sort.  
-
-
-
-
-
-Index sorting may be better if size of element is larger than sizeof(void\*).
-That uses 2 indexes,
+Index sorting decrease copies,
+It uses 2 indexes alternatively,
 and I named it **double index merge sort**.  
 Procedure of
 [index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
@@ -88,7 +85,7 @@ is
 1. sort index (pointer sorting)
 1. cyclic permutation on the array
 
-Inspection result : N=10000 size of element = 64  
+Compare them : N=10000 size of element = 64  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mMV 1 -Z 64
     arguments : -N 100000 -2mMV 1 -Z 64
@@ -99,20 +96,10 @@ Inspection result : N=10000 size of element = 64
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) : 
 Pivot is median of log2(N) elements while N>8.  
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
-
-
-
-
-
-
-
-
-
-
 double index merge sort  
 Comparisons of merge sort,
 merge_sort() and imerge_sort(),
-is sames to qsort(3)
+are same to qsort(3)
 and is **less 10 %** than qsort_log2().
 Copies of imerge_sort() is nearly N because elements are moved by cyclic permutation.  
 
