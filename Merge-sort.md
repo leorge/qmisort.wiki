@@ -22,7 +22,11 @@ Try merge sort in N=2^10.
     arguments : -N 1024 -mV 1
     qsort(3)     usec = 812   call = 0    compare = 9217 copy = 0
     merge_sort() usec = 280   call = 1023 compare = 9217 copy = 10240
+qsort(3) : GNU C library. Merge sort.  
+[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+merge sort  
 Copies are just *n*(log*n*)=1024*10.  
+
 Compare in a case of random data.  
 
     $ N=1024; src/random.awk $N | Debug/Sort -N $N -mV 1
@@ -53,7 +57,8 @@ and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
     A : (1, 2, 3, 4)        Discard B
 I think that B is the smallest working space.
 Because amount of 2 sub-arrays at a final merge is same to the size of a final array.  
-Compare to quicksort.  
+
+Compare merge sort to quicksort.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mV 1 | tee tmp$$
     arguments : -N 100000 -2mV 1
@@ -91,11 +96,8 @@ Inspection result : N=10000 size of element = 64
     qsort_log2()  usec = 48161 call = 62347 compare = 1682183 copy = 911558
     merge_sort()  usec = 50702 call = 99999 compare = 1536448 copy = 1636447
     imerge_sort() usec = 53879 call = 99999 compare = 1536448 copy = 100011
-qsort(3) : GNU C library. Merge sort.  
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) : 
 Pivot is median of log2(N) elements while N>8.  
-[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-merge sort  
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 
 
