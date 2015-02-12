@@ -26,7 +26,7 @@ qsort(3) : GNU C library.
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort.  
 Copies are just *n*log2(*n*)=1024*10.
-Comparisons is Copies - calls.  
+Comparisons = Copies - calls.  
 
 Compare in a case of random data.  
 
@@ -35,12 +35,14 @@ Compare in a case of random data.
     qsort(3)     usec = 1161 call = 0    compare = 8955 copy = 0
     merge_sort() usec = 376  call = 1023 compare = 8955 copy = 9978
 Comparisons and copies in a worst case is not so much than a random case.  
-However, space complexity *O*(*n*) is a **weak point** of merge sort.  
+However, space complexity *O*(*n*) is a **weak point** of merge sort.
+Space complexity of qsort_log2() is *O*(log*n*).  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne),
 that copies an source array and use them alternatively.
+merge_sort() uses this method.
 
     A : (4, 3, 2, 1)        Source array A
 
@@ -66,9 +68,9 @@ Compare merge sort to quicksort.
     merge_sort() usec = 58030 call = 99999 compare = 1536304 copy = 1636303
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) : 
 Pivot is median of log2(N) elements.  
-Comparisons of merge_sort() and qsort(3) is same.
-This means that qsort(3) is a merge sort.
-And that is less 10% than qsort_log2().
+Comparisons is same to qsort(3).
+i.e. qsort(3) is a merge sort.
+Comparisons is less 10% than qsort_log2().
 However, copies of merge_sort() are much than qsort_log2().
 Because probability of copy to comparison is 0.5 in quicksort.
 Copies of merge_sort() is comparisons + calls,
