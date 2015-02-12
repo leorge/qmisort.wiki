@@ -22,10 +22,11 @@ Try merge sort in N=2^10.
     arguments : -N 1024 -mV 1
     qsort(3)     usec = 812   call = 0    compare = 9217 copy = 0
     merge_sort() usec = 280   call = 1023 compare = 9217 copy = 10240
-qsort(3) : GNU C library. Merge sort.  
+qsort(3) : GNU C library.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort.  
-Copies are just *n*log2(*n*)=1024*10.  
+Copies are just *n*log2(*n*)=1024*10.
+Comparisons is Copies - calls.  
 
 Compare in a case of random data.  
 
@@ -33,7 +34,7 @@ Compare in a case of random data.
     arguments : -N 1024 -mV 1
     qsort(3)     usec = 1161 call = 0    compare = 8955 copy = 0
     merge_sort() usec = 376  call = 1023 compare = 8955 copy = 9978
-Comparisons and copies in a worst case is not so bad than a random case.  
+Comparisons and copies in a worst case is not so much than a random case.  
 However, space complexity *O*(*n*) is a **weak point** of merge sort.  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
@@ -64,7 +65,7 @@ Compare merge sort to quicksort.
     qsort_log2() usec = 55158 call = 62470 compare = 1685698 copy = 913125
     merge_sort() usec = 58030 call = 99999 compare = 1536304 copy = 1636303
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) : 
-Pivot is median of log2(N) elements while N>8.  
+Pivot is median of log2(N) elements.  
 Comparisons of merge_sort() and qsort(3) is same.
 This means that qsort(3) is a merge sort.
 And that is less 10% than qsort_log2().
@@ -72,7 +73,8 @@ However, copies of merge_sort() are much than qsort_log2().
 Because probability of copy to comparison is 0.5 in quicksort.
 Copies of merge_sort() is comparisons + calls,
 This is another **weak point** of merge sort.  
-Quick sort and merge sort are complementary to each other.  
+qsort_log2() and merge_sort() are complementary to each other.
+Therefore, hybrid sorting of them is a good idea.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1 -A a -P 3 | tee tmp$$
     arguments : -N 100000 -2maV 1 -A a -P 3
