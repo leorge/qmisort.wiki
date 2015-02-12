@@ -27,11 +27,10 @@ Compare in a case of random data.
 
     $ N=1024; src/random.awk $N | Debug/Sort -N $N -mV 1
     arguments : -N 1024 -mV 1
-    qsort(3)     usec = 1074  call = 0    compare = 8967 copy = 0
-    merge_sort() usec = 398   call = 1023 compare = 8967 copy = 9990
-Copies in the worst case is not so bad.  
-However, space complexity is *O*(*n*),
-and is a weak point of merge sort.  
+    qsort(3)     usec = 1161 call = 0    compare = 8955 copy = 0
+    merge_sort() usec = 376  call = 1023 compare = 8955 copy = 9978
+Comparisons and copies in a worst case is not so bad than a random case.
+However, space complexity *O*(*n*) is a **weak point** of merge sort.  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 copies an source array and use them alternatively,
 written by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
@@ -53,7 +52,26 @@ and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
 
     A : (1, 2, 3, 4)        Discard B
 I think that B is the smallest working space.
-Because amount of 2 sub-arrays at a final merge is same to the size of a final array.
+Because amount of 2 sub-arrays at a final merge is same to the size of a final array.  
+Compare to quicksort.  
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mV 1 | tee tmp$$
+    arguments : -N 100000 -2mV 1
+    qsort(3)     usec = 55411 call = 0     compare = 1536304 copy = 0
+    qsort_log2() usec = 55158 call = 62470 compare = 1685698 copy = 913125
+    merge_sort() usec = 58030 call = 99999 compare = 1536304 copy = 1636303
+Comparisons of merge_sort() are less than qsort_log2().
+However, copies of merge_sort() are larger than qsort_log2().
+Because probability of copy to comparison is 0.5 in quicksort.
+Copies of merge_sort() is comparisons + calls,
+because when a sub array is empty,
+remained sub array is copied.
+This is another **weak point** of merge sort.  
+
+
+
+
+
 Index sorting may be better if size of element is larger than sizeof(void\*).
 That uses 2 indexes,
 and I named it **double index merge sort**.  
@@ -79,16 +97,21 @@ Pivot is median of log2(N) elements while N>8.
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort  
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
+
+
+
+
+
+
+
+
+
+
 double index merge sort  
 Comparisons of merge sort,
 merge_sort() and imerge_sort(),
 is sames to qsort(3)
 and is **less 10 %** than qsort_log2().
-However, copies of merge sort is larger than qsort_log2().
-Because probability of copy to comparison is 0.5 in quicksort.
-Copies of merge_sort() is comparisons + calls,
-because when a sub array is empty,
-remained sub array is copied.
 Copies of imerge_sort() is nearly N because elements are moved by cyclic permutation.  
 
 Accurate elapsed time in various element size and N is below.  
