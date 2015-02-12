@@ -14,23 +14,22 @@ Data is merged as below.
     (3, 7), (1, 5), (2, 6), (0, 4)
     (1, 3, 5, 7), (0, 2, 4, 6)
     (0, 1, 2, 3, 4, 5, 6, 7)
-Elements are compared in every merge,
+All of elements are compared in every merge,
 and copied one by one.
-This is an example of worst case.  
 Try merge sort in N=2^10.
 
     $ src/merge.pl 10 | Debug/Sort -N 1024 -mV 1    
     arguments : -N 1024 -mV 1
     qsort(3)     usec = 812   call = 0    compare = 9217 copy = 0
     merge_sort() usec = 280   call = 1023 compare = 9217 copy = 10240
-Copies is just *n*(log*n*)=1024*10.  
+Copies are just *n*(log*n*)=1024*10.  
 Compare in a case of random data.  
 
     $ N=1024; src/random.awk $N | Debug/Sort -N $N -mV 1
     arguments : -N 1024 -mV 1
     qsort(3)     usec = 1074  call = 0    compare = 8967 copy = 0
     merge_sort() usec = 398   call = 1023 compare = 8967 copy = 9990
-Number of copies in the worst case is not so bad.  
+Copies in the worst case is not so bad.  
 However, space complexity is *O*(*n*),
 and is a weak point of merge sort.  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
