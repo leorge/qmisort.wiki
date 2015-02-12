@@ -71,9 +71,9 @@ Pivot is median of log2(N) elements.
 Comparisons is same to qsort(3).
 i.e. qsort(3) is a merge sort.
 Comparisons is less 10% than qsort_log2().
-However, copies of merge_sort() are much than qsort_log2().
+However, copies are much than qsort_log2().
 Because probability of copy to comparison is 0.5 in quicksort.
-Copies of merge_sort() is comparisons + calls,
+Copies of merge_sort() are comparisons + calls,
 This is another **weak point** of merge sort.  
 qsort_log2() and merge_sort() are complementary to each other.
 Therefore, hybrid sorting of them is a good idea.  
