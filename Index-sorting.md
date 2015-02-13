@@ -17,11 +17,11 @@ For example.
     ( a,  c,  -) b   Move 3rd element 'a' to the first position.
     ( a,  -,  c) b   3rd index &c point 2nd element,
                      thus move 2nd element 'c' to 3rd position.
-    ( a,  b,  c)     2nd index &b point 1st element.
+    ( a,  b,  c)     2nd index &b points 1st element.
                      That is a picked up position.
                      Thus, restore saved 'b' to 2nd position.
-    ( a,  b,  c)     Pick up 2nd index &b that point 2nd element. Do nothing.
-    ( a,  b,  c)     Pick up 3rd index &c that point 3nd element. Do nothing.
+    ( a,  b,  c)     Pick up 2nd index &b that points 2nd element. Do nothing.
+    ( a,  b,  c)     Pick up 3rd index &c that points 3nd element. Do nothing.
 Merge sort in a hybrid sorting can be index sorting with **-A m -P m** option.
 array_sort() and merge_sort() can be index sorting.
 
