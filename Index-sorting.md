@@ -34,9 +34,9 @@ array_sort() and merge_sort() can be index sorting.
     array_sort()  usec = 51350 call = 100758 compare = 1575644 copy = 400034
     index_sort()  usec = 58813 call = 100758 compare = 1575644 copy = 100010
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
-double index merge sort  
+index sorting of merge_sort(). double index merge sort.  
 [index_sort()](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
-hybrid index sorting.  
+Index sorting of array_sort().  
 
 Copies of array_sort() has been less than qsort_log2().
 Copies of imerge_sort() and index_sort() are nearly N.
