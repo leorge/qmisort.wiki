@@ -93,5 +93,5 @@ array_sort() is faster than them at a glance.
 **QM sort** is an abbreviation of **Q**uick sort and **M**erge **sort**.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)  
+[Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
 [Next] :  [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
