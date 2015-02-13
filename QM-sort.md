@@ -80,7 +80,7 @@ Therefore, hybrid sorting of them is a good idea.
 When a depth of recursion call is reached to 1/3,
 quicksort is changed to merge sort.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1 -A a -P 3 | tee tmp$$
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1 -A a -P 3
     arguments : -N 100000 -2maV 1 -A a -P 3
     qsort(3)     usec = 53222 call = 0      compare = 1536328 copy = 0
     qsort_log2() usec = 60170 call = 62399  compare = 1719579 copy = 906191
