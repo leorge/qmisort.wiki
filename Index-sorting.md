@@ -1,27 +1,45 @@
 [**Writing now**]  
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
-Procedure of it is
+Procedure of it is below.
 
 1. make an index
 1. sort index (pointer sorting)
 1. reorder array with cyclic permutation
 
-Compare them : N=10000 size of element = 64  
+For example.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mMV 1 -Z 64
-    arguments : -N 100000 -2mMV 1 -Z 64
-    qsort(3)      usec = 55182 call = 0     compare = 1536448 copy = 0
-    qsort_log2()  usec = 48161 call = 62347 compare = 1682183 copy = 911558
-    merge_sort()  usec = 50702 call = 99999 compare = 1536448 copy = 1636447
-    imerge_sort() usec = 53879 call = 99999 compare = 1536448 copy = 100011
+    ( b,  c,  a)     Initial array.
+    [&b, &c, &a]     Make a index.
+    [&a, &b, &c]     Sort index.
+    ( -,  c,  a) b   Pick up 1st index &a that point 3rd element.
+                     Thus, Remove 1st element 'b' and save.
+    ( a,  c,  -) b   Move 3rd element 'a' to the first position.
+    ( a,  -,  c) b   3rd index &c point 2nd element,
+                     thus move 2nd element 'c' to 3rd position.
+    ( a,  b,  c)     2nd index &b point 1st element. That is a picked up position.
+                     Thus, restore saved 'b' to 2nd position.
+    ( a,  b,  c)     Pick up 2nd index &b that point 2nd element. Do nothing.
+    ( a,  b,  c)     Pick up 3rd index &c that point 3nd element. Do nothing.
+Merge sort in a hybrid sorting can be index sorting with **-A m -P m** option.
+array_sort() and merge_sort() can be index sorting.
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mMaqV 1 -A m -X m -P m
+    arguments : -N 100000 -2mMaqV 1 -A m -X m -P m
+    qsort(3)      usec = 50099 call = 0      compare = 1536455 copy = 0
+    qsort_log2()  usec = 54947 call = 62298  compare = 1686801 copy = 909883
+    merge_sort()  usec = 61220 call = 99999  compare = 1536455 copy = 1636454
+    imerge_sort() usec = 60963 call = 99999  compare = 1536455 copy = 100018
+    array_sort()  usec = 51350 call = 100758 compare = 1575644 copy = 400034
+    index_sort()  usec = 58813 call = 100758 compare = 1575644 copy = 100010
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 double index merge sort  
-Comparisons of merge sort,
-merge_sort() and imerge_sort(),
-are same to qsort(3)
-and is **less 10 %** than qsort_log2().
-Copies of imerge_sort() is nearly N because elements are moved by cyclic permutation.  
+[index_sort()](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
+hybrid index sorting.  
+
+Copies of array_sort() has been less than qsort_log2().
+Copies of imerge_sort() and index_sort() are nearly N.
+And array_sort() has become to be fastest.  
 
 Accurate elapsed time in various element size and N is below.  
 N is shown as log2(N).  
@@ -105,5 +123,5 @@ However, merge_sort() require another array as a work space.
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)  
+[Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
 [Next] :  [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
