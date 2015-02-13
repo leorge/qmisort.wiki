@@ -9,19 +9,23 @@ Procedure of it is below.
 
 For example.  
 
-    ( b,  c,  a)     Initial array.
-    [&b, &c, &a]     Make a index.
-    [&a, &b, &c]     Sort index.
-    ( -,  c,  a) b   Pick up 1st index &a that point 3rd element.
-                     Thus, Remove 1st element 'b' and save.
-    ( a,  c,  -) b   Move 3rd element 'a' to the first position.
-    ( a,  -,  c) b   3rd index &c point 2nd element,
-                     thus move 2nd element 'c' to 3rd position.
-    ( a,  b,  c)     2nd index &b points 1st element.
-                     That is a picked up position.
-                     Thus, restore saved 'b' to 2nd position.
-    ( a,  b,  c)     Pick up 2nd index &b that points 2nd element. Do nothing.
-    ( a,  b,  c)     Pick up 3rd index &c that points 3nd element. Do nothing.
+    ( a,  c,  d,  b)    Initial array.
+    [&a, &c, &d, &b]    Make a index.
+    [&a, &b, &c, &d]    Sort the index.
+    ( a,  c,  d,  b)    Pick up 1st index '&a' that points 1st element.
+                        Do nothing.
+    ( a,  -,  d,  b) c  Pick up 2nd index '&b' that point 4th element.
+                        Remove 2nd element 'c' from array and save.
+    ( a,  b,  d,  -) c  Move 4th element 'b' to 2nd position.
+    ( a,  b,  -,  d) c  4th index '&d' point 3rd element,
+                        move 3rd element 'd' to 4th position.
+    ( a,  b,  c,  d)    3rd index '&c' points 2nd element.
+                        That is a picked up position.
+                        Restore saved 'b' to 2nd position.
+    ( a,  b,  c,  d)    Pick up 3rd index '&c' that points 3rd element.
+                        Do nothing.
+    ( a,  b,  c,  d)    Pick up 4th index '&d' that points 4th element.
+                        Do nothing.
 Merge sort in a hybrid sorting can be index sorting with **-A m -P m** option.
 array_sort() and merge_sort() can be index sorting.
 
