@@ -4,7 +4,7 @@ I have devised a [hole](https://github.com/leorge/qmisort/wiki/Hole-instead-of-s
 method that move one element bye one copying.
 As a result, the copies decreased in about 2/3.  
 I have devised a log2 selection that picks up random log2(N) elements,
-and chooses a median element as a pivot where an array is N elements.
+and chooses a median element as a pivot where an list is N elements.
 In most cases while N is big, this method can get a good pivot and escape from bad case.  
 When N becomes small,
 sorting algorithm is changed to a double index merge sort,
