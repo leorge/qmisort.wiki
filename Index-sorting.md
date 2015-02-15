@@ -64,11 +64,10 @@ merge_sort() is impractical for large element.
 Index sortings(imerge_sort and index_sort) have a steep slope
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
-I guess,
-my PC has 9MiB cache memory and sizeof(void \*) is 8
+My PC has 9MiB cache memory and sizeof(void \*) is 8
 then log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
-Therefore, when all of data can't stay in cache memory,
+Therefore, I guess when all of data can't stay in cache memory,
 memory stall encountered.  
 Array sorting (merge_sort, qsort_med3, qsort_log2 and array_sort)
 have no influence of memory stall,
