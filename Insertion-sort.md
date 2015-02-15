@@ -25,7 +25,7 @@ The following code is reordering pointers of array.
 
     for (size_t i = nmemb; i > 0; index >>= DIGIT_WIDTH)
         store[--i] = load[index & MASK_DIGIT];
-Time complexity of reordering is *O*(*n*).
+Time complexity of insertion and reordering is *O*(*n*).
 Thus, time complexity of nibble insertion sort with binary search is *O*(*n* log*n*).
 However, complexity is invalid because N is limited.  
 Insertion sort is used with merge sort.
