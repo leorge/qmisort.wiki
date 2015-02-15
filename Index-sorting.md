@@ -27,6 +27,7 @@ For example.
     ( a,  b,  c,  d)      Pick up 4th index '&d' that points 4th element.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
+
 Merge sort in array_sort() can be changed to index sorting with `-A m -P m` option.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mMaqV 1 -A m -X m -P m
