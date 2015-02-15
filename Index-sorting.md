@@ -61,7 +61,7 @@ Raw data :
 , [256, 1024 bytes/element](https://github.com/leorge/qmisort/wiki/text/index1024)  
 merge_sort() is impractical for large element because .  
 Index sortings(imerge_sort and index_sort) have a steep slope
-when **N > 2^18** in **16** byte/element,
+when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
 I guess,
 my PC has 9MiB cache memory and sizeof(void \*) is 8
