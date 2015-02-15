@@ -27,12 +27,7 @@ For example.
     ( a,  b,  c,  d)      Pick up 4th index '&d' that points 4th element.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
-Merge sort in a array_sort() can be changed to index sorting with `-A m -P m` option.
-array_sort() can be changed to fully index sorting 
-[index_sort()](https://github.com/leorge/qmisort/blob/master/index_sort.c)
-with `-X m` option.
-Also, merge_sort() to
-[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c).  
+Merge sort in a array_sort() can be changed to index sorting with `-A m -P m` option.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mMaqV 1 -A m -X m -P m
     arguments : -N 100000 -2mMaqV 1 -A m -X m -P m
@@ -42,33 +37,41 @@ Also, merge_sort() to
     imerge_sort() usec = 60963 call = 99999  compare = 1536455 copy = 100018
     array_sort()  usec = 51350 call = 100758 compare = 1575644 copy = 400034
     index_sort()  usec = 58813 call = 100758 compare = 1575644 copy = 100010
-Copies of array_sort() has been less than qsort_log2().
-Copies of imerge_sort() and index_sort() are nearly N.
-And array_sort() is the fastest.  
+[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
+index sorting of 
+[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c)  
+[index_sort()](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
+index sorting of 
+[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)  
+Copies of array_sort() have become to be less than qsort_log2().
+cf. [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort).  
+Copies of imerge_sort() and index_sort() are reduced to nearly N.  
 
-The following graphs are accurate
-[elapsed time](https://github.com/leorge/qmisort/wiki/text/32mMaq)
-in various element size and N.
+The following graphs are accurate elapsed time in various element size and N.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of qsort(3) with 16 bytes/element in N=2^20(=1Mega) is 1.  
-![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
-![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
-![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)  
-![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)  
-Index sortings(qsort and imerge_sort) have a steep slope
-when **N > 2^18** with **16** byte/element,
-and when **N > 2^17** with **64** bytes/element.
+where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
+![index16](https://github.com/leorge/qmisort/wiki/images/32mMaq16.png)  
+![index64](https://github.com/leorge/qmisort/wiki/images/32mMaq64.png)  
+![index256](https://github.com/leorge/qmisort/wiki/images/32mMaq256.png)  
+![index1024](https://github.com/leorge/qmisort/wiki/images/32mMaq1024.png)  
+Raw data : 
+[16](https://github.com/leorge/qmisort/wiki/text/32mMaq16)
+, [64](https://github.com/leorge/qmisort/wiki/text/32mMaq64)
+, [256, 1024 bytes/element](https://github.com/leorge/qmisort/wiki/text/32mMaq1024)  
+Array sorting of merge sort is impractical for large element.  
+Index sortings(imerge_sort and index_sort) have a steep slope
+when **N > 2^18** in **16** byte/element,
+and when **N > 2^17** in **64** bytes/element.
 I guess,
-my PC have 9MiB cache memory and sizeof(void \*)=8
+my PC has 9MiB cache memory and sizeof(void \*) is 8
 then log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 Therefore, when all of data can't stay in cache memory,
 memory stall encountered.  
 Array sorting (merge_sort, qsort_med3, qsort_log2 and array_sort)
 have no influence of memory stall,
-because partition is reduced to small enough for cache memory after several division.  
-In addition, array sorting of merge sort is impractical for large element.  
+because partition is reduced for cache memory after several division.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
