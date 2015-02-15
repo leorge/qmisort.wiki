@@ -51,14 +51,14 @@ The following graphs are accurate elapsed time in various element size and N.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
-![index16](https://github.com/leorge/qmisort/wiki/images/32mMaq16.png)  
-![index64](https://github.com/leorge/qmisort/wiki/images/32mMaq64.png)  
-![index256](https://github.com/leorge/qmisort/wiki/images/32mMaq256.png)  
-![index1024](https://github.com/leorge/qmisort/wiki/images/32mMaq1024.png)  
+![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
+![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
+![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)  
+![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)  
 Raw data : 
-[16](https://github.com/leorge/qmisort/wiki/text/32mMaq16)
-, [64](https://github.com/leorge/qmisort/wiki/text/32mMaq64)
-, [256, 1024 bytes/element](https://github.com/leorge/qmisort/wiki/text/32mMaq1024)  
+[16](https://github.com/leorge/qmisort/wiki/text/index16)
+, [64](https://github.com/leorge/qmisort/wiki/text/index64)
+, [256, 1024 bytes/element](https://github.com/leorge/qmisort/wiki/text/index1024)  
 Array sorting of merge sort is impractical for large element.  
 Index sortings(imerge_sort and index_sort) have a steep slope
 when **N > 2^18** in **16** byte/element,
