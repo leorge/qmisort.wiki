@@ -20,7 +20,7 @@ There is 2 way to find a location to insert element.
 Scanning can make insertion sort to be stable.
 However, time complexity is
 [quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases).
-Time complexity of search can be decreased to *O*(*n* log*n*) by binary search.
+Time complexity of search can be reduced to *O*(*n* log*n*) by binary search.
 However, stability is lost
 and time complexity of insertion is still quadratic.  
 I have devised **nibble insertion sort** to resolve it when N <= 16.
