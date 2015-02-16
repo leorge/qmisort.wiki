@@ -9,7 +9,7 @@ Procedure of it is below.
 For example.  
 
     ( a,  c,  d,  b)      Initial array.
-    [&a, &c, &d, &b]      Make a index.
+    [&a, &c, &d, &b]      Make an index.
     [&a, &b, &c, &d]      Sort the index.
     ( a,  c,  d,  b)      Pick up 1st index '&a' that points 1st element.
                           Do nothing.
