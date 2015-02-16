@@ -47,18 +47,19 @@ However, **complexity is invalid because N is limited**.
 Insertion sort can be used with merge sort.
 There is 3 types of insertion sort.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -GknbV 1
-    arguments : -N 100000 -GknbV 1
-    qsort(3)         usec = 54068 call = 0     compare = 1536525 copy = 0
-    merge_pointer(*) usec = 47669 call = 99999 compare = 1536525 copy = 100011
-    mi_psort(*)      usec = 50110 call = 16383 compare = 1639093 copy = 100011
-    mi_pnibble(*)    usec = 48319 call = 16383 compare = 1639093 copy = 100011
-    mi_pbin(*)       usec = 49755 call = 16383 compare = 1531705 copy = 100011
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnV 1
+    arguments : -N 100000 -GkbnV 1
+    qsort(3)         usec = 57306   call = 0 compare = 1536530       copy = 0
+    merge_pointer(*) usec = 46991   call = 99999   compare = 1536530 copy = 100009
+    mi_psort(*)      usec = 47895   call = 16383   compare = 1638458 copy = 100009
+    mi_pbin(*)       usec = 49540   call = 16383   compare = 1532154 copy = 100010
+    mi_pnibble(*)    usec = 50880   call = 16383   compare = 1532154 copy = 100010
+
 merge_pointer(\*) is a simple merge sort.
 **mi_psort(\*)** is hybrid sorting of merge sort and conventional insertion sort.
-**mi_pnibble(\*)** use nibble insertion sort with scan.
-**mi_pbin(\*)** use nibble insertion sort with binary search.  
-Comparisons of mi_pbin(\*) is the least.
+**mi_pbin(\*)** use binary search instead of scanning.
+**mi_pnibble(\*)** use nibble insertion sort with binary search.  
+Comparisons by binary search is the less than by scanning.
 Elapsed time (usec =) is unreliable.  
 The following chart is accurate elapsed time in various size and N.  
 
