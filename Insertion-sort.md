@@ -1,8 +1,23 @@
 [**Editing now**]  
-There is 2 way to find a location to insert element.
-Scan can make
+Time complexity of
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm)
-to be stable.
+is *O*(*n*^2).  
+
+    $ for N in 1000 2000 4000; do src/random.awk $N |
+    > Debug/Sort -N $N -iV 1; done
+    arguments : -N 1000 -iV 1
+    qsort(3)      usec = 619   call = 0 compare = 8706    copy = 0
+    insert_sort() usec = 6472  call = 1 compare = 255433  copy = 256438
+    arguments : -N 2000 -iV 1
+    qsort(3)      usec = 693   call = 0 compare = 19396   copy = 0
+    insert_sort() usec = 23759 call = 1 compare = 1010607 copy = 1012612
+    arguments : -N 4000 -iV 1
+    qsort(3)      usec = 1371  call = 0 compare = 42782   copy = 0
+    insert_sort() usec = 94126 call = 1 compare = 3999904 copy = 4003909
+However, insertion sort is relatively efficient for small array,
+and often is used as part of hybrid sorting.  
+There is 2 way to find a location to insert element.
+Scanning can make insertion sort to be stable.
 However, time complexity of search is
 [quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases).
 Time complexity can be decreased to *O*(*n* log*n*) by binary search.
@@ -44,15 +59,15 @@ merge_pointer(\*) is a simple merge sort.
 **mi_pbin(\*)** use nibble insertion sort with binary search.  
 Comparisons of mi_pbin(\*) is the least.
 Elapsed time (usec =) is unreliable.  
-The following graph is accurate elapsed time in various size and N.
+The following graph is accurate elapsed time in various size and N.  
 
-**mi_pbin** with binary search is slow.
+![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
+![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
+[Data in text](https://github.com/leorge/qmisort/wiki/text/insertion)  
+**mi_pbin**(binary search) is slow.
 Other **MI**(Merge and Insertion) sorts are faster than merge sort.
-**mi_psort**,
-conventional insertion sort,
-is the fastest.
-The following graph is in the case of 64 bytes/elements.
-![merge_insert](https://cloud.githubusercontent.com/assets/9203919/6127662/e4abdd48-b170-11e4-8c04-e5c7c6cc942c.png)
+**mi_psort**(conventional insertion sort) is the fastest.  
+Simple algorithm may be better.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
