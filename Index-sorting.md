@@ -44,8 +44,9 @@ index sorting of
 index sorting of 
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)  
 Copies of array_sort() have become to be less than qsort_log2().
-cf. [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort).  
-Copies of imerge_sort() and index_sort() are reduced to nearly N.  
+cf. [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort).
+Copies of imerge_sort() and index_sort() are reduced to nearly N.
+array_sort() is the fastest at a glance.  
 
 The following charts are accurate elapsed time in various element size and N.
 X axis is log(n).
@@ -96,10 +97,10 @@ A chart shows the **ratio** and isn't the difference in each N.
 All of data in text :
 [16](https://github.com/leorge/qmisort/wiki/text/index16)
 , [64](https://github.com/leorge/qmisort/wiki/text/index64)
-, [256, 1024](https://github.com/leorge/qmisort/wiki/text/index1024)
+, [256 and 1024](https://github.com/leorge/qmisort/wiki/text/index1024)
 bytes/element  
 merge_sort() is impractical for large element.  
-Index sortings(imerge_sort and index_sort) have a steep slope
+Index sorting(imerge_sort and index_sort) have a steep slope
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
 My PC has 9MiB cache memory and sizeof(void \*) is 8
@@ -108,10 +109,10 @@ and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 Therefore, I guess when all of data can't stay in cache memory,
 memory stall encountered.  
 Array sorting (merge_sort, qsort_med3, qsort_log2 and array_sort)
-have no influence of memory stall,
+have no steep slope,
 because partition is reduced to be small enough for cache memory after several division.  
-qsort(3) behave as array sorting when 16 bytes/element,
-as index sorting when 64 bytes/element and more.  
+qsort(3) behave as an array sorting when 16 bytes/element,
+as an index sorting when 64 bytes/element and more.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
