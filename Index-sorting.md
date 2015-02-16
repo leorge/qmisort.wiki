@@ -56,10 +56,11 @@ where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.
 ![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
 ![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)  
 ![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)  
-Raw data :
+Data in text :
 [16](https://github.com/leorge/qmisort/wiki/text/index16)
 , [64](https://github.com/leorge/qmisort/wiki/text/index64)
-, [256, 1024 bytes/element](https://github.com/leorge/qmisort/wiki/text/index1024)  
+, [256, 1024](https://github.com/leorge/qmisort/wiki/text/index1024)
+bytes/element  
 merge_sort() is impractical for large element.  
 Index sortings(imerge_sort and index_sort) have a steep slope
 when **N > 2^18** in **16** bytes/element,
@@ -73,7 +74,7 @@ Array sorting (merge_sort, qsort_med3, qsort_log2 and array_sort)
 have no influence of memory stall,
 because partition is reduced to be small enough for cache memory after several division.  
 qsort(3) behave as array sorting when 16 bytes/element,
-otherwise behave as index sorting.  
+as index sorting when 64 and more bytes/element.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
