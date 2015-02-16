@@ -23,8 +23,8 @@ However, time complexity is
 Time complexity of search can be reduced to *O*(*n* log*n*) by binary search.
 However, stability is lost
 and time complexity of insertion is still quadratic.  
-I have devised **nibble insertion sort** to resolve it when N <= 16.
-Nibble is 4 bits, and it can store an index 0 to 0xF.
+I have devised **nibble insertion sort** to resolve complexity of insertion when N <= 16.
+Nibble is 4 bits, and it can store an index 0 up to 0xF.
 Unsigned long long can store 16 nibbles.
 And, Insertion can be described in one statement as below.  
 
@@ -35,14 +35,14 @@ And, Insertion can be described in one statement as below.
 'idx' is index of array to insert.
 'pos' is a positon to insert,
 and is changed from nibble position to bit position in the first statement.
-'DIGIT_WIDTH' is bit width 4.
-The following code is reordering pointers of array.  
+'DIGIT_WIDTH' is bit width 4.  
+The following code reorder pointers of array.  
 
-    for (size_t i = nmemb; i > 0; index >>= DIGIT_WIDTH)
-        store[--i] = load[index & MASK_DIGIT];
+    for (size_t i = 0; i < nmemb; index >>= DIGIT_WIDTH)
+        store[i++] = load[index & MASK_DIGIT];
 Time complexity of insertion and reordering is *O*(*n*).
 Thus, time complexity of nibble insertion sort with binary search is *O*(*n* log*n*).
-However, complexity is invalid because N is limited.  
+However, **complexity is invalid because N is limited**.  
 
 Insertion sort can be used with merge sort.
 There is 3 types of insertion sort.  
@@ -60,7 +60,7 @@ merge_pointer(\*) is a simple merge sort.
 **mi_pbin(\*)** use nibble insertion sort with binary search.  
 Comparisons of mi_pbin(\*) is the least.
 Elapsed time (usec =) is unreliable.  
-The following graph is accurate elapsed time in various size and N.  
+The following chart is accurate elapsed time in various size and N.  
 
     $ src/evaluate.sh 6 20 -Gknb | src/evaluate.awk
     size=16       12   13   14   15   16    17    18    19     20
