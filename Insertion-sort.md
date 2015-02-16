@@ -1,4 +1,3 @@
-[**Editing now**]  
 Time complexity of
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm)
 is *O*(*n*^2).  
@@ -87,4 +86,4 @@ Simple algorithm may be better.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
-[Next] : 
+[Next] : [Bubble sort](https://github.com/leorge/qmisort/wiki/Bubble-sort)  
