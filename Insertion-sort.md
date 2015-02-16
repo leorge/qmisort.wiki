@@ -104,5 +104,5 @@ The following graph is in the case of 64 bytes/elements.
 ![merge_insert](https://cloud.githubusercontent.com/assets/9203919/6127662/e4abdd48-b170-11e4-8c04-e5c7c6cc942c.png)
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)  
-[Next] : [Hybrid sorting](https://github.com/leorge/qmisort/wiki/Hybrid-sorting)
+[Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
+[Next] : 
