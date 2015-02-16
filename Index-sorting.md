@@ -27,7 +27,8 @@ For example.
     ( a,  b,  c,  d)      Pick up 4th index '&d' that points 4th element.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
-Merge sort in a array_sort() can be changed to index sorting with `-A m -P m` option.  
+
+Merge sort in array_sort() can be changed to index sorting with `-A m -P m` option.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mMaqV 1 -A m -X m -P m
     arguments : -N 100000 -2mMaqV 1 -A m -X m -P m
@@ -51,27 +52,29 @@ The following graphs are accurate elapsed time in various element size and N.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
-![index16](https://github.com/leorge/qmisort/wiki/images/32mMaq16.png)  
-![index64](https://github.com/leorge/qmisort/wiki/images/32mMaq64.png)  
-![index256](https://github.com/leorge/qmisort/wiki/images/32mMaq256.png)  
-![index1024](https://github.com/leorge/qmisort/wiki/images/32mMaq1024.png)  
-Raw data : 
-[16](https://github.com/leorge/qmisort/wiki/text/32mMaq16)
-, [64](https://github.com/leorge/qmisort/wiki/text/32mMaq64)
-, [256, 1024 bytes/element](https://github.com/leorge/qmisort/wiki/text/32mMaq1024)  
-Array sorting of merge sort is impractical for large element.  
+![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
+![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
+![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)  
+![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)  
+Data in text :
+[16](https://github.com/leorge/qmisort/wiki/text/index16)
+, [64](https://github.com/leorge/qmisort/wiki/text/index64)
+, [256, 1024](https://github.com/leorge/qmisort/wiki/text/index1024)
+bytes/element  
+merge_sort() is impractical for large element.  
 Index sortings(imerge_sort and index_sort) have a steep slope
-when **N > 2^18** in **16** byte/element,
+when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
-I guess,
-my PC has 9MiB cache memory and sizeof(void \*) is 8
+My PC has 9MiB cache memory and sizeof(void \*) is 8
 then log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
-Therefore, when all of data can't stay in cache memory,
+Therefore, I guess when all of data can't stay in cache memory,
 memory stall encountered.  
 Array sorting (merge_sort, qsort_med3, qsort_log2 and array_sort)
 have no influence of memory stall,
-because partition is reduced for cache memory after several division.  
+because partition is reduced to be small enough for cache memory after several division.  
+qsort(3) behave as array sorting when 16 bytes/element,
+as index sorting when 64 and more bytes/element.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
