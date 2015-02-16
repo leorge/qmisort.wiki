@@ -14,11 +14,12 @@ is *O*(*n*^2).
     arguments : -N 4000 -iV 1
     qsort(3)      usec = 1371  call = 0 compare = 42782   copy = 0
     insert_sort() usec = 94126 call = 1 compare = 3999904 copy = 4003909
-However, insertion sort is relatively efficient for small array,
+However, it is said that insertion sort is relatively efficient for small array,
 and often is used as part of hybrid sorting.  
+
 There is 2 way to find a location to insert element.
 Scanning can make insertion sort to be stable.
-However, time complexity of search is
+However, time complexity is
 [quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases).
 Time complexity can be decreased to *O*(*n* log*n*) by binary search.
 However, stability is lost
@@ -43,7 +44,8 @@ The following code is reordering pointers of array.
 Time complexity of insertion and reordering is *O*(*n*).
 Thus, time complexity of nibble insertion sort with binary search is *O*(*n* log*n*).
 However, complexity is invalid because N is limited.  
-Insertion sort is used with merge sort.
+
+Insertion sort can be used with merge sort.
 There is 3 types of insertion sort.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GknbV 1
@@ -61,11 +63,25 @@ Comparisons of mi_pbin(\*) is the least.
 Elapsed time (usec =) is unreliable.  
 The following graph is accurate elapsed time in various size and N.  
 
+    $ src/evaluate.sh 6 20 -Gknb | src/evaluate.awk
+    size=16       12   13   14   15   16    17    18    19     20
+    qsort         708  1807 3309 7138 15468 33283 71950 151690 332988
+    merge_pointer 571  1307 2732 5988 13217 29515 64183 144664 327660
+    mi_psort      540  1191 2600 5767 12895 28060 61236 138194 315812
+    mi_pnibble    549  1202 2635 5760 13018 28407 62403 141284 322306
+    mi_pbin       579  1270 2827 6143 13591 29818 64724 146552 335647
 ![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
+
+    size=64       12   13   14   15   16    17    18    19     20
+    qsort         697  1573 3428 7773 17165 39177 99185 234786 530465
+    merge_pointer 600  1329 2933 6562 14404 33331 79374 182348 414952
+    mi_psort      566  1258 2765 6256 13854 31746 76785 179208 406524
+    mi_pnibble    577  1291 2816 6320 13941 32678 76513 181634 413786
+    mi_pbin       608  1358 2943 6620 14639 33076 80039 187791 425668
 ![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
-[Data in text](https://github.com/leorge/qmisort/wiki/text/insertion)  
-**mi_pbin**(binary search) is slow.
-Other **MI**(Merge and Insertion) sorts are faster than merge sort.
+[All of data in text](https://github.com/leorge/qmisort/wiki/text/insertion)  
+**mi_pbin**(binary search) is a bit slow.
+Other **MI**(Merge and Insertion) sorts are a bit faster than merge sort.
 **mi_psort**(conventional insertion sort) is the fastest.  
 Simple algorithm may be better.  
 ***
