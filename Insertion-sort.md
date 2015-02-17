@@ -47,20 +47,39 @@ However, **complexity is invalid because N is limited**.
 Insertion sort can be used with merge sort.
 There is 3 types of insertion sort.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnV 1
-    arguments : -N 100000 -GkbnV 1
-    qsort(3)         usec = 57306   call = 0 compare = 1536530       copy = 0
-    merge_pointer(*) usec = 46991   call = 99999   compare = 1536530 copy = 100009
-    mi_psort(*)      usec = 47895   call = 16383   compare = 1638458 copy = 100009
-    mi_pbin(*)       usec = 49540   call = 16383   compare = 1532154 copy = 100010
-    mi_pnibble(*)    usec = 50880   call = 16383   compare = 1532154 copy = 100010
-
-merge_pointer(\*) is a simple merge sort.
-**mi_psort(\*)** is hybrid sorting of merge sort and conventional insertion sort.
-**mi_pbin(\*)** use binary search instead of scanning.
-**mi_pnibble(\*)** use nibble insertion sort with binary search.  
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
+    arguments : -N 100000 -GkbnKV 1
+    qsort(3)         usec = 49148 call = 0     compare = 1536482 copy = 0
+    merge_pointer(*) usec = 49130 call = 99999 compare = 1536482 copy = 100011
+    mi_psort(*)      usec = 49031 call = 16383 compare = 1639295 copy = 100011
+    mi_pnibble(*)    usec = 49180 call = 16383 compare = 1639295 copy = 100011
+    mi_pbin(*)       usec = 49118 call = 16383 compare = 1531680 copy = 100011
+    mi_pnblbin(*)    usec = 49839 call = 16383 compare = 1531680 copy = 100011
+merge_pointer(\*)
+: a simple merge sort.  
+mi_psort(\*)
+: hybrid sorting of merge sort and conventional insertion sort.
+mi_pnibble(\*)
+: hybrid sorting of merge sort and nibble insertion sort.  
+mi_pbin(\*)
+: hybrid sorting of merge sort and insersion sort with binary search.
+mi_pnblbin(\*)
+: hybrid sorting of merge sort and nibble insertion sort with binary search.  
 Comparisons by binary search is the less than by scanning.
 Elapsed time (usec =) is unreliable.  
+
+Sorted data in reverse order is a worst case for insertion sort.  
+
+    $ N=100000; seq -w $N -1 1 | Debug/Sort -N $N -GkbnKV 1 | tee tmp$$
+    arguments : -N 100000 -GkbnKV 1
+    qsort(3)         usec = 20463 call = 0     compare = 853904  copy = 0
+    merge_pointer(*) usec = 15435 call = 99999 compare = 853904  copy = 150000
+    mi_psort(*)      usec = 20301 call = 16383 compare = 1213232 copy = 150000
+    mi_pnibble(*)    usec = 21730 call = 16383 compare = 1213232 copy = 150000
+    mi_pbin(*)       usec = 17834 call = 16383 compare = 862096  copy = 150000
+    mi_pnblbin(*)    usec = 16247 call = 16383 compare = 862096  copy = 150000
+Performance is better than above.
+
 The following chart is accurate elapsed time in various size and N.  
 
     $ src/evaluate.sh 6 20 -Gknb | src/evaluate.awk
