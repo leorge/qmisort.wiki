@@ -82,26 +82,28 @@ Performance is better than above.
 
 The following chart is accurate elapsed time in various size and N.  
 
-    $ src/evaluate.sh 6 20 -Gknb | src/evaluate.awk
-    size=16       12   13   14   15   16    17    18    19     20
-    qsort         708  1807 3309 7138 15468 33283 71950 151690 332988
-    merge_pointer 571  1307 2732 5988 13217 29515 64183 144664 327660
-    mi_psort      540  1191 2600 5767 12895 28060 61236 138194 315812
-    mi_pnibble    549  1202 2635 5760 13018 28407 62403 141284 322306
-    mi_pbin       579  1270 2827 6143 13591 29818 64724 146552 335647
+    $ src/evaluate.sh 6 20 -GkbnK | src/evaluate.awk
+    size=16       12  13   14   15   16    17    18    19     20
+    qsort         726 1530 3387 7072 15152 33650 71254 150028 316272
+    merge_pointer 569 1260 2844 5978 13093 29221 62748 140981 321789
+    mi_psort      540 1187 2680 5715 12654 27886 60361 135429 313208
+    mi_pnibble    550 1201 2706 5722 12576 28481 60951 137001 318132
+    mi_pbin       580 1279 2867 6110 13166 29666 64159 143706 331031
+    mi_pnblbin    549 1209 2719 5823 12691 28129 60964 135746 314421
 ![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
 
-    size=64       12   13   14   15   16    17    18    19     20
-    qsort         697  1573 3428 7773 17165 39177 99185 234786 530465
-    merge_pointer 600  1329 2933 6562 14404 33331 79374 182348 414952
-    mi_psort      566  1258 2765 6256 13854 31746 76785 179208 406524
-    mi_pnibble    577  1291 2816 6320 13941 32678 76513 181634 413786
-    mi_pbin       608  1358 2943 6620 14639 33076 80039 187791 425668
+    size=64       12  13   14   15   16    17    18    19     20
+    qsort         718 1570 3327 7840 16521 38555 97349 229862 532583
+    merge_pointer 600 1324 2925 6484 14316 32505 79108 180034 418983
+    mi_psort      566 1253 2764 6201 13782 31008 76342 175656 400432
+    mi_pnibble    577 1276 2828 6296 13936 31538 75909 179376 408496
+    mi_pbin       608 1345 2962 6697 14586 33103 79661 185514 420340
+    mi_pnblbin    579 1285 2837 6298 14100 31562 77329 176894 402177
 ![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
 [All of data in text](https://github.com/leorge/qmisort/wiki/text/insertion)  
 **mi_pbin**(binary search) is a bit slow in spite of least comparison.
 Other **MI**(Merge and Insertion) sorts are a bit faster than merge sort.
-**mi_psort**(conventional insertion sort) is the fastest.  
+In most cases, **mi_psort**(conventional insertion sort) is the fastest.  
 Simple algorithm may be better.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
