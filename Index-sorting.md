@@ -100,7 +100,7 @@ All of data in text :
 , [256 and 1024](https://github.com/leorge/qmisort/wiki/text/index1024)
 bytes/element  
 merge_sort() is impractical for large element.  
-Index sorting(imerge_sort and index_sort) have a steep slope
+Index sorting(imerge_sort and index_sort) have a slope
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
 My PC has 9MiB cache memory and sizeof(void \*) is 8
@@ -109,7 +109,7 @@ and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 Therefore, I guess when all of data can't stay in cache memory,
 memory stall encountered.  
 Array sorting (merge_sort, qsort_med3, qsort_log2 and array_sort)
-have no steep slope,
+have no slope,
 because partition is reduced to be small enough for cache memory after several division.  
 qsort(3) behave as an array sorting when 16 bytes/element,
 as an index sorting when 64 bytes/element and more.  
