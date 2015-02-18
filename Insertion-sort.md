@@ -104,7 +104,7 @@ The following chart is accurate elapsed time in 2 size and N.
 ![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
 [All of data in text](https://github.com/leorge/qmisort/wiki/text/insertion)  
 **mi_psort** (conventional insertion sort) is the fastest.
-Binary search and nibble insertion are slower than the simple algorithm.  
+Binary search and nibble insertion are a bit slower than the simple algorithm.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
