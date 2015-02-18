@@ -72,7 +72,7 @@ Elapsed time (usec =) is unreliable.
 
 Sorted data in reverse order is a worst case for insertion sort.  
 
-    $ N=100000; seq -w $N -1 1 | Debug/Sort -N $N -GkbnKV 1 | tee tmp$$
+    $ N=100000; seq -w $N -1 1 | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
     qsort(3)         usec = 20463 call = 0     compare = 853904  copy = 0
     merge_pointer(*) usec = 15435 call = 99999 compare = 853904  copy = 150000
