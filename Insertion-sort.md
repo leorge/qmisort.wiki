@@ -101,11 +101,9 @@ The following chart is accurate elapsed time in various size and N.
     mi_pnblbin    579 1285 2837 6298 14100 31562 77329 176894 402177
 ![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
 [All of data in text](https://github.com/leorge/qmisort/wiki/text/insertion)  
-**mi_pbin**(binary search) is a bit slow in spite of least comparison.
-Other **MI**(Merge and Insertion) sorts are a bit faster than merge sort.
-In most cases, **mi_psort**(conventional insertion sort) is the fastest.  
+**mi_psort**(conventional insertion sort) is the fastest.  
 Simple algorithm may be better.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
-[Next] : [Bubble sort](https://github.com/leorge/qmisort/wiki/Bubble-sort)  
+[Next] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  
