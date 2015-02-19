@@ -13,6 +13,8 @@ is *O*(*n*^2).
     arguments : -N 4000 -iV 1
     qsort(3)      usec = 1371  call = 0 compare = 42782   copy = 0
     insert_sort() usec = 94126 call = 1 compare = 3999904 copy = 4003909
+[insert_sort()](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
+: Insertion sort  
 However, it is said that insertion sort is relatively efficient for small array,
 and often is used as part of hybrid sorting.  
 
@@ -20,11 +22,11 @@ There is 2 way to find a location to insert element.
 Scanning can make insertion sort to be stable.
 However, time complexity is
 [quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases).
-Time complexity of search can be reduced to *O*(*n* log*n*) by binary search.
-However, stability is lost
-and time complexity of insertion is still quadratic.  
+Time complexity of search can be reduced to *O*(*n* log*n*) by binary search
+ignoring stability.
+However, time complexity of insertion is still quadratic.  
 I have devised **nibble insertion sort** to resolve complexity of insertion when N <= 16.
-Nibble is 4 bits, and it can store an index 0 up to 0xF.
+A nibble is 4 bits, and it can store an index 0 up to 0xF.
 Unsigned long long can store 16 nibbles.
 And, Insertion can be described in one statement as below.  
 
@@ -55,22 +57,22 @@ There is 3 types of insertion sort.
     mi_pnibble(*)    usec = 49180 call = 16383 compare = 1639295 copy = 100011
     mi_pbin(*)       usec = 49118 call = 16383 compare = 1531680 copy = 100011
     mi_pnblbin(*)    usec = 49839 call = 16383 compare = 1531680 copy = 100011
-merge_pointer(\*)
+[merge_pointer(\*)](https://github.com/leorge/qmisort/blob/master/imerge_sort.c)
 : a simple merge sort.  
-mi_psort(\*)
-: hybrid sorting of merge sort and conventional insertion sort.
-mi_pnibble(\*)
+[mi_psort(\*)](https://github.com/leorge/qmisort/blob/master/merge_insert.c)
+: hybrid sorting of merge sort and conventional insertion sort.  
+[mi_pnibble(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
 : hybrid sorting of merge sort and nibble insertion sort.  
-mi_pbin(\*)
-: hybrid sorting of merge sort and insersion sort with binary search.
-mi_pnblbin(\*)
+[mi_pbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_insbin.c)
+: hybrid sorting of merge sort and insersion sort with binary search.  
+[mi_pnblbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
 : hybrid sorting of merge sort and nibble insertion sort with binary search.  
 Comparisons by binary search is the less than by scanning.
 Elapsed time (usec =) is unreliable.  
 
 Sorted data in reverse order is a worst case for insertion sort.  
 
-    $ N=100000; seq -w $N -1 1 | Debug/Sort -N $N -GkbnKV 1 | tee tmp$$
+    $ N=100000; seq -w $N -1 1 | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
     qsort(3)         usec = 20463 call = 0     compare = 853904  copy = 0
     merge_pointer(*) usec = 15435 call = 99999 compare = 853904  copy = 150000
@@ -78,9 +80,9 @@ Sorted data in reverse order is a worst case for insertion sort.
     mi_pnibble(*)    usec = 21730 call = 16383 compare = 1213232 copy = 150000
     mi_pbin(*)       usec = 17834 call = 16383 compare = 862096  copy = 150000
     mi_pnblbin(*)    usec = 16247 call = 16383 compare = 862096  copy = 150000
-Performance is better than above.
+Performance is better than the random data.
 
-The following chart is accurate elapsed time in various size and N.  
+The following chart is accurate elapsed time in 2 size and N.  
 
     $ src/evaluate.sh 6 20 -GkbnK | src/evaluate.awk
     size=16       12  13   14   15   16    17    18    19     20
@@ -101,11 +103,9 @@ The following chart is accurate elapsed time in various size and N.
     mi_pnblbin    579 1285 2837 6298 14100 31562 77329 176894 402177
 ![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
 [All of data in text](https://github.com/leorge/qmisort/wiki/text/insertion)  
-**mi_pbin**(binary search) is a bit slow in spite of least comparison.
-Other **MI**(Merge and Insertion) sorts are a bit faster than merge sort.
-In most cases, **mi_psort**(conventional insertion sort) is the fastest.  
-Simple algorithm may be better.  
+**mi_psort** (conventional insertion sort) is the fastest.
+Binary search and nibble insertion are a bit slower than the simple algorithm.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
-[Next] : [Bubble sort](https://github.com/leorge/qmisort/wiki/Bubble-sort)  
+[Next] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  
