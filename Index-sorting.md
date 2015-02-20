@@ -44,18 +44,10 @@ rate is **`(iqsort - pqsort) / iqsort`**.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/diff64).  
 ![Diff1024](https://github.com/leorge/qmisort/wiki/images/Diff1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/diff1024).  
-Index sorting and pointer sorting have a slope
-when **N > 2^18** in **16** bytes/element,
-and when **N > 2^17** in **64** bytes/element.
-My PC has 9MiB cache memory and sizeof(void \*) is 8
-then log2(9\*1024\*1024/(**16**+8))=**18.58**,
-and log2(9\*1024\*1024/(**64**+8))=**17.00**.
-Therefore, I guess when all of data can't stay in cache memory,
-memory stall encountered.  
+Index sorting and pointer sorting have a slope.
+It's mentioned later about this.  
 qsort(3) behave as an array sorting when 16 bytes/element,
 as an index sorting when 64 bytes/element and more.  
-Array sorting have no slope,
-because partition is reduced to be small enough for cache memory after several divisions.  
 
 Merge sort in array_sort() can be changed to index sorting with `-A m -P m` option,
 and `-X m` option in pointer_sort().   
@@ -89,6 +81,16 @@ Data is here :
 , [256 and 1024](https://github.com/leorge/qmisort/wiki/text/index1024)
 bytes/element  
 merge_sort() is impractical for large element.  
+Index sorting and pointer sorting have a slope.
+when **N > 2^18** in **16** bytes/element,
+and when **N > 2^17** in **64** bytes/element.
+My PC has 9MiB cache memory and sizeof(void \*) is 8
+then log2(9\*1024\*1024/(**16**+8))=**18.58**,
+and log2(9\*1024\*1024/(**64**+8))=**17.00**.
+Therefore, I guess when all of data can't stay in cache memory,
+memory stall encountered.  
+Array sorting have no slope,
+because partition is reduced to be small enough for cache memory after several divisions.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
