@@ -19,7 +19,7 @@ For example.
     ( a,  b,  -,  d) {c}  4th index '&d' points 3rd element,
                           Move 3rd element 'd' to 4th position.
     ( a,  b,  c,  d)      3rd index '&c' points 2nd element.
-                          That is the pick up position.
+                          That is the picked up position.
                           Restore saved 'b' to 2nd position.
     ( a,  b,  c,  d)      Pick up 3rd index '&c' that points 3rd element.
                           Do nothing.
@@ -34,7 +34,8 @@ where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.
 A chart shows the **ratio** and isn't the difference in each N.  
 ![Diff16](https://github.com/leorge/qmisort/wiki/images/Diff16.png)  
 Data in 16 bytes/element is [here](https://github.com/leorge/qmisort/wiki/text/diff16).  
-**qsort** is an array sorting.
+**qsort** is an array sorting,
+passes a continuous data array to qsort(3).
 [**iqsort**](https://github.com/leorge/qmisort/blob/master/index.c)
 is an index sorting.
 **pqsort** is a pointer sorting.
@@ -44,13 +45,14 @@ rate is **`(iqsort - pqsort) / iqsort`**.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/diff64).  
 ![Diff1024](https://github.com/leorge/qmisort/wiki/images/Diff1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/diff1024).  
-Index sorting and pointer sorting have a slope.
-It's mentioned later about this.  
 qsort(3) behave as an array sorting when 16 bytes/element,
 as an index sorting when 64 bytes/element and more.  
+Index sorting and pointer sorting have a slope.
+It's mentioned later about this.
+Because qsort(3) has complicated data structure to explain.  
 
-Merge sort in array_sort() can be changed to index sorting with `-A m -P m` option,
-and `-X m` option in pointer_sort().   
+Merge sort in array_sort() can be replaced to index sorting with `-A m -P m` option,
+and `-X m` option for pointer_sort().   
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mGaQV 1 -A m -X m -P m
     arguments : -N 100000 -2mGaQV 1 -A m -X m -P m
@@ -70,7 +72,7 @@ Copies of array_sort() have become to be less than qsort_log2().
 Copies of merge_pointer() and pointer_sort() are reduced to nearly N.
 array_sort() is the fastest at a glance.  
 
-The following charts are accurate elapsed time in various element size and N.  
+The following charts are accurate elapsed time of them.  
 ![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
 ![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
 ![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)  
@@ -88,9 +90,10 @@ My PC has 9MiB cache memory and sizeof(void \*) is 8
 then log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 Therefore, I guess when all of data can't stay in cache memory,
-memory stall encountered.  
-Array sorting have no slope,
-because partition is reduced to be small enough for cache memory after several divisions.  
+memory stall comes up,
+then slopes appear.  
+Array sorting have no slope while element size is small.
+Because partition is decreased to be small enough for cache memory after several divisions.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
