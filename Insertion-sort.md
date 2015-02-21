@@ -89,7 +89,9 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).
  : Pointer sort of qsort(3) to compare with other pointer sortings.  
 ![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert64).  
-**M**erge and **I**nsertion sorts are not so different.
+mi_xxx( ),
+hybrid sorting of **M**erge and **I**nsertion sort,
+are not so different.
 Spread of measurement is within 2%.
 However, other factors should be estimated.  
 ***
