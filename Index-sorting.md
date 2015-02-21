@@ -96,4 +96,4 @@ Because partition is decreased to be small enough for cache memory after several
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
-[Next] :  [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
+[Next] : [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
