@@ -28,7 +28,7 @@ However, time complexity of insertion is still quadratic.
 I have devised **nibble insertion sort** to resolve complexity of insertion when N <= 16.
 A nibble is 4 bits, and it can store an index 0 up to 0xF.
 Unsigned long long can store 16 nibbles.
-And, Insertion can be described in one statement as below.  
+And, Insertion can be described as below.  
 
     mask = ~(unsigned long long)0 << (pos *= DIGIT_WIDTH);
     index = ((index & mask) << DIGIT_WIDTH)     // make a gap
