@@ -64,7 +64,7 @@ There is 3 types of insertion sort.
 [mi_pnibble(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
 : hybrid sorting of merge sort and nibble insertion sort.  
 [mi_pbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_insbin.c)
-: hybrid sorting of merge sort and insersion sort with binary search.  
+: hybrid sorting of merge sort and conventional insersion sort with binary search.  
 [mi_pnblbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
 : hybrid sorting of merge sort and nibble insertion sort with binary search.  
 Comparisons by binary search is the less than by scanning.
@@ -82,29 +82,12 @@ Sorted data in reverse order is a worst case for insertion sort.
     mi_pnblbin(*)    usec = 16247 call = 16383 compare = 862096  copy = 150000
 Performance is better than the random data.
 
-The following chart is accurate elapsed time in 2 size and N.  
-
-    $ src/evaluate.sh 6 20 -GkbnK | src/evaluate.awk
-    size=16       12  13   14   15   16    17    18    19     20
-    qsort         726 1530 3387 7072 15152 33650 71254 150028 316272
-    merge_pointer 569 1260 2844 5978 13093 29221 62748 140981 321789
-    mi_psort      540 1187 2680 5715 12654 27886 60361 135429 313208
-    mi_pnibble    550 1201 2706 5722 12576 28481 60951 137001 318132
-    mi_pbin       580 1279 2867 6110 13166 29666 64159 143706 331031
-    mi_pnblbin    549 1209 2719 5823 12691 28129 60964 135746 314421
+The following charts are accurate elapsed time in 2 size and N.  
 ![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
-
-    size=64       12  13   14   15   16    17    18    19     20
-    qsort         718 1570 3327 7840 16521 38555 97349 229862 532583
-    merge_pointer 600 1324 2925 6484 14316 32505 79108 180034 418983
-    mi_psort      566 1253 2764 6201 13782 31008 76342 175656 400432
-    mi_pnibble    577 1276 2828 6296 13936 31538 75909 179376 408496
-    mi_pbin       608 1345 2962 6697 14586 33103 79661 185514 420340
-    mi_pnblbin    579 1285 2837 6298 14100 31562 77329 176894 402177
+Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).  
 ![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
-[All of data in text](https://github.com/leorge/qmisort/wiki/text/insertion)  
-**mi_psort** (conventional insertion sort) is the fastest.
-Binary search and nibble insertion are a bit slower than the simple algorithm.  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/insert64).  
+They are not so different.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
