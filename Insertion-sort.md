@@ -89,11 +89,26 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).
  : Pointer sort of qsort(3) to compare with other pointer sortings.  
 ![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert64).  
-mi_xxx( ),
+**MI sort**,
 hybrid sorting of **M**erge and **I**nsertion sort,
 are not so different from each other.
+The following table is ratio of elapsed time in **percent** where merge_pointer(\*) is 100%.
+Head line is log2(n).  
+
+    size=16    12  13  14  15  16  17  18  19  20  21  22  23  24
+    mi_psort   95  93  94  95  94  96  96  97  97  97  98  98  98
+    mi_pnibble 96  94  95  95  96  97  95  98  99  100 100 100 100
+    mi_pbin    101 100 100 100 101 101 98  100 100 100 100 100 100
+    mi_pnblbin 96  95  95  96  98  97  94  97  98  98  98  98  98
+
+    size=64    12  13  14  15  16  17  18  19  20  21  22  23  24
+    mi_psort   93  94  95  95  96  97  97  95  97  99  98  99  99
+    mi_pnibble 95  96  96  97  98  99  101 96  99  100 100 101 100
+    mi_pbin    100 101 100 101 101 104 103 98  100 100 100 100 100
+    mi_pnblbin 93  95  97  96  97  98  100 95  98  99  98  99  99
 Spread of measurement is within 2%.
-However, other factors should be estimated.  
+mi_psort(\*) and mi_pnblbin(\*) are a bit faster while N < 1M.
+However, other measurement factor should be estimated.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
