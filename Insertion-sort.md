@@ -91,7 +91,7 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert64).  
 mi_xxx( ),
 hybrid sorting of **M**erge and **I**nsertion sort,
-are not so different.
+are not so different from each other.
 Spread of measurement is within 2%.
 However, other factors should be estimated.  
 ***
