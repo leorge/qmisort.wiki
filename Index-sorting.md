@@ -48,8 +48,7 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/diff1024).
 qsort(3) behave as an array sorting when 16 bytes/element,
 as an index sorting when 64 bytes/element and more.  
 Index sorting and pointer sorting have a slope.
-It's mentioned later about this.
-Because qsort(3) has complicated data structure to explain.  
+It is mentioned later about this.  
 
 Merge sort in array_sort() can be replaced to index sorting with `-A m -P m` option,
 and `-X m` option for pointer_sort().   
@@ -68,7 +67,7 @@ pointer sorting of
 [pointer_sort(\*)](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
 pointer sorting of 
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)  
-Copies of array_sort() have become to be less than qsort_log2().
+Copies of array_sort() are reduced than qsort_log2().
 Copies of merge_pointer() and pointer_sort() are reduced to nearly N.
 array_sort() is the fastest at a glance.  
 
