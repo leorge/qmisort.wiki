@@ -82,13 +82,15 @@ Sorted data in reverse order is a worst case for insertion sort.
     mi_pnblbin(*)    usec = 16247 call = 16383 compare = 862096  copy = 150000
 Performance is better than the random data.
 
-The following charts are accurate elapsed time in 2 size and N.  
+The following charts are accurate elapsed time in 2 sizes and N.  
 ![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).  
+[pqsort(*)](https://github.com/leorge/qmisort/blob/master/index.c)
+ : Pointer sort of qsort(3) to compare with other pointer sortings.  
 ![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert64).  
-They are not so different.
-Spread of elapsed time is within 2%.
+**M**erge and **I**nsertion sorts  are not so different from each together.
+Spread of measurement is within 2%.
 However, other factors should be estimated.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
