@@ -29,10 +29,14 @@ The latter requires an array of the following struct like the index sorting.
 
 The following charts are various N and 2 sizes of an element.  
 ![stable64](https://github.com/leorge/qmisort/wiki/images/stable64.png)  
+[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
+Double index merge sort. Stable sort.  
+[merge_pointer(\*)](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
+Merge sort for an array of pointers requires a copy of the index. Stable sort.  
 [stable_array()](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
-Stable sort for an array of continuous elements.  
+Stable quicksort for an array of continuous elements.  
 [stable_pointer(*)](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
-Stable sort for an array of pointers.  
+Stable quicksort for an array of pointers.  
 ![stable256](https://github.com/leorge/qmisort/wiki/images/stable256.png)  
 For an array of continuous elements,
 stable_array() is a bit faster than imerge_sort().
