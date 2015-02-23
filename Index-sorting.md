@@ -2,9 +2,10 @@
 reduce copies to nearly N.  
 Procedure of it is
 
-1. make an index
-1. sort index (pointer sorting)
-1. reorder array with cyclic permutation
+1. Make an index
+1. Sort index (pointer sorting)
+1. Reorder array with cyclic permutation
+1. Discard the index
 
 For example.  
 
