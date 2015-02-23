@@ -27,7 +27,7 @@ The latter requires an array of the following struct like the index sorting.
 1. Restore pointers
 1. Discard the array
 
-The following charts are various N and size of an element.  
+The following charts are various N and 2 sizes of an element.  
 ![stable64](https://github.com/leorge/qmisort/wiki/images/stable64.png)  
 [stable_array()](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
 Stable sort for an array of continuous elements.  
