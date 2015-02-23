@@ -28,11 +28,13 @@ The latter require an array of the following struct like the index sorting.
 1. Discard the array
 
 The following charts are various N and size of an element.  
-![stable64](https://github.com/leorge/qmisort/wiki/images/Diff16.png)  
+![stable64](https://github.com/leorge/qmisort/wiki/images/stable64.png)  
 [stable_array()](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
 Stable sort for an array of continuous elements.  
 [stable_pointer(*)](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
 Stable sort for an array of pointers.  
+![stable256](https://github.com/leorge/qmisort/wiki/images/stable256.png)  
+![stable1024](https://github.com/leorge/qmisort/wiki/images/stable1024.png)  
 stable_pointer(\*) appears expensive.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
