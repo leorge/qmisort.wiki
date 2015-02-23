@@ -1,20 +1,20 @@
-Any sorting algorithms can be stable.
-There is 2 types of array passed to a sorting function in C language.
-One is continuous elements, another is array of pointers.  
+Any sorting algorithms can be stable sort.
+There are 2 types of array passed to a sorting function in C language.
+One is continuous elements, another is array of pointers (index).  
 The former is easy.
-Insert one step between pointer sorting and  reordering in the
+Insert one step between pointer sorting and reordering in the
 [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting).
 
-1. Make index
+1. Make an index
 1. Sort index (pointer sorting)
 1. **Sort equal elements by address**
 1. Reorder array elements
 1. Discard the index
 
 3rd step make any algorithm to be stable.
-This require an array of index as a work space.
+Index sorting requires an index as a work space.
 
-The latter require an array of the following struct like the index sorting.
+The latter requires an array of the following struct like the index sorting.
 
     struct {
         size_t  index;          // 0..N-1
@@ -34,8 +34,16 @@ Stable sort for an array of continuous elements.
 [stable_pointer(*)](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
 Stable sort for an array of pointers.  
 ![stable256](https://github.com/leorge/qmisort/wiki/images/stable256.png)  
-![stable1024](https://github.com/leorge/qmisort/wiki/images/stable1024.png)  
-stable_pointer(\*) appears expensive.  
+For an array of continuous elements,
+stable_array() is a bit faster than imerge_sort().
+stable_array() requires an index,
+and imerge_sort() requires double index.
+Therefore, **stable_array()** is better.  
+For an array of pointers,
+stable_pointer(\*) is slower than merge_pointer(\*).
+stable_pointer(\*) requires an array of struct,
+and merge_pointer(\*) requires a copy of index.
+Therefore, **merge_pointer(\*)** is better.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Measurement](https://github.com/leorge/qmisort/wiki/Measurement)  
