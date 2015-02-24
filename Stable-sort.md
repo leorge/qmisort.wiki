@@ -25,19 +25,23 @@ The latter requires an array of the following struct like the index sorting.
 1. Sort the array (array sorting)
 1. **Sort equal elements by index**
 1. Restore pointers
-1. Discard the array
+1. Discard the array of struct
 
-The following charts are various N and 2 sizes of an element.  
-![stable64](https://github.com/leorge/qmisort/wiki/images/stable64.png)  
+The following charts are various N and size of an element.  
+![stable16](https://github.com/leorge/qmisort/wiki/images/stable16.png)  
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 Double index merge sort. Stable sort.  
 [merge_pointer(\*)](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
-Merge sort for an array of pointers requires a copy of the index. Stable sort.  
+Merge sort for an array of pointers. Stable sort.  
 [stable_array()](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
 Stable quicksort for an array of continuous elements.  
 [stable_pointer(*)](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
 Stable quicksort for an array of pointers.  
+![stable64](https://github.com/leorge/qmisort/wiki/images/stable64.png)  
 ![stable256](https://github.com/leorge/qmisort/wiki/images/stable256.png)  
+Data is here : [16](https://github.com/leorge/qmisort/wiki/text/stable16),
+[64](https://github.com/leorge/qmisort/wiki/text/stable64),
+[1024](https://github.com/leorge/qmisort/wiki/text/stable1024) bytes.  
 For an array of continuous elements,
 stable_array() is a bit faster than imerge_sort().
 stable_array() requires an index,
