@@ -41,12 +41,11 @@ Stable quicksort for an array of pointers.
 ![stable256](https://github.com/leorge/qmisort/wiki/images/stable256.png)  
 Data is here : [16](https://github.com/leorge/qmisort/wiki/text/stable16),
 [64](https://github.com/leorge/qmisort/wiki/text/stable64),
-[1024](https://github.com/leorge/qmisort/wiki/text/stable1024) bytes.  
+[256](https://github.com/leorge/qmisort/wiki/text/stable1024) bytes/element.  
 For an array of continuous elements,
-stable_array() is a bit faster than imerge_sort().
+imerge_sort() is a bit faster than stable_array().
 stable_array() requires an index,
-and imerge_sort() requires double index.
-Therefore, **stable_array()** is better.  
+and imerge_sort() requires double index.  
 For an array of pointers,
 stable_pointer(\*) is slower than merge_pointer(\*).
 stable_pointer(\*) requires an array of struct,
