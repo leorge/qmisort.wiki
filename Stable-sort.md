@@ -1,6 +1,6 @@
 Any sorting algorithms can be stable sort.
 There are 2 types of array passed to a sorting function in C language.
-One is continuous elements, another is array of pointers (index).  
+One is continuous elements, another is an array of pointers (index).  
 The former is easy.
 Insert one step between pointer sorting and reordering in the
 [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting).
