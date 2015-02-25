@@ -9,8 +9,10 @@ Welcome to the qmisort wiki!
 1. [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
 1. [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
 1. [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
-1. [Measurement](https://github.com/leorge/qmisort/wiki/Measurement) Writing now
+1. [Measurement](https://github.com/leorge/qmisort/wiki/Measurement) **Writing now**
 1. [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)
+1. Files
+1. Scripts
 
 ***
 [How to build](https://sites.google.com/site/qmisort/qmisort/ubuntu)  
