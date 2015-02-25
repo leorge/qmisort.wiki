@@ -1,6 +1,6 @@
 Any sorting algorithms can be a stable sort.
 There are 2 types of array passed to a sorting function in C language.
-One is continuous elements, another is an array of pointers (index).  
+One is continuous elements, another is an array of pointers.  
 The former is easy.
 Insert one step between pointer sorting and reordering in the
 [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting).
@@ -12,7 +12,7 @@ Insert one step between pointer sorting and reordering in the
 1. Discard the index
 
 3rd step make any algorithm to be stable.
-Index sorting requires an index as a work space.
+Index sorting requires an *O*(N) index as a work space.
 
 The latter requires an array of the following struct like the index sorting.
 
