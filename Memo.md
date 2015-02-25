@@ -1,4 +1,5 @@
 [**This page will be deleted**]  
+[Calc.ods](https://github.com/leorge/qmisort/wiki/Calc.ods)  
 Column positions of the following results are adjusted.  
 
     $ for N in 2000000 4000000 8000000; do
