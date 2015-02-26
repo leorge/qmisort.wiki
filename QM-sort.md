@@ -41,7 +41,7 @@ Space complexity of qsort_log2() is *O*(log*n*).
 is an optimized merge sort written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne),
-that copies an source array and use them alternatively.
+that copies an source array and use them alternately.
 merge_sort() uses this method.
 
     A : (4, 3, 2, 1)        Source array A
