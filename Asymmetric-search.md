@@ -70,4 +70,4 @@ and the function is out of loop.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
-[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
+[Next] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)
