@@ -111,5 +111,5 @@ mi_psort(\*) and mi_pnblbin(\*) are a bit faster while N < 1M.
 However, other measurement factor should be estimated.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
-[Next] : [Measurement](https://github.com/leorge/qmisort/wiki/Measurement)  
+[Prev] : [Measurement](https://github.com/leorge/qmisort/wiki/Measurement)  
+[Next] : [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)  
