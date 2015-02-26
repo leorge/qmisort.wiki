@@ -43,6 +43,5 @@ And qsort_random() is the slowest.
 
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
-for few data such as same, zigzag etc  
+[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
