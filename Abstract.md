@@ -9,11 +9,11 @@ from partitioning to resolve a few data issue.
 I have devised a [log2 selection](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
 that picks up random log2(N) elements
 and chooses a median element as a pivot where N is number of elements.
-In most cases while N is big this method can get a good pivot and escape from bad case.    
+In most cases while N is big this method can get a good pivot and escape from bad case.  
 When N becomes small,
-sorting algorithm is changed to a double index merge sort,
-because merge sort is hardly depend on data sequence.
-Space complexity of the hybrid algorithm is smaller than O(N).  
+quicksort is [changed](https://github.com/leorge/qmisort/wiki/QM-sort)
+to double index merge sort,
+because complexity of merge sort in the worst case is ***O*(N)**.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Next] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
