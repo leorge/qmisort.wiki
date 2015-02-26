@@ -10,7 +10,7 @@ with double index merge sort is efficient
 because complexity of merge sort is *O*(*n*log*n*) in the worst case.  
 However,
 [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
-is slower than array sorting when amount of data exceed cache memory,
+is slower than array sorting when amount of data exceed size of cache memory,
 [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
 is not so effective,
 [Stable quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort)
