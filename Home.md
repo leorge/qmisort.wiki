@@ -1,5 +1,26 @@
+[**Rewriting now**]  
 Welcome to the qmisort wiki!  
-[**Rewriting now.**]
+
+I have created this
+[project](https://github.com/leorge/qmisort)
+to improve quicksort.  
+Download this project first.  
+
+    $ git clone https://github.com/leorge/qmisort
+    $ cd qmisort
+or  
+
+    $ svn co https://github.com/leorge/qmisort
+    $ cd qmisort/trunk
+If you have not installed **git** or **subversion**,
+click **<>** button on the right tab in this page,
+and click **Download ZIP** button.
+However, I recommend to install git,
+because it is easy to update files by the following commands.  
+
+    $ git pull
+
+**Contents** :  
 
 1. [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 1. [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
@@ -8,8 +29,8 @@ Welcome to the qmisort wiki!
 1. [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
 1. [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
 1. [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
-1. [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
 1. [Measurement](https://github.com/leorge/qmisort/wiki/Measurement) **Writing now**
+1. [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
 1. [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)
 1. Files
 1. Scripts
