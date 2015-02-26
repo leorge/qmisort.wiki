@@ -8,12 +8,11 @@ with excluding continuous elements
 from partitioning to resolve a few data issue.  
 I have devised a [log2 selection](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
 that picks up random log2(N) elements
-and chooses a median element in it as a pivot.
-In most cases while N is big this choice can get a good pivot and escape from bad case.  
-When N becomes small,
+and chooses a median element in it to get a good pivot while N is large.  
+When N is small,
 quicksort is [changed](https://github.com/leorge/qmisort/wiki/QM-sort)
 to double index merge sort,
-because complexity of merge sort in the worst case is *O*(N).  
+because complexity of merge sort in the worst case is *O*(*n*log*n*).  
 [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
 become slower than array sorting when amount of data exceed cache memory.  
 [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
