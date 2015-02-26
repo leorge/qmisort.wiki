@@ -3,7 +3,8 @@ Welcome to the qmisort wiki!
 
 I have created this
 [project](https://github.com/leorge/qmisort)
-to improve quicksort.  
+to improve
+[quicksort](https://en.wikipedia.org/wiki/Quicksort).  
 Download this project first.  
 
     $ git clone https://github.com/leorge/qmisort
