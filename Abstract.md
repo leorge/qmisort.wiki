@@ -1,22 +1,18 @@
-I have devised an algorithm to make conventional quicksort faster.  
-The conventional swap needs three copies to exchange two elements.
-I have devised a [hole](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
-method that exchange one element by one copying.
-As a result, the copies are reduced in about 2/3.  
-I have devised [asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
-with excluding continuous elements
-from partitioning to resolve a few data issue.  
-I have devised a [log2 selection](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-that picks up random log2(N) elements
-and chooses a median element in it to get a good pivot while N is large.  
-When N is small,
-quicksort is [changed](https://github.com/leorge/qmisort/wiki/QM-sort)
-to double index merge sort,
-because complexity of merge sort in the worst case is *O*(*n*log*n*).  
+I have devised an algorithm to make conventional quicksort faster.
+[Hole](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
+method reduce copies about 2/3 than swaps that needs three copies to exchange two elements.
+[Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
+with excluding continuous elements from partitioning resolve a few data issue.
+[Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
+from random log2(N) elements prevent from worst case while N is large.
+[Hybrid sorting](https://github.com/leorge/qmisort/wiki/QM-sort)
+with double index merge sort is efficient
+because complexity of merge sort is *O*(*n*log*n*) in the worst case.  
+However,
 [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
-become slower than array sorting when amount of data exceed cache memory.  
+is slower than array sorting when amount of data exceed cache memory,
 [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
-is not so effective.  
+is not so effective,
 [Stable quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort)
 is slower than merge sort.  
 ***
