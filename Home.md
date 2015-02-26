@@ -37,5 +37,5 @@ because it is easy to update files by the following commands.
 1. Scripts
 
 ***
-[How to build](https://sites.google.com/site/qmisort/qmisort/ubuntu)  
+[How to build](https://sites.google.com/site/qmisort/qmisort/eclipse)  
 [Java version](https://github.com/leorge/QuickJava/wiki)
