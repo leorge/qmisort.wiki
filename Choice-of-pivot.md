@@ -99,4 +99,4 @@ before efficiency decreased.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
-[Next] : [Merge sort](https://github.com/leorge/qmisort/wiki/Merge-sort)
+[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
