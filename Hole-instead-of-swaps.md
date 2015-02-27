@@ -44,7 +44,6 @@ conventional median-of-3 quicksort.
 Implemented pseudo code above.  
 
 Number of copies are decreased in about 2/3 from qsort_med3().
-However, time complexity of qsort_hole() in the worst case is quadratic.
 Elapsed time in microseconds(usec = xxx) is unreliable in the Debug build program.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
