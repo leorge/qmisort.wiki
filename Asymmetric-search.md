@@ -1,4 +1,4 @@
-Quicksort search elements to move.
+Quicksort searches greater or less elements to exchange.
 I suggest asymmetric search in nested loop.
 Outer loop search forward a greater or equal element,
 and inner loop search backward a less element
