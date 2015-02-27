@@ -37,12 +37,12 @@ As a result, number of copies are decreased in about 2/3. N=10000.
 
     qsort(3)      usec = 2779    call = 0      compare = 120404   copy = 0
     qsort_med3()  usec = 3354    call = 9999   compare = 204579   copy = 109428
-    qsort_tail()  usec = 2335    call = 6787   compare = 156026   copy = 66886
+    qsort_hole()  usec = 2335    call = 6787   compare = 156026   copy = 66886
 
 qsort(3) : GNU C library.  
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
 conventional median-of-3 quicksort.  
-[qsort_tail()](https://github.com/leorge/qmisort/blob/master/qsort_tail.c) :
+[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 hole method quicksort, pivot is a last element.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  

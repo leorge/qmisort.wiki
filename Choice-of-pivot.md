@@ -35,14 +35,14 @@ is a bad case for most pivot choice except qsort_log2().
     qsort_head()    usec = 117636  call = 99999  compare = 8120991   copy = 1214397
     qsort_middle()  usec = 676805  call = 99999  compare = 52928111  copy = 1036047
     qsort_med3()    usec = 101793  call = 99999  compare = 6476025   copy = 1337523
-    qsort_tail()    usec = 100621  call = 66568  compare = 6747586   copy = 830234
+    qsort_hole()    usec = 100621  call = 66568  compare = 6747586   copy = 830234
     qsort_random()  usec = 674023  call = 57763  compare = 48860289  copy = 716111
     qsort_log2()    usec = 42580   call = 65041  compare = 1605144   copy = 942369
 [qsort_head()](https://github.com/leorge/qmisort/blob/master/qsort_head.c) :
 Pivot is a first element.  
 [qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Pivot is a middle element.  
-[qsort_tail()](https://github.com/leorge/qmisort/blob/master/qsort_tail.c) :
+[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_tail.c) :
 Pivot is a last element.  
 
 The followings are histogram of left/(left+right) in elements.

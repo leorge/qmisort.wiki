@@ -4,11 +4,11 @@ Random choice of pivot prevent from most bad cases. N=10000
 
     qsort(3)        usec = 2056    call = 0     compare = 64608     copy = 0
     qsort_head()    usec = 681743  call = 9999  compare = 50004999  copy = 9999
-    qsort_tail()    usec = 719409  call = 9999  compare = 49995000  copy = 19998
+    qsort_hole()    usec = 719409  call = 9999  compare = 49995000  copy = 19998
     qsort_random()  usec = 2465    call = 5881  compare = 129430    copy = 21762
 qsort(3) : merge sort in GNU C library.  
 [qsort_head()](https://github.com/leorge/qmisort/blob/master/qsort_head.c) : Pivot is a first element.  
-[qsort_tail()](https://github.com/leorge/qmisort/blob/master/qsort_tail.pl) : Pivot is a last element.  
+[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.pl) : Pivot is a last element.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) : Pivot is chosen at random or middle.  
 
 [Data for middle pivot](https://github.com/leorge/qmisort/blob/master/middle.pl) :
@@ -36,7 +36,7 @@ Pivot is median of first, middle and last elements.
     qsort_head()    usec = 10009  call = 9999	compare = 527145  copy = 99537
     qsort_middle()  usec = 17918  call = 9999	compare = 981276  copy = 93165
     qsort_med3()    usec = 8679   call = 9999	compare = 425702  copy = 105273
-    qsort_tail()    usec = 7496   call = 6649	compare = 403154  copy = 67196
+    qsort_hole()    usec = 7496   call = 6649	compare = 403154  copy = 67196
     qsort_random()  usec = 18410  call = 5985	compare = 943200  copy = 63326
 This is a bad case for most of quicksort.
 And qsort_random() is the slowest.  
