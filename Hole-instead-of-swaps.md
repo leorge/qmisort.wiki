@@ -1,4 +1,4 @@
-The conventional swap needs three copies to exchange two elements,
+The conventional swap needs 3 copies to exchange 2 elements,
 **t <-- a, a <-- b, b <-- t**.
 Here, **a** and **b** is the elements to be exchanged,
 and **t** is a temporary area.
