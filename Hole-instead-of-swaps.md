@@ -3,7 +3,7 @@ t <-- a, a <-- b, b <-- t.
 Here, **a** and **b** are elements to be exchanged,
 and **t** is a temporary area.
 I suggest **hole** instead of swaps.  
-Pseudo code is below.
+Simplest pseudo code is below.
 
     hole = right;           // Select a last element as a pivot to simplify.
     pivot = a[hole];        // Save an element then a hole is dug
