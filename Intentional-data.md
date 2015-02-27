@@ -24,9 +24,9 @@ Pivot is a middle element.
 9999, 0, 1, 2, ..., 9997, 9998  
 
     qsort(3)        usec = 4493    call = 0     compare = 74594     copy = 0
-    qsort_trad()    usec = 693595  call = 9999  compare = 50054994  copy = 39996
+    qsort_med3()    usec = 693595  call = 9999  compare = 50054994  copy = 39996
     qsort_random()  usec = 2099    call = 6667  compare = 123813    copy = 28821
-[qsort_trad()](https://github.com/leorge/qmisort/blob/master/qsort_trad.c) :
+[qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
 Pivot is median of first, middle and last elements.  
 
 [Valley pattern](https://github.com/leorge/qmisort/blob/master/valley.awk) :
@@ -35,7 +35,7 @@ Pivot is median of first, middle and last elements.
     qsort(3)        usec = 2170   call = 0      compare = 71807   copy = 0
     qsort_head()    usec = 10009  call = 9999	compare = 527145  copy = 99537
     qsort_middle()  usec = 17918  call = 9999	compare = 981276  copy = 93165
-    qsort_trad()    usec = 8679   call = 9999	compare = 425702  copy = 105273
+    qsort_med3()    usec = 8679   call = 9999	compare = 425702  copy = 105273
     qsort_tail()    usec = 7496   call = 6649	compare = 403154  copy = 67196
     qsort_random()  usec = 18410  call = 5985	compare = 943200  copy = 63326
 This is a bad case for most of quicksort.
