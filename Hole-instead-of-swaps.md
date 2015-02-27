@@ -2,25 +2,23 @@ The conventional swap needs 3 copies to exchange 2 elements,
 t <-- a, a <-- b, b <-- t.
 Here, **a** and **b** are elements to be exchanged,
 and **t** is a temporary area.
-I suggest **hole** method instead of swaps.  
+I suggest **hole** instead of swaps.  
 Pseudo code is below.
 
     hole = right;           // Select a last element as a pivot to simplify.
     pivot = a[hole];        // Save an element then a hole is dug
     hi = hole - 1;          // Initialize for inner loop
-    for (lo = left; lo < hole; lo++) {  // search forward
+    for (lo = left; lo < hole; lo++) {  // search a greater element
         if (a[lo] > pivot) {
-            a[hole] = a[lo];
-            hole = lo;     // move a hole
-            for (; hi > hole; hi--) {   // search backward
+            a[hole] = a[lo]; hole = lo; // move a hole
+            for (; hi > hole; hi--) {   // search a less element
                 if (a[hi] < pivot) {    // symmetric comparison
-                    a[hole] = a[hi];
-                    hole = hi;  // move a hole
+                    a[hole] = a[hi]; hole = hi;  // move a hole
                 }
             }
         }
     }
-    a[hole] = pivot;  // fill the hole
+    a[hole] = pivot;  // fill the final hole
 A test program is written in C language with 
 [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
@@ -43,10 +41,10 @@ Calls and copies are uncountable.
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
 conventional median-of-3 quicksort.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
-hole method quicksort, pivot is a last element.  
+Implemented pseudo code above.  
 
-Number of copies are decreased in about 2/3.
-However, time complexity of qsort_hole() in the worst case is quadratic.  
+Number of copies are decreased in about 2/3 from qsort_med3().
+However, time complexity of qsort_hole() in the worst case is quadratic.
 Elapsed time in microseconds(usec = xxx) is unreliable in the Debug build program.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
