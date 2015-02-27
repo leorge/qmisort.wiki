@@ -43,7 +43,7 @@ conventional median-of-3 quicksort.
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
 
-Number of copies are decreased in about 2/3 from qsort_med3().
+Copies are decreased in about 2/3 from qsort_med3().
 Elapsed time in microseconds(usec = xxx) is unreliable in the Debug build program.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
