@@ -2,7 +2,9 @@ The conventional swap needs 3 copies to exchange 2 elements,
 t <-- a, a <-- b, b <-- t.
 Here, **a** and **b** are elements to be exchanged,
 and **t** is a temporary area.
-I suggest **hole** instead of swaps.  
+I suggest to use **hole** instead of swaps.
+When an element is moved to another place,
+the place can be overwrite like a "positive hole" in the electric current.
 Simplest pseudo code is below.
 
     hole = right;           // Select a last element as a pivot to simplify.
