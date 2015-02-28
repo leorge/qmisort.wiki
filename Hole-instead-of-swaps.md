@@ -1,4 +1,4 @@
-The conventional swap needs 3 copies to exchange 2 array elements,
+The conventional swap needs 3 copies to exchange 2 elements of array,
 t <-- G, G <-- L, L <-- t.
 G is a greater element than a pivot,
 L is a less element
