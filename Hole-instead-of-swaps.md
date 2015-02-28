@@ -1,14 +1,17 @@
-The conventional swap needs 3 copies to exchange 2 elements,
-t <-- a, a <-- b, b <-- t.
-Here, **a** and **b** are elements to be exchanged,
+The conventional swap needs 3 copies to move 2 array elements,
+t <-- G, G <-- L, L <-- t.
+**G** is a greater element than a pivot,
+**L** is a less element
 and **t** is a temporary area.
-I suggest to use **hole** instead of swaps.
-When an element is moved to another place,
-the place can be overwrite like a "positive hole" in the electric current.
+I suggest to use a **hole** instead of swaps.
+Hole is an empty element like a positive hole in the electric current.
+A greater or less element move to a hole alternately,
+then a hole appears to be moving.
+The first hole is dug at a pivot element.  
 Simplest pseudo code is below.
 
     hole = right;           // Select a last element as a pivot to simplify.
-    pivot = a[hole];        // Save an element then a hole is dug
+    pivot = a[hole];        // Save an element to dig a hole
     hi = hole - 1;          // Initialize for inner loop
     for (lo = left; lo < hole; lo++) {  // search a greater element
         if (a[lo] > pivot) {
@@ -21,9 +24,14 @@ Simplest pseudo code is below.
         }
     }
     a[hole] = pivot;  // fill the final hole
+An array is divided to less or equal elements in the left partition,
+and greater or equal elements in the right partition,
+and a pivot between them.  
+
 A test program is written in C language with 
 [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
+Each algorithm is implemented in a function.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -3lV 1 > tmp$$
     $ s=tmp$$; expand -t `tail -3 $s | src/col.awk` $s
@@ -45,7 +53,7 @@ conventional median-of-3 quicksort.
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
 
-Copies are decreased in about 2/3 from qsort_med3().
+Copies of qsort_hole() is about 2/3 of qsort_med3().
 Elapsed time in microseconds(usec = xxx) is unreliable in the Debug build program.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
