@@ -7,7 +7,8 @@ I suggest to use a **hole** instead of swaps.
 Hole is an empty element like a positive hole in the electric current.
 A greater or less element move to a hole alternately,
 then a hole appears to be moving.
-The first hole is dug at a pivot element.  
+The first hole is dug at a pivot element,
+and the last hole is filled with a pivot.  
 Simplest pseudo code is below.
 
     hole = right;           // Select a last element as a pivot to simplify.
