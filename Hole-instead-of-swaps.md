@@ -31,10 +31,9 @@ and a pivot between them.
 A test program is written in C language with 
 [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
-Each algorithm is implemented in a function.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -3lV 1 > tmp$$
-    $ s=tmp$$; expand -t `tail -3 $s | src/col.awk` $s
+    $ expand -t `tail -3 tmp$$ | src/col.awk` tmp$$
     arguments : -N 100000 -3lV 1
     qsort(3)     usec = 51168 call = 0     compare = 1536082 copy = 0
     qsort_med3() usec = 60954 call = 58236 compare = 2012272 copy = 1317234
@@ -54,7 +53,7 @@ conventional median-of-3 quicksort.
 Implemented pseudo code above.  
 
 Copies of qsort_hole() is about 2/3 of qsort_med3().
-Elapsed time in microseconds(usec = xxx) is unreliable in the Debug build program.  
+Processing time in microseconds(usec = xxx) is unreliable in the Debug build program.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
