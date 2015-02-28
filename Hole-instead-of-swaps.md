@@ -1,8 +1,8 @@
 The conventional swap needs 3 copies to move 2 array elements,
 t <-- G, G <-- L, L <-- t.
-**G** is a greater element than a pivot,
-**L** is a less element
-and **t** is a temporary area.
+G is a greater element than a pivot,
+L is a less element
+and t is a temporary area.
 I suggest to use a **hole** instead of swaps.
 Hole is an empty element like a positive hole in the electric current.
 A greater or less element move to a hole alternately,
