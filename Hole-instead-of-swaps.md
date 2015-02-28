@@ -25,7 +25,7 @@ Simplest pseudo code is below.
     }
     a[hole] = pivot;  // fill the final hole
 An array is divided to less or equal elements in the left partition,
-and greater or equal elements in the right partition,
+greater or equal elements in the right partition,
 and a pivot between them.  
 
 A test program is written in C language with 
@@ -40,7 +40,7 @@ on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
     qsort_hole() usec = 50234 call = 69448 compare = 2006355 copy = 803493
 [random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script to generate random data.  
-Debug/Sort : Debug build test program.
+Debug/Sort : Test program of a debugging build.
 Command options are shown by **Sort -?**.  
 expand : unix command to convert tabs to spaces.  
 [col.awk](https://github.com/leorge/qmisort/blob/master/col.awk)
