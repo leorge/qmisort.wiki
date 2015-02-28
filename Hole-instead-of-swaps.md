@@ -53,7 +53,7 @@ conventional median-of-3 quicksort.
 Implemented pseudo code above.  
 
 Copies of qsort_hole() is about 2/3 of qsort_med3().
-Processing time in microseconds(usec = xxx) is unreliable in the Debug build program.
+Processing time in microseconds(usec = xxx) is unreliable in the debugging build.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
