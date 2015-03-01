@@ -4,7 +4,8 @@ in the [previous page](https://github.com/leorge/qmisort/wiki/Hole-instead-of-sw
 is quadratic to various data sequence.
 Sorted data or sorted data in reverse order is one of them.
 
-    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -lV 1; done | tee tmp$$
+    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -lV 1; done |
+    > tee tmp$$
     arguments : -N 1000 -lV 1
     qsort(3)     usec = 305   call = 0    compare = 4932    copy = 0
     qsort_hole() usec = 8215  call = 999  compare = 499500  copy = 1998
@@ -28,7 +29,8 @@ It is not expensive if the use of random function is limited in the depth of rec
 An issue of few data can't be resolved by the choice of pivot.
 For example, the same data (n,n,n,...), zigzag data(n,1,n,1,...).
 
-    $ N=10000; for a in random nnnn n1n1; do src/$a.awk $N | Debug/Sort -N $N -lV 1; done
+    $ N=10000; for a in random nnnn n1n1; do
+    > src/$a.awk $N | Debug/Sort -N $N -lV 1; done
     arguments : -N 10000 -lV 1
     qsort(3)     usec = 3734   call = 0    compare = 120582   copy = 0
     qsort_hole() usec = 4158   call = 6955 compare = 163561   copy = 65029
