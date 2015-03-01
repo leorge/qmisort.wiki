@@ -1,8 +1,8 @@
 The conventional swap needs 3 copies to exchange 2 elements of array,
-t <-- G, G <-- L, L <-- t.
+{ } <-- G, G <-- L, L <-- {G}.
 G is a greater element than a pivot,
 L is a less element
-and t is a temporary area.
+and { } is a temporary area.
 I suggest to use a **hole** instead of swaps.
 Hole is an empty element like a positive hole in the electric current.
 A greater or less element move to a hole alternately,
@@ -33,12 +33,12 @@ A test program is written in C language with
 [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -3lV 1 > tmp$$
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -flV 1 > tmp$$
     $ expand -t `tail -3 tmp$$ | src/col.awk` tmp$$
-    arguments : -N 100000 -3lV 1
-    qsort(3)     usec = 51168 call = 0     compare = 1536082 copy = 0
-    qsort_med3() usec = 60954 call = 58236 compare = 2012272 copy = 1317234
-    qsort_hole() usec = 50234 call = 69448 compare = 2006355 copy = 803493
+    arguments : -N 100000 -flV 1
+    qsort(3)      usec = 55834 call = 0     compare = 1536216 copy = 0
+    qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
+    qsort_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
 [random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script to generate random data.  
 Debug/Sort : Test program of a debugging build.
@@ -48,12 +48,12 @@ expand : unix command to convert tabs to spaces.
 : awk script to output a list of tab positions.  
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
-[qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
-conventional median-of-3 quicksort.  
+[qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
+conventional quicksort, pivot is first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
 
-Copies of qsort_hole() is about 2/3 of qsort_med3().
+Copies of qsort_hole() is about 2/3 of qsort_first().
 Processing time in microseconds(usec = xxx) is inaccurate in the debugging build.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
