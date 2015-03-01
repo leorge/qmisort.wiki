@@ -18,6 +18,8 @@ Sorted data or sorted data in reverse order is one of them.
 Choice of a pivot at **random** resolve the issue.
 It is not expensive if the use of random function is limited in the depth of recursive call to 5.  
 
+    pivot = a[lo + (depth++ < 5 ? Random.NextInt(hi - lo + 1) : ((hi -  lo) / 2))];
+
     $ N=3000; seq -w 1 $N | Debug/Sort -N $N -lrV 1 | tee tmp$$
     arguments : -N 3000 -lrV 1
     qsort(3)       usec = 616   call = 0    compare = 16828   copy = 0
