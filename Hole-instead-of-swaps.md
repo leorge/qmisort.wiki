@@ -49,12 +49,13 @@ expand : unix command to convert tabs to spaces.
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
-conventional quicksort, pivot is first element.  
+conventional quicksort, pivot is a first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
 
 Copies of qsort_hole() is about 2/3 of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in the debugging build.
+However, qsort_hole() appears fastest.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
