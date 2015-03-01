@@ -55,7 +55,7 @@ Implemented pseudo code above.
 
 Copies of qsort_hole() is about 2/3 of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in the debugging build.
-However, qsort_hole() appears fastest.  
+However, qsort_hole() appears fastest of them.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
