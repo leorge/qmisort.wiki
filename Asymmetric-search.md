@@ -40,9 +40,9 @@ For example, the same data (n,n,n,...), zigzag data(n,1,n,1,...).
     arguments : -N 10000 -lV 1
     qsort(3)     usec = 2643   call = 0    compare = 96164    copy = 0
     qsort_hole() usec = 502541 call = 7500 compare = 37502499 copy = 17500
-First data is for the [random data](https://github.com/leorge/qmisort/blob/master/random.awk).
-Second data is for the [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk).
-Third data is for the [zigzag data](https://github.com/leorge/qmisort/blob/master/n1n1.awk).
+First result is for the [random data](https://github.com/leorge/qmisort/blob/master/random.awk).
+Second is for the [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk).
+Third is for the [zigzag data](https://github.com/leorge/qmisort/blob/master/n1n1.awk).
 
 For the same data sequence,
 watching continuous equal elements to exclude from partitioning is enough to avoid quadratic.  
