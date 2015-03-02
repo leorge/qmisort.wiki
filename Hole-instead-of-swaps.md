@@ -59,4 +59,4 @@ However, qsort_hole() appears fastest of them.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Next] : [Asymmetric searrch](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
+[Next] : [Time complexity](https://github.com/leorge/qmisort/wiki/Time-complexity)

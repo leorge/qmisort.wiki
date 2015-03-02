@@ -1,7 +1,7 @@
 I have devised an algorithm to make conventional quicksort faster.
 [Hole](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
 method reduce copies about 2/3 than swaps that needs three copies to exchange two elements.
-[Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
+[Time complexity](https://github.com/leorge/qmisort/wiki/Time-complexity)
 with excluding continuous elements from partitioning resolve a few data issue.
 [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
 from random log2(N) elements prevent from worst case while N is large.
