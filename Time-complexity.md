@@ -118,7 +118,7 @@ Shuffle 3 data : 11111, 55555 and 99999
     qsort(3)       usec = 3282   call = 0    compare = 104204   copy = 0
     qsort_hole()   usec = 259467 call = 8894 compare = 18141072 copy = 23304
     qsort_random() usec = 757    call = 5    compare = 26667    copy = 7773
-Comparisons of qsort_random() is less than qsort(3) for repeated data.  
+Comparisons of qsort_random() is less than qsort(3).  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
