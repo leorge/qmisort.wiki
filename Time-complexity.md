@@ -1,11 +1,10 @@
 Time complexity of
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c)
 in the [previous page](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
-is quadratic to various data sequence.
+is quadratic for various input.
 Sorted data or sorted data in reverse order is one of them.
 
-    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -lV 1; done |
-    > tee tmp$$
+    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -lV 1; done
     arguments : -N 1000 -lV 1
     qsort(3)     usec = 305   call = 0    compare = 4932    copy = 0
     qsort_hole() usec = 8215  call = 999  compare = 499500  copy = 1998
@@ -15,21 +14,22 @@ Sorted data or sorted data in reverse order is one of them.
     arguments : -N 3000 -lV 1
     qsort(3)     usec = 501   call = 0    compare = 16828   copy = 0
     qsort_hole() usec = 71814 call = 2999 compare = 4498500 copy = 5998
-Choice of a pivot at **random** resolve the issue.
-It is not expensive if the use of randomise function is limited in the depth of recursive call.  
+seq : linux command to print a sequence of numbers  
+Choice of another element as a pivot solve the issue except the first element.
+For example, middle, median-of-3, random, etc.
+[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
+choose a pivot at random.
+Random is not expensive if the use of random is limited in the depth of recursive call.  
 
     pivot = a[left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2))];
-If CUTOFF is 5, randomize function is called 31 (=1+2+4+8+16) times.
+If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.
 
     $ N=3000; seq -w 1 $N | Debug/Sort -N $N -lrV 1 | tee tmp$$
     arguments : -N 3000 -lrV 1
     qsort(3)       usec = 616   call = 0    compare = 16828   copy = 0
     qsort_hole()   usec = 62133 call = 2999 compare = 4498500 copy = 5998
     qsort_random() usec = 645   call = 1708 compare = 33696   copy = 6416
-[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
- : Choose a pivot at random  
-
-An issue of a few data can't be resolved by the choice of pivot.
+An issue of repeated input can't be solved by the choice of pivot.
 For example, the same data (n,n,n,...), zigzag data(n,1,n,1,...).
 
     $ N=10000; for a in random nnnn n1n1; do
@@ -48,12 +48,14 @@ For example, the same data (n,n,n,...), zigzag data(n,1,n,1,...).
 First output block is for the [random data](https://github.com/leorge/qmisort/blob/master/random.awk).
 Second is for the [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk).
 Third is for the [zigzag data](https://github.com/leorge/qmisort/blob/master/n1n1.awk).
-
-For the same data sequence,
-watching continuous equal elements to exclude from partitioning is enough to avoid quadratic.  
-Asymmetric search in nested loop resolve an issue of zigzag data sequence.
-Outer loop search forward a greater or equal element,
-and inner loop search backward a less element.
+Against the same data input,
+[3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
+is conventionally used.
+However,
+exclude continuous equal elements from partitioning is enough to avoid quadratic.
+**Asymmetric** search in nested loop solve an issue of zigzag data input.
+Outer loop search forward a **greater or equal** element,
+and inner loop search backward a **less** element.
 
     hole = left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2));
     pivot = a[hole];        // Save an element as a pivot
@@ -64,8 +66,8 @@ and inner loop search backward a less element.
         if (a[lo] >= pivot) {   // a greater or equal element
             a[hole] = a[lo]; hole = lo; // move a hole
             for (; hi > hole; hi--) {   // search a less element
-                cmp = compare(a[hi], pivot);  // return positive number
-                if (cmp < 0) {    // a[i] is greater than the pivot
+                cmp = compare(a[hi], pivot);
+                if (cmp < 0) {    // a[i] is less than the pivot
                     a[hole] = a[hi]; hole = hi;  // move a hole
                     eq = -1;  // reset
                 }
@@ -77,11 +79,42 @@ and inner loop search backward a less element.
     a[hole] = pivot;  // fill the final hole
 Elements from hole to eq are excluded from partitioning if eq != -1.  
 
-Inspection result: N=100000  
 [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) : n, n, ..., n  
 
-    qsort(3)        usec = 18396  call = 0   compare = 815024   copy = 0
-    qsort_random()  usec = 1380   call = 1   compare = 99999    copy = 4
+    $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -lrV 1
+    arguments : -N 10000 -lrV 1
+    qsort(3)       usec = 2320   call = 0    compare = 64608    copy = 0
+    qsort_hole()   usec = 707869 call = 9999 compare = 49995000 copy = 19998
+    qsort_random() usec = 170    call = 1    compare = 9999     copy = 4
+[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) : n, 1, n, 1, ..., n, 1  
+
+    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -lrV 1
+    arguments : -N 10000 -lrV 1
+    qsort(3)       usec = 5851   call = 0    compare = 96164    copy = 0
+    qsort_hole()   usec = 549617 call = 7500 compare = 37502499 copy = 17500
+    qsort_random() usec = 389    call = 3    compare = 19996    copy = 5012
+[half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) : n,.., n, 1,.., 1
+
+    $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -lrV 1
+    arguments : -N 10000 -lrV 1
+    qsort(3)       usec = 2423   call = 0    compare = 64608    copy = 0
+    qsort_hole()   usec = 694327 call = 9999 compare = 49995000 copy = 24998
+    qsort_random() usec = 533    call = 3    compare = 19996    copy = 10009
+Shuffle : n, n, 1, n, 1, 1, 1, n, 1,...
+
+    $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -lrV 1
+    arguments : -N 10000 -lrV 1
+    qsort(3)       usec = 3633   call = 0    compare = 94818    copy = 0
+    qsort_hole()   usec = 557737 call = 8744 compare = 37474224 copy = 20000
+    qsort_random() usec = 1393   call = 6    compare = 49966    copy = 5041
+shuf : linux command generate random permutations  
+
+
+
+
+
+
+
 [last is small](https://github.com/leorge/qmisort/blob/master/nnn1.awk) : n, n, ..., n, 1  
 
     qsort(3)        usec = 13194  call = 0   compare = 815040   copy = 0
@@ -98,10 +131,6 @@ Inspection result: N=100000
 
     qsort(3)        usec = 14198  call = 0   compare = 915007   copy = 0
     qsort_random()  usec = 3132   call = 12  compare = 248022   copy = 48
-[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) : n, 1, n, 1, ..., n, 1  
-
-    qsort(3)        usec = 18081  call = 0   compare = 1209216  copy = 0
-    qsort_random()  usec = 3781   call = 3   compare = 199996   copy = 50012
 qsort(3) : GNU C library.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
 random or middle pivot quicksort.
