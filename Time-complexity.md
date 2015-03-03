@@ -72,8 +72,8 @@ and inner loop search backward a **less** element.
                     a[hole] = a[hi]; hole = hi;  // move a hole
                     eq = -1;  // reset
                 }
-                else if (cmp > 0) eq = -1;    // reset
-                else if (eq < 0) eq = hi;     // first position of equal element
+                else if (cmp > 0) eq = -1;   // reset
+                else if (eq < 0) eq = hi;    // first position of equal element
             }
         }
     }
