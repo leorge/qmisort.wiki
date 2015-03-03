@@ -51,12 +51,19 @@ Second is for the [same data](https://github.com/leorge/qmisort/blob/master/nnnn
 Third is for the [zigzag data](https://github.com/leorge/qmisort/blob/master/n1n1.awk).
 Against the same data input,
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
-is conventionally used.
-However,
-watching continuous equal elements to exclude from partitioning is enough to avoid quadratic.  
+is a solution that divide a partition to less, equal and greater elements by the following code.
+
+    while (i <= gt) {
+        int cmp = a[i].compareTo(v);
+        if      (cmp < 0) exch(a, lt++, i++);
+        else if (cmp > 0) exch(a, i, gt--);
+        else              i++;
+    }
+However, this way exchange most of elements.
+**Watching continuous equal elements** to exclude from partitioning is enough to avoid quadratic.  
 **Asymmetric** search in nested loop solve an issue of zigzag data input.
-Outer loop search forward a **greater or equal** element,
-and inner loop search backward a **less** element.
+Outer loop search forward a greater or equal element,
+and inner loop search backward a less element.
 
     hole = left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2));
     pivot = a[hole];        // Save an element as a pivot
@@ -78,7 +85,7 @@ and inner loop search backward a **less** element.
         }
     }
     a[hole] = pivot;  // fill the final hole
-Elements from hole to eq are excluded from partitioning if eq != -1.  
+Exclude qual elements from hole to eq from partitioning if eq != -1.  
 
 [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) : n, n, ..., n  
 
