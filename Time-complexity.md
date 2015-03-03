@@ -48,7 +48,8 @@ For example, the same data (n,n,n,...), zigzag data(n,1,n,1,...).
     qsort_hole() usec = 502541 call = 7500 compare = 37502499 copy = 17500
 First block is for the [random data](https://github.com/leorge/qmisort/blob/master/random.awk).
 Second is for the [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk).
-Third is for the [zigzag data](https://github.com/leorge/qmisort/blob/master/n1n1.awk).
+Third is for the [zigzag data](https://github.com/leorge/qmisort/blob/master/n1n1.awk).  
+
 Against the same data input,
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divide a partition to less, equal and greater elements by the following code.
@@ -85,8 +86,9 @@ and inner loop search backward a less element.
         }
     }
     a[hole] = pivot;  // fill the final hole
-Exclude qual elements from hole to eq from partitioning if eq != -1.  
+Exclude qual elements [hole..eq] from partitioning if eq != -1.  
 
+Examine several repeated input.  
 [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) : n, n, ..., n  
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -lrV 1
