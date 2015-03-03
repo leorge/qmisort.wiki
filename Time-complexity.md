@@ -19,7 +19,7 @@ seq : linux command to print a sequence of numbers.
 Choice of another element as a pivot solve the issue.
 For example, middle, median-of-3, random etc., except the first element.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
-choose at random.
+choose a pivot at random.
 Random function is not expensive if the use of random is limited in the depth of recursive call.  
 
     pivot = a[left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2))];
@@ -30,7 +30,7 @@ If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.
     qsort(3)       usec = 616   call = 0    compare = 16828   copy = 0
     qsort_hole()   usec = 62133 call = 2999 compare = 4498500 copy = 5998
     qsort_random() usec = 645   call = 1708 compare = 33696   copy = 6416
-An issue of repeated input can't be solved by the choice of pivot.
+An issue of repeated elements can't be solved by the choice of pivot.
 For example, the same data (n,n,n,...), zigzag data(n,1,n,1,...).
 
     $ N=10000; for a in random nnnn n1n1; do
@@ -53,8 +53,9 @@ Third is for the [zigzag data](https://github.com/leorge/qmisort/blob/master/n1n
 Against the same data input,
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divide a partition to less, equal and greater elements.
-However, a partition of equal elements is unnecessary.
-**Watching continuous equal elements** to exclude from partitioning is enough to avoid quadratic.  
+However,
+**watching continuous equal elements** to exclude from partitioning
+is enough to avoid quadratic.  
 **Asymmetric** search in nested loop solve an issue of zigzag data input.
 Outer loop search forward a greater or equal element,
 and inner loop search backward a less element.
@@ -83,7 +84,7 @@ This divide an array to 3 partitions, less, equal and greater **or equal** eleme
 Equal elements in [hole..eq] can be excluded from partitioning if eq != -1.
 Else, a[hole] can be excluded.  
 
-Examine several repeated input.  
+Examine several repeated elements.  
 [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) : n, n, ..., n  
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -lrV 1
