@@ -57,7 +57,7 @@ is an **optimized version of quicksort**
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-The following code choose a pivot while N > 40.  
+The following code choose a pivot from fixed positions while N > 40.  
 
     // use Tukey ninther as partitioning element
     else  {
