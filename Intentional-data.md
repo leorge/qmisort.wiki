@@ -1,5 +1,5 @@
 Random choice of pivot prevent from most of bad cases.
-Contrary to that, choice of pivot from fixed position have a bad cases.　　
+Contrary to that, choice of pivot from fixed position[s] have a bad cases.　　
 
 For a **first** or **last** element,
 sorted data (0, 1, 2, ..., 9998, 9999) or in reversed order is a worst case.  
@@ -57,7 +57,7 @@ is an **optimized version of quicksort**
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-The following code choose a pivot from fixed positions while N > 40.  
+The following code choose a pivot from **fixed positions** while N > 40.  
 
     // use Tukey ninther as partitioning element
     else  {
@@ -70,13 +70,14 @@ The following code choose a pivot from fixed positions while N > 40.
         exch(a, ninther, lo);
     }
 [KillerQuickX.pl](https://github.com/leorge/QuickJava/blob/master/KillQuickX.pl)
+generate a killer data that
 put largest 4 elements n-3, n-2, n-1, n-4 at lo, lo+eps, hi-eps, hi in an array.
 Thus, QuickX choose n-3 as m1, n-4 as m3, and m2 is less than n-4,
 then m3(=n-4) is chosen as ninther.
 As a result,
 an array is divided to 3 greater elements(n-1, n-2, n-3) and a pivot(n-4) and others.
-This data make space complexity of QuickX in stack to O(N)
-and time complexity to O(N^2).  
+This data make space complexity of QuickX in stack to *O*(N)
+and time complexity to *O*(N^2).  
 
     $ for N in 10000 20000 30000 40000; do
     > ./KillQuickX.pl $N | java -cp :. QuickX 2> tmp$$; done |
