@@ -94,8 +94,8 @@ and time complexity to O(N^2).
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
-Time complexity is exhibited as *O*(N).
-And **crashed!**  
+Time complexity is exhibited as quadratic,
+then **crashed!**  
 Behavior of pivot choosing can be observed by
 [QuickX.pl](https://github.com/leorge/QuickJava/blob/master/QuickX.pl).  
 
