@@ -57,7 +57,7 @@ is an **optimized version of quicksort**
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-The following code choose a pivot from **fixed positions** while N > 40.  
+The following code choose a pivot from elements at **fixed positions** while N > 40.  
 
     // use Tukey ninther as partitioning element
     else  {
@@ -76,7 +76,7 @@ Thus, QuickX choose n-3 as m1, n-4 as m3, and m2 is less than n-4,
 then m3(=n-4) is chosen as ninther.
 As a result,
 an array is divided to 3 greater elements(n-1, n-2, n-3) and a pivot(n-4) and others.
-This data make space complexity of QuickX in stack to *O*(N)
+This data make space complexity in stack to *O*(N)
 and time complexity to *O*(N^2).  
 
     $ for N in 10000 20000 30000 40000; do
@@ -133,6 +133,8 @@ Behavior of pivot choosing can be observed by
     00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
 QuickX choose a pivot from median of first, middle and last elements if N <= 40,
 and change algorithm to insertion sort if N <=8.  
+[CrashX.sh](https://github.com/leorge/qmisort/blob/master/CrashX.sh) :
+Shell script to crash QuickX.java.  
 
 Randomize function is necessary to choose a pivot.   
 ***
