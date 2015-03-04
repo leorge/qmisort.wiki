@@ -40,7 +40,6 @@ Generate a killer data for it.
 
 For a **Median of first, middle and last** elements,
 killer data is n-1, 0, 1, 2,..., n-2.  
-9999, 0, 1, 2, ..., 9997, 9998  
 
     $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3rV 1
     arguments : -N 10000 -3rV 1
@@ -50,7 +49,7 @@ killer data is n-1, 0, 1, 2,..., n-2.
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
 Pivot is median of first, middle and last elements.  
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk) :
-Generate a killer data for it.  
+Generate a killer data for median-of-3.  
 
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an **optimized version of quicksort**
