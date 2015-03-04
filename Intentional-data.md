@@ -69,8 +69,8 @@ The following code choose a pivot from elements at **fixed positions** while N >
         exch(a, ninther, lo);
     }
 [KillerQuickX.pl](https://github.com/leorge/QuickJava/blob/master/KillQuickX.pl)
-generate a killer data that
-put largest 4 elements n-3, n-2, n-1, n-4 at lo, lo+eps, hi-eps, hi in an array.
+is a perl script that generate a killer data for QuickX.java.
+Largest 4 elements n-3, n-2, n-1, n-4 are put at lo, lo+eps, hi-eps, hi in an array.
 Thus, QuickX choose n-3 as m1, n-4 as m3, and m2 is less than n-4,
 then m3(=n-4) is chosen as ninther.
 As a result,
