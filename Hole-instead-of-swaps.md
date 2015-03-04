@@ -8,7 +8,7 @@ Hole is an empty element like a positive hole in the electric current.
 A greater or less element move to a hole alternately,
 then a hole appears to be moving.
 The first hole is dug at a pivot element,
-and the last hole is filled with a pivot.  
+and the last hole is filled with the saved pivot.  
 Simplest pseudo code is below.
 
     hole = right;           // Select a last element as a pivot to simplify.
@@ -43,7 +43,9 @@ on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
 : awk script to generate random data.  
 Debug/Sort : Test program of a debugging build.
 Command options are shown by **Sort -?**.  
+tmp$$ : temporary file  
 expand : unix command to convert tabs to spaces.  
+tail : linux command to output the last part of files  
 [col.awk](https://github.com/leorge/qmisort/blob/master/col.awk)
 : awk script to output a list of tab positions.  
 qsort(3) : GNU C library.
@@ -54,7 +56,7 @@ conventional quicksort, pivot is a first element.
 Implemented pseudo code above.  
 
 Copies of qsort_hole() is about 2/3 of qsort_first().
-Processing time in microseconds (usec = xxx) is inaccurate in the debugging build.
+Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 However, qsort_hole() appears fastest of them.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
