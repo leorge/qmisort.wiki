@@ -96,6 +96,9 @@ and time complexity to *O*(N^2).
             at QuickX.sort(QuickX.java:92)
 Time complexity is exhibited as quadratic,
 then **crashed!**  
+QuickX is modified to output elapsed time.
+[CrashX.sh](https://github.com/leorge/qmisort/blob/master/CrashX.sh)
+is a shell script to download files and crash QuickX.java.    
 Behavior of pivot choosing can be observed by
 [QuickX.pl](https://github.com/leorge/QuickJava/blob/master/QuickX.pl).  
 
@@ -132,10 +135,8 @@ Behavior of pivot choosing can be observed by
     00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
 QuickX choose a pivot from median of first, middle and last elements if N <= 40,
 and change algorithm to insertion sort if N <=8.  
-[CrashX.sh](https://github.com/leorge/qmisort/blob/master/CrashX.sh) :
-Shell script to crash QuickX.java.  
 
-Randomize function is necessary to choose a pivot.   
+I guess that randomize function is necessary to choose a pivot.   
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Time complexity](https://github.com/leorge/qmisort/wiki/Time-complexity)  
