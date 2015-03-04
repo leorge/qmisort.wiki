@@ -48,7 +48,7 @@ expand : unix command to convert tabs to spaces.
 : awk script to output a list of tab positions.  
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
-[qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
+[qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
 conventional quicksort, pivot is a first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
