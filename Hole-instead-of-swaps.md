@@ -6,7 +6,7 @@ and { } is a temporary area.
 I suggest to use a **hole** instead of swaps.
 Hole is an empty element like a positive hole in the electric current.
 A greater or less element move to a hole alternately,
-then a hole appears to be moving.
+then a hole appear moving.
 The first hole is dug at a pivot element,
 and the last hole is filled with the saved pivot.  
 Simplest pseudo code is below.
@@ -39,12 +39,14 @@ on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
     qsort(3)      usec = 55834 call = 0     compare = 1536216 copy = 0
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
     qsort_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
+    $ src/random.awk 15 | xargs echo
+    07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
 [random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script to generate random data.  
 Debug/Sort : Test program of a debugging build.
 Command options are shown by **Sort -?**.  
 tmp$$ : temporary file  
-expand : unix command to convert tabs to spaces.  
+expand : linux command to convert tabs to spaces.  
 tail : linux command to output the last part of files  
 [col.awk](https://github.com/leorge/qmisort/blob/master/col.awk)
 : awk script to output a list of tab positions.  
@@ -54,6 +56,8 @@ Calls and copies are uncountable.
 conventional quicksort, pivot is a first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
+xargs : linux command to build and execute command lines from standard input
+echo : unix command to display a line of text
 
 Copies of qsort_hole() is about 2/3 of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
