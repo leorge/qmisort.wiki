@@ -19,6 +19,8 @@ Calls of qsort_med3() is less than that of qsort_first() if N >= 2^3.
 qsort_med3() choose a pivot in median of 3 if N >= 8 = 2^3.  
 
 The following is a distribution of rate of division in partitioning.
+Rate is `left / (left + right)` in number of elements.
+Range of 0.5 is [0.45, 0.55).  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f3V 2 | src/rate.awk 
     qsort_first()
@@ -54,11 +56,9 @@ The following is a distribution of rate of division in partitioning.
     11              1           1           1  
     12                          1   1   1      
     13                      1                  
-Rate is left / (left + right) in number of elements.
-Range of 0.5 is [0.45, 0.55).  
 Distribution of qsort_first() is even.
 Distribution of qsort_med3() is a bit gathered to the center.  
-Therefore, all of examination exhibit that qsort_med3() is more efficient than qsort_first().
+Therefore, all of examinations exhibit that qsort_med3() is more efficient than qsort_first().
 
 I suggest to choose a median of about log2(N) elements as a pivot.
 Specifically, formula is **`m = (log2(N) - 1) | 1`**.
@@ -67,7 +67,6 @@ First element is picked up from first floor(N/m) elements **at random**.
 Distance between elements is also floor(N/m).  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 1
-    arguments : -N 10000 -fr2V 1
     arguments : -N 10000 -f32V 1
     qsort(3)      usec = 4124 call = 0    compare = 120482 copy = 0
     qsort_first() usec = 4528 call = 6422 compare = 163013 copy = 93273
@@ -75,18 +74,17 @@ Distance between elements is also floor(N/m).
     qsort_log2()  usec = 5266 call = 6237 compare = 132234 copy = 75371
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) :
 Pivot is median of about log2(N) elements while N>=8.  
-Comparisons of qsort_log2() to get a pivot is more than that of qsort_random
+Comparisons of qsort_log2() to get a pivot is more than that of qsort_random.
+Therefore, qsort_log2() is most efficient.
 
-The following is a distribution of number of element passed to recursive calls.
+The followings are other examinations.  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 2 | src/nmemb.awk
     log2(10000)=13 1    2    3   4   5   6   7  8  9  10 11 12 13 sum
     qsort_first()  2549 1726 992 544 308 148 84 36 21 10 4  2  1  6425
     qsort_med3()   2743 1725 887 502 257 126 61 37 18 6  5  2  1  6370
     qsort_log2()   2450 1860 912 507 246 137 59 30 16 9  3  1  1  6231
-qsort_log2() is most efficient while N >= 8(=2^3).
-
-The following is a distribution of rate of division in partitioning.
+qsort_log2() is most efficient while N >= 8(=2^3).  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 2 | src/rate.awk
     qsort_first()
