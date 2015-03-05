@@ -11,9 +11,12 @@ sorted data (0, 1, 2, ..., 9998, 9999) and in reversed order is worst case.
     qsort_hole()   usec = 647141 call = 9999 compare = 49995000 copy = 19998
     qsort_random() usec = 2674   call = 5801 compare = 129444   copy = 21601
 qsort(3) : GNU C library. Merge sort in most cases.  
-[qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) : Pivot is a first element.  
-[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.pl) : Pivot is a last element.  
-[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) : Pivot is chosen at random or middle.  
+[qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c)
+: Pivot is the first element.  
+[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.pl)
+: Pivot is the last element.  
+[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
+: Pivot is chosen at random or middle.  
 
 In reversed order(9999, 9998,..., 2, 1, 0)
 
