@@ -6,9 +6,8 @@ Choice of pivot from several elements is better than picking up one element.
     qsort_first() usec = 4256 call = 6451 compare = 154576 copy = 94908
     qsort_med3()  usec = 5312 call = 6343 compare = 152840 copy = 112875
 qsort_first() compare to find a element to be swapped.
-Additionally, qsort_med3() compare to choose a pivot.
-Nevertheless, comparisons of qsort_med3() is less than qsort_first().
-qsort_med3() is more efficient than qsort_first().  
+qsort_med3() compare to choose a pivot additionally.
+Nevertheless, comparisons of qsort_med3() is less than qsort_first().  
 
 The following is a distribution of number of element passed to recursive calls.
 
@@ -17,8 +16,7 @@ The following is a distribution of number of element passed to recursive calls.
     qsort_first()  2577 1714 1005 517 318 148 66 43 15 12 6  4  1  6426
     qsort_med3()   2657 1777 902  471 258 121 72 33 16 8  5  1  1  6322
 Calls of qsort_med3() is less than that of qsort_first() if N >= 2^3.
-qsort_med3() choose a pivot in median of 3 if N >= 8 = 2^3.
-Thus, qsort_med3() is more efficient than qsort_first().  
+qsort_med3() choose a pivot in median of 3 if N >= 8 = 2^3.  
 
 The following is a distribution of rate of division in partitioning.
 
@@ -59,7 +57,8 @@ The following is a distribution of rate of division in partitioning.
 Rate is left / (left + right) in number of elements.
 Range of 0.5 is [0.45, 0.55).  
 Distribution of qsort_first() is even.
-However, distribution of qsort_med3() is a bit gathered to the center.  
+Distribution of qsort_med3() is a bit gathered to the center.  
+Therefore, all of examination exhibit that qsort_med3() is more efficient than qsort_first().
 
 I suggest to choose a median of about log2(N) elements as a pivot.
 Specifically, formula is **`m = (log2(N) - 1) | 1`**.
@@ -67,83 +66,85 @@ If log2(N) is even number, log2(N) is reduced to odd number.
 First element is picked up from first floor(N/m) elements **at random**.
 Distance between elements is also floor(N/m).  
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fr2V 1
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 1
     arguments : -N 10000 -fr2V 1
-    qsort(3)       usec = 4631 call = 0    compare = 120351 copy = 0
-    qsort_first()  usec = 4646 call = 6448 compare = 157092 copy = 94452
-    qsort_random() usec = 3679 call = 6269 compare = 158430 copy = 72282
-    qsort_log2()   usec = 3690 call = 6252 compare = 131433 copy = 75253
+    arguments : -N 10000 -f32V 1
+    qsort(3)      usec = 4124 call = 0    compare = 120482 copy = 0
+    qsort_first() usec = 4528 call = 6422 compare = 163013 copy = 93273
+    qsort_med3()  usec = 4436 call = 6358 compare = 149696 copy = 112788
+    qsort_log2()  usec = 5266 call = 6237 compare = 132234 copy = 75371
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) :
 Pivot is median of about log2(N) elements while N>=8.  
+Comparisons of qsort_log2() to get a pivot is more than that of qsort_random
 
 The following is a distribution of number of element passed to recursive calls.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fr2V 2 | src/nmemb.awk
-    log2(10000)=13 1    2    3    4   5   6   7  8  9  10 11 12 13 sum
-    qsort_first()  2585 1697 999  551 289 162 69 41 23 10 8  2  2  6438
-    qsort_random() 2382 1730 1027 565 307 147 78 32 21 11 6  3  1  6310
-    qsort_log2()   2461 1896 913  510 235 128 64 29 17 6  5  1  1  6266
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 2 | src/nmemb.awk
+    log2(10000)=13 1    2    3   4   5   6   7  8  9  10 11 12 13 sum
+    qsort_first()  2549 1726 992 544 308 148 84 36 21 10 4  2  1  6425
+    qsort_med3()   2743 1725 887 502 257 126 61 37 18 6  5  2  1  6370
+    qsort_log2()   2450 1860 912 507 246 137 59 30 16 9  3  1  1  6231
 qsort_log2() is most efficient while N >= 8(=2^3).
 
 The following is a distribution of rate of division in partitioning.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fr2V 2 | src/rate.awk
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 2 | src/rate.awk
     qsort_first()
-        0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00  427                                      1168
-    01  268          171     429     211         510
-    02  122  24  109 197 105 133 94  56  215 36  227
-    03  53   90  59  75  83  81  101 76  87  88  81
-    04  21   50  42  53  53  50  50  52  55  47  32
-    05  12   17  24  27  34  36  24  28  21  26  20
-    06  6    10  18  19  11  18  21  14  23  12  9
-    07  2    6   5   4   6   9   12  7   7   7   1
-    08  3    4   7       3   5   4   8   2   2   1
-    09       1       1   6   1   2   2   1   2  
-    10           1       1   2   1       2   1  
-    11       1   1           1   1              
-    12           2           1               1  
-    13                                   1      
+       0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
+    00 422                                      1197
+    01 258          199     435     209         507
+    02 152  23  90  176 96  153 91  70  213 26  185
+    03 36   67  71  75  86  86  98  69  94  77  48
+    04 30   48  39  63  57  44  51  46  62  49  37
+    05 15   37  21  30  29  28  32  27  24  25  27
+    06 7    14  17  12  18  15  13  12  16  8   9
+    07 5    8   7   7   4   9   12  8   10  3   1
+    08 1    5   3   1   3   4   7   5   6   7   7
+    09 1            1   2   2   3   1   1   1  
+    10 2    1       1   4   1       2   1   2   1
+    11                  1   1           1   1  
+    12                          1             
+    13      1   1                             
     
-    qsort_random()
-        0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00  1376                                     366
-    01  525          129     246     151         244
-    02  307  41  101 132 87  142 87  66  154 26  108
-    03  112  86  67  87  93  71  77  70  85  102 43
-    04  35   50  46  49  53  40  49  41  72  47  24
-    05  29   25  25  32  23  22  28  29  34  22  15
-    06  11   15  10  21  10  12  22  18  11  12  9
-    07  6    5   5   12  5   5   5   6   9   10  3
-    08  1    8   4   6   6   1   4   3   3   3   3
-    09  2    1   4   2   1       2   3   1   3  
-    10       3   1       2   2   1       1   1  
-    11  1                    1   1   1          
-    12       1   1       1                      
-    13  1                        1              
+    qsort_med3()
+       0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
+    00 637                                      1011
+    01 358          233     502     228         402
+    02 128  10  92  181 90  166 116 75  237 18  158
+    03      29  42  108 141 127 116 88  80  39  2
+    04 3    14  34  50  71  61  70  51  63  16  7
+    05 1    12  24  37  39  32  35  29  20  14  1
+    06      6   8   16  21  17  20  18  8   6
+    07      4   10  7   11  9   9   9   7       1
+    08      1   2   1   6   9   6   4   4       1
+    09          1       2   4   5   1   1      
+    10      1           3   2       2         
+    11          2       1   1               1  
+    12              1   1                     
+    13                              1         
     
     qsort_log2()
-        0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00  1362                                     348
-    01  559          163     303     182         271
-    02  340  22  83  144 94  131 86  64  205 23  133
-    03  28   52  53  109 115 101 114 64  71  26 
-    04  9    37  38  60  53  63  75  69  56  20  1
-    05       7   22  32  38  51  42  25  13  6  
-    06       5   10  19  22  22  24  14  4   2   1
-    07  1        4   3   14  21  10  8   1      
-    08           1   1   7   6   7   3   2      
-    09           1   1   4   4   1   6          
-    10               2   3           1   1      
-    11               1   2   1                  
-    12               1       1                  
-    13                   1                      
+       0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
+    00 1378                                     345
+    01 612          151     307     184         273
+    02 340  24  91  151 97  125 83  66  166  11 135
+    03 25   53  65  104 116 130 106 66  77   32 
+    04 8    27  50  60  67  62  66  57  37   14 2
+    05      9   23  37  42  46  54  24  12   3  
+    06      5   7   16  23  30  14  10  8    6  
+    07          1   8   18  9   11  8   2    1  
+    08          3   3   7   9   4   6   4      
+    09              3       5   2   1   1      
+    10              2   3   1       1   1      
+    11              1   1   2                 
+    12                  1   1                 
+    13                  1                     
 Shape of qsort_log2() is very sharp like an arrow head.
 Shape of qsort_med3() is not so sharp.
 
 Log2 selection is more effective than median-of-3 while N is big.
-I guess that the depth of recursive call from 1/3 up to 1/2 of log2(N) is a good chance
-to change to other algorithm before efficiency decreased.  
+I guess that the depth of recursive call from 1/3 up to 1/2 is a good chance
+to change from quicksort to another algorithm before efficiency decreased.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
