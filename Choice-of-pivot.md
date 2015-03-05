@@ -1,4 +1,4 @@
-Choice of pivot from several elements is better than pick up one element.  
+Choice of pivot from several elements is better than picking up one element.  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f3V 1
     arguments : -N 10000 -f3V 1
