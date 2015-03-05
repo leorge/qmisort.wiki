@@ -1,6 +1,6 @@
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 of [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-in a worst case is
+in the worst case is
 [*O*(*n* log*n*)](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl)
 generate data for worst case.  
