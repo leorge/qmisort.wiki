@@ -12,7 +12,7 @@ However,
 [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
 is slower than array sorting when amount of data exceed size of cache memory,
 [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
-is not so effective,
+is not so efficient,
 [Stable quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort)
 is slower than merge sort.  
 ***
