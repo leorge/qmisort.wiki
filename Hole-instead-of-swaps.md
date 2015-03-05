@@ -11,7 +11,7 @@ The first hole is dug at a pivot element,
 and the last hole is filled with the saved pivot.  
 Simplest pseudo code is below.
 
-    hole = right;           // Select a last element as a pivot to simplify.
+    hole = right;           // Select the last element as a pivot to simplify.
     pivot = a[hole];        // Save an element to dig a hole
     hi = hole - 1;          // Initialize for inner loop
     for (lo = left; lo < hole; lo++) {  // search a greater element
@@ -54,7 +54,7 @@ tail : linux command to output the last part of files
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-conventional quicksort, pivot is a first element.  
+conventional quicksort, pivot is the first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
 xargs : linux command to build and execute command lines from standard input  
