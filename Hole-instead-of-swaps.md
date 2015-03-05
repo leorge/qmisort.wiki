@@ -56,8 +56,8 @@ Calls and copies are uncountable.
 conventional quicksort, pivot is a first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
-xargs : linux command to build and execute command lines from standard input
-echo : unix command to display a line of text
+xargs : linux command to build and execute command lines from standard input  
+echo : unix command to display a line of text  
 
 Copies of qsort_hole() is about 2/3 of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
