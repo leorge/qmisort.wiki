@@ -30,29 +30,12 @@ If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.
     qsort(3)       usec = 616   call = 0    compare = 16828   copy = 0
     qsort_hole()   usec = 62133 call = 2999 compare = 4498500 copy = 5998
     qsort_random() usec = 645   call = 1708 compare = 33696   copy = 6416
+
 An issue of repeated elements can't be solved by the choice of pivot.
-For example, the same data (n,n,n,...), zigzag data(n,1,n,1,...).
-
-    $ N=10000; for a in random nnnn n1n1; do
-    > src/$a.awk $N | Debug/Sort -N $N -lV 1; echo ""; done
-    arguments : -N 10000 -lV 1
-    qsort(3)     usec = 3734   call = 0    compare = 120582   copy = 0
-    qsort_hole() usec = 4158   call = 6955 compare = 163561   copy = 65029
-
-    arguments : -N 10000 -lV 1
-    qsort(3)     usec = 1769   call = 0    compare = 64608    copy = 0
-    qsort_hole() usec = 695528 call = 9999 compare = 49995000 copy = 19998
-
-    arguments : -N 10000 -lV 1
-    qsort(3)     usec = 2643   call = 0    compare = 96164    copy = 0
-    qsort_hole() usec = 502541 call = 7500 compare = 37502499 copy = 17500
-First block is for the [random data](https://github.com/leorge/qmisort/blob/master/random.awk).
-Second is for the [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk).
-Third is for the [zigzag data](https://github.com/leorge/qmisort/blob/master/n1n1.awk).  
-
-Against the same data input,
+Against repeated same data,
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
-is a solution that divide a partition to less, equal and greater elements.
+is a solution that divide a partition to 3 partitions,
+less, equal, and greater elements.
 However,
 **watching continuous equal elements** to exclude from partitioning
 is enough to avoid quadratic.  
@@ -80,7 +63,8 @@ and inner loop search backward a less element.
         }
     }
     a[hole] = pivot;  // fill the final hole
-This divide an array to 3 partitions, less, equal and greater **or equal** elements.
+This divide an array to 3 partitions, less, equal,
+and greater **or equal** elements.
 Equal elements in [hole..eq] can be excluded from partitioning if eq != -1.
 Else, a[hole] can be excluded.  
 
@@ -113,7 +97,7 @@ Shuffle :
     qsort(3)       usec = 3633   call = 0    compare = 94818    copy = 0
     qsort_hole()   usec = 557737 call = 8744 compare = 37474224 copy = 20000
     qsort_random() usec = 1393   call = 6    compare = 49966    copy = 5041
-shuf : linux command generate random permutations  
+shuf : linux command to generate random permutations  
 
 Shuffle 3 data : 11111, 55555 and 99999
 
