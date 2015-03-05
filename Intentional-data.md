@@ -147,7 +147,7 @@ and change algorithm to insertion sort if N <=8.
 I guess that randomize function is necessary to choose a pivot.  
 
 There is a valley pattern(n-2, n-4, n-6,..., 0, 2, 4,..., n-3, n-1)
-that is a worse data for all of quicksort, however not a worst data.  
+that is a bad data for all of quicksort, however not a worst data.  
 
     $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3lrV 1
     arguments : -N 10000 -fd3lrV 1
