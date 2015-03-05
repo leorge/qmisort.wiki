@@ -146,25 +146,27 @@ and change algorithm to insertion sort if N <=8.
 
 I guess that randomize function is necessary to choose a pivot.  
 
-There is a valley pattern(n-2, n-4, n-6,..., 0, 2, 4,..., n-3, n-1).
+There is a valley pattern(n-2, n-4, n-6,..., 0, 2, 4,..., n-3, n-1)
+that is a worse data for all of quicksort, however not a worst data.  
 
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3rV 1
-    arguments : -N 10000 -fd3rV 1
-    qsort(3)       usec = 3247   call = 0    compare = 71807    copy = 0
-    qsort_first()  usec = 9533   call = 6720 compare = 380894   copy = 93984
-    qsort_middle() usec = 520422 call = 6667 compare = 25028318 copy = 12534996
-    qsort_med3()   usec = 7810   call = 6512 compare = 343999   copy = 107382
-    qsort_random() usec = 7934   call = 6082 compare = 426463   copy = 64610
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3lrV 1
+    arguments : -N 10000 -fd3lrV 1
+    qsort(3)       usec = 2415   call = 0    compare = 71807    copy = 0
+    qsort_first()  usec = 7880   call = 6720 compare = 380894   copy = 93984
+    qsort_middle() usec = 534826 call = 6667 compare = 25028318 copy = 12534996
+    qsort_med3()   usec = 6945   call = 6512 compare = 343999   copy = 107382
+    qsort_hole()   usec = 6567   call = 6649 compare = 403154   copy = 67196
+    qsort_random() usec = 10656  call = 6037 compare = 633094   copy = 63439
 Comparisons are not so much in a random data.  
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fd3rV 1
-    arguments : -N 10000 -fd3rV 1
-    qsort(3)       usec = 11000 call = 0    compare = 120526 copy = 0
-    qsort_first()  usec = 5642  call = 6453 compare = 174860 copy = 92784
-    qsort_middle() usec = 5089  call = 6772 compare = 150189 copy = 217929
-    qsort_med3()   usec = 7864  call = 6355 compare = 150327 copy = 112368
-    qsort_random() usec = 4422  call = 6317 compare = 153173 copy = 72507
-Valley pattern is a worse data for all algorithm, however not a worst data.  
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fd3lrV 1
+    arguments : -N 10000 -fd3lrV 1
+    qsort(3)       usec = 4361 call = 0    compare = 120416 copy = 0
+    qsort_first()  usec = 4632 call = 6444 compare = 169152 copy = 93198
+    qsort_middle() usec = 7185 call = 6742 compare = 174928 copy = 250290
+    qsort_med3()   usec = 5143 call = 6366 compare = 162712 copy = 111099
+    qsort_hole()   usec = 2780 call = 6930 compare = 151367 copy = 65206
+    qsort_random() usec = 4685 call = 6296 compare = 158541 copy = 71687
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Time complexity](https://github.com/leorge/qmisort/wiki/Time-complexity)  
