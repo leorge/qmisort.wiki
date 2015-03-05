@@ -142,7 +142,7 @@ The following is a distribution of rate of division in partitioning.
 Shape of qsort_log2() is very sharp like an arrow head.
 Shape of qsort_med3() is not so sharp.
 
-Log2 selection is more efficient than median-of-3 while N is big.
+Log2 selection is more efficient than median-of-3 while N is large.
 I guess that the depth of recursive call from 1/3 up to 1/2 is a good chance
 to change from quicksort to another algorithm before efficiency decreased.  
 ***
