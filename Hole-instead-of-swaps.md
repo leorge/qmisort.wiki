@@ -29,9 +29,10 @@ An array is divided to less or equal elements in the left partition,
 greater or equal elements in the right partition,
 and a pivot between them.  
 
-A test program is written in C language with 
+A test program and functions are written in **C** language with 
 [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
+Each quicksort algorithms is implemented in a respective functions.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -flV 1 > tmp$$
     $ expand -t `tail -3 tmp$$ | src/col.awk` tmp$$
