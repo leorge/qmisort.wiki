@@ -1,3 +1,8 @@
+    log2(5000)=12 1    2   3   4   5   6  7  8  9  10 11 12 sum
+    qsort_first() 1299 864 472 282 134 79 47 19 12 2  3  2  3215
+    qsort_med3()  1355 872 449 260 124 65 34 16 8  5  2  1  3191
+
+
 I think that loss by bad pivot is xxxxxx while N is big.
 I suggest to choose a median of log2(N) elements as a pivot.
 First element is chosen from first floor(N/log2(N)) elements at random.
