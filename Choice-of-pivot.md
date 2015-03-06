@@ -159,9 +159,9 @@ The condition to switch algorithm is important.
     $ N=256; src/random.awk $N | Debug/Sort -N $N -2V 2 | src/rate.awk
     qsort_log2()
         0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00  34                                    9
-    01  13          2       9       3         12
-    02  8       2   7       5   3   4   8     4
+    00  34                                      9
+    01  13          2       9       3           12
+    02  8       2   7       5   3   4   8       4
     03      1   1   3   1   5   3   1   1     
     04  1       2   3       3   2   1         
     05          1       1       2   1         
