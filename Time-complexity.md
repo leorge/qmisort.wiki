@@ -118,6 +118,7 @@ Repeat 100 data 100 times and shuffle
     qsort(3)       usec = 3923 call = 0    compare = 120223 copy = 0
     qsort_hole()   usec = 9265 call = 8754 compare = 510311 copy = 46538
     qsort_random() usec = 2364 call = 256  compare = 104979 copy = 32200  
+Calls is not 100. But 256 calls is small enough.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
