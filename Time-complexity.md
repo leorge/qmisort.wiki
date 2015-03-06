@@ -120,7 +120,7 @@ Repeat 100 data 100 times and shuffle
     qsort_hole()   usec = 9265 call = 8754 compare = 510311 copy = 46538
     qsort_random() usec = 2364 call = 256  compare = 104979 copy = 32200  
 Calls in 3-way quicksort would be 100.
-However, 256 calls in this algorithm is small enough.  
+However, 256 calls in qsort_random() is small enough.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
