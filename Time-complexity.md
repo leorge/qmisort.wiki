@@ -68,7 +68,8 @@ and greater **or equal** elements.
 Equal elements in [hole..eq] can be excluded from partitioning if eq != -1.
 Else, a[hole] can be excluded.  
 
-Examine several repeated elements.  
+Examine several repeated elements.
+All of comparisons below in qsort_hole() is huge.    
 [same data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) : n, n, ..., n  
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -lrV 1
@@ -107,8 +108,8 @@ Shuffle 3 data
     qsort(3)       usec = 3282   call = 0    compare = 104204   copy = 0
     qsort_hole()   usec = 259467 call = 8894 compare = 18141072 copy = 23304
     qsort_random() usec = 757    call = 5    compare = 26667    copy = 7773
-All of comparisons above in qsort_hole() is huge,
-and comparisons in qsort_random() is less than qsort(3).  
+Elapsed time is very small.
+Comparisons in qsort_random() is less than qsort(3).  
 
 Repeat 100 data 100 times and shuffle  
 
