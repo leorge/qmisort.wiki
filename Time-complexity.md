@@ -99,7 +99,7 @@ Shuffle :
     qsort_random() usec = 1393   call = 6    compare = 49966    copy = 5041
 shuf : linux command to generate random permutations  
 
-Shuffle 3 data : 11111, 55555 and 99999
+Shuffle 3 data
 
     $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999; done |
     > shuf | Debug/Sort -N $N -lrV 1
@@ -107,8 +107,17 @@ Shuffle 3 data : 11111, 55555 and 99999
     qsort(3)       usec = 3282   call = 0    compare = 104204   copy = 0
     qsort_hole()   usec = 259467 call = 8894 compare = 18141072 copy = 23304
     qsort_random() usec = 757    call = 5    compare = 26667    copy = 7773
-All of comparisons in qsort_hole() is huge,
+All of comparisons above in qsort_hole() is huge,
 and comparisons in qsort_random() is less than qsort(3).  
+
+Repeat 100 data 100 times and shuffle  
+
+    $ for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done; done |
+    > shuf | Debug/Sort -N 10000 -lrV 1
+    arguments : -N 10000 -lrV 1
+    qsort(3)       usec = 3923 call = 0    compare = 120223 copy = 0
+    qsort_hole()   usec = 9265 call = 8754 compare = 510311 copy = 46538
+    qsort_random() usec = 2364 call = 256  compare = 104979 copy = 32200  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
