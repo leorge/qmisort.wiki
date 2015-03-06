@@ -101,8 +101,8 @@ shuf : linux command to generate random permutations
 
 Shuffle 3 data
 
-    $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999; done |
-    > shuf | Debug/Sort -N $N -lrV 1
+    $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999;
+    > done | shuf | Debug/Sort -N $N -lrV 1
     arguments : -N 10000 -lrV 1
     qsort(3)       usec = 3282   call = 0    compare = 104204   copy = 0
     qsort_hole()   usec = 259467 call = 8894 compare = 18141072 copy = 23304
