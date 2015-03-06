@@ -155,7 +155,7 @@ The condition to switch algorithm is important.
     23                               2      2      1                            
     24                       1              1             1                     
     25                               1      1                                   
-Similar shape of distribution exhibit that a fixed number to switch algorithm is incorrect.
+Similar shape of distribution exhibit that a fixed number to change algorithm is incorrect.
 
     $ N=256; src/random.awk $N | Debug/Sort -N $N -2V 2 | src/rate.awk
     qsort_log2()
