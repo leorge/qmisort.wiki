@@ -168,9 +168,9 @@ Similar shape of distribution exhibit that a fixed number to change algorithm is
     05          1       1       2   1         
     06                          2   1   1     
     07                      1       1         
-
-I guess that the depth of recursive call from 1/3 up to 1/2 is a good chance
-to change algorithm from quicksort.  
+Also, a fixed depth of recursive call to change algorithm is incorrect.
+I guess that the depth of recursive call from 1/3 up to 1/2 of log2(N)
+is a good chance to change algorithm from quicksort.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
