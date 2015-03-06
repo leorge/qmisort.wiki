@@ -122,8 +122,8 @@ qsort_log2() is most efficient while N >= 8(=2^3).
 Shape of qsort_log2() is very sharp like an arrow head.
 Shape of qsort_med3() is not so sharp.
 Therefore, Log2 selection is more efficient than median-of-3 while N is large.
-However, log2 is not efficient if N is small.  
-I think that hybrid sorting is better than entire quicksort.
+However, log2 is not efficient if N is small.
+I think that **hybrid** sorting is better than entire quicksort.
 The condition to switch algorithm is important.  
 
     $ N=`echo 2^26 | bc`; src/random.awk $N | Debug/Sort -N $N -2V 2 | src/rate.awk
