@@ -9,7 +9,7 @@ qsort_first() compare to find a element to be swapped.
 qsort_med3() compare to choose a pivot additionally.
 Nevertheless, comparisons of qsort_med3() is less than qsort_first().  
 
-The following is a distribution of number of element passed to recursive calls.
+The following distribution is number of elements passed to recursive calls.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f3V 2 | src/nmemb.awk
     log2(10000)=13 1    2    3    4   5   6   7  8  9  10 11 12 13 sum
@@ -18,7 +18,7 @@ The following is a distribution of number of element passed to recursive calls.
 Calls of qsort_med3() is less than that of qsort_first() if N >= 2^3.
 qsort_med3() choose a pivot in median of 3 if N >= 8 = 2^3.  
 
-The following is a distribution of rate of division in partitioning.
+The following distribution is rate of division in partitioning.
 Rate is `left / (left + right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).  
 
@@ -58,11 +58,12 @@ Range of 0.5 is [0.45, 0.55).
     13                      1                  
 Distribution of qsort_first() is even.
 Distribution of qsort_med3() is a bit gathered to the center.  
-Therefore, all of examinations exhibit that qsort_med3() is more efficient than qsort_first().
+Therefore, qsort_med3() is more efficient than qsort_first().
 
 I suggest to choose a median of about log2(N) elements as a pivot.
-Specifically, formula is **`m = (log2(N) - 1) | 1`**.
-If log2(N) is even number, log2(N) is reduced to odd number.  
+Actual formula is **`m = (log2(N) - 1) | 1`**.
+If log2(N) is even number, log2(N) is reduced to odd number.
+Because middle of even is betwixt and between.  
 First element is picked up from first floor(N/m) elements **at random**.
 Distance between elements is also floor(N/m).  
 
@@ -75,9 +76,7 @@ Distance between elements is also floor(N/m).
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) :
 Pivot is median of about log2(N) elements while N>=8.  
 Comparisons of qsort_log2() to get a pivot is more than that of qsort_random.
-Therefore, qsort_log2() is most efficient.
-
-The followings are other examinations.  
+Therefore, qsort_log2() is most efficient.  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 2 | src/nmemb.awk
     log2(10000)=13 1    2    3   4   5   6   7  8  9  10 11 12 13 sum
@@ -124,7 +123,8 @@ Shape of qsort_log2() is very sharp like an arrow head.
 Shape of qsort_med3() is not so sharp.
 Therefore, Log2 selection is more efficient than median-of-3 while N is large.
 However, log2 is not efficient if N is small.  
-I think that hybrid sorting is better than entire quicksort.  
+I think that hybrid sorting is better than entire quicksort.
+The condition to switch algorithm is important.  
 
     $ N=`echo 2^26 | bc`; src/random.awk $N | Debug/Sort -N $N -2V 2 | src/rate.awk
     qsort_log2()
@@ -169,7 +169,7 @@ I think that hybrid sorting is better than entire quicksort.
     07                      1       1         
 
 I guess that the depth of recursive call from 1/3 up to 1/2 is a good chance
-to change from quicksort to another algorithm before efficiency decreased.  
+to change algorithm from quicksort.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
