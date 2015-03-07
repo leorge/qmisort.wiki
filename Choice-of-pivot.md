@@ -57,7 +57,7 @@ Range of 0.5 is [0.45, 0.55).
     12                          1   1   1      
     13                      1                  
 Distribution of qsort_first() is even.
-Distribution of qsort_med3() is a bit gathered to the center.  
+Distribution of qsort_med3() is gathered to the center.  
 Therefore, qsort_med3() is more efficient than qsort_first().
 
 I suggest to choose a median of about log2(N) elements as a pivot.
