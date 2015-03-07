@@ -26,7 +26,7 @@ Time complexity of search can be reduced to *O*(*n* log*n*) by binary search
 ignoring stability.
 However, time complexity of insertion is still quadratic.  
 I have devised **nibble insertion sort** to resolve complexity of insertion when N <= 16.
-A nibble is 4 bits, and it can store an index 0 up to 0xF.
+A nibble is 4 bits, and it can store an index 0 to 0xF.
 Unsigned long long can store 16 nibbles.
 And, Insertion can be described as below.  
 
