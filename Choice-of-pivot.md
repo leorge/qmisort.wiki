@@ -62,10 +62,9 @@ Therefore, qsort_med3() is more efficient than qsort_first().
 
 I suggest to choose a median of about log2(N) elements as a pivot.
 Actual formula is **`m = (log2(N) - 1) | 1`**.
-If log2(N) is even number, log2(N) is reduced to odd number.
-Because middle of even is betwixt and between.  
-First element is picked up from first floor(N/m) elements **at random**.
-Distance between elements is also floor(N/m).  
+If integer part of log2(N) is even number, m is reduced to odd number.
+First element is picked up in first N/m elements **at random**.
+Distance between elements is also N/m.  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 1
     arguments : -N 10000 -f32V 1
