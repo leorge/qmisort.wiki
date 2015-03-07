@@ -125,6 +125,7 @@ However, any pivot choice decreases the efficiency in probability if N is small.
 I think that **hybrid** sorting is better than entire quicksort.
 A fixed number of elements is inappropriate to change algorithm from quicksort to alternative.
 Because the number becomes large with N.
+2^7 elements appears appropriate above, appears too small below.  
 
     $ N=`echo 2^26 | bc`; src/random.awk $N | Debug/Sort -N $N -2V 2 | src/rate.awk
     qsort_log2()
@@ -155,7 +156,8 @@ Because the number becomes large with N.
     23                               2      2      1                            
     24                       1              1             1                     
     25                               1      1                                   
-Also, a fixed depth of recursive call is inappropriate to change algorithm.  
+Also, a fixed depth of recursive call is inappropriate to change algorithm.
+Depth 7 appears appropriate above, appears too small below. 
 
     $ N=256; src/random.awk $N | Debug/Sort -N $N -2V 2 | src/rate.awk
     qsort_log2()
@@ -168,8 +170,8 @@ Also, a fixed depth of recursive call is inappropriate to change algorithm.
     05          1       1       2   1         
     06                          2   1   1     
     07                      1       1         
-I guess that the depth of recursive call from 1/3 up to 1/2 of log2(N)
-is a good chance to change the algorithm.  
+I guess that the depth of recursive call from 1/3 to 1/2 of log2(N)
+is appropriate to change the algorithm.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
