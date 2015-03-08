@@ -12,7 +12,7 @@ Insert one step between pointer sorting and reordering in the
 1. Discard the index
 
 3rd step make any algorithm to be stable.
-Index sorting requires an *O*(N) index as a work space.
+Index sorting requires an *O*(*n*) index as a work space.
 
 The latter requires an array of the following struct like the index sorting.
 
