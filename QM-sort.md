@@ -1,48 +1,89 @@
-[Time complexity](https://en.wikipedia.org/wiki/Time_complexity)
-of [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-in the worst case is
-[*O*(*n* log*n*)](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
-[merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl)
-generate data for worst case.  
+[Time complexity](https://en.wikipedia.org/wiki/Time_complexity) of
+[merge sort](https://en.wikipedia.org/wiki/Merge_sort)
+is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n* log*n*)
+in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
+This is a merit of merge sort,
+because time complex of quicksort is *O*(N^2) in the worst case.
+I suggest to use merge sort in hybrid sorting with quicksort.  
+When **`N=2^i`**, it's possible to calculate the number of comparison
+in the best and worst case for merge sort.  
+A sorted data is one of the best case, and data is merged as below.
 
-    $ src/merge.pl 3 | xargs echo
-    7 3 5 1 6 2 4 0
-
-Data is merged as below.
-
-    (7), (3), (5), (1), (6), (2), (4), (0)
-    (3, 7), (1, 5), (2, 6), (0, 4)
-    (1, 3, 5, 7), (0, 2, 4, 6)
+    (0), (1),   (2), (3),   (4), (5),   (6), (7)
+    Compare 1 element to 1 element 4 times = 4 = N/2
+    (0, 1), (2, 3),   (4, 5), (6, 7)
+    Compare 2 elements to 1 element 2 times = 4 = N/2
+    (0, 1, 2, 3), (4, 5, 6, 7)
+    Compare 4 elements to 1 element 1 times = 4 = N/2
     (0, 1, 2, 3, 4, 5, 6, 7)
-All of elements are compared in every merge,
-and copied one by one.  
-Try merge sort in N=2^10.
+Depth is `log2(N)`.
+So, the number of comparison is **`log2(N)*N/2`**.  
 
-    $ src/merge.pl 10 | Debug/Sort -N 1024 -mV 1    
+    $ N=`echo 2^10 | bc`; seq -w 1 $N | Debug/Sort -N $N -mV 1
     arguments : -N 1024 -mV 1
-    qsort(3)     usec = 812   call = 0    compare = 9217 copy = 0
-    merge_sort() usec = 280   call = 1023 compare = 9217 copy = 10240
-qsort(3) : GNU C library.  
+    qsort(3)     usec = 199 call = 0    compare = 5120 copy = 0
+    merge_sort() usec = 176 call = 1023 compare = 5120 copy = 6143
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort.  
-Copies are just *n*log2(*n*)=1024*10.
-Comparisons = Copies - calls.  
+Comparisons = log2(N)\*N/2 = 10\*1024/2 = 5120.
+The formula is right.
+Time complexity is *O*(*n*log(*n*)).  
+calls + comparisons = copies, because block copy of remained sub-list is counted in one copy.  
+Comparison of qsort(3) is equal to that of merge_sort().
+Because qsort(3) is merge sort in most cases.  
 
-Compare in a case of random data.  
+A worst data is merged as below.
 
-    $ N=1024; src/random.awk $N | Debug/Sort -N $N -mV 1
+    (7), (3),   (5), (1),   (6), (2),   (4), (0)
+    Compare 1 element to 1 element   4 times = (1+1-1)*4 = (2^1-1)*2^2 = 2^3 - 2^2 = N - 2^2
+    (3, 7), (1, 5),   (2, 6), (0, 4)
+    Compare 2 elements to 2 elements 2 times = (2+2-1)*2 = (2^2-1)*2^1 = 2^3 - 2^1 = N - 2^1
+    (1, 3, 5, 7), (0, 2, 4, 6)
+    Compare 4 elements to 4 elements 1 times = (4+4-1)*1 = (2^3-1)*2^0 = 2^3 - 2^0 = N - 2^0
+    (0, 1, 2, 3, 4, 5, 6, 7)
+The number of comparisons are
+**`N*3 - (2^2 + 2^1 + 2^0)`** =
+**`N*log2(N) - (N-1)`** = 
+**`N*(log2(N)-1) + 1`**.
+In another way, copies = comparisons + calls.
+Because only one element is remained in a sub-list when another sub-list is empty.
+Thus, amount of remained elements is equal to calls.
+comparisons = copies - calls =
+**`N*log2(N) - (1+2+4+...+2^(i-1))`** = 
+**`N*log2(N) - (N-1)`**.
+
+    $ src/merge.pl 10 | Debug/Sort -N 1024 -mV 1
     arguments : -N 1024 -mV 1
-    qsort(3)     usec = 1161 call = 0    compare = 8955 copy = 0
-    merge_sort() usec = 376  call = 1023 compare = 8955 copy = 9978
-Comparisons and copies in a worst case is not so much than a random case.  
-However, space complexity *O*(*n*) is a **weak point** of merge sort.
-Space complexity of qsort_log2() is *O*(log*n*).  
+    qsort(3)     usec = 761 call = 0    compare = 9217 copy = 0
+    merge_sort() usec = 254 call = 1023 compare = 9217 copy = 10240
+[merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
+Perl script to generate data for worst case.  
+Comparisons = N\*(log2(N) - 1) + 1 = 1024 \* 9 + 1 = 9217.
+The formula is right.
+Time complexity is *O*(*n*log(*n*)).  
+
+In the case of random data below.  
+
+    $ N=`echo 2^10 | bc`; src/random.awk $N | Debug/Sort -N $N -m2aV 1 -A a
+    arguments : -N 1024 -m2aV 1 -A a
+    qsort(3)     usec = 664 call = 0    compare = 8959  copy = 0
+    qsort_log2() usec = 408 call = 641  compare = 10276 copy = 5993
+    merge_sort() usec = 316 call = 1023 compare = 8959  copy = 9982
+    array_sort() usec = 387 call = 1040 compare = 9759  copy = 7828
+[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
+Hybrid sorting of quicksort and merge sort.  
+Number of comparison of merge_sort() is near to the worst case.
+I guess the reason when a sub-list is empty,
+another sub-list has not so many elements.  
+Comparisons of merge_sort() is less than that of qsort_log2().
+Comparisons and copies of array_sort() is between qsort_log2() and merge_sort().
+
+Space complexity *O*(*n*) is a issue of simple merge sort.
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne),
 that copies an source array and use them alternately.
-merge_sort() uses this method.
 
     A : (4, 3, 2, 1)        Source array A
 
@@ -61,20 +102,17 @@ merge_sort() uses this method.
     A : (1, 2, 3, 4)        Discard B
 Compare merge sort to quicksort.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mV 1 | tee tmp$$
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mV 1
     arguments : -N 100000 -2mV 1
     qsort(3)     usec = 55411 call = 0     compare = 1536304 copy = 0
     qsort_log2() usec = 55158 call = 62470 compare = 1685698 copy = 913125
     merge_sort() usec = 58030 call = 99999 compare = 1536304 copy = 1636303
-[qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) : 
-Pivot is median of log2(N) elements.  
-Comparisons is same to qsort(3).
-i.e. qsort(3) is a merge sort.
 Comparisons is less 10% than qsort_log2().
-However, copies are much than qsort_log2().
-Because probability of copy to comparison is 0.5 in quicksort.
+However, copies are more than qsort_log2().
+Because probability of copy to comparison is about 0.5 in quicksort.
 Copies of merge_sort() are comparisons + calls,
 This is another **weak point** of merge sort.  
+
 qsort_log2() and merge_sort() are complementary to each other.
 Therefore, hybrid sorting of them is a good idea.
 When a depth of recursion call is reached to 1/3,
