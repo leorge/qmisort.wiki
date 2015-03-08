@@ -3,7 +3,7 @@
 is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n* log*n*)
 in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 This is a **merit** of merge sort,
-because time complex of quicksort is *O*(*N*^2) in the worst case.
+because time complex of quicksort is *O*(*n*^2) in the worst case.
 I suggest to use merge sort in hybrid sorting with quicksort.  
 When **`N=2^i`**, it's possible to calculate the number of comparison
 in the best and worst case for merge sort.  
