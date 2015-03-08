@@ -2,8 +2,8 @@
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n* log*n*)
 in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
-This is a merit of merge sort,
-because time complex of quicksort is *O*(N^2) in the worst case.
+This is a **merit** of merge sort,
+because time complex of quicksort is *O*(*N*^2) in the worst case.
 I suggest to use merge sort in hybrid sorting with quicksort.  
 When **`N=2^i`**, it's possible to calculate the number of comparison
 in the best and worst case for merge sort.  
@@ -64,21 +64,27 @@ Time complexity is *O*(*n*log(*n*)).
 
 In the case of random data below.  
 
-    $ N=`echo 2^10 | bc`; src/random.awk $N | Debug/Sort -N $N -m2aV 1 -A a
-    arguments : -N 1024 -m2aV 1 -A a
+    $ N=`echo 2^10 | bc`; src/random.awk $N | Debug/Sort -N $N -m2V 1
+    arguments : -N 1024 -m2V 1
     qsort(3)     usec = 664 call = 0    compare = 8959  copy = 0
     qsort_log2() usec = 408 call = 641  compare = 10276 copy = 5993
     merge_sort() usec = 316 call = 1023 compare = 8959  copy = 9982
-    array_sort() usec = 387 call = 1040 compare = 9759  copy = 7828
-[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
-Hybrid sorting of quicksort and merge sort.  
-Number of comparison of merge_sort() is near to the worst case.
-I guess the reason when a sub-list is empty,
+
+Comparisons of merge_sort() is near to the worst case.
+I guess the reason that when a sub-list is empty,
 another sub-list has not so many elements.  
 Comparisons of merge_sort() is less than that of qsort_log2().
-Comparisons and copies of array_sort() is between qsort_log2() and merge_sort().
+This is a **merit** of merge_sort().
+However, copies are more than qsort_log2().
+Because probability of copy to comparison is about 0.5 in quicksort.
+Therefore, copies are less than comparisons of quick_log2().
+Copies of merge_sort() are comparisons + calls.
+Therefore, copies are more than comparisons of merge_sort().
+This is a **demerits** of merge sort.  
 
-Space complexity *O*(*n*) is a issue of simple merge sort.
+Space complexity *O*(*n*) is a 
+[issue](https://en.wikipedia.org/wiki/Merge_sort#Variants)
+of simple merge sort.
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
@@ -100,23 +106,22 @@ that copies an source array and use them alternately.
     B : (3, 4), (1, 2)      Merge B to A
 
     A : (1, 2, 3, 4)        Discard B
-Compare merge sort to quicksort.  
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mV 1
-    arguments : -N 100000 -2mV 1
-    qsort(3)     usec = 55411 call = 0     compare = 1536304 copy = 0
-    qsort_log2() usec = 55158 call = 62470 compare = 1685698 copy = 913125
-    merge_sort() usec = 58030 call = 99999 compare = 1536304 copy = 1636303
-Comparisons is less 10% than qsort_log2().
-However, copies are more than qsort_log2().
-Because probability of copy to comparison is about 0.5 in quicksort.
-Copies of merge_sort() are comparisons + calls,
-This is another **weak point** of merge sort.  
+Space complexity of quicksort is *O*(log(*n*)).
+This is another **demerit** of merge sort.  
 
 qsort_log2() and merge_sort() are complementary to each other.
 Therefore, hybrid sorting of them is a good idea.
 When a depth of recursion call is reached to 1/3,
-quicksort is changed to merge sort.  
+quicksort is changed to merge sort.
+Then, number of element is decreased to `2^(log2(N)*2/3) = N^(2/3)`.
+Because...  
+
+    X = 2^(log2(N)*2/3)
+    log2(X) = log2(N^(2/3))
+    ∴ X = N^(2/3)
+Therefore, space complexity of merge sort is reduced to *O*(*n*^(2/3)).
+When N is 2^15=32768, merge sort begin if n <= 2^10(=1024).
+The issue of space complexity is solved.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1 -A a -P 3
     arguments : -N 100000 -2maV 1 -A a -P 3
@@ -132,4 +137,6 @@ array_sort() is faster than them at a glance.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
-[Next] :  [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
+[Next] :  [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
+[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
+Hybrid sorting of quicksort and merge sort.  
