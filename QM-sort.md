@@ -42,16 +42,20 @@ A worst data is merged as below.
     (1, 3, 5, 7), (0, 2, 4, 6)
     Compare 4 elements to 4 elements 1 times = (4+4-1)*1 = (2^3-1)*2^0 = 2^3 - 2^0 = N - 2^0
     (0, 1, 2, 3, 4, 5, 6, 7)
-The number of comparisons are
-**`N*3 - (2^2 + 2^1 + 2^0)`** =
-**`N*log2(N) - (N-1)`** = 
-**`N*(log2(N)-1) + 1`**.
+The number of comparisons is...  
+
+      N*3 - (2^2 + 2^1 + 2^0)
+    = N*log2(N) - (N-1)       ---(A)
 In another way, copies = comparisons + calls.
 Because only one element is remained in a sub-list when another sub-list is empty.
-Thus, amount of remained elements is equal to calls.
-comparisons = copies - calls =
-**`N*log2(N) - (1+2+4+...+2^(i-1))`** = 
-**`N*log2(N) - (N-1)`**.
+Thus, amount of remained elements is equal to calls.  
+
+      comparisons
+    = copies - calls
+    = N*log2(N) - (1+2+4+...+2^(i-1))
+    = N*log2(N) - (N-1)
+This is same to (A).
+Confirm.  
 
     $ src/merge.pl 10 | Debug/Sort -N 1024 -mV 1
     arguments : -N 1024 -mV 1
@@ -59,7 +63,7 @@ comparisons = copies - calls =
     merge_sort() usec = 254 call = 1023 compare = 9217 copy = 10240
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 Perl script to generate data for worst case.  
-Comparisons = N\*(log2(N) - 1) + 1 = 1024 \* 9 + 1 = 9217.
+Comparisons = N\*log2(N) - (N-1) = N\*(log2(N) - 1) + 1 = 1024 \* 9 + 1 = 9217.
 The formula is right.
 Time complexity is *O*(*n*log(*n*)).  
 
@@ -73,19 +77,21 @@ In the case of random data below.
 
 Comparisons of merge_sort() is near to the worst case.
 I guess the reason that when a sub-list is empty,
-another sub-list has not so many elements.  
+another sub-list has not so many elements.
 Comparisons of merge_sort() is less than that of qsort_log2().
-This is a **merit** of merge_sort().
+This is a **merit** of merge_sort().  
 However, copies are more than qsort_log2().
 Because probability of copy to comparison is about 0.5 in quicksort.
 Therefore, copies are less than comparisons of quick_log2().
-Copies of merge_sort() are comparisons + calls.
+Contrary to that,
+copies of merge_sort() are comparisons + calls.
 Therefore, copies are more than comparisons of merge_sort().
 This is a **demerits** of merge sort.  
 
 Space complexity *O*(*n*) is a 
 [issue](https://en.wikipedia.org/wiki/Merge_sort#Variants)
 of simple merge sort.
+For example,
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
@@ -114,15 +120,15 @@ qsort_log2() and merge_sort() are complementary to each other.
 Therefore, hybrid sorting of them is a good idea.
 When a depth of recursion call is reached to 1/3,
 quicksort is changed to merge sort.
-Then, number of element is decreased to `2^(log2(N)*2/3) = N^(2/3)`.
+Then, number of element passed to a recursive function is decreased to N^(2/3).
 Because...  
 
     X = 2^(log2(N)*2/3)
     log2(X) = log2(N^(2/3))
     ∴ X = N^(2/3)
 Therefore, space complexity of merge sort is reduced to *O*(*n*^(2/3)).
-When N is 2^15=32768, merge sort begin if n <= 2^10(=1024).
-The issue of space complexity is solved.  
+When N is 2^15=32768, merge sort begin at n <= 2^10(=1024).
+The issue of space complexity is solved in the hybrid sorting.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1 -A a -P 3
     arguments : -N 100000 -2maV 1 -A a -P 3
