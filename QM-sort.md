@@ -25,12 +25,13 @@ So, the number of comparison is **`log2(N)*N/2`**.
     merge_sort() usec = 176 call = 1023 compare = 5120 copy = 6143
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort.  
+Comparison of qsort(3) is equal to that of merge_sort().
+Because qsort(3) is merge sort in most cases.  
 Comparisons = log2(N)\*N/2 = 10\*1024/2 = 5120.
 The formula is right.
 Time complexity is *O*(*n*log(*n*)).  
-calls + comparisons = copies, because block copy of remained sub-list is counted in one copy.  
-Comparison of qsort(3) is equal to that of merge_sort().
-Because qsort(3) is merge sort in most cases.  
+Note that calls + comparisons = copies,
+because block copy of remained sub-list is counted as one copy.  
 
 A worst data is merged as below.
 
