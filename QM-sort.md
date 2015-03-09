@@ -145,7 +145,8 @@ The issue of space complexity is solved in this hybrid sorting.
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)
 : Array sorting of hybrid of quicksort and merge sort.
 Actually, N^(2/3) is used to change algorithm.  
-Comparisons and copies of array_sort() are both between qsort_log2() and merge_sort().
+Comparisons of array_sort() is reduced from qsort_log2().
+Copies of array_sort() is reduced from merge_sort().
 array_sort() is faster than them at a glance.
 **QM sort** is an abbreviation of **Q**uick sort and **M**erge **sort**.  
 ***
