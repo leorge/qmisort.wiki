@@ -46,10 +46,10 @@ The number of comparisons is...
 
       N*3 - (2^2 + 2^1 + 2^0)
     = N*log2(N) - (N-1)       ---(A)
-In another way, copies = comparisons + calls.
-Because only one element is remained in a sub-list when another sub-list is empty.
-Thus, amount of remained elements is equal to calls.  
-
+In another way,
+when a sub-list becomes empty,　another sub-list has only one element.
+So, amount of remained elements is equal to calls.  
+Therefore, copies = comparisons + calls.
       comparisons
     = copies - calls
     = N*log2(N) - (1+2+4+...+2^(i-1))
@@ -119,15 +119,21 @@ qsort_log2() and merge_sort() are complementary to each other.
 Therefore, hybrid sorting of them is a good idea.
 When a depth of recursion call is reached to 1/3,
 quicksort is changed to merge sort.
-Then, number of element passed to a recursive function is decreased to N^(2/3).
+Then, number of element **X** passed to a recursive function is decreased to **N^(2/3)**.
 Because...  
 
-    X = 2^(log2(N)*2/3)
-    log2(X) = log2(N^(2/3))
-    ∴ X = N^(2/3)
-Therefore, space complexity of merge sort is reduced to *O*(*n*^(2/3)).
-When N is 2^15=32768, merge sort begin at n <= 2^10(=1024).
-The issue of space complexity is solved in the hybrid sorting.  
+    X = N / 2^d   (d:depth)
+    2^d = N / X
+    d = log2(N / X)
+    Here, d = log2(N) / 3   in this hybrid sorting
+    log2(N) / 3 = log2(N) - log2(X)
+    log2(N) = 3log2(N) - 3log2(X)
+    3log2(X) = 2log2(N)
+    X^3 = N^2
+    X = N^(2/3)
+Therefore, space complexity of merge sort is reduced to ***O*(*n*^(2/3))**.
+When N is 2^15=32768, merge sort begin at n < 2^10(=1024).
+The issue of space complexity is solved in this hybrid sorting.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1 -A a -P 3
     arguments : -N 100000 -2maV 1 -A a -P 3
@@ -136,7 +142,8 @@ The issue of space complexity is solved in the hybrid sorting.
     merge_sort() usec = 65840 call = 99999  compare = 1536328 copy = 1636327
     array_sort() usec = 56941 call = 100000 compare = 1611996 copy = 1316226
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)
-: hybrid sorting of quicksort and merge sort.  
+: Array sorting of hybrid of quicksort and merge sort.
+Actually, N^(2/3) is used to change algorithm.  
 Comparisons and copies of array_sort() are both between qsort_log2() and merge_sort().
 array_sort() is faster than them at a glance.
 **QM sort** is an abbreviation of **Q**uick sort and **M**erge **sort**.  
