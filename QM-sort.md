@@ -31,7 +31,7 @@ Comparisons = log2(N)\*N/2 = 10\*1024/2 = 5120.
 The formula is right.
 Time complexity is *O*(*n*log(*n*)).  
 Note that calls + comparisons = copies,
-because block copy of remained sub-list is counted as one copy.  
+because block copy of remained sub-array is counted as one copy.  
 
 A worst data is merged as below.
 
@@ -47,7 +47,7 @@ The number of comparisons is...
       N*3 - (2^2 + 2^1 + 2^0)
     = N*log2(N) - (N-1)       ---(A)
 In another way,
-when a sub-list becomes empty,　another sub-list has only one element.
+when a sub-array becomes empty,　another sub-array has only one element.
 So, amount of remained elements is equal to calls.  
 Therefore, copies = comparisons + calls.  
 
@@ -77,8 +77,8 @@ In the case of random data below.
     merge_sort() usec = 316 call = 1023 compare = 8959  copy = 9982
 
 Comparisons of merge_sort() is near to the worst case.
-I guess the reason that when a sub-list is empty,
-another sub-list has not so many elements.
+I guess the reason that when a sub-array is empty,
+another sub-array has not so many elements.
 Comparisons of merge_sort() is less than that of qsort_log2().
 This is a **merit** of merge_sort().  
 However, copies are more than qsort_log2().
