@@ -1,6 +1,6 @@
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
-Procedure of it is
+Procedure is
 
 1. Make an index
 1. Sort index (pointer sorting)
@@ -28,28 +28,7 @@ For example.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
-Apply to merge sort.  
-
-    $ N=100000; src/random.awk $n | Debug/Sort -N $N -mMV 1
-    arguments : -N 100000 -mMV 1
-    qsort(3)      usec = 50627 call = 0     compare = 1536334 copy = 0
-    merge_sort()  usec = 61082 call = 99999 compare = 1536334 copy = 1636333
-    imerge_sort() usec = 56303 call = 99999 compare = 1536334 copy = 100007
-[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
-Index sorting of merge sort.  
-Index sorting reduce copies near N.  
-
-Apply to array_sort() of QM sort.  
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1
-    arguments : -N 100000 -2maV 1
-    qsort(3)     usec = 50867 call = 0      compare = 1535819 copy = 0
-    qsort_log2() usec = 56090 call = 62210  compare = 1678278 copy = 911881
-    merge_sort() usec = 59551 call = 99999  compare = 1535819 copy = 1635818
-    array_sort() usec = 49534 call = 100071 compare = 1573409 copy = 400283
-Copies are reduced to 1/4.
-
-The following chart is accurate elapsed time with qsort(3) in various element size and N.
+The following chart exhibits accurate elapsed time with qsort(3) in various element size and N.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
@@ -70,19 +49,20 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/diff1024).
 qsort(3) behave as an array sorting when 16 bytes/element,
 as an index sorting when 64 bytes/element and more.  
 Index sorting and pointer sorting have a slope.
-It is mentioned later about this.  
+It is mentioned later.  
 
 Merge sort in array_sort() can be replaced to index sorting with `-A m -P m` option,
 and `-X m` option for pointer_sort().   
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mGaQV 1 -A m -X m -P m
-    arguments : -N 100000 -2mGaQV 1 -A m -X m -P m
-    qsort(3)         usec = 52814 call = 0      compare = 1536102 copy = 0
-    qsort_log2()     usec = 57683 call = 62246  compare = 1677674 copy = 911870
-    merge_sort()     usec = 59912 call = 99999  compare = 1536102 copy = 1636101
-    merge_pointer(*) usec = 53885 call = 99999  compare = 1536102 copy = 100009
-    array_sort()     usec = 53785 call = 100760 compare = 1569636 copy = 401572
-    pointer_sort(*)  usec = 55306 call = 100760 compare = 1569636 copy = 100010
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -32mGaQV 1 -A m -X m -P m
+    arguments : -N 100000 -32mGaQV 1 -A m -X m -P m
+    qsort(3)         usec = 62509 call = 0      compare = 1536295 copy = 0
+    qsort_med3()     usec = 62534 call = 63410  compare = 1992675 copy = 1358814
+    qsort_log2()     usec = 54696 call = 62260  compare = 1680972 copy = 909921
+    merge_sort()     usec = 58439 call = 99999  compare = 1536295 copy = 1636294
+    merge_pointer(*) usec = 52390 call = 99999  compare = 1536295 copy = 100015
+    array_sort()     usec = 54691 call = 100726 compare = 1572553 copy = 396214
+    pointer_sort(*)  usec = 51197 call = 100726 compare = 1572553 copy = 100010
 [merge_pointer(\*)](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 pointer sorting of 
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c)  
