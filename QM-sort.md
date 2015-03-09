@@ -113,6 +113,7 @@ that copies an source array and use them alternately.
     B : (3, 4), (1, 2)      Merge B to A
 
     A : (1, 2, 3, 4)        Discard B
+Note that, division change no element.  
 Space complexity of quicksort is *O*(log(*n*)).
 This is another **demerit** of merge sort.  
 
