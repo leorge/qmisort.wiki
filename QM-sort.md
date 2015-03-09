@@ -153,4 +153,4 @@ array_sort() is faster than them at a glance.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
-[Next] :  [Index sorting (1)](https://github.com/leorge/qmisort/wiki/Index-sorting-(1))  
+[Next] :  [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
