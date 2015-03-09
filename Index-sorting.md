@@ -4,7 +4,7 @@ Procedure of it is
 
 1. Make an index
 1. Sort index (pointer sorting)
-1. Reorder array with cyclic permutation
+1. Reorder array with **cyclic permutation**
 1. Discard the index
 
 For example.  
@@ -27,6 +27,27 @@ For example.
     ( a,  b,  c,  d)      Pick up 4th index '&d' that points 4th element.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
+
+Apply to merge sort.  
+
+    $ N=100000; src/random.awk $n | Debug/Sort -N $N -mMV 1
+    arguments : -N 100000 -mMV 1
+    qsort(3)      usec = 50627 call = 0     compare = 1536334 copy = 0
+    merge_sort()  usec = 61082 call = 99999 compare = 1536334 copy = 1636333
+    imerge_sort() usec = 56303 call = 99999 compare = 1536334 copy = 100007
+[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
+Index sorting of merge sort.  
+Index sorting reduce copies near N.  
+
+Apply to array_sort() of QM sort.  
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1
+    arguments : -N 100000 -2maV 1
+    qsort(3)     usec = 50867 call = 0      compare = 1535819 copy = 0
+    qsort_log2() usec = 56090 call = 62210  compare = 1678278 copy = 911881
+    merge_sort() usec = 59551 call = 99999  compare = 1535819 copy = 1635818
+    array_sort() usec = 49534 call = 100071 compare = 1573409 copy = 400283
+Copies are reduced to 1/4.
 
 The following chart is accurate elapsed time with qsort(3) in various element size and N.
 X axis is log(n).
