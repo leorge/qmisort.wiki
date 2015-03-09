@@ -49,7 +49,8 @@ The number of comparisons is...
 In another way,
 when a sub-list becomes empty,　another sub-list has only one element.
 So, amount of remained elements is equal to calls.  
-Therefore, copies = comparisons + calls.
+Therefore, copies = comparisons + calls.  
+
       comparisons
     = copies - calls
     = N*log2(N) - (1+2+4+...+2^(i-1))
