@@ -83,8 +83,7 @@ This is a **merit** of merge_sort().
 However, copies are more than qsort_log2().
 Because probability of copy to comparison is about 0.5 in quicksort.
 Therefore, copies are less than comparisons of quick_log2().
-Contrary to that,
-copies of merge_sort() are comparisons + calls.
+whereas, copies of merge_sort() are comparisons + calls.
 Therefore, copies are more than comparisons of merge_sort().
 This is a **demerits** of merge sort.  
 
