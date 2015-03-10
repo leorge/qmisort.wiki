@@ -55,14 +55,14 @@ The following data is a part of
     array_sort 277409 585682 1225370 2596246 5461343 11499694 24094550
 Difference in 2^26 elements is greater than a processing time in 2^20.  
 Note that a chart shows only the **ratio** in each N.
-Difference is implicit.  
+The difference is implicit.  
 ![Array64](https://github.com/leorge/qmisort/wiki/images/Array64.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/array64).  
 ![Array1024](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/array1024).  
 merge_sort() is too slow.
 Because copies of merge_sort() is more than quicksorts.  
-array_sort() is the fastest in every chart.  
+array_sort() is the fastest in every cases.  
 
 ![Diff16](https://github.com/leorge/qmisort/wiki/images/Diff16.png)  
 Data in 16 bytes/element is [here](https://github.com/leorge/qmisort/wiki/text/diff16).  
