@@ -42,10 +42,12 @@ X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
 ![Array16](https://github.com/leorge/qmisort/wiki/images/Array16.png)  
-All line seem convergent.
-However, difference is increased.
-The following data is a part of
-[data](https://github.com/leorge/qmisort/wiki/text/array16) in 16 bytes/element.  
+array_sort() is the fastest.
+All of series seem convergent,
+nevertheless difference is increased.
+The followings table is a partial
+[data](https://github.com/leorge/qmisort/wiki/text/array16)
+in 16 bytes/element.  
 
     size=16    20     21     22      23      24      25       26
     qsort      314508 668521 1397363 2933196 6164852 12769360 26371823
@@ -54,8 +56,7 @@ The following data is a part of
     merge_sort 314822 659250 1366934 2866692 6005558 12455844 25990553
     array_sort 277409 585682 1225370 2596246 5461343 11499694 24094550
 Difference in 2^26 elements is greater than a processing time in 2^20.  
-Note that a chart shows only the **ratio** in each N.
-The difference is implicit.  
+Note that the **ratio** is explicit whereas the difference is implicit in each N.  
 ![Array64](https://github.com/leorge/qmisort/wiki/images/Array64.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/array64).  
 ![Array1024](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
