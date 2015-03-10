@@ -35,16 +35,35 @@ Merge sort in array_sort() can be replaced to index sorting with `-A m -P m` opt
     qsort_log2() usec = 54602 call = 62104  compare = 1677694 copy = 911211
     merge_sort() usec = 59859 call = 99999  compare = 1536107 copy = 1636106
     array_sort() usec = 53786 call = 100074 compare = 1572550 copy = 401993
-Copies are reduced than qsort_log2().
+Copies are reduced than qsort_log2().  
 
-
-
-
-The following chart exhibits accurate elapsed time with qsort(3) in various element size and N.
+The following chart exhibits accurate elapsed time of array sortings in various element size and N.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
-A chart shows the **ratio** and isn't the difference in each N.  
+![Array16](https://github.com/leorge/qmisort/wiki/images/Array16.png)  
+array_sort() is the fastest.
+All line seem convergent.
+However, difference is increased.
+The following data is a part of
+[data](https://github.com/leorge/qmisort/wiki/text/array16) in 16 bytes/element.  
+
+    size=16    20     21     22      23      24      25       26
+    qsort      314508 668521 1397363 2933196 6164852 12769360 26371823
+    qsort_med3 326628 681317 1443684 3008520 6292850 13051938 27035865
+    qsort_log2 324744 683406 1421324 2982624 6205506 12900665 26882900
+    merge_sort 314822 659250 1366934 2866692 6005558 12455844 25990553
+    array_sort 277409 585682 1225370 2596246 5461343 11499694 24094550
+Difference in 2^26 elements is greater than a processing time in 2^20.
+Difference is implicit.
+A chart shows only the **ratio** in each N.  
+![Array64](https://github.com/leorge/qmisort/wiki/images/Array64.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/array64).
+array_sort() is the fastest.  
+![Array1014](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/array1024).  
+merge_sort() is too slow.  
+
 ![Diff16](https://github.com/leorge/qmisort/wiki/images/Diff16.png)  
 Data in 16 bytes/element is [here](https://github.com/leorge/qmisort/wiki/text/diff16).  
 **qsort** is an array sorting,
