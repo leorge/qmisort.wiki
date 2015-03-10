@@ -42,7 +42,6 @@ X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
 ![Array16](https://github.com/leorge/qmisort/wiki/images/Array16.png)  
-array_sort() is the fastest.
 All line seem convergent.
 However, difference is increased.
 The following data is a part of
@@ -54,15 +53,16 @@ The following data is a part of
     qsort_log2 324744 683406 1421324 2982624 6205506 12900665 26882900
     merge_sort 314822 659250 1366934 2866692 6005558 12455844 25990553
     array_sort 277409 585682 1225370 2596246 5461343 11499694 24094550
-Difference in 2^26 elements is greater than a processing time in 2^20.
-Difference is implicit.
-A chart shows only the **ratio** in each N.  
+Difference in 2^26 elements is greater than a processing time in 2^20.  
+Note that a chart shows only the **ratio** in each N.
+Difference is implicit.  
 ![Array64](https://github.com/leorge/qmisort/wiki/images/Array64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/array64).
-array_sort() is the fastest.  
-![Array1014](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/array64).  
+![Array1024](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/array1024).  
-merge_sort() is too slow.  
+merge_sort() is too slow.
+Because copies of merge_sort() is more than quicksorts.  
+array_sort() is the fastest in every chart.  
 
 ![Diff16](https://github.com/leorge/qmisort/wiki/images/Diff16.png)  
 Data in 16 bytes/element is [here](https://github.com/leorge/qmisort/wiki/text/diff16).  
