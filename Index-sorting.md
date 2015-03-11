@@ -1,5 +1,5 @@
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
-reduce copies to nearly N.  
+reduce copies to nearly N, and used in qsort(3).  
 Procedure is
 
 1. Make an index
@@ -37,7 +37,7 @@ Merge sort in array_sort() can be replaced to index sorting with `-A m -P m` opt
     array_sort() usec = 53786 call = 100074 compare = 1572550 copy = 401993
 Copies are reduced than qsort_log2().  
 
-The following chart exhibits accurate elapsed time of array sortings in various element size and N.
+The following charts exhibits accurate elapsed time of array sortings in various element size and N.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
