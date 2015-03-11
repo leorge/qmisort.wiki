@@ -9,7 +9,7 @@ qsort_first() compare to find a element to be swapped.
 qsort_med3() compare to choose a pivot additionally.
 Nevertheless, comparisons of qsort_med3() is less than qsort_first().  
 
-The following distribution is number of elements passed to recursive calls.
+The following table is number of elements passed to recursive calls.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f3V 2 | src/nmemb.awk
     log2(10000)=13 1    2    3    4   5   6   7  8  9  10 11 12 13 sum
@@ -18,7 +18,7 @@ The following distribution is number of elements passed to recursive calls.
 Calls of qsort_med3() is less than that of qsort_first() if N >= 2^3.
 qsort_med3() choose a pivot in median of 3 if N >= 8 = 2^3.  
 
-The following distribution is rate of division in partitioning.
+The following table is rate of division in partitioning.
 Rate is `left / (left + right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).  
 
@@ -56,8 +56,8 @@ Range of 0.5 is [0.45, 0.55).
     11              1           1           1  
     12                          1   1   1      
     13                      1                  
-Distribution of qsort_first() is even.
-Distribution of qsort_med3() is gathered to the center.  
+qsort_first() appears flat.
+qsort_med3() gatheres to the center.  
 Therefore, qsort_med3() is more efficient than qsort_first().
 
 I suggest to choose a median of about log2(N) elements as a pivot.
