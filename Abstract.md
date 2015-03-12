@@ -2,7 +2,7 @@ I have renewed an implementation of
 [quicksort](https://en.wikipedia.org/wiki/Quicksort)
 in [C language](http://en.wikipedia.org/wiki/C_(programming_language)).
 [Hole scheme](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
-reduce copies about 2/3 than the swap that needs three copies to exchange two elements.
+reduce copies about 2/3 than swaps that needs three copies to exchange two elements.
 [Asymmetric search](https://github.com/leorge/qmisort/wiki/Time-complexity)
 and excluding continuous elements from partitioning solves
 the [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
