@@ -8,7 +8,7 @@ and excluding continuous elements from partitioning solves
 the [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 of [repeated a few data issue](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements).
 [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-from random log2(N) elements prevent from worst cases while N is large.
+from random log2(N) elements prevents from worst cases while N is large.
 [Hybrid sorting](https://github.com/leorge/qmisort/wiki/QM-sort)
 with double index merge sort is efficient
 because complexity of merge sort is less than quicksort in the worst case.  
@@ -16,7 +16,7 @@ However,
 [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
 is slower than array sorting when amount of data exceed size of cache memory,
 [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
-is not so efficient,
+is a bit efficient,
 [Stable quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort)
 is slower than merge sort.  
 ***
