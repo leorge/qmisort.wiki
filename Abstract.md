@@ -6,7 +6,8 @@ reduce copies about 2/3 than swaps that needs three copies to exchange two eleme
 [Asymmetric search](https://github.com/leorge/qmisort/wiki/Time-complexity)
 and excluding continuous elements from partitioning solves
 the [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
-of [repeated a few data issue](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements).
+of [repeated a few data issue](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
+simply.
 [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
 from random log2(N) elements prevents from worst cases while N is large.
 [Hybrid sorting](https://github.com/leorge/qmisort/wiki/QM-sort)
