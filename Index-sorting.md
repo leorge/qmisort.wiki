@@ -55,15 +55,19 @@ in 16 bytes/element.
     qsort_log2 324744 683406 1421324 2982624 6205506 12900665 26882900
     merge_sort 314822 659250 1366934 2866692 6005558 12455844 25990553
     array_sort 277409 585682 1225370 2596246 5461343 11499694 24094550
-Difference in 2^26 elements is greater than a processing time in 2^20.  
+Differences in 2^26 elements are greater than a processing time in 2^20.  
 Note that the **ratio** is explicit whereas the difference is implicit in each N.  
 ![Array64](https://github.com/leorge/qmisort/wiki/images/Array64.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/array64).  
+qsort(3) is arised.
+It is mentioned later.  
 ![Array1024](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/array1024).  
 merge_sort() is too slow.
 Because copies of merge_sort() is more than quicksorts.  
-array_sort() is the fastest in every cases.  
+array_sort() is the fastest in every array sortings.
+However, qsort(3) is faster than array_sort(),
+because qsort(3) is entire index sorting of merge sort.  
 
 ![Diff16](https://github.com/leorge/qmisort/wiki/images/Diff16.png)  
 Data in 16 bytes/element is [here](https://github.com/leorge/qmisort/wiki/text/diff16).  
