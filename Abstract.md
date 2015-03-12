@@ -1,10 +1,14 @@
-I have devised an algorithm to make conventional quicksort faster.
-[Hole](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
-reduce copies about 2/3 than swaps that needs three copies to exchange two elements.
-[Time complexity](https://github.com/leorge/qmisort/wiki/Time-complexity)
-of asymmetric search and excluding continuous elements from partitioning solve repeated data issue.
+I have renewed an implementation of 
+[quicksort](https://en.wikipedia.org/wiki/Quicksort)
+in [C language](http://en.wikipedia.org/wiki/C_(programming_language)).
+[Hole scheme](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
+reduce copies about 2/3 than the swap that needs three copies to exchange two elements.
+[Asymmetric search](https://github.com/leorge/qmisort/wiki/Time-complexity)
+and excluding continuous elements from partitioning solves
+the [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
+of [repeated a few data issue](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements).
 [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-from random log2(N) elements prevent from worst case while N is large.
+from random log2(N) elements prevent from worst cases while N is large.
 [Hybrid sorting](https://github.com/leorge/qmisort/wiki/QM-sort)
 with double index merge sort is efficient
 because complexity of merge sort is less than quicksort in the worst case.  
