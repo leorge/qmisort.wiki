@@ -1,37 +1,3 @@
-Time complexity of
-[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c)
-in the [previous page](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
-is quadratic for various input.
-Sorted data is one of them.
-
-    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -lV 1; done
-    arguments : -N 1000 -lV 1
-    qsort(3)     usec = 305   call = 0    compare = 4932    copy = 0
-    qsort_hole() usec = 8215  call = 999  compare = 499500  copy = 1998
-    arguments : -N 2000 -lV 1
-    qsort(3)     usec = 360   call = 0    compare = 10864   copy = 0
-    qsort_hole() usec = 26987 call = 1999 compare = 1999000 copy = 3998
-    arguments : -N 3000 -lV 1
-    qsort(3)     usec = 501   call = 0    compare = 16828   copy = 0
-    qsort_hole() usec = 71814 call = 2999 compare = 4498500 copy = 5998
-seq : linux command to print a sequence of numbers. 
--w option equalize width by padding with leading zeroes.  
-Choice of another element as a pivot solve the issue.
-For example, middle, median-of-3, random etc., except the first element.
-[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
-choose a pivot at random.
-Random function is not expensive if the use of random is limited in the depth of recursive call.  
-
-    pivot = a[left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2))];
-If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.
-
-    $ N=3000; seq -w 1 $N | Debug/Sort -N $N -lrV 1 | tee tmp$$
-    arguments : -N 3000 -lrV 1
-    qsort(3)       usec = 616   call = 0    compare = 16828   copy = 0
-    qsort_hole()   usec = 62133 call = 2999 compare = 4498500 copy = 5998
-    qsort_random() usec = 645   call = 1708 compare = 33696   copy = 6416
-Comparisons are reduced.
-
 An issue of repeated a several elements can't be solved by the choice of pivot.
 Against repeated same data,
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
