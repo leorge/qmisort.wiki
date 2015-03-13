@@ -4,12 +4,13 @@ G is a greater element than a pivot,
 L is a less element
 and { } is a temporary area.
 I suggest to use a **hole** instead of swaps.
-Hole is an empty element like a positive hole in the electric current.
-A greater or less element move to a hole alternately,
+Copied source element is regarded as a empty hole
+like a positive hole in the electric current.
+A greater or less element moves to a hole alternately,
 then a hole appear moving.
 The first hole is dug at a pivot element,
 and the last hole is filled with the saved pivot.  
-Simplest pseudo code is below.
+A simplest pseudo code is below.
 
     hole = right;           // Select the last element as a pivot to simplify.
     pivot = a[hole];        // Save an element to dig a hole
@@ -25,14 +26,15 @@ Simplest pseudo code is below.
         }
     }
     a[hole] = pivot;  // fill the final hole
-An array is divided to less or equal elements in the left partition,
+An array will be divided to less or equal elements in the left partition,
 greater or equal elements in the right partition,
 and a pivot between them.  
 
-A test program and functions are written in **C** language with 
-[Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
+A test program and functions are written in
+[**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
+with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
-Each quicksort algorithms is implemented in a respective functions.
+Each scheme is implemented in a respective functions.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -flV 1 > tmp$$
     $ expand -t `tail -3 tmp$$ | src/col.awk` tmp$$
