@@ -65,23 +65,28 @@ echo : unix command to display a line of text
 Copies of qsort_hole() is about 2/3 of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 
-However, time complexity of qsort_hole() is quadratic for various data.
-Sorted data is one of them.
+However, time complexity of qsort_hole() is quadratic for Sorted data,
+because every partition is divided to a last element and others.
+Thus number of element decreases one as n-1, n-2, n-3....
+If a number of element is N, a pivot is compared N-1 times.
+So, amount of comparisons is about (N^2)/2 times.
+This is represented as *O*(*n*^2) in
+[big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
     $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -lV 1; done
     arguments : -N 1000 -lV 1
-    qsort(3)     usec = 305   call = 0    compare = 4932    copy = 0
-    qsort_hole() usec = 8215  call = 999  compare = 499500  copy = 1998
-    arguments : -N 2000 -lV 1
-    qsort(3)     usec = 360   call = 0    compare = 10864   copy = 0
-    qsort_hole() usec = 26987 call = 1999 compare = 1999000 copy = 3998
-    arguments : -N 3000 -lV 1
-    qsort(3)     usec = 501   call = 0    compare = 16828   copy = 0
-    qsort_hole() usec = 71814 call = 2999 compare = 4498500 copy = 5998
+    qsort(3)      usec = 348   call = 0    compare = 4932    copy = 0
+    qsort_hole()  usec = 5737  call = 999  compare = 499500  copy = 1998
+    arguments : -N 2000 -flV 1
+    qsort(3)      usec = 365   call = 0    compare = 10864   copy = 0
+    qsort_hole()  usec = 24526 call = 1999 compare = 1999000 copy = 3998
+    arguments : -N 3000 -flV 1
+    qsort(3)      usec = 473   call = 0    compare = 16828   copy = 0
+    qsort_hole()  usec = 62969 call = 2999 compare = 4498500 copy = 5998
 seq : linux command to print a sequence of numbers. 
 -w option equalize width by padding with leading zeroes.  
 Choice of another element as a pivot solve the issue.
-For example, middle, median-of-3, random etc., except the first element.
+For example, middle, median-of-3, random etc., except a first element.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
 choose a pivot at **random**.
 Random function is not expensive if the use of random is limited in the depth of recursive call.  
