@@ -65,10 +65,7 @@ echo : unix command to display a line of text
 Copies of qsort_hole() is about 2/3 of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 
-However, time complexity of
-[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c)
-in the [previous page](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
-is quadratic for various input.
+However, time complexity of qsort_hole() is quadratic for various data.
 Sorted data is one of them.
 
     $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -lV 1; done
