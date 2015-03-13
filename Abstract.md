@@ -9,7 +9,8 @@ the [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 of [repeated a few data issue](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
 simply.
 [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-from random log2(N) elements prevents from worst cases while N is large.
+from random log2(N) elements is efficient,
+and prevents from worst cases while N is large.
 [Hybrid sorting](https://github.com/leorge/qmisort/wiki/QM-sort)
 with double index merge sort is efficient
 because complexity of merge sort is less than quicksort in the worst case.  
