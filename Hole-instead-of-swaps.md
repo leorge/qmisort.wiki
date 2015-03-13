@@ -86,7 +86,7 @@ seq : linux command to print a sequence of numbers.
 Choice of another element as a pivot solve the issue.
 For example, middle, median-of-3, random etc., except the first element.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
-choose a pivot at random.
+choose a pivot at **random**.
 Random function is not expensive if the use of random is limited in the depth of recursive call.  
 
     pivot = a[left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2))];
