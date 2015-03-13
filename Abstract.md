@@ -1,4 +1,4 @@
-I have renewed an implementation of 
+I have improved an implementation of 
 [quicksort](https://en.wikipedia.org/wiki/Quicksort)
 in [C language](http://en.wikipedia.org/wiki/C_(programming_language)).
 [Hole scheme](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
