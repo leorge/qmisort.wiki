@@ -175,5 +175,5 @@ is worse than random data for most of quicksort algorithm.
 awk script to generate a valley data.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Time complexity](https://github.com/leorge/qmisort/wiki/Time-complexity)  
+[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
