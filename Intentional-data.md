@@ -181,3 +181,4 @@ Comparisons of other functions for valley data is from 2 to 4 times of them for 
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
+[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
