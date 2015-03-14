@@ -1,8 +1,8 @@
 Random choice of pivot prevents from most of worst cases.
 On the contrary, choice of pivot from fixed positions have worst cases.　　
 
-For a case pivot is the **first** or **last** element,
-sorted data (0, 1, 2, ..., 9998, 9999) and in reversed order is worst case.  
+Sorted data (0, 1, 2, ..., 9998, 9999) is a worst case
+if pivot is the **first** or **last** element.  
 
     $ N=10000; seq -w 1 $N | Debug/Sort -N $N -flrV 1
     arguments : -N 10000 -flrV 1
@@ -18,7 +18,7 @@ qsort(3) : GNU C library. Merge sort in most cases.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
 : Pivot is chosen at random or middle.  
 
-The following case is in reversed order(9999, 9998,..., 2, 1, 0).
+Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
 
     $ N=10000; seq -w $N -1 1 | Debug/Sort -N $N -flrV 1
     arguments : -N 10000 -flrV 1
@@ -84,7 +84,7 @@ Thus, QuickX choose n-3 as m1, n-4 as m3, and m2 is less than n-4,
 then m3(=n-4) is chosen as ninther.
 As a result,
 an array is divided to 3 greater elements(n-1, n-2, n-3) and a pivot(n-4) and others.
-This data make space complexity in stack to *O*(*n*)
+This data makes space complexity in stack to *O*(*n*)
 and time complexity to *O*(*n*^2).  
 
     $ for N in 10000 20000 30000 40000; do
@@ -103,8 +103,8 @@ and time complexity to *O*(*n*^2).
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
-Time complexity is exhibited as quadratic,
-then **crashed!**  
+Time complexity is exhibited as quadratic while N < 40000.
+If N is 40000 this program is **crashed!**  
 QuickX is modified to output elapsed time.
 [CrashX.sh](https://github.com/leorge/qmisort/blob/master/CrashX.sh)
 is a shell script to download files and crash QuickX.java.    
@@ -145,8 +145,8 @@ Behavior of pivot choosing can be observed by
     20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39
     40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59
     60 61 62 63
-QuickX choose a pivot from median of first, middle and last elements if N <= 40,
-and change algorithm to insertion sort if N <=8.  
+QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
+and changes algorithm to insertion sort if N <=8.  
 
 I guess that randomize function is necessary to choose a pivot.  
 
@@ -165,7 +165,8 @@ is worse than random data for most of quicksort algorithm.
     qsort_random() usec = 10656  call = 6037 compare = 633094   copy = 63439
 [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
-Compare to random data.
+qsort_middle() is the slowest.  
+Compare this to random data.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -fd3lrV 1
     arguments : -N 10000 -fd3lrV 1
@@ -175,8 +176,7 @@ Compare to random data.
     qsort_med3()   usec = 5143 call = 6366 compare = 162712 copy = 111099
     qsort_hole()   usec = 2780 call = 6930 compare = 151367 copy = 65206
     qsort_random() usec = 4685 call = 6296 compare = 158541 copy = 71687
-Especially qsort_middle() is the slowest.
-Comparisons of other functions for valley data is from 2 to 4 times of them for random data.
+Comparisons is increased in valley data.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
