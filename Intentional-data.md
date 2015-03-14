@@ -1,5 +1,5 @@
 Random choice of pivot prevent from most of worst cases.
-Contrary to that, choice of pivot from fixed positions have worst cases.　　
+On the contrary, choice of pivot from fixed positions have worst cases.　　
 
 For a case pivot is the **first** or **last** element,
 sorted data (0, 1, 2, ..., 9998, 9999) and in reversed order is worst case.  
