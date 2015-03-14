@@ -100,6 +100,13 @@ If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.
     qsort_hole()   usec = 62133 call = 2999 compare = 4498500 copy = 5998
     qsort_random() usec = 645   call = 1708 compare = 33696   copy = 6416
 Comparisons are reduced.  
+
+The following charts exhibits accurate elapsed time of array sortings in various element size and N.
+X axis is log(n).
+Y axis is normalized ***elapsed time* / *n*log(*n*)**,
+where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
+
+![hole16](https://github.com/leorge/qmisort/wiki/image/hole16.png)  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
