@@ -101,7 +101,7 @@ If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.
     qsort_random() usec = 645   call = 1708 compare = 33696   copy = 6416
 Comparisons are reduced.  
 
-For random data.
+Compare performance for random data.
 
     $ for i in `seq 1 5`; do N=10000; src/random.awk $N |
     > Debug/Sort -N $N -3lrV 1; sleep 1; done | grep -ve qsort.3.
@@ -125,9 +125,9 @@ For random data.
     qsort_med3()   usec = 4215   call = 6303  compare = 147733 copy = 113499
     qsort_hole()   usec = 4018   call = 6965  compare = 150799 copy = 65077
     qsort_random() usec = 4136   call = 6318  compare = 153693 copy = 72042
-Comparisons in qsort_hole() and qsort_random() is nearly equal.
+Comparisons in qsort_hole() and qsort_random() are nearly equal.
 Copies in qsort_random() is about copies in qsort_hole() + calls in qsort_random(),
-because a last element is moved to the place of pivot element at the beginning.
+because a last element is moved to the location of pivot element at the beginning.
 
 The following charts exhibits accurate elapsed time of array sortings in various element size and N.
 X axis is log(n).
