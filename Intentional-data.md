@@ -179,6 +179,5 @@ Especially qsort_middle() is the slowest.
 Comparisons of other functions for valley data is from 2 to 4 times of them for random data.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
-[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
+[Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
+[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
