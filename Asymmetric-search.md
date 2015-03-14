@@ -37,7 +37,8 @@ Else, a[hole] is excluded.
     qsort(3)       usec = 2320   call = 0    compare = 64608    copy = 0
     qsort_hole()   usec = 707869 call = 9999 compare = 49995000 copy = 19998
     qsort_random() usec = 170    call = 1    compare = 9999     copy = 4
-Calls in qsort_random() is 1 because all of elements are excluded from partitioning.  
+There is no recursive call in qsort_random(),
+because all of equal elements are continued.  
 
 
 
