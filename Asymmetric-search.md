@@ -29,8 +29,8 @@ The following pseudo code is modified
         }
     }
     a[hole] = pivot;  // fill the final hole
-Equal elements in a[hole..eq] can be excluded from partitioning if eq != -1.
-Else, a[hole] can be excluded.  
+Equal elements in a[hole..eq] is excluded from partitioning if eq != -1.
+Else, a[hole] is excluded.  
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -lrV 1
     arguments : -N 10000 -lrV 1
