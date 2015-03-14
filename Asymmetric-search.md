@@ -1,5 +1,10 @@
 An issue of repeated a several data can't be solved by the choice of pivot.
-Against repeated same data,
+For example, repeated same data is one of them.
+
+    $ N=10000; for i in `seq 1 $N`; do echo 99999; done | Debug/Sort -N $N -lV 1
+    arguments : -N 10000 -lV 1
+    qsort(3)     usec = 1946   call = 0    compare = 64608    copy = 0
+    qsort_hole() usec = 669145 call = 9999 compare = 49995000 copy = 19998
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divide a partition to 3 partitions,
 less, equal, and greater elements.
