@@ -1,4 +1,4 @@
-Random choice of pivot prevent from most of worst cases.
+Random choice of pivot prevents from most of worst cases.
 On the contrary, choice of pivot from fixed positions have worst cases.　　
 
 For a case pivot is the **first** or **last** element,
