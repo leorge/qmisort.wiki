@@ -91,4 +91,3 @@ However, 256 calls in qsort_random() is small enough.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
-[Next] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)
