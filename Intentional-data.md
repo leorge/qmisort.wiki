@@ -163,6 +163,10 @@ is worse than random data for most of quicksort algorithm.
     qsort_med3()   usec = 6945   call = 6512 compare = 343999   copy = 107382
     qsort_hole()   usec = 6567   call = 6649 compare = 403154   copy = 67196
     qsort_random() usec = 10656  call = 6037 compare = 633094   copy = 63439
+[valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
+awk script to generate a valley data.  
+Compare to random data.
+
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -fd3lrV 1
     arguments : -N 10000 -fd3lrV 1
     qsort(3)       usec = 4361 call = 0    compare = 120416 copy = 0
@@ -171,8 +175,8 @@ is worse than random data for most of quicksort algorithm.
     qsort_med3()   usec = 5143 call = 6366 compare = 162712 copy = 111099
     qsort_hole()   usec = 2780 call = 6930 compare = 151367 copy = 65206
     qsort_random() usec = 4685 call = 6296 compare = 158541 copy = 71687
-[valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
-awk script to generate a valley data.
+Especially qsort_middle() is the slowest.
+Comparisons of other functions for valley data is 2 to 4 times of them for random data.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
