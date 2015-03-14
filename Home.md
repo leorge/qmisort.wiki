@@ -18,7 +18,7 @@ If you have not installed **git** or **subversion**,
 click **<>** button on the right tab in this page,
 and click **Download ZIP** button.
 However, I recommend to install git,
-because it is easy to update files by the following commands.  
+because it is easy to update files by the following command.  
 
     $ git pull
 
