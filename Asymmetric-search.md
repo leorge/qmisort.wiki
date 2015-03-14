@@ -32,7 +32,7 @@ and inner loop search backward a less element.
     a[hole] = pivot;  // fill the final hole
 This divide an array to 3 partitions, less, equal,
 and greater **or equal** elements.
-Equal elements in [hole..eq] can be excluded from partitioning if eq != -1.
+Equal elements in a[hole..eq] can be excluded from partitioning if eq != -1.
 Else, a[hole] can be excluded.  
 
 Examine several repeated elements.
