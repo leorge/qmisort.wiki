@@ -6,7 +6,7 @@ less, equal, and greater elements.
 However,
 **watching continuous equal elements** to exclude from partitioning
 is enough to avoid quadratic.  
-The following pseudo code is a bit modified from
+The following pseudo code is a bit modified
 [previous pseudo code](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps).
 
     hole = left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2));
