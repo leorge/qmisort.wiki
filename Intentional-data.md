@@ -18,7 +18,7 @@ qsort(3) : GNU C library. Merge sort in most cases.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
 : Pivot is chosen at random or middle.  
 
-In reversed order(9999, 9998,..., 2, 1, 0)
+The following case is in reversed order(9999, 9998,..., 2, 1, 0).
 
     $ N=10000; seq -w $N -1 1 | Debug/Sort -N $N -flrV 1
     arguments : -N 10000 -flrV 1
