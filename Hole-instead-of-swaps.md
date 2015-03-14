@@ -107,7 +107,6 @@ Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
 
 ![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
-qsort_hole() is the fastest.
 All of series seem convergent,
 nevertheless difference is increased.
 The followings table is a partial
@@ -119,8 +118,22 @@ in 16 bytes/element.
     qsort_med3   326510 690340 1446549 3042222 6326868 13184065 27483141
     qsort_hole   289957 626856 1355800 2734818 5766916 12100605 25491846
     qsort_random 313269 665752 1401545 2920888 6201987 12860517 26883661
+Differences in 2^26 elements are greater than a processing time in 2^20.  
+Note that the **ratio** is explicit whereas the difference is implicit in each N.  
 
-
+qsort_hole() is the fastest, because it's the simplest.  
+![hole64](https://github.com/leorge/qmisort/wiki/images/hole64.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/hole64).  
+qsort_med3() is a bit slower.
+qsort(3) is arised.
+It is mentioned later.  
+![hole1024](https://github.com/leorge/qmisort/wiki/images/hole1024.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/hole1024).  
+qsort_med3() is the slowest, because a number of copies is much more than that of qsort_hole().
+Size of an element influences to that.
+qsort(3) is the fastest, because it is a
+[index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
+of merge sort.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
