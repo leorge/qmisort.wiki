@@ -1,4 +1,4 @@
-An issue of repeated a several elements can't be solved by the choice of pivot.
+An issue of repeated a several data can't be solved by the choice of pivot.
 Against repeated same data,
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divide a partition to 3 partitions,
