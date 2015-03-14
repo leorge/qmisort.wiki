@@ -166,4 +166,4 @@ of merge sort.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
+[Next] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)
