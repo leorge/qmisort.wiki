@@ -7,7 +7,7 @@ I suggest to use a **hole** instead of swaps.
 Copied source element is regarded as a empty hole
 like a positive hole in the electric current.
 A greater or less element moves to a hole alternately,
-then a hole appear moving.
+then a hole appears moving.
 The first hole is dug at a pivot element,
 and the last hole is filled with the saved pivot.  
 A simplest pseudo code is below.
@@ -62,10 +62,10 @@ Implemented pseudo code above.
 xargs : linux command to build and execute command lines from standard input  
 echo : unix command to display a line of text  
 
-Copies of qsort_hole() is about 2/3 of qsort_first().
+Copies of qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 
-However, time complexity of qsort_hole() is quadratic for Sorted data,
+Time complexity of qsort_hole() is quadratic for Sorted data,
 because every partition is divided to a last element and others.
 Thus number of element decreases one as n-1, n-2, n-3....
 If a number of element is N, a pivot is compared N-1 times.
