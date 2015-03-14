@@ -129,7 +129,7 @@ Comparisons in qsort_hole() and qsort_random() are nearly equal.
 Copies in qsort_random() is about copies in qsort_hole() + calls in qsort_random(),
 because a last element is moved to the location of pivot element at the beginning.
 
-The following charts exhibits accurate elapsed time of array sortings in various element size and N.
+Following charts exhibits accurate elapsed time of array sortings in various element size and N.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
@@ -137,7 +137,7 @@ where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.
 ![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
 All of series seem convergent,
 nevertheless difference is increased.
-The followings table is a partial
+Followings table is a partial
 [data](https://github.com/leorge/qmisort/wiki/text/hole16)
 of this chart.  
 
