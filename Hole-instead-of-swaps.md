@@ -10,7 +10,7 @@ A greater or less element moves to a hole alternately,
 then a hole appears moving.
 The first hole is dug at a pivot element,
 and the last hole is filled with the saved pivot.  
-A simplest pseudo code is below.
+The simplest pseudo code is below.
 
     hole = right;           // Select the last element as a pivot to simplify.
     pivot = a[hole];        // Save an element to dig a hole
@@ -67,8 +67,8 @@ Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 
 Time complexity of qsort_hole() is quadratic for Sorted data,
 because every partition is divided to a last element and others.
-Thus number of element decreases one as n-1, n-2, n-3....
-If a number of element is N, a pivot is compared N-1 times.
+Thus number of elements decreases one as n-1, n-2, n-3....
+If a number of elements is N, a pivot is compared N-1 times.
 So, amount of comparisons is about (N^2)/2 times.
 This is represented as *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
@@ -101,6 +101,34 @@ If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.
     qsort_random() usec = 645   call = 1708 compare = 33696   copy = 6416
 Comparisons are reduced.  
 
+For random data.
+
+    $ for i in `seq 1 5`; do N=10000; src/random.awk $N |
+    > Debug/Sort -N $N -3lrV 1; sleep 1; done | grep -ve qsort.3.
+    arguments : -N 10000 -3lrV 1
+    qsort_med3()   usec = 4659   call = 6364  compare = 144653 copy = 113499
+    qsort_hole()   usec = 3484   call = 6959  compare = 149646 copy = 65236
+    qsort_random() usec = 3600   call = 6303  compare = 153776 copy = 72390
+    arguments : -N 10000 -3lrV 1
+    qsort_med3()   usec = 5340   call = 6334  compare = 151945 copy = 111900
+    qsort_hole()   usec = 3824   call = 6905  compare = 155773 copy = 64581
+    qsort_random() usec = 3714   call = 6279  compare = 160204 copy = 72222
+    arguments : -N 10000 -3lrV 1
+    qsort_med3()   usec = 3990   call = 6344  compare = 149190 copy = 113022
+    qsort_hole()   usec = 3383   call = 6930  compare = 167561 copy = 64063
+    qsort_random() usec = 3930   call = 6285  compare = 154132 copy = 72340
+    arguments : -N 10000 -3lrV 1
+    qsort_med3()   usec = 4004   call = 6331  compare = 146915 copy = 113382
+    qsort_hole()   usec = 3537   call = 6941  compare = 161383 copy = 64947
+    qsort_random() usec = 4440   call = 6273  compare = 160059 copy = 71776
+    arguments : -N 10000 -3lrV 1
+    qsort_med3()   usec = 4215   call = 6303  compare = 147733 copy = 113499
+    qsort_hole()   usec = 4018   call = 6965  compare = 150799 copy = 65077
+    qsort_random() usec = 4136   call = 6318  compare = 153693 copy = 72042
+Comparisons in qsort_hole() and qsort_random() is nearly equal.
+Copies in qsort_random() is about copies in qsort_hole() + calls in qsort_random(),
+because a last element is moved to the place of pivot element at the beginning.
+
 The following charts exhibits accurate elapsed time of array sortings in various element size and N.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
@@ -111,7 +139,7 @@ All of series seem convergent,
 nevertheless difference is increased.
 The followings table is a partial
 [data](https://github.com/leorge/qmisort/wiki/text/hole16)
-in 16 bytes/element.  
+of this chart.  
 
     size=16      20     21     22      23      24      25       26
     qsort        316245 675330 1412246 2955313 6197643 12914002 26941683
@@ -121,7 +149,8 @@ in 16 bytes/element.
 Differences in 2^26 elements are greater than a processing time in 2^20.  
 Note that the **ratio** is explicit whereas the difference is implicit in each N.  
 
-qsort_hole() is the fastest, because it's the simplest.  
+qsort_med3() is a bit slower.
+qsort_hole() is the fastest.  
 ![hole64](https://github.com/leorge/qmisort/wiki/images/hole64.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/hole64).  
 qsort_med3() is a bit slower.
@@ -130,7 +159,7 @@ It is mentioned later.
 ![hole1024](https://github.com/leorge/qmisort/wiki/images/hole1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/hole1024).  
 qsort_med3() is the slowest, because a number of copies is much more than that of qsort_hole().
-Size of an element influences to that.
+Size of an element affects in processing time.
 qsort(3) is the fastest, because it is a
 [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
 of merge sort.  
