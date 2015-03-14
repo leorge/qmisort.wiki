@@ -159,7 +159,7 @@ It is mentioned later.
 ![hole1024](https://github.com/leorge/qmisort/wiki/images/hole1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/hole1024).  
 qsort_med3() is the slowest, because a number of copies is much more than that of qsort_hole().
-Size of an element affects in processing time.
+Size of an element affects in processing time.  
 qsort(3) is the fastest, because it is a
 [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
 of merge sort.  
