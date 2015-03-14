@@ -90,4 +90,5 @@ Calls in 3-way quicksort would be 99.
 However, 256 calls in qsort_random() is small enough.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
+[Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
+[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
