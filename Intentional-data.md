@@ -176,7 +176,7 @@ Compare to random data.
     qsort_hole()   usec = 2780 call = 6930 compare = 151367 copy = 65206
     qsort_random() usec = 4685 call = 6296 compare = 158541 copy = 71687
 Especially qsort_middle() is the slowest.
-Comparisons of other functions for valley data is 2 to 4 times of them for random data.
+Comparisons of other functions for valley data is from 2 to 4 times of them for random data.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
