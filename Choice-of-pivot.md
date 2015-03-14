@@ -174,5 +174,5 @@ I guess that the depth of recursive call from 1/3 to 1/2 of log2(N)
 is appropriate to change the algorithm.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Intentional data](https://github.com/leorge/qmisort/wiki/Intentional-data)  
-[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
+[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
+[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
