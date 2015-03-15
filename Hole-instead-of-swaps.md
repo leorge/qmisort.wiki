@@ -1,12 +1,12 @@
 The conventional swap needs 3 copies to exchange 2 elements of array,
 { } <-- G, G <-- L, L <-- {G}.
 G is a greater element than a pivot,
-L is a less element
+L is a lesser element
 and { } is a temporary area.
 I suggest to use a **hole** instead of swaps.
 Copied source element is regarded as a empty hole
 like a positive hole in the electric current.
-A greater or less element moves to a hole alternately,
+A greater or lesser element moves to a hole alternately,
 then a hole appears moving.
 The first hole is dug at a pivot element,
 and the last hole is filled with the saved pivot.  
