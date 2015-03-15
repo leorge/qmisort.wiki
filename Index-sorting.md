@@ -64,7 +64,7 @@ It is mentioned later.
 ![Array1024](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/array1024).  
 merge_sort() is too slow.
-Because copies of merge_sort() is more than Quicksorts.  
+Because copies in merge_sort() is more than Quicksorts.  
 array_sort() is the fastest in every array sortings.
 However, qsort(3) is faster than array_sort(),
 because qsort(3) is entire index sorting of merge sort.  
@@ -105,8 +105,8 @@ pointer sorting of
 [pointer_sort(\*)](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
 pointer sorting of 
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)  
-Copies of array_sort() are reduced than qsort_log2().
-Copies of merge_pointer() and pointer_sort() are reduced to nearly N.
+Copies in array_sort() are reduced than qsort_log2().
+Copies in merge_pointer() and pointer_sort() are reduced to nearly N.
 array_sort() is the fastest at a glance.  
 
 The following charts are accurate elapsed time of them.  
