@@ -45,9 +45,9 @@ imerge_sort() and mi_isort() are index sorting.
 Therefore copies are nearly qual to **N**,
 because elements are moved by **cyclic permutation**.
 [**array_sort()**](https://github.com/leorge/qmisort/blob/master/array_sort.c)
-is a hybrid sorting of quicksort, merge sort and insertion sort.
+is a hybrid sorting of Quicksort, merge sort and insertion sort.
 Copies of it is less than half of qsort_log2(),
-because quicksort in array_sort() is an array sorting and others are index sorting.
+because Quicksort in array_sort() is an array sorting and others are index sorting.
 Copies of qsort_log2() is half of comparisons,
 because probability of copy or not is about **0.5**.
 Copies of merge_sort() is greater than comparisons,
