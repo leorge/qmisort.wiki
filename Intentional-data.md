@@ -62,7 +62,7 @@ The number of times to compare is about **(N^2)/4**.
     qsort_med3()   usec = 369056 call = 5001 compare = 25024992 copy = 30009
     qsort_random() usec = 2960   call = 7163 compare = 128848   copy = 26326
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
-is an **optimized version of quicksort**
+is an **optimized version of Quicksort**
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
@@ -152,7 +152,7 @@ and changes algorithm to insertion sort if N <=8.
 I guess that randomize function is necessary to choose a pivot.  
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
-is worse than random data for most of quicksort algorithm.  
+is worse than random data for most of Quicksort algorithm.  
 
     $ src/valley.awk 16 | xargs echo
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
