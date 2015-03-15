@@ -64,7 +64,7 @@ It is mentioned later.
 ![Array1024](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/array1024).  
 merge_sort() is too slow.
-Because copies of merge_sort() is more than quicksorts.  
+Because copies of merge_sort() is more than Quicksorts.  
 array_sort() is the fastest in every array sortings.
 However, qsort(3) is faster than array_sort(),
 because qsort(3) is entire index sorting of merge sort.  
