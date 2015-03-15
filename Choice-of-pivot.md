@@ -15,7 +15,7 @@ The following table is number of elements passed to recursive calls.
     log2(10000)=13 1    2    3    4   5   6   7  8  9  10 11 12 13 sum
     qsort_first()  2577 1714 1005 517 318 148 66 43 15 12 6  4  1  6426
     qsort_med3()   2657 1777 902  471 258 121 72 33 16 8  5  1  1  6322
-Calls of qsort_med3() is less than that of qsort_first() if N >= 2^3.
+Calls in qsort_med3() is less than that of qsort_first() if N >= 2^3.
 qsort_med3() choose a pivot in median of 3 if N >= 8 = 2^3.  
 
 The following table is rate of division in partitioning.
