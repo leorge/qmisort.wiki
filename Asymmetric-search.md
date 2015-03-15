@@ -57,7 +57,7 @@ For [zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) data
     $ for i in `seq 1 20`; do N=100; src/n1n1.awk $N | Debug/Sort -N $N -rV 1
     > sleep 1; done | awk '/random/ {print $7}' | xargs echo
     5 3 4 3 3 4 5 6 3 3 5 5 5 9 3 7 4 5 4 3
-When a pivot is 1, exchange occurs up to once.
+When a pivot is 1, exchange occured up to once.
 When a pivot is n, most of 1 and n are exchanged,
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
 So, calls in qsort_random() is at least 3.  
