@@ -1,4 +1,5 @@
 [**This page will be deleted**]  
+input means data sequence.
 [Calc.ods](https://github.com/leorge/qmisort/wiki/Calc.ods)  
 [Drive](https://drive.google.com/open?id=15AdEfMsRsh7SrTfD06YKe-TNysMmW_9XcJ4Z9kz9YuQ&authuser=0)  
 Column positions of the following results are adjusted.  
