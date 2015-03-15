@@ -62,7 +62,7 @@ Implemented pseudo code above.
 xargs : linux command to build and execute command lines from standard input  
 echo : unix command to display a line of text  
 
-Copies of qsort_hole() is about **2/3** of qsort_first().
+Copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 
 Time complexity of qsort_hole() is quadratic for Sorted data,
