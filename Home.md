@@ -4,7 +4,7 @@ Welcome to the qmisort wiki!
 I have created this
 [project](https://github.com/leorge/qmisort)
 to improve
-[quicksort](https://en.wikipedia.org/wiki/Quicksort)
+[Quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C.  
 Download this project first.  
 
