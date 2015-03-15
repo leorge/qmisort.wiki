@@ -1,8 +1,7 @@
 An issue of repeated a several data can't be solved by the choice of pivot.  
 Repeated [**same** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
-is a solution that divide a partition to 3 partitions,
-less, equal, and greater elements.
+is a solution that divide a partition to 3 partitions of less, equal, and greater elements.
 However,
 **watching continuous equal elements** to exclude from partitioning
 is enough to avoid quadratic.  
@@ -13,7 +12,7 @@ The following pseudo code is modified
     pivot = a[hole];        // Save an element as a pivot
     a[hole] = a[right]; hole = right;   // dig a hole at the last position
     hi = hole - 1;          // Initialize for inner loop
-    eq = -1;                // Initialize continuous equal element
+    eq = -1;                // Initialize continuous equal elements
     for (lo = left; lo < hole; lo++) {  // search forward
         if (a[lo] >= pivot) {   // a greater or equal element
             a[hole] = a[lo]; hole = lo; // move a hole
