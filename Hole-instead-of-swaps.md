@@ -56,7 +56,7 @@ tail : linux command to output the last part of files
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-conventional quicksort, pivot is the first element.  
+conventional Quicksort, pivot is the first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
 xargs : linux command to build and execute command lines from standard input  
