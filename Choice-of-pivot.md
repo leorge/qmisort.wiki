@@ -7,7 +7,7 @@ Choice of pivot from several elements is better than picking up one element.
     qsort_med3()  usec = 5312 call = 6343 compare = 152840 copy = 112875
 qsort_first() compare to find a element to be swapped.
 qsort_med3() compare to choose a pivot additionally.
-Nevertheless, comparisons of qsort_med3() is less than qsort_first().  
+Nevertheless, comparisons in qsort_med3() is less than qsort_first().  
 
 The following table is number of elements passed to recursive calls.
 
@@ -74,7 +74,7 @@ Distance between elements is also N/m.
     qsort_log2()  usec = 5266 call = 6237 compare = 132234 copy = 75371
 [qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) :
 Pivot is median of about log2(N) elements while N>=8.  
-Comparisons of qsort_log2() to get a pivot is more than that of qsort_random.
+Comparisons in qsort_log2() to get a pivot is more than that of qsort_random.
 Therefore, qsort_log2() is most efficient.  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 2 | src/nmemb.awk
