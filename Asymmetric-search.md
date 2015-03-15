@@ -93,15 +93,14 @@ Comparisons in qsort_random() is less than qsort(3).
 For repeated 100 data 100 times and shuffled :    
 
     $ for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done; done |
-    > shuf | Debug/Sort -N 10000 -lrV 1
+    > shuf | tee tmp$$ | Debug/Sort -N 10000 -lrV 1
     arguments : -N 10000 -lrV 1
     qsort(3)       usec = 3923 call = 0    compare = 120223 copy = 0
     qsort_hole()   usec = 9265 call = 8754 compare = 510311 copy = 46538
     qsort_random() usec = 2364 call = 256  compare = 104979 copy = 32200
-    $ for k in `seq 1 20`; do for i in `seq 0 99`; do for j in `seq -w 0 99`
-    > do echo $j; done; done | shuf | Debug/Sort -N 10000 -rV 1; done |
+    $ for i in `seq 15`; do Debug/Sort -N 10000 -rV 1 tmp$$; sleep 1; done |
     > awk '/random/ {print $7}' | xargs echo
-    257 237 250 249 257 241 242 253 247 233 242 245 239 242 238 221 253 243 260 260
+    257 237 250 249 257 241 242 253 247 233 242 245 239 242 238
 
 Calls in 3-way Quicksort would be 99.
 However, about 250 calls in qsort_random() is small enough.  
