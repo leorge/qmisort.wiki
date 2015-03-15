@@ -34,9 +34,9 @@ Double index merge sort. Stable sort.
 [merge_pointer(\*)](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 Merge sort for an array of pointers. Stable sort.  
 [stable_array()](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
-Stable quicksort for an array of continuous elements.  
+Stable Quicksort for an array of continuous elements.  
 [stable_pointer(*)](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
-Stable quicksort for an array of pointers.  
+Stable Quicksort for an array of pointers.  
 ![stable64](https://github.com/leorge/qmisort/wiki/images/stable64.png)  
 ![stable256](https://github.com/leorge/qmisort/wiki/images/stable256.png)  
 Data is here : [16](https://github.com/leorge/qmisort/wiki/text/stable16),
