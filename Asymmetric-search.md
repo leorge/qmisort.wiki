@@ -1,7 +1,8 @@
-An issue of repeated a several data can't be solved by the choice of pivot.  
+An issue of repeated input of a several data can't be solved by the choice of pivot.  
 Repeated [**same** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
-is a solution that divide a partition to 3 partitions of lesser, equal, and greater elements.
+is a solution that divide a partition to 3 partitions of
+less-than, equal-to, and greater-than a pivot elements.
 However,
 **watching continuous equal elements** to exclude from partitioning
 is enough to avoid quadratic.  
@@ -31,41 +32,45 @@ The following pseudo code is modified
 Equal elements in a[hole..eq] is excluded from partitioning if eq != -1.
 Else, a[hole] is excluded.  
 
+For a same data:
+
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -lrV 1
     arguments : -N 10000 -lrV 1
     qsort(3)       usec = 2320   call = 0    compare = 64608    copy = 0
     qsort_hole()   usec = 707869 call = 9999 compare = 49995000 copy = 19998
     qsort_random() usec = 170    call = 1    compare = 9999     copy = 4
-There is no recursive call in qsort_random(),
-because all of equal elements are continued.  
-
-
-
+Calls in qsort_random() is **1** because all of equal elements are continued.  
 
 Note that outer loop searches a greater or equal element,
 and inner loop searches a lesser element.
 This **asymmetric** search in nested loop solves an issue of zigzag data.
-That divides an array to 3 partitions, less, equal,
-and greater **or equal** elements.
-
-
-
-
-[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) : n, 1, n, 1, ..., n, 1  
+Asymmetric search divides an array to 3 partitions, less, equal,
+and greater **or equal** elements.  
+For [zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) data
+(n, 1, n, 1, ..., n, 1) :  
 
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -lrV 1
     arguments : -N 10000 -lrV 1
     qsort(3)       usec = 5851   call = 0    compare = 96164    copy = 0
     qsort_hole()   usec = 549617 call = 7500 compare = 37502499 copy = 17500
     qsort_random() usec = 389    call = 3    compare = 19996    copy = 5012
-[half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) : n,.., n, 1,.., 1
+    $ for i in `seq 1 20`; do N=100; src/n1n1.awk $N | Debug/Sort -N $N -rV 1
+    > sleep 1; done | awk '/random/ {print $7}' | xargs echo
+    5 3 4 3 3 4 5 6 3 3 5 5 5 9 3 7 4 5 4 3
+When a pivot is 1, exchange occurs up to once.
+When a pivot is n, most of 1 and n are exchanged,
+and the partition is divided to (1,1,...,1) and (n,n,...,n).
+So, calls in qsort_random() is at least 3.  
+
+For [half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data 
+(n,.., n, 1,.., 1) :  
 
     $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -lrV 1
     arguments : -N 10000 -lrV 1
     qsort(3)       usec = 2423   call = 0    compare = 64608    copy = 0
     qsort_hole()   usec = 694327 call = 9999 compare = 49995000 copy = 24998
     qsort_random() usec = 533    call = 3    compare = 19996    copy = 10009
-Shuffle :
+For shuffled data :  
 
     $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -lrV 1
     arguments : -N 10000 -lrV 1
@@ -74,7 +79,7 @@ Shuffle :
     qsort_random() usec = 1393   call = 6    compare = 49966    copy = 5041
 shuf : linux command to generate random permutations  
 
-Shuffle 3 data
+For shuffled 3 data :  
 
     $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999;
     > done | shuf | Debug/Sort -N $N -lrV 1
@@ -85,7 +90,7 @@ Shuffle 3 data
 Elapsed time is very small.
 Comparisons in qsort_random() is less than qsort(3).  
 
-Repeat 100 data 100 times and shuffle  
+For repeated 100 data 100 times and shuffled :    
 
     $ for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done; done |
     > shuf | Debug/Sort -N 10000 -lrV 1
