@@ -3,8 +3,8 @@
 is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n* log*n*)
 in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 This is a **merit** of merge sort,
-because time complex of quicksort is *O*(*n*^2) in the worst case.
-I suggest to use merge sort in hybrid sorting with quicksort.  
+because time complex of Quicksort is *O*(*n*^2) in the worst case.
+I suggest to use merge sort in hybrid sorting with Quicksort.  
 When **`N=2^i`**, it's possible to calculate the number of comparison
 in the best and worst cases of merge sort.  
 A sorted data is one of the best case, and data is merged as below.
@@ -82,7 +82,7 @@ another sub-array has not so many elements.
 Comparisons of merge_sort() is less than that of qsort_log2().
 This is a **merit** of merge_sort().  
 However, copies are more than qsort_log2().
-Because probability of copy to comparison is about 0.5 in quicksort.
+Because probability of copy to comparison is about 0.5 in Quicksort.
 Therefore, copies are less than comparisons of quick_log2().
 whereas, copies of merge_sort() are comparisons + calls.
 Therefore, copies are more than comparisons of merge_sort().
@@ -114,13 +114,13 @@ that copies an source array and use them alternately.
 
     A : (1, 2, 3, 4)        Discard B
 Note that, division change no element.  
-Space complexity of quicksort is *O*(log(*n*)).
+Space complexity of Quicksort is *O*(log(*n*)).
 This is another **demerit** of merge sort.  
 
 qsort_log2() and merge_sort() are complementary to each other.
 Therefore, hybrid sorting of them is a good idea.
 When a depth of recursion call is reached to 1/3,
-quicksort is changed to merge sort.
+Quicksort is changed to merge sort.
 Then, number of element **X** passed to a recursive function is decreased to **N^(2/3)**.
 Because...  
 
@@ -144,7 +144,7 @@ The issue of space complexity is solved in this hybrid sorting.
     merge_sort() usec = 65840 call = 99999  compare = 1536328 copy = 1636327
     array_sort() usec = 56941 call = 100000 compare = 1611996 copy = 1316226
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)
-: Array sorting of hybrid of quicksort and merge sort.
+: Array sorting of hybrid of Quicksort and merge sort.
 Actually, N^(2/3) is used to change algorithm.  
 Comparisons of array_sort() is reduced from qsort_log2().
 Copies of array_sort() is reduced from merge_sort().
