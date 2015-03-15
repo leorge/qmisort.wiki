@@ -76,16 +76,16 @@ In the case of random data below.
     qsort_log2() usec = 408 call = 641  compare = 10276 copy = 5993
     merge_sort() usec = 316 call = 1023 compare = 8959  copy = 9982
 
-Comparisons of merge_sort() is near to the worst case.
+Comparisons in merge_sort() is near to the worst case.
 I guess the reason that when a sub-array is empty,
 another sub-array has not so many elements.
-Comparisons of merge_sort() is less than that of qsort_log2().
+Comparisons in merge_sort() is less than that in qsort_log2().
 This is a **merit** of merge_sort().  
 However, copies are more than qsort_log2().
 Because probability of copy to comparison is about 0.5 in Quicksort.
-Therefore, copies are less than comparisons of quick_log2().
-whereas, copies of merge_sort() are comparisons + calls.
-Therefore, copies are more than comparisons of merge_sort().
+Therefore, copies are less than comparisons in quick_log2().
+whereas, copies in merge_sort() are comparisons + calls.
+Therefore, copies are more than comparisons in merge_sort().
 This is a **demerits** of merge sort.  
 
 Space complexity *O*(*n*) is a 
@@ -146,8 +146,8 @@ The issue of space complexity is solved in this hybrid sorting.
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)
 : Array sorting of hybrid of Quicksort and merge sort.
 Actually, N^(2/3) is used to change algorithm.  
-Comparisons of array_sort() is reduced from qsort_log2().
-Copies of array_sort() is reduced from merge_sort().
+Comparisons in array_sort() is reduced from qsort_log2().
+Copies in array_sort() is reduced from merge_sort().
 array_sort() is faster than them at a glance.
 **QM sort** is an abbreviation of **Q**uick sort and **M**erge **sort**.  
 ***
