@@ -44,8 +44,8 @@ Calls in qsort_random() is **1** because all of equal elements are continued.
 Note that outer loop searches a greater or equal element,
 and inner loop searches a lesser element.
 This **asymmetric** search in nested loop solves an issue of zigzag data.
-Asymmetric search divides an array to 3 partitions, less, equal,
-and greater **or equal** elements.  
+Asymmetric search divides an array to 3 partitions;
+less, equal, and greater **or equal** elements.  
 For [zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) data
 (n, 1, n, 1, ..., n, 1) :  
 
