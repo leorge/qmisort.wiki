@@ -122,8 +122,8 @@ Shape of qsort_log2() is very sharp like an arrow head.
 Shape of qsort_med3() is not so sharp.
 Therefore, Log2 choice is more efficient than median-of-3 while N is large.
 However, any pivot choice decreases the efficiency in probability if N is small.  
-I think that **hybrid** sorting is better than entire quicksort.
-A fixed number of elements is inappropriate to change algorithm from quicksort to alternative.
+I think that **hybrid** sorting is better than entire Quicksort.
+A fixed number of elements is inappropriate to change algorithm from Quicksort to alternative.
 Because the number becomes large with N.
 2^7 elements appears appropriate above, appears too small below.  
 
