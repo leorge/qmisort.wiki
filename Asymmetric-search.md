@@ -16,7 +16,7 @@ The following pseudo code is modified
     for (lo = left; lo < hole; lo++) {  // search forward
         if (a[lo] >= pivot) {   // a greater or equal element
             a[hole] = a[lo]; hole = lo; // move a hole
-            for (; hi > hole; hi--) {   // search a less element
+            for (; hi > hole; hi--) {   // search a lesser element
                 cmp = compare(a[hi], pivot);
                 if (cmp < 0) {    // a[i] is less than the pivot
                     a[hole] = a[hi]; hole = hi;  // move a hole
@@ -43,7 +43,7 @@ because all of equal elements are continued.
 
 
 Note that outer loop searches a greater or equal element,
-and inner loop searches a less element.
+and inner loop searches a lesser element.
 This **asymmetric** search in nested loop solves an issue of zigzag data.
 That divides an array to 3 partitions, less, equal,
 and greater **or equal** elements.
