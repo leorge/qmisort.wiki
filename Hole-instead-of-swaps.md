@@ -46,7 +46,7 @@ Each scheme is implemented in a respective functions.
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
 [random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script to generate random data.  
-Debug/Sort : Test program of a debugging build.
+Debug/Sort : Test program of the debugging build.
 Command options are shown by **Sort -?**.  
 tmp$$ : temporary file  
 expand : linux command to convert tabs to spaces.  
@@ -95,15 +95,15 @@ It is mentioned in the page of
 [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting).  
 ![hole1024](https://github.com/leorge/qmisort/wiki/images/hole1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/hole1024).  
+qsort(3) is the fastest, because it is a index sorting of merge sort.
 Size of an element affects in processing time.  
-qsort(3) is the fastest, because it is a index sorting of merge sort.  
 
 Time complexity of qsort_hole() and qsort_first() is quadratic for Sorted data,
 because every partition is divided to a last/first element and others.
 Thus number of elements decreases one as n-1, n-2, n-3....
-If a number of elements is N, a pivot is compared N-1 times.
-So, amount of comparisons is about (N^2)/2 times.
-This is represented as *O*(*n*^2) in
+When a number of elements is N, a pivot is compared N-1 times.
+Thus, amount of comparisons is about (N^2)/2 times.
+This is represented to *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
     $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -flV 1; done
@@ -129,13 +129,18 @@ choose a pivot at **random**.
 Random function is not expensive if the use of random is limited in the depth of recursive call.  
 
     pivot = a[left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2))];
-If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.
+If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.  
+When the depth reached to CUTOFF, the pivot selection changes to middle element.
 
-    $ N=3000; seq -w 1 $N | Debug/Sort -N $N -lrV 1 | tee tmp$$
-    arguments : -N 3000 -lrV 1
-    qsort(3)       usec = 616   call = 0    compare = 16828   copy = 0
-    qsort_hole()   usec = 62133 call = 2999 compare = 4498500 copy = 5998
-    qsort_random() usec = 645   call = 1708 compare = 33696   copy = 6416
+    $ N=3000; seq -w 1 $N | Debug/Sort -N $N -fdlrV 1 | tee tmp$$
+    arguments : -N 3000 -fdlrV 1
+    qsort(3)       usec = 946   call = 0    compare = 16828   copy = 0
+    qsort_first()  usec = 67339 call = 2999 compare = 4504498 copy = 0
+    qsort_middle() usec = 649   call = 1976 compare = 28917   copy = 11856
+    qsort_hole()   usec = 57973 call = 2999 compare = 4498500 copy = 5998
+    qsort_random() usec = 651   call = 1730 compare = 34311   copy = 6459
+[qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
+Conventional Quicksort. Pivot is a middle element.  
 Comparisons are reduced.  
 
 Compare performance for random data.
