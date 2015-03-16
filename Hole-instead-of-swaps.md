@@ -56,37 +56,73 @@ tail : linux command to output the last part of files
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-conventional Quicksort, pivot is the first element.  
+simplest conventional Quicksort with swaps, pivot is the first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above.  
 xargs : linux command to build and execute command lines from standard input  
 echo : unix command to display a line of text  
 
-Copies in qsort_hole() is about **2/3** of qsort_first().
+qsort_first() corresponds approximately to qsort_hole().
+Comparisons of qsort_first() is nearly equal to qsort_hole().
+However, Copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
+Nevertheless, qsort_hole() appears faster than qsort_first().
 
-Time complexity of qsort_hole() is quadratic for Sorted data,
-because every partition is divided to a last element and others.
+Following charts exhibits accurate elapsed time of array sortings in various element size and N.
+X axis is log(n).
+Y axis is normalized ***elapsed time* / *n*log(*n*)**,
+where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
+
+![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
+All of series seem parallel,
+nevertheless difference is increased.
+Followings table is a partial
+[data](https://github.com/leorge/qmisort/wiki/text/hole16)
+of this chart.  
+
+    size=16     20     21     22      23      24      25       26
+    qsort       316773 677528 1422912 2999205 6214064 13038397 27058092
+    qsort_first 328755 687733 1452648 3025856 6353609 13221666 27773296
+    qsort_hole  292240 616391 1318918 2737139 5814026 12098912 25651490
+Differences in 2^26 elements are greater than a processing time in 2^20.  
+Note that the **ratio** is explicit whereas the difference is implicit in each N.  
+qsort_hole() is the fastest.  
+![hole64](https://github.com/leorge/qmisort/wiki/images/hole64.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/hole64).  
+qsort(3) is arised.
+It is mentioned in the page of
+[index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting).  
+![hole1024](https://github.com/leorge/qmisort/wiki/images/hole1024.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/hole1024).  
+Size of an element affects in processing time.  
+qsort(3) is the fastest, because it is a index sorting of merge sort.  
+
+Time complexity of qsort_hole() and qsort_first() is quadratic for Sorted data,
+because every partition is divided to a last/first element and others.
 Thus number of elements decreases one as n-1, n-2, n-3....
 If a number of elements is N, a pivot is compared N-1 times.
 So, amount of comparisons is about (N^2)/2 times.
 This is represented as *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
-    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -lV 1; done
-    arguments : -N 1000 -lV 1
-    qsort(3)      usec = 348   call = 0    compare = 4932    copy = 0
-    qsort_hole()  usec = 5737  call = 999  compare = 499500  copy = 1998
+    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -flV 1; done
+    arguments : -N 1000 -flV 1
+    qsort(3)      usec = 262   call = 0    compare = 4932    copy = 0
+    qsort_first() usec = 7730  call = 999  compare = 501498  copy = 0
+    qsort_hole()  usec = 7697  call = 999  compare = 499500  copy = 1998
     arguments : -N 2000 -flV 1
-    qsort(3)      usec = 365   call = 0    compare = 10864   copy = 0
-    qsort_hole()  usec = 24526 call = 1999 compare = 1999000 copy = 3998
+    qsort(3)      usec = 248   call = 0    compare = 10864   copy = 0
+    qsort_first() usec = 43514 call = 1999 compare = 2002998 copy = 0
+    qsort_hole()  usec = 37155 call = 1999 compare = 1999000 copy = 3998
     arguments : -N 3000 -flV 1
-    qsort(3)      usec = 473   call = 0    compare = 16828   copy = 0
-    qsort_hole()  usec = 62969 call = 2999 compare = 4498500 copy = 5998
+    qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
+    qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
+    qsort_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
 seq : linux command to print a sequence of numbers. 
 -w option equalize width by padding with leading zeroes.  
+
 Choice of another element as a pivot solve the issue.
-For example, middle, median-of-3, random etc., except a first element.
+For example, middle, median-of-3, random etc.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
 choose a pivot at **random**.
 Random function is not expensive if the use of random is limited in the depth of recursive call.  
@@ -129,40 +165,12 @@ Comparisons in qsort_hole() and qsort_random() are nearly equal.
 Copies in qsort_random() is about copies in qsort_hole() + calls in qsort_random(),
 because a last element is moved to the location of pivot element at the beginning.
 
-Following charts exhibits accurate elapsed time of array sortings in various element size and N.
-X axis is log(n).
-Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
 
-![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
-All of series seem convergent,
-nevertheless difference is increased.
-Followings table is a partial
-[data](https://github.com/leorge/qmisort/wiki/text/hole16)
-of this chart.  
-
-    size=16      20     21     22      23      24      25       26
-    qsort        316245 675330 1412246 2955313 6197643 12914002 26941683
-    qsort_med3   326510 690340 1446549 3042222 6326868 13184065 27483141
-    qsort_hole   289957 626856 1355800 2734818 5766916 12100605 25491846
-    qsort_random 313269 665752 1401545 2920888 6201987 12860517 26883661
-Differences in 2^26 elements are greater than a processing time in 2^20.  
-Note that the **ratio** is explicit whereas the difference is implicit in each N.  
-
-qsort_med3() is a bit slower.
-qsort_hole() is the fastest.  
-![hole64](https://github.com/leorge/qmisort/wiki/images/hole64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/hole64).  
-qsort_med3() is a bit slower.
-qsort(3) is arised.
-It is mentioned later.  
-![hole1024](https://github.com/leorge/qmisort/wiki/images/hole1024.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/hole1024).  
 qsort_med3() is the slowest, because a number of copies is much more than that of qsort_hole().
-Size of an element affects in processing time.  
-qsort(3) is the fastest, because it is a
-[index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
-of merge sort.  
+
+
+
+
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
