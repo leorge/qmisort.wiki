@@ -90,12 +90,12 @@ Note that the **ratio** is explicit whereas the difference is implicit in each N
 qsort_hole() is the fastest.  
 ![hole64](https://github.com/leorge/qmisort/wiki/images/hole64.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/hole64).  
-qsort_hole() is faster than qsort_first() in every charts.  
 qsort(3) is arised.
 It is mentioned in the page of
 [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting).  
 ![hole1024](https://github.com/leorge/qmisort/wiki/images/hole1024.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/hole1024).  
+qsort_hole() is faster than qsort_first() in every charts.  
 qsort(3) is the fastest, because it is a index sorting of merge sort.
 Size of an element affects in processing time.  
 
