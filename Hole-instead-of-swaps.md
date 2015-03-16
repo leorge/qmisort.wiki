@@ -68,7 +68,8 @@ However, Copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 Nevertheless, qsort_hole() appears faster than qsort_first().
 
-Following charts exhibits accurate elapsed time of array sortings in various element size and N.
+Following charts exhibits accurate elapsed time of array sortings in various element size and N
+with release build program.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
