@@ -63,14 +63,15 @@ xargs : linux command to build and execute command lines from standard input
 echo : unix command to display a line of text  
 
 qsort_first() corresponds approximately to qsort_hole(),
-because both function function choose an element as a pivot without calculating.
+because both function chooses the first/last element as a pivot:
+first or last is not essential.
 Differences are exchanging scheme and loop structure.  
 Comparisons of qsort_first() is nearly equal to qsort_hole().
 However, Copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 Nevertheless, qsort_hole() appears faster than qsort_first().
 
-Following charts exhibits accurate elapsed time of array sortings in various element size and N
+Following charts exhibits accurate elapsed time of sortings in various element size and N
 with release build program.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
@@ -144,42 +145,41 @@ When the depth reached to CUTOFF, the pivot selection changes to middle element.
     qsort_random() usec = 651   call = 1730 compare = 34311   copy = 6459
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort. Pivot is a middle element.  
-Comparisons are reduced.  
+qsort_middle() corresponds to qsort_random().
+Differences are exchanging scheme and loop structure.  
+Comparisons are reduced for sorted data.  
 
 Compare performance for random data.
 
     $ for i in `seq 1 5`; do N=10000; src/random.awk $N |
-    > Debug/Sort -N $N -3lrV 1; sleep 1; done | grep -ve qsort.3.
-    arguments : -N 10000 -3lrV 1
-    qsort_med3()   usec = 4659   call = 6364  compare = 144653 copy = 113499
-    qsort_hole()   usec = 3484   call = 6959  compare = 149646 copy = 65236
-    qsort_random() usec = 3600   call = 6303  compare = 153776 copy = 72390
-    arguments : -N 10000 -3lrV 1
-    qsort_med3()   usec = 5340   call = 6334  compare = 151945 copy = 111900
-    qsort_hole()   usec = 3824   call = 6905  compare = 155773 copy = 64581
-    qsort_random() usec = 3714   call = 6279  compare = 160204 copy = 72222
-    arguments : -N 10000 -3lrV 1
-    qsort_med3()   usec = 3990   call = 6344  compare = 149190 copy = 113022
-    qsort_hole()   usec = 3383   call = 6930  compare = 167561 copy = 64063
-    qsort_random() usec = 3930   call = 6285  compare = 154132 copy = 72340
-    arguments : -N 10000 -3lrV 1
-    qsort_med3()   usec = 4004   call = 6331  compare = 146915 copy = 113382
-    qsort_hole()   usec = 3537   call = 6941  compare = 161383 copy = 64947
-    qsort_random() usec = 4440   call = 6273  compare = 160059 copy = 71776
-    arguments : -N 10000 -3lrV 1
-    qsort_med3()   usec = 4215   call = 6303  compare = 147733 copy = 113499
-    qsort_hole()   usec = 4018   call = 6965  compare = 150799 copy = 65077
-    qsort_random() usec = 4136   call = 6318  compare = 153693 copy = 72042
-Comparisons in qsort_hole() and qsort_random() are nearly equal.
+    > Debug/Sort -N $N -dlrV 1; sleep 1; done | grep -ve qsort.3.
+    arguments : -N 10000 -dlrV 1
+    qsort_middle() usec = 4699 call = 6796 compare = 154388 copy = 218841
+    qsort_hole()   usec = 4366 call = 6912 compare = 147847 copy = 65433
+    qsort_random() usec = 3785 call = 6294 compare = 160812 copy = 71498
+    arguments : -N 10000 -dlrV 1
+    qsort_middle() usec = 4572 call = 6822 compare = 148517 copy = 228402
+    qsort_hole()   usec = 3844 call = 6948 compare = 155556 copy = 65219
+    qsort_random() usec = 3849 call = 6306 compare = 149389 copy = 72803
+    arguments : -N 10000 -dlrV 1
+    qsort_middle() usec = 4914 call = 6812 compare = 153283 copy = 247143
+    qsort_hole()   usec = 4097 call = 6945 compare = 171267 copy = 64339
+    qsort_random() usec = 4214 call = 6308 compare = 144367 copy = 73264
+    arguments : -N 10000 -dlrV 1
+    qsort_middle() usec = 5279 call = 6773 compare = 153115 copy = 239736
+    qsort_hole()   usec = 3611 call = 6955 compare = 148051 copy = 65662
+    qsort_random() usec = 4327 call = 6307 compare = 151685 copy = 73033
+    arguments : -N 10000 -dlrV 1
+    qsort_middle() usec = 5289 call = 6776 compare = 158510 copy = 233769
+    qsort_hole()   usec = 2995 call = 6931 compare = 158258 copy = 64637
+    qsort_random() usec = 3594 call = 6290 compare = 151273 copy = 72652
+Comparisons in them are nearly equal.
 Copies in qsort_random() is about copies in qsort_hole() + calls in qsort_random(),
-because a last element is moved to the location of pivot element at the beginning.
-
-
-qsort_med3() is the slowest, because a number of copies is much more than that of qsort_hole().
+because a last element is saved at the beginning of every recursive calls.
 
 
 
-
+qsort_middle() is the slowest, because a number of copies is much more than that of qsort_hole().
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
