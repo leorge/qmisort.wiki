@@ -34,7 +34,7 @@ A test program and functions are written in
 [**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
-Each scheme is implemented in a respective functions.
+Each algorithm is implemented in a respective functions.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -flV 1 > tmp$$
     $ expand -t `tail -3 tmp$$ | src/col.awk` tmp$$
@@ -62,7 +62,9 @@ Implemented pseudo code above.
 xargs : linux command to build and execute command lines from standard input  
 echo : unix command to display a line of text  
 
-qsort_first() corresponds approximately to qsort_hole().
+qsort_first() corresponds approximately to qsort_hole(),
+because both function function choose an element as a pivot without calculating.
+Differences are exchanging scheme and loop structure.  
 Comparisons of qsort_first() is nearly equal to qsort_hole().
 However, Copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
