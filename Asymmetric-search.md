@@ -1,13 +1,13 @@
 An issue of repeated input of a several data can't be solved by the choice of pivot.  
 Repeated [**same** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
-is a solution that divide a partition to 3 partitions of
+is a solution that divides a partition to 3 partitions of
 less-than, equal-to, and greater-than a pivot elements.
 However,
 **watching continuous equal elements** to exclude from partitioning
 is enough to avoid quadratic.  
 The following pseudo code is modified
-[previous pseudo code](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps).
+[previous](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps) pseudo code.
 
     hole = left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2));
     pivot = a[hole];        // Save an element as a pivot
@@ -70,7 +70,7 @@ For [half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data
     qsort(3)       usec = 2423   call = 0    compare = 64608    copy = 0
     qsort_hole()   usec = 694327 call = 9999 compare = 49995000 copy = 24998
     qsort_random() usec = 533    call = 3    compare = 19996    copy = 10009
-For shuffled data :  
+For shuffled half & half data :  
 
     $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -lrV 1
     arguments : -N 10000 -lrV 1
