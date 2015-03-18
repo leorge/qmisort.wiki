@@ -71,18 +71,19 @@ However, Copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 Nevertheless, qsort_hole() appears faster than qsort_first().
 
-Following charts exhibits accurate elapsed time of sorting functions in various element size and N
-with release build program.
+The following chart exhibits accurate elapsed time of sorting functions
+in various N with release build program.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
 
 ![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
-All of series seem parallel,
+qsort_hole() is the fastest.  
+All of series seem parallel or a bit converge,
 nevertheless difference is increased.
-Followings table is a partial
+The following table is a partial
 [data](https://github.com/leorge/qmisort/wiki/text/hole16)
-of this chart.  
+of the chart.  
 
     size=16     20     21     22      23      24      25       26
     qsort       316773 677528 1422912 2999205 6214064 13038397 27058092
@@ -90,17 +91,6 @@ of this chart.
     qsort_hole  292240 616391 1318918 2737139 5814026 12098912 25651490
 Differences in 2^26 elements are greater than a processing time in 2^20.  
 Note that the **ratio** is explicit whereas the difference is implicit in each N.  
-qsort_hole() is the fastest.  
-![hole64](https://github.com/leorge/qmisort/wiki/images/hole64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/hole64).  
-qsort(3) is arised.
-It is mentioned in the page of
-[index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting).  
-![hole1024](https://github.com/leorge/qmisort/wiki/images/hole1024.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/hole1024).  
-qsort_hole() is faster than qsort_first() in every charts.  
-qsort(3) is the fastest, because it is a index sorting of merge sort in this case.
-Size of an element affects in processing time.  
 
 Time complexity of qsort_hole() and qsort_first() is quadratic for Sorted data,
 because every partition is divided to a last/first element and others.
@@ -144,14 +134,14 @@ When the depth reached to CUTOFF, the pivot selection changes to middle element.
     qsort_hole()   usec = 58628 call = 2999 compare = 4498500 copy = 5998
     qsort_random() usec = 635   call = 1720 compare = 32457   copy = 6442
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
-Conventional Quicksort. Pivot is a middle element.  
+Conventional Quicksort. Pivot is the middle element.  
 Comparisons in qsort_random() is reduced from qsorst_hole().  
 qsort_random() corresponds to qsort_middle().
 qsort_middle() swaps the first and middle elements twice in every recursive call,
 and a swap copies 3 times,
 thus number of copies is 6 times of calls `1976*6 = 11856`.  
 Differences are exchanging scheme and loop structure.
-Loop structure qsort_first() and qsort_middle() are not 
+Loop structure of qsort_first() and qsort_middle() are not 
 [Kernighan and Ritchie](http://algs4.cs.princeton.edu/23quicksort/QuickKR.java.html)
 style, but 
 [optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
@@ -189,13 +179,9 @@ Comparisons in qsort_hole() and qsort_random() are nearly equal.
 Copies in qsort_random() is about copies in qsort_hole() + calls in qsort_random(),
 because a last element is saved at the beginning of every recursive calls.  
 
-Following charts exhibits accurate elapsed time.  
+The following chart exhibits accurate elapsed time.  
 ![random16](https://github.com/leorge/qmisort/wiki/images/random16.png)  
-![random64](https://github.com/leorge/qmisort/wiki/images/random64.png)  
-![random1024](https://github.com/leorge/qmisort/wiki/images/random1024.png)  
-Data : [16](https://github.com/leorge/qmisort/wiki/text/random16),
-[64](https://github.com/leorge/qmisort/wiki/text/random64),
-[1024](https://github.com/leorge/qmisort/wiki/text/random1024) bytes/element  
+Data  is [here](https://github.com/leorge/qmisort/wiki/text/random16)  
 qsort_middle() is the slowest, because a number of copies is much more than that of qsort_hole().
 qsort_random() is a bit slower than qsort_hole(),
 because qsort_hole() is simplest.  
