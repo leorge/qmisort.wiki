@@ -2,14 +2,15 @@ Random choice of pivot prevents from worst cases.
 On the contrary, choice of pivot from fixed positions have worst cases.　　
 
 Sorted data (0, 1, 2, ..., 9998, 9999) is a worst case
-if pivot is the **first** or **last** element.  
+if pivot is the **first** or **last** element as described in the previous page.  
+Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
 
-    $ N=10000; seq -w 1 $N | Debug/Sort -N $N -flrV 1
+    $ N=10000; src/sorted.awk $N | sort -r | Debug/Sort -N $N -flrV 1
     arguments : -N 10000 -flrV 1
-    qsort(3)       usec = 2667   call = 0    compare = 64608    copy = 0
-    qsort_first()  usec = 817784 call = 9999 compare = 50014998 copy = 0
-    qsort_hole()   usec = 647141 call = 9999 compare = 49995000 copy = 19998
-    qsort_random() usec = 2674   call = 5801 compare = 129444   copy = 21601
+    qsort(3)       usec = 4557   call = 0    compare = 69008    copy = 0
+    qsort_first()  usec = 811956 call = 9999 compare = 50009998 copy = 15000
+    qsort_hole()   usec = 676138 call = 9999 compare = 49995000 copy = 24998
+    qsort_random() usec = 1464   call = 6415 compare = 127098   copy = 35047
 qsort(3) : GNU C library. Merge sort in most cases.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c)
 : Pivot is the first element.  
@@ -18,15 +19,6 @@ qsort(3) : GNU C library. Merge sort in most cases.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
 : Pivot is chosen at random or middle.  
 The number of times to compare is about **(N^2)/2**, i.e. *O*(*n*^2).  
-
-Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
-
-    $ N=10000; seq -w $N -1 1 | Debug/Sort -N $N -flrV 1
-    arguments : -N 10000 -flrV 1
-    qsort(3)       usec = 4557   call = 0    compare = 69008    copy = 0
-    qsort_first()  usec = 811956 call = 9999 compare = 50009998 copy = 15000
-    qsort_hole()   usec = 676138 call = 9999 compare = 49995000 copy = 24998
-    qsort_random() usec = 1464   call = 6415 compare = 127098   copy = 35047
 
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
 generates a killer data if a pivot is the **middle** element.  
@@ -61,6 +53,8 @@ The number of times to compare is about **(N^2)/4**.
     qsort(3)       usec = 1849   call = 0    compare = 64621    copy = 0
     qsort_med3()   usec = 369056 call = 5001 compare = 25024992 copy = 30009
     qsort_random() usec = 2960   call = 7163 compare = 128848   copy = 26326
+
+
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an **optimized version of Quicksort**
 written in java
