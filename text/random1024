@@ -1,4 +1,4 @@
-$ src/evaluate.sh 10 20 -dlr | src/evaluate.awk | tee ranndom1024
+$ src/evaluate.sh 10 20 -dlr | src/evaluate.awk | tee random1024
 size=16      12   13    14    15    16     17     18     19      20
 qsort        722  1609  3363  7415  15378  33290  70691  149214  315100
 qsort_middle 944  2075  4364  9631  20678  40687  91160  196091  418195
