@@ -71,7 +71,7 @@ However, Copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
 Nevertheless, qsort_hole() appears faster than qsort_first().
 
-Following charts exhibits accurate elapsed time of sortings in various element size and N
+Following charts exhibits accurate elapsed time of sorting functions in various element size and N
 with release build program.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
@@ -175,11 +175,15 @@ Compare performance for random data.
     qsort_random() usec = 3594 call = 6290 compare = 151273 copy = 72652
 Comparisons in them are nearly equal.
 Copies in qsort_random() is about copies in qsort_hole() + calls in qsort_random(),
-because a last element is saved at the beginning of every recursive calls.
+because a last element is saved at the beginning of every recursive calls.  
 
-
-
+Following charts exhibits accurate elapsed time.  
+![random16](https://github.com/leorge/qmisort/wiki/images/random16.png)  
+![random64](https://github.com/leorge/qmisort/wiki/images/random64.png)  
+![random1024](https://github.com/leorge/qmisort/wiki/images/random1024.png)  
 qsort_middle() is the slowest, because a number of copies is much more than that of qsort_hole().
+qsort_random() is a bit slower than qsort_hole(),
+because qsort_hole() is simplest.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
