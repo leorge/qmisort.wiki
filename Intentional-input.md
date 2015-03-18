@@ -13,7 +13,8 @@ Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
     qsort_first()  usec = 811956 call = 9999 compare = 50009998 copy = 15000
     qsort_hole()   usec = 676138 call = 9999 compare = 49995000 copy = 24998
     qsort_random() usec = 1464   call = 6415 compare = 127098   copy = 35047
-sorted.awk : generate a sequence of number.  
+[sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) :
+generate a sequence of number.  
 sort : linux command to sort lines of text files. -r option reverse the result.  
 qsort(3) : GNU C library. Merge sort in most cases.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c)
@@ -22,6 +23,7 @@ qsort(3) : GNU C library. Merge sort in most cases.
 : Pivot is the last element.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
 : Pivot is chosen at random or middle.  
+
 The number of times to compare is about **(N^2)/2**, i.e. *O*(*n*^2).  
 
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
@@ -36,8 +38,9 @@ generates a killer data if a pivot is the **middle** element.
 [qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Pivot is a middle element.  
 
-(n-1, 0, 1, 2,..., n-2) is a killer data
-if a pivot is the **Median of first, middle and last** elements.  
+[median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
+generates a killer data for**Median of first, middle and last** elements.  
+(n-1, 0, 1, 2,..., n-2)  
 
     $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3rV 1
     arguments : -N 10000 -3rV 1
@@ -46,9 +49,8 @@ if a pivot is the **Median of first, middle and last** elements.
     qsort_random() usec = 2990   call = 6666 compare = 126237   copy = 29198
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
 Pivot is median of first, middle and last elements.  
-[median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk) :
-Generate a killer data for median-of-3.  
-The number of times to compare is about **(N^2)/4**.  
+
+The number of times to compare is about **(N^2)/4**. i.e, *O*(*n*^2).    
 
 (1, 2, 3,..., 9998, 9999, 0) is also a worst data for median-of 3.  
 
