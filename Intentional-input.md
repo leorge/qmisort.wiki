@@ -66,7 +66,7 @@ is an **optimized version of Quicksort**
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-The following code choose a pivot from elements at **fixed positions** while N > 40.  
+The following code chooses a pivot from elements at **fixed positions** while N > 40.  
 
     // use Tukey ninther as partitioning element
     else  {
@@ -79,9 +79,9 @@ The following code choose a pivot from elements at **fixed positions** while N >
         exch(a, ninther, lo);
     }
 [KillerQuickX.pl](https://github.com/leorge/QuickJava/blob/master/KillQuickX.pl)
-is a perl script that generate a killer data for QuickX.java.
+is a perl script that generates a killer data for QuickX.java.
 Largest 4 elements n-3, n-2, n-1, n-4 are put at lo, lo+eps, hi-eps, hi in an array.
-Thus, QuickX choose n-3 as m1, n-4 as m3, and m2 is less than n-4,
+Thus, QuickX chooses n-3 as m1, n-4 as m3, and m2 is less than n-4,
 then m3(=n-4) is chosen as ninther.
 As a result,
 an array is divided to 3 greater elements(n-1, n-2, n-3) and a pivot(n-4) and others.
@@ -166,6 +166,7 @@ is worse than random data for most of Quicksort algorithm.
     qsort_random() usec = 10656  call = 6037 compare = 633094   copy = 63439
 [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
+
 qsort_middle() is the slowest.  
 Compare this to random data.
 
