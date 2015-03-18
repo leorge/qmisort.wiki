@@ -5,12 +5,16 @@ Sorted data (0, 1, 2, ..., 9998, 9999) is a worst case
 if pivot is the **first** or **last** element as described in the previous page.  
 Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
 
+    $ src/sorted.awk 15 | sort -r | xargs echo
+    14 13 12 11 10 09 08 07 06 05 04 03 02 01 00
     $ N=10000; src/sorted.awk $N | sort -r | Debug/Sort -N $N -flrV 1
     arguments : -N 10000 -flrV 1
     qsort(3)       usec = 4557   call = 0    compare = 69008    copy = 0
     qsort_first()  usec = 811956 call = 9999 compare = 50009998 copy = 15000
     qsort_hole()   usec = 676138 call = 9999 compare = 49995000 copy = 24998
     qsort_random() usec = 1464   call = 6415 compare = 127098   copy = 35047
+sorted.awk : generate a sequence of number.  
+sort : linux command to sort lines of text files. -r option reverse the result.  
 qsort(3) : GNU C library. Merge sort in most cases.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c)
 : Pivot is the first element.  
