@@ -181,6 +181,9 @@ Following charts exhibits accurate elapsed time.
 ![random16](https://github.com/leorge/qmisort/wiki/images/random16.png)  
 ![random64](https://github.com/leorge/qmisort/wiki/images/random64.png)  
 ![random1024](https://github.com/leorge/qmisort/wiki/images/random1024.png)  
+Data : [16](https://github.com/leorge/qmisort/wiki/text/random16),
+[64](https://github.com/leorge/qmisort/wiki/text/random64),
+[1024](https://github.com/leorge/qmisort/wiki/text/random1024) bytes/element  
 qsort_middle() is the slowest, because a number of copies is much more than that of qsort_hole().
 qsort_random() is a bit slower than qsort_hole(),
 because qsort_hole() is simplest.  
