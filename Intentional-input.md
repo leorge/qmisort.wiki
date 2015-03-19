@@ -16,15 +16,8 @@ Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
 [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) :
 generate a sequence of number.  
 sort : linux command to sort lines of text files. -r option reverse the result.  
-qsort(3) : GNU C library. Merge sort in most cases.  
-[qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c)
-: Pivot is the first element.  
-[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.pl)
-: Pivot is the last element.  
-[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
-: Pivot is chosen at random or middle.  
-
-The number of times to compare is about **(N^2)/2**, i.e. *O*(*n*^2).  
+qsort(3) : GNU C library.  
+The number of times in qsort_first() and qsort_hole() to compare is about **(N^2)/2**, i.e. *O*(*n*^2).  
 
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
 generates a killer data if a pivot is the **middle** element.  
@@ -36,10 +29,11 @@ generates a killer data if a pivot is the **middle** element.
     qsort_middle() usec = 784048 call = 9999 compare = 49995000 copy = 29997
     qsort_random() usec = 3316   call = 6649 compare = 172283   copy = 54015
 [qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
+Conventional Quicksort.
 Pivot is a middle element.  
 
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
-generates a killer data for**Median of first, middle and last** elements.  
+generates a killer data for **Median of first, middle and last** elements.  
 (n-1, 0, 1, 2,..., n-2)  
 
     $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3rV 1
@@ -48,9 +42,9 @@ generates a killer data for**Median of first, middle and last** elements.
     qsort_med3()   usec = 370688 call = 5000 compare = 25020001 copy = 29997
     qsort_random() usec = 2990   call = 6666 compare = 126237   copy = 29198
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
+Conventional Quicksort.
 Pivot is median of first, middle and last elements.  
-
-The number of times to compare is about **(N^2)/4**. i.e, *O*(*n*^2).    
+The number of times in qsort_med3() to compare is about **(N^2)/4**. i.e, *O*(*n*^2).    
 
 (1, 2, 3,..., 9998, 9999, 0) is also a worst data for median-of 3.  
 
@@ -60,13 +54,13 @@ The number of times to compare is about **(N^2)/4**. i.e, *O*(*n*^2).
     qsort_med3()   usec = 369056 call = 5001 compare = 25024992 copy = 30009
     qsort_random() usec = 2960   call = 7163 compare = 128848   copy = 26326
 
-
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an **optimized version of Quicksort**
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-The following code chooses a pivot from elements at **fixed positions** while N > 40.  
+The following code chooses a pivot from elements at **fixed positions** while N > 40;
+positions are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
 
     // use Tukey ninther as partitioning element
     else  {
@@ -178,7 +172,7 @@ Compare this to random data.
     qsort_med3()   usec = 5143 call = 6366 compare = 162712 copy = 111099
     qsort_hole()   usec = 2780 call = 6930 compare = 151367 copy = 65206
     qsort_random() usec = 4685 call = 6296 compare = 158541 copy = 71687
-Comparisons is increased in valley data.
+Comparisons is increased for valley data.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
