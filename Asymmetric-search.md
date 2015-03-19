@@ -54,13 +54,14 @@ For [zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) data
     qsort(3)       usec = 5851   call = 0    compare = 96164    copy = 0
     qsort_hole()   usec = 549617 call = 7500 compare = 37502499 copy = 17500
     qsort_random() usec = 389    call = 3    compare = 19996    copy = 5012
-    $ for i in `seq 1 20`; do N=100; src/n1n1.awk $N | Debug/Sort -N $N -rV 1
-    > sleep 1; done | awk '/random/ {print $7}' | xargs echo
-    5 3 4 3 3 4 5 6 3 3 5 5 5 9 3 7 4 5 4 3
-When a pivot is 1, exchange occured up to once.
 When a pivot is n, most of 1 and n are exchanged,
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
 So, calls in qsort_random() is at least 3.  
+
+    $ for i in `seq 1 20`; do N=100; src/n1n1.awk $N | Debug/Sort -N $N -rV 1
+    > sleep 1; done | awk '/random/ {print $7}' | xargs echo
+    5 3 4 3 3 4 5 6 3 3 5 5 5 9 3 7 4 5 4 3
+**Asymmetric search with excluding continuous equal elements** solves repeated a several elements.  
 
 For [half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data 
 (n,.., n, 1,.., 1) :  
