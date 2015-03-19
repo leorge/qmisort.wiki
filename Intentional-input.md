@@ -143,7 +143,7 @@ Behavior of pivot choosing can be observed by
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
 and changes algorithm to insertion sort if N <=8.  
 
-I guess that randomize function is necessary to choose a pivot.  
+I guess that **randomize function is necessary** to choose a pivot.  
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
 is worse than random data for most of Quicksort algorithm.  
