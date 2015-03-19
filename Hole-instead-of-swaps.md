@@ -77,12 +77,12 @@ X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
 
-![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
+![scheme16](https://github.com/leorge/qmisort/wiki/images/scheme16.png)  
 qsort_hole() is the fastest.  
 All of series seem parallel or a bit converge,
 nevertheless difference is increased.
 The following table is a partial
-[data](https://github.com/leorge/qmisort/wiki/text/hole16)
+[data](https://github.com/leorge/qmisort/wiki/text/scheme16)
 of the chart.  
 
     size=16     20     21     22      23      24      25       26
