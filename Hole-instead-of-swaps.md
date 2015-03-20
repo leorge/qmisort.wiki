@@ -105,11 +105,11 @@ This is represented to *O*(*n*^2) in
     qsort(3)      usec = 262   call = 0    compare = 4932    copy = 0
     qsort_first() usec = 7730  call = 999  compare = 501498  copy = 0
     qsort_hole()  usec = 7697  call = 999  compare = 499500  copy = 1998
-    arguments : -N 2000 -flV 1
+    arguments : -N 2000 -fhV 1
     qsort(3)      usec = 248   call = 0    compare = 10864   copy = 0
     qsort_first() usec = 43514 call = 1999 compare = 2002998 copy = 0
     qsort_hole()  usec = 37155 call = 1999 compare = 1999000 copy = 3998
-    arguments : -N 3000 -flV 1
+    arguments : -N 3000 -fhV 1
     qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
     qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
     qsort_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
