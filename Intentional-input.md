@@ -7,8 +7,8 @@ Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
 
     $ src/sorted.awk 15 | sort -r | xargs echo
     14 13 12 11 10 09 08 07 06 05 04 03 02 01 00
-    $ N=10000; src/sorted.awk $N | sort -r | Debug/Sort -N $N -flrV 1
-    arguments : -N 10000 -flrV 1
+    $ N=10000; src/sorted.awk $N | sort -r | Debug/Sort -N $N -fhrV 1
+    arguments : -N 10000 -fhrV 1
     qsort(3)       usec = 4557   call = 0    compare = 69008    copy = 0
     qsort_first()  usec = 811956 call = 9999 compare = 50009998 copy = 15000
     qsort_hole()   usec = 676138 call = 9999 compare = 49995000 copy = 24998
@@ -150,8 +150,8 @@ is worse than random data for most of Quicksort algorithm.
 
     $ src/valley.awk 16 | xargs echo
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3lrV 1
-    arguments : -N 10000 -fd3lrV 1
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hrV 1
+    arguments : -N 10000 -fd3hrV 1
     qsort(3)       usec = 2415   call = 0    compare = 71807    copy = 0
     qsort_first()  usec = 7880   call = 6720 compare = 380894   copy = 93984
     qsort_middle() usec = 534826 call = 6667 compare = 25028318 copy = 12534996
@@ -164,8 +164,8 @@ awk script to generate a valley data.
 qsort_middle() is the slowest.  
 Compare this to random data.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fd3lrV 1
-    arguments : -N 10000 -fd3lrV 1
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fd3hrV 1
+    arguments : -N 10000 -fd3hrV 1
     qsort(3)       usec = 4361 call = 0    compare = 120416 copy = 0
     qsort_first()  usec = 4632 call = 6444 compare = 169152 copy = 93198
     qsort_middle() usec = 7185 call = 6742 compare = 174928 copy = 250290
