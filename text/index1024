@@ -1,4 +1,4 @@
-$ src/evaluate.sh 10 20 -CmGaQ -A m -P m -X m | src/evaluate.awk
+$ src/evaluate.sh 10 20 -CmGaQ -A m -P m -X m
 size=16       12   13    14    15    16     17     18     19      20
 qsort         711  1574  3582  7318  15155  33008  72452  149450  314883
 pqsort        634  1353  2989  6735  13893  31085  68500  153103  352166
