@@ -5,11 +5,11 @@ qsort_random() is about 5% slower than qsort_hole() as below.
 Output data is analysed as the followings.
 
     qsort_hole()   usec = 30757   spread = 142
-    qsort_random() usec = 32252   spread = 561    32252 / 30757 = 1.048606821
+    qsort_random() usec = 32252   spread = 561   32252 / 30757 = 1.048606821
     qsort_hole()   usec = 303921  spread = 7505
-    qsort_random() usec = 320800  spread = 6160   320800 / 303921 = 1.055537459
+    qsort_random() usec = 320800  spread = 6160  320800 / 303921 = 1.055537459
     qsort_hole()   usec = 4318249 spread = 18056
-    qsort_random() usec = 4555127 spread = 37465  4555127 / 4318249 = 1.054855104
+    qsort_random() usec = 4555127 spread = 37465 4555127 / 4318249 = 1.054855104
 
     
     
