@@ -1,13 +1,18 @@
 Choice of pivot from several elements is better than picking up one element.  
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -f3V 1
-    arguments : -N 10000 -f3V 1
-    qsort(3)      usec = 3820 call = 0    compare = 120449 copy = 0
-    qsort_first() usec = 4256 call = 6451 compare = 154576 copy = 94908
-    qsort_med3()  usec = 5312 call = 6343 compare = 152840 copy = 112875
-qsort_first() compare to find a element to be swapped.
-qsort_med3() compare to choose a pivot additionally.
-Nevertheless, comparisons in qsort_med3() is less than qsort_first().  
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -hrw2V 1 -B 300
+    arguments : -N 10000 -hrw2V 1 -B 300
+    qsort(3)        usec = 3928 call = 0    compare = 120514 copy = 0
+    qsort_hole()    usec = 3537 call = 6956 compare = 157240 copy = 64771
+    qsort_random()  usec = 3812 call = 6299 compare = 158185 copy = 72054
+    qsort_random3() usec = 3830 call = 6293 compare = 142174 copy = 73190
+    qsort_log2()    usec = 3862 call = 6295 compare = 138786 copy = 73662
+[qsort_random3()](https://github.com/leorge/qmisort/blob/master/qsort_random3.c) :
+Pivot is a median of random 3 elements while N >= 8.  
+[qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) :
+Pivot is a median of random log2(n) elements while N >= 8.  
+Both qsort_random3() and qsort_log2() chooses a middle element as a pivot if N < 8.
+However, cut-off number 8 can be changed by -B option.
 
 The following table is number of elements passed to recursive calls.
 
