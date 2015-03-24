@@ -14,7 +14,7 @@ First element is selected randomly: random * N/odd(log2(N)).
 Displacement of other elements are +i*N/odd(log2(N)) (i = 1, 2, ...) to the first element.
 An array of pointers of them are built and sorted.
 Then, a middle pointer is chosen as a pivot.
-If N < 8, pivot is a middle element like qsort_random3().
+If N < 8, pivot is the middle element like qsort_random3().
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -hrw2V 1 -B 300
     arguments : -N 10000 -hrw2V 1 -B 300
@@ -23,6 +23,8 @@ If N < 8, pivot is a middle element like qsort_random3().
     qsort_random()  usec = 3812 call = 6299 compare = 158185 copy = 72054
     qsort_random3() usec = 3830 call = 6293 compare = 142174 copy = 73190
     qsort_log2()    usec = 3862 call = 6295 compare = 138786 copy = 73662
+The following chart exhibits accurate processing time.
+![Holes16](https://github.com/leorge/qmisort/wiki/images/holse16.png)  
 
 
 The following table is number of elements passed to recursive calls.
