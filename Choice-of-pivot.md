@@ -3,7 +3,7 @@ However, choice of pivot from several elements make it faster.
 [**qsort_random3()**](https://github.com/leorge/qmisort/blob/master/qsort_random3.c)
 chooses median of random 3 elements as a pivot.
 First element is selected randomly: random * N/3.
-Displacement of other elements are +N/3, +2N/3 of the first element.
+Displacement of other elements are +N/3, +2N/3 to the first element.
 A random number [0,1) is gotten once at the beginning of the function.
 If N < 8, pivot is the middle element.
 8 is a default number, that can be changed by **-B** option in a command line.  
@@ -11,7 +11,7 @@ If N < 8, pivot is the middle element.
 chooses median of random odd(log2(N)) elements as a pivot.
 odd(x) reduces x to odd number: odd(x) = (x - 1) bit_or 1.
 First element is selected randomly: random * N/odd(log2(N)).
-Displacement of other elements are +i*N/odd(log2(N)) (i = 1, 2, ...) of the first element.
+Displacement of other elements are +i*N/odd(log2(N)) (i = 1, 2, ...) to the first element.
 An array of pointers of them are built and sorted.
 Then, a middle pointer is chosen as a pivot.
 If N < 8, pivot is a middle element like qsort_random3().
