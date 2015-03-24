@@ -1,4 +1,5 @@
-Choice of pivot from several elements is better than picking up one element.  
+qsort_random() is slower than qsort_hole().
+However, choice of pivot from several elements is faster than qsort_random().  
 [**qsort_random3()**](https://github.com/leorge/qmisort/blob/master/qsort_random3.c)
 chooses median of random 3 elements as a pivot.
 First element is selected randomly: random * N/3.
