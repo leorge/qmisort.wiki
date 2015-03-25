@@ -23,7 +23,7 @@ If N < 8, pivot is the middle element like qsort_random3().
     qsort_random()  usec = 3812 call = 6299 compare = 158185 copy = 72054
     qsort_random3() usec = 3830 call = 6293 compare = 142174 copy = 73190
     qsort_log2()    usec = 3862 call = 6295 compare = 138786 copy = 73662
-The following chart exhibits accurate processing time.  
+The following chart exhibits accurate processing time in various N.  
 ![Holes16](https://github.com/leorge/qmisort/wiki/images/holes16.png)  
 qsort_hole() and qsort_random() is in a slower group,
 qsort_random3() and qsort_log2() is in a faster group.  
