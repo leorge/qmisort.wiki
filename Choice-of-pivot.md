@@ -44,7 +44,7 @@ Y axis is normalized elapsed time where mean of qsort_hole() is 1.
 Bottom of the curve of qsort_log2() are about 2^8.
 The range from 200 to 500 may be appropriate.
 However, no more argument is necessary,
-because there are other better ways.  
+because there is another better way.  
 
 The following table is rate of division in partitioning.
 Rate is `left / (left + right)` in number of elements.
