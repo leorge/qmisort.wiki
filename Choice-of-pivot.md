@@ -12,7 +12,7 @@ chooses median of random odd(log2(N)) elements as a pivot.
 odd(x) reduces x to odd number: odd(x) = (x - 1) bit_or 1.
 First element is selected randomly: random * N/odd(log2(N)).
 Displacement of other elements are +i*N/odd(log2(N)) (i = 1, 2, ...) to the first element.
-An array of pointers of them are built and sorted.
+An array consisted of pointers of them are built and sorted.
 Then, a middle pointer is chosen as a pivot.
 If N < 8, pivot is the middle element like qsort_random3().
 
