@@ -23,6 +23,8 @@ If N < 8, pivot is the middle element like qsort_random3().
     qsort_random()  usec = 3812 call = 6299 compare = 158185 copy = 72054
     qsort_random3() usec = 3830 call = 6293 compare = 142174 copy = 73190
     qsort_log2()    usec = 3862 call = 6295 compare = 138786 copy = 73662
+Comparisons are qsort_hole() ~ qsort_random() > qsort_random3() > qsort_log2().  
+
 The following chart exhibits accurate processing time in various N.
 X axis is log2(N).
 Y axis is normalized ***elapsed time* / *nlog(n)***,
