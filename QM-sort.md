@@ -5,7 +5,7 @@ in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_o
 This is a **merit** of merge sort,
 because time complex of Quicksort is *O*(*n*^2) in the worst case.
 I suggest to use merge sort in hybrid sorting with Quicksort.  
-When **`N=2^i`**, it's possible to calculate the number of comparison
+When **N=2^i**, it's possible to calculate the number of comparison
 in the best and worst cases of merge sort.  
 A sorted data is one of the best case, and data is merged as below.
 
