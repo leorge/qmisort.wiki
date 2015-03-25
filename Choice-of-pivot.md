@@ -23,16 +23,22 @@ If N < 8, pivot is the middle element like qsort_random3().
     qsort_random()  usec = 3812 call = 6299 compare = 158185 copy = 72054
     qsort_random3() usec = 3830 call = 6293 compare = 142174 copy = 73190
     qsort_log2()    usec = 3862 call = 6295 compare = 138786 copy = 73662
-The following chart exhibits accurate processing time in various N.  
+The following chart exhibits accurate processing time in various N.
+X axis is log2(N).
+Y axis is normalized ***elapsed time* / *nlog(n)***,
+where elapsed time of qsort(3) in N=2^20(=1Mega) is 1.  
 ![Holes16](https://github.com/leorge/qmisort/wiki/images/holes16.png)  
+[Raw data is here](https://github.com/leorge/qmisort/wiki/text/holes16).  
 qsort_hole() and qsort_random() is in a slower group,
 qsort_random3() and qsort_log2() is in a faster group.  
-The value of -B option to change choice of pivot is decided by the following chart.
-X axis is log2(B), where B is value of -B option.  
+
+The value of -B option is decided by the following chart.
+X axis is log2(B), where B is value of -B option.
+Y axis is normalized elapsed time where mean of qsort_hole() is 1.
 ![Bopt24](https://github.com/leorge/qmisort/wiki/images/Bopt24.png)  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
 ![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
-[Data is here](https://github.com/leorge/qmisort/wiki/text/Boptions).  
+[Raw data is here](https://github.com/leorge/qmisort/wiki/text/Boptions).  
 Bottom of the curve of qsort_log2() are about 2^8.
 The range from 200 to 500 may be appropriate.
 However, no more argument is necessary,
@@ -94,61 +100,18 @@ The range of 0.5 is [0.45, 0.55).
     12               2                          
     13                               1          
 qsort_random() appears flat.
-qsort_log2() and qsort_random3() gatheres to the center.
+qsort_random3() gatheres to the center.
+This is the reason why the comparisons of qsort_random() is lot more than that of qsort_random3().
+Complexity of comparison is *O*(*n^2*) if all of rate is 0 or 1,
+and is *O*(*n*log(*n*)) if all of rate is 0.5.
+Thus, qsort_random3() is more efficient than qsort_random().  
+The shape of qsort_log2() is sharper than qsort_random3().
+This is the reason why the comparisons of qsort_log() is a bit less than that of qsort_random3().
+Whereas, qsort_log2() is a bit more complicated than qsort_random3().
+This is the reason why processing time of them are not so different.  
 
-qsort_log2() is more complicated and a bit sharper than qsort_random3().  
-However, pivot choice in qsort_random3() and qsort_log2()
-decreases the efficiency in probability if N is small.  
+However, qsort_random3() and qsort_log2() decreases the efficiency in probability if N is small.  
 I think that **hybrid** sorting is better than entire Quicksort.
-A fixed number of elements is inappropriate to change algorithm from Quicksort to alternative.
-Because the number becomes large with N.
-2^7 elements appears appropriate above, appears too small below.  
-
-    $ N=`echo 2^26 | bc`; src/random.awk $N | Debug/Sort -N $N -2V 2 | src/rate.awk
-    qsort_log2()
-       0.0     0.1    0.2    0.3     0.4    0.5    0.6    0.7    0.8     0.9    1
-    00 9219970                                                                  2407148
-    01 3926207               1049786        1993597              1087212        1813709
-    02 2251626 150233 608733 1012304 577723 924956 587846 430063 1287575 149346 886946
-    03 200928  376150 438160 765882  777687 774249 713782 462712 488690  209978 
-    04 52365   189861 300048 412736  471109 443716 454540 345245 288505  129674 11654
-    05 2096    41824  122363 219087  277986 297528 267856 191721 110853  27909  372
-    06 1046    21556  64151  112778  144449 157004 142189 105573 61289   17656  509
-    07 78      4636   23374  52876   78758  87869  78282  51628  22423   4112   41
-    08 41      2431   12005  27037   39777  45023  39856  26809  12051   2213   31
-    09 3       533    4336   12648   20930  24572  20741  12308  4210    557    5
-    10 1       294    2199   6274    10510  12436  10653  6258   2085    271    3
-    11         66     794    2848    5590   6610   5459   2859   787     62     
-    12         27     413    1427    2749   3385   2738   1463   388     34     
-    13         10     145    645     1473   1780   1377   678    141     7      
-    14         4      77     304     692    938    729    336    75      4      
-    15                31     157     335    473    342    176    15      2      
-    16                14     76      172    228    186    73     11             
-    17                4      41      81     124    100    37                    
-    18                3      13      42     67     47     12     4              
-    19                       12      25     23     26     12     1              
-    20                       1       10     24     9      4                     
-    21                       3       6      9      3      2                     
-    22                1              3      5      2      1      1              
-    23                               2      2      1                            
-    24                       1              1             1                     
-    25                               1      1                                   
-Also, a fixed depth of recursive call is inappropriate to change algorithm.
-Depth 7 appears appropriate above, appears too small below. 
-
-    $ N=256; src/random.awk $N | Debug/Sort -N $N -2V 2 | src/rate.awk
-    qsort_log2()
-        0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00  34                                      9
-    01  13          2       9       3           12
-    02  8       2   7       5   3   4   8       4
-    03      1   1   3   1   5   3   1   1     
-    04  1       2   3       3   2   1         
-    05          1       1       2   1         
-    06                          2   1   1     
-    07                      1       1         
-I guess that the depth of recursive call from 1/3 to 1/2 of log2(N)
-is appropriate to change the algorithm.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
