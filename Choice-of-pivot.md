@@ -34,7 +34,7 @@ where elapsed time of qsort(3) in N=2^20(=1Mega) is 1.
 qsort_hole() and qsort_random() is in a slower group,
 qsort_random3() and qsort_log2() is in a faster group.  
 
-The value of -B option is decided by the following chart.
+The value of -B option is decided by the following charts.
 X axis is log2(B), where B is value of -B option.
 Y axis is normalized elapsed time where mean of qsort_hole() is 1.
 ![Bopt24](https://github.com/leorge/qmisort/wiki/images/Bopt24.png)  
