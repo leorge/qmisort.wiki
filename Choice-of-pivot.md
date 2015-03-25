@@ -25,6 +25,13 @@ If N < 8, pivot is the middle element like qsort_random3().
     qsort_log2()    usec = 3862 call = 6295 compare = 138786 copy = 73662
 The following chart exhibits accurate processing time.  
 ![Holes16](https://github.com/leorge/qmisort/wiki/images/holes16.png)  
+qsort_hole() and qsort_random() is in a slower group,
+qsort_random3() and qsort_log2() is in a faster group.  
+The boundary to change of choice to middle element is decided by the following chart.  
+![Bopt24](https://github.com/leorge/qmisort/wiki/images/Bopt24.png)  
+![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
+![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
+
 
 
 The following table is number of elements passed to recursive calls.
