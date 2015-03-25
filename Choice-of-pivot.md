@@ -103,7 +103,7 @@ The range of 0.5 is [0.45, 0.55).
     13                               1          
 qsort_random() appears flat.
 qsort_random3() gatheres to the center.
-This is the reason why the comparisons of qsort_random() is 11% more than that of qsort_random3().
+This is the reason why the comparisons of qsort_random3() is 90% of qsort_random().
 Complexity of comparison is *O*(*n^2*) if all of rate is 0 or 1,
 and is *O*(*n*log(*n*)) if all of rate is 0.5.
 Thus, qsort_random3() is more efficient than qsort_random().  
