@@ -27,11 +27,15 @@ The following chart exhibits accurate processing time.
 ![Holes16](https://github.com/leorge/qmisort/wiki/images/holes16.png)  
 qsort_hole() and qsort_random() is in a slower group,
 qsort_random3() and qsort_log2() is in a faster group.  
-The boundary to change of choice to middle element is decided by the following chart.  
+The value of -B option to change choice of pivot is decided by the following chart.
+X axis is log2(B), where B is value of -B option.  
 ![Bopt24](https://github.com/leorge/qmisort/wiki/images/Bopt24.png)  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
 ![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
-
+Bottom of the curve of qsort_log2() is about 2^8.
+The range from 200 to 500 may be appropriate.
+However, any more argument is unnecessary,
+because there are other better ways.
 
 
 The following table is number of elements passed to recursive calls.
