@@ -32,124 +32,73 @@ X axis is log2(B), where B is value of -B option.
 ![Bopt24](https://github.com/leorge/qmisort/wiki/images/Bopt24.png)  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
 ![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
-Bottom of the curve of qsort_log2() is about 2^8.
+[Data is here](https://github.com/leorge/qmisort/wiki/text/Boptions).  
+Bottom of the curve of qsort_log2() are about 2^8.
 The range from 200 to 500 may be appropriate.
 However, no more argument is necessary,
 because there are other better ways.  
 
-The following table is number of elements passed to recursive calls.
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -f3V 2 | src/nmemb.awk
-    log2(10000)=13 1    2    3    4   5   6   7  8  9  10 11 12 13 sum
-    qsort_first()  2577 1714 1005 517 318 148 66 43 15 12 6  4  1  6426
-    qsort_med3()   2657 1777 902  471 258 121 72 33 16 8  5  1  1  6322
-Calls in qsort_med3() is less than that of qsort_first() if N >= 2^3.
-qsort_med3() choose a pivot in median of 3 if N >= 8 = 2^3.  
-
 The following table is rate of division in partitioning.
 Rate is `left / (left + right)` in number of elements.
-Range of 0.5 is [0.45, 0.55).  
+The range of 0.5 is [0.45, 0.55).  
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -f3V 2 | src/rate.awk 
-    qsort_first()
-        0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00  449                                     1164
-    01  295         180     451     209         471
-    02  142 36  88  167 88  154 96  81  201 24  178
-    03  55  73  70  94  92  69  88  72  79  109 67
-    04  28  62  40  64  48  56  61  35  50  49  30
-    05  10  18  36  28  27  28  29  22  32  22  16
-    06  5   24  13  12  19  13  16  13  17  14  7
-    07  4   8   7   6   12  7   7   9   7   6   2
-    08      1   3   4   9   5   1   3   2   5   1
-    09      4   1   2   1   1   2   3   2   4   1
-    10          2       3       1   1   2      
-    11      1           1       1           1  
-    12                      1                  
-    13          1                           1  
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rw2V 2 | src/rate.awk 
+    qsort_random()
+        0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
+    00  1315                                     347
+    01  550          143     263     128         238
+    02  334  23  79  142 70  120 93  67  207 21  134
+    03  123  84  66  81  70  80  59  71  98  95  53
+    04  59   52  49  61  53  41  51  52  57  50  30
+    05  16   18  25  27  31  31  31  17  28  23  13
+    06  14   15  24  19  15  13  16  11  9   15  3
+    07  9    10  14  3   5   8   4   8   10  8   3
+    08       4   3   3   3   6   2   4   6   4   2
+    09  2    4   1   2   1   2   2   2   1   5   1
+    10           4   1   1           1       1  
+    11       1       2   1           1           1
+    12                   1                   1  
+    13       1                           1      
     
-    qsort_med3()
-        0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00  696                                     1004
-    01  341         213     478     236         441
-    02  134 12  93  193 102 172 124 73  219 15  143
-    03      24  47  113 110 124 111 84  90  30  2
-    04  1   22  37  50  66  71  58  66  53  23  4
-    05  1   13  30  25  34  37  40  33  19  16  1
-    06      8   13  15  10  24  21  13  10  8   1
-    07  1   5   11  11  12  12  8   5   4   3  
-    08          5   2   7   1   7   3   3   1  
-    09  1   1   2   1   3   3   4       2      
-    10          2       2   1   3              
-    11              1           1           1  
-    12                          1   1   1      
-    13                      1                  
-qsort_first() appears flat.
-qsort_med3() gatheres to the center.  
-Therefore, qsort_med3() is more efficient than qsort_first().
-
-I suggest to choose a median of about log2(N) elements as a pivot.
-Actual formula is **`m = (log2(N) - 1) | 1`**.
-If integer part of log2(N) is even number, m is reduced to odd number.
-First element is picked up in first N/m elements **at random**.
-Distance between elements is also N/m.  
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 1
-    arguments : -N 10000 -f32V 1
-    qsort(3)      usec = 4124 call = 0    compare = 120482 copy = 0
-    qsort_first() usec = 4528 call = 6422 compare = 163013 copy = 93273
-    qsort_med3()  usec = 4436 call = 6358 compare = 149696 copy = 112788
-    qsort_log2()  usec = 5266 call = 6237 compare = 132234 copy = 75371
-[qsort_log2()](https://github.com/leorge/qmisort/blob/master/qsort_log2.c) :
-Pivot is median of about log2(N) elements while N>=8.  
-Comparisons in qsort_log2() to get a pivot is more than that of qsort_random.
-Therefore, qsort_log2() is most efficient.  
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -f32V 2 | src/nmemb.awk
-    log2(10000)=13 1    2    3   4   5   6   7  8  9  10 11 12 13 sum
-    qsort_first()  2549 1726 992 544 308 148 84 36 21 10 4  2  1  6425
-    qsort_med3()   2743 1725 887 502 257 126 61 37 18 6  5  2  1  6370
-    qsort_log2()   2450 1860 912 507 246 137 59 30 16 9  3  1  1  6231
-qsort_log2() is most efficient while N >= 8(=2^3).  
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -32V 2 | src/rate.awk
-    qsort_med3()
-       0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00 637                                      1011
-    01 358          233     502     228         402
-    02 128  10  92  181 90  166 116 75  237 18  158
-    03      29  42  108 141 127 116 88  80  39  2
-    04 3    14  34  50  71  61  70  51  63  16  7
-    05 1    12  24  37  39  32  35  29  20  14  1
-    06      6   8   16  21  17  20  18  8   6
-    07      4   10  7   11  9   9   9   7       1
-    08      1   2   1   6   9   6   4   4       1
-    09          1       2   4   5   1   1      
-    10      1           3   2       2         
-    11          2       1   1               1  
-    12              1   1                     
-    13                              1         
+    qsort_random3()
+        0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
+    00  1394                                     352
+    01  573          150     295     145         300
+    02  297  30  103 162 91  134 96  57  191 17  111
+    03  29   52  62  112 122 107 97  74  77  37 
+    04  6    16  45  60  66  66  62  57  46  24  1
+    05  2    10  25  24  40  34  40  20  30  6  
+    06       8   11  21  17  18  16  14  14  5  
+    07       2   4   7   12  9   13  3   11  2   1
+    08       1   10  2   4   6   5   4   3   4  
+    09       1       1   1   5   2   1   1   2  
+    10           1       2   1   1   1   2   1  
+    11               1   2   1   1           1  
+    12                           1              
+    13                   1                      
     
     qsort_log2()
-       0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00 1378                                     345
-    01 612          151     307     184         273
-    02 340  24  91  151 97  125 83  66  166  11 135
-    03 25   53  65  104 116 130 106 66  77   32 
-    04 8    27  50  60  67  62  66  57  37   14 2
-    05      9   23  37  42  46  54  24  12   3  
-    06      5   7   16  23  30  14  10  8    6  
-    07          1   8   18  9   11  8   2    1  
-    08          3   3   7   9   4   6   4      
-    09              3       5   2   1   1      
-    10              2   3   1       1   1      
-    11              1   1   2                 
-    12                  1   1                 
-    13                  1                     
-Shape of qsort_log2() is very sharp like an arrow head.
-Shape of qsort_med3() is not so sharp.
-Therefore, Log2 choice is more efficient than median-of-3 while N is large.
-However, any pivot choice decreases the efficiency in probability if N is small.  
+        0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
+    00  1374                                     377
+    01  563          144     300     162         295
+    02  360  14  93  152 83  154 76  54  166 29  110
+    03  22   60  71  130 121 108 98  62  74  31 
+    04  6    31  40  66  71  53  71  49  50  17 
+    05       8   14  29  40  36  55  31  18  2   1
+    06       3   7   21  26  20  13  19  9   4  
+    07           2   12  6   19  9   9   6      
+    08       2   3   5   4   7   6   4   1      
+    09               3   1   1   6   4          
+    10                   4   1   1   1          
+    11                   2   1   1              
+    12               2                          
+    13                               1          
+qsort_random() appears flat.
+qsort_log2() and qsort_random3() gatheres to the center.
+
+qsort_log2() is more complicated and a bit sharper than qsort_random3().  
+However, pivot choice in qsort_random3() and qsort_log2()
+decreases the efficiency in probability if N is small.  
 I think that **hybrid** sorting is better than entire Quicksort.
 A fixed number of elements is inappropriate to change algorithm from Quicksort to alternative.
 Because the number becomes large with N.
