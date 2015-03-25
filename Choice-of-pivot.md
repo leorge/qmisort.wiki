@@ -31,7 +31,7 @@ Y axis is normalized ***elapsed time* / *nlog(n)***,
 where elapsed time of qsort(3) in N=2^20(=1Mega) is 1.  
 ![Holes16](https://github.com/leorge/qmisort/wiki/images/holes16.png)  
 [Raw data is here](https://github.com/leorge/qmisort/wiki/text/holes16).  
-qsort_hole() and qsort_random() are in a slower group,
+qsort_hole() and qsort_random() are in a slower group.
 qsort_random3() and qsort_log2() are in a faster group.  
 
 The value of -B option is decided by the following charts.
