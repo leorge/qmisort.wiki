@@ -112,7 +112,7 @@ This is the reason why the comparisons of qsort_log() is a bit less than that of
 Whereas, qsort_log2() is a bit more complicated than qsort_random3().
 This is the reason why processing time of them are not so different.  
 
-However, qsort_random3() and qsort_log2() decreases the efficiency in probability if N is small.
+However, qsort_random3() and qsort_log2() decreases the efficiency when N is small.
 I think that a **hybrid** sorting is better than the entire Quicksort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
