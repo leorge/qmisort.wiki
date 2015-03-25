@@ -34,9 +34,8 @@ X axis is log2(B), where B is value of -B option.
 ![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
 Bottom of the curve of qsort_log2() is about 2^8.
 The range from 200 to 500 may be appropriate.
-However, any more argument is unnecessary,
-because there are other better ways.
-
+However, no more argument is necessary,
+because there are other better ways.  
 
 The following table is number of elements passed to recursive calls.
 
