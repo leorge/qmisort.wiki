@@ -58,7 +58,7 @@ When a pivot is n, most of 1 and n are exchanged,
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
 So, calls in qsort_random() is at least 3.  
 
-    $ for i in `seq 1 20`; do N=100; src/n1n1.awk $N | Debug/Sort -N $N -rV 1
+    $ for i in `seq 1 20`; do N=100; src/n1n1.awk $N | Debug/Sort -N $N -B -5 -rV 1
     > sleep 1; done | awk '/random/ {print $7}' | xargs echo
     5 3 4 3 3 4 5 6 3 3 5 5 5 9 3 7 4 5 4 3
 **Asymmetric search with excluding continuous equal elements** solves repeated a several elements.  
@@ -99,7 +99,7 @@ For repeated 100 data 100 times and shuffled :
     qsort(3)       usec = 3923 call = 0    compare = 120223 copy = 0
     qsort_hole()   usec = 9265 call = 8754 compare = 510311 copy = 46538
     qsort_random() usec = 2364 call = 256  compare = 104979 copy = 32200
-    $ for i in `seq 15`; do Debug/Sort -N 10000 -rV 1 tmp$$; sleep 1; done |
+    $ for i in `seq 15`; do Debug/Sort -N 10000 -B -5 -rV 1 tmp$$; sleep 1; done |
     > awk '/random/ {print $7}' | xargs echo
     257 237 250 249 257 241 242 253 247 233 242 245 239 242 238
 
