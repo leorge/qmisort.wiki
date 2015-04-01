@@ -7,9 +7,6 @@ reduces copies about 2/3 from swaps that needs three copies to exchange two elem
 and excluding continuous elements from partitioning solves
 the [repeated a several data issue](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
 simply.
-[Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-from random log2(N) elements is efficient,
-and prevents from worst cases while a number of elements N is large.
 [Hybrid sorting](https://github.com/leorge/qmisort/wiki/QM-sort)
 with double index merge sort is efficient.
 However,
