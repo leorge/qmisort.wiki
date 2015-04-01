@@ -7,8 +7,10 @@ reduces copies about 2/3 from swaps that needs three copies to exchange two elem
 and excluding continuous elements from partitioning solves
 the [repeated a several data issue](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
 simply.
+[Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
+from random 3 elements in the array is enough to avoid from the worst case.
 [Hybrid sorting](https://github.com/leorge/qmisort/wiki/QM-sort)
-with index sorting of merge sort is efficient.
+with index sorting of merge sort is efficient.  
 However,
 [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
 is slower than array sorting when amount of data exceed size of cache memory,
