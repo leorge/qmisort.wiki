@@ -1,4 +1,4 @@
-[**Rewriting now..**]
+[**Rewriting now..**]  
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity) of
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n* log*n*)
