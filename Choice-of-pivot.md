@@ -35,14 +35,14 @@ Detail of measurement is
 qsort(3) and qsort_random() are in a slower group,
 and others are in a faster group.  
 
-The value of -B option is decided by the following charts.
+The value for -B option is decided by the following charts.
 X axis is log2(B), where B is value of -B option.
-Y axis is normalized elapsed time where mean of qsort_hole() is 1.
+Y axis is normalized elapsed time where the mean of qsort_hole() is 1.
 ![Bopt24](https://github.com/leorge/qmisort/wiki/images/Bopt24.png)  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
 ![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
 [Raw data is here](https://github.com/leorge/qmisort/wiki/text/Boptions).  
-Bottom of the curve of qsort_log2() are about 2^8.
+Bottom of the curves in qsort_log2() are about 2^8.
 The range from 200 to 500 may be appropriate.
 However, no more argument is necessary,
 because there is another better way.  
@@ -103,10 +103,7 @@ The range of 0.5 is [0.45, 0.55).
     12               2                          
     13                               1          
 qsort_random() appears flat.
-qsort_random3() gatheres to the center.
-This is the reason why the comparisons of qsort_random3() is 90% of qsort_random().
-Complexity of comparison is *O*(*n^2*) if all of rate is 0 or 1,
-and is *O*(*n*log(*n*)) if all of rate is 0.5.
+qsort_random3() gatheres the rates to the center.
 Thus, qsort_random3() is more efficient than qsort_random().  
 The shape of qsort_log2() is sharper than qsort_random3().
 This is the reason why the comparisons of qsort_log() is a bit less than that of qsort_random3().
