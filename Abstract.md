@@ -8,7 +8,7 @@ and excluding continuous elements from partitioning solves
 the [repeated a several data issue](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
 simply.
 [Hybrid sorting](https://github.com/leorge/qmisort/wiki/QM-sort)
-with double index merge sort is efficient.
+with index sorting of merge sort is efficient.
 However,
 [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
 is slower than array sorting when amount of data exceed size of cache memory,
