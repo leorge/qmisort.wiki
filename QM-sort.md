@@ -1,15 +1,16 @@
 [**Rewriting now..**]  
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity) of
+Quicksort is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n*^2) in the worst case.
+Whereas, time complex of
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n* log*n*)
+is *O*(*n* log*n*)
 in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
-This is a **merit** of merge sort,
-otherwise, time complex of Quicksort is *O*(*n*^2) in the worst case.  
+This is a **merit** of merge sort.  
 
     $ N=100000; src/merge.pl $N | Debug/Sort -N $N -mV 1    # worst case
     arguments : -N 100000 -mV 1
-    qsort(3)     usec = 43043 call = 0     compare = 1548993 copy = 0
-    merge_sort() usec = 51683 call = 99999 compare = 1548993 copy = 1648992
+    qsort(3)     usec = 44603 call = 0     compare = 1559521 copy = 0
+    merge_sort() usec = 50437 call = 99999 compare = 1559521 copy = 1659520
     $ src/random.awk $N | Debug/Sort -N $N -mV 1            # random data
     arguments : -N 100000 -mV 1
     qsort(3)     usec = 56363 call = 0     compare = 1536492 copy = 0
@@ -21,16 +22,6 @@ otherwise, time complex of Quicksort is *O*(*n*^2) in the worst case.
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 Perl script to generate data for worst case.  
 Comparisons and copies of the worst case is not so different from the random case.
-I suggest to use merge sort in hybrid sorting with Quicksort.  
-
-Comparisons in merge_sort() is less than that in qsort_log2().
-This is a **merit** of merge_sort().  
-However, copies are more than qsort_log2().
-Because probability of copy to comparison is about 0.5 in Quicksort.
-Therefore, copies are less than comparisons in quick_log2().
-whereas, copies in merge_sort() are comparisons + calls.
-Therefore, copies are more than comparisons in merge_sort().
-This is a **demerits** of merge sort.  
 
 Space complexity *O*(*n*) is a 
 [issue](https://en.wikipedia.org/wiki/Merge_sort#Variants)
@@ -57,12 +48,30 @@ that copies an source array and use them alternately.
     B : (3, 4), (1, 2)      Merge B to A
 
     A : (1, 2, 3, 4)        Discard B
-Note that, division change no element.  
-Space complexity of Quicksort is *O*(log(*n*)).
-This is another **demerit** of merge sort.  
+Note that, division change no element.
+This is a **demerit** of merge sort.
+whereas, Space complexity of Quicksort is *O*(log(*n*)).  
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mB 300 -V 1
+    arguments : -N 100000 -2mB 300 -V 1
+    qsort(3)     usec = 50345 call = 0     compare = 1536499 copy = 0
+    merge_sort() usec = 52763 call = 99999 compare = 1536499 copy = 1636498
+    qsort_log2() usec = 46831 call = 62960 compare = 1722024 copy = 903365
+Comparisons in merge_sort() is less than that in qsort_log2().
+This is another **merit** of merge_sort().  
+However, copies are more than qsort_log2().
+Because probability of copy to comparison is about 0.5 in Quicksort.
+Therefore, copies are less than comparisons in quick_log2().
+whereas, copies in merge_sort() are comparisons + calls.
+Therefore, copies are more than comparisons in merge_sort().
+This is another **demerits** of merge sort.  
 
 qsort_log2() and merge_sort() are complementary to each other.
-Therefore, hybrid sorting of them is a good idea.
+Therefore, I think that the hybrid sorting of them is a good idea.
+
+
+
+
 When a depth of recursion call is reached to 1/3,
 Quicksort is changed to merge sort.
 Then, number of element **X** passed to a recursive function is decreased to **N^(2/3)**.
