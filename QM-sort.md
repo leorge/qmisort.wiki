@@ -49,8 +49,8 @@ that copies an source array and use them alternately.
 
     A : (1, 2, 3, 4)        Discard B
 Note that, division change no element.
-This is a **demerit** of merge sort.
-whereas, Space complexity of Quicksort is *O*(log(*n*)).  
+Space complexity is a **demerit** of merge sort.
+whereas, that of Quicksort is *O*(log(*n*)).  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mB 300 -V 1
     arguments : -N 100000 -2mB 300 -V 1
