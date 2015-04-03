@@ -35,18 +35,6 @@ Detail of measurement is
 qsort(3) and qsort_random() are in a slower group,
 and others are in a faster group.  
 
-The value for -B option is decided by the following charts.
-X axis is log2(B), where B is value of -B option.
-Y axis is normalized elapsed time where the mean of qsort_hole() is 1.
-![Bopt24](https://github.com/leorge/qmisort/wiki/images/Bopt24.png)  
-![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
-![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
-[Raw data is here](https://github.com/leorge/qmisort/wiki/text/Boptions).  
-Bottom of the curves in qsort_log2() are about 2^8.
-The range from 200 to 500 may be appropriate.
-However, no more argument is necessary,
-because there is another better way.  
-
 The following table is rate of division in partitioning.
 Rate is `left / (left + right)` in number of elements.
 The range of 0.5 is [0.45, 0.55).  
