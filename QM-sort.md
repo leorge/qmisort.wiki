@@ -51,21 +51,21 @@ is an optimized merge sort written by
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne),
 that copies an source array and use them alternately.
 
-    A : (4, 3, 2, 1)        Source array A
+    A : (3, 1, 2, 0)        Source array A
 
-    A : (4, 3, 2, 1)        Copy and divide A to B
-    B : (4, 3), (2, 1)
+    A : (3, 1, 2, 0)        Copy and divide A to B
+    B : (3, 1), (2, 0)
 
-    A : (4), (3), (2), (1)
-    B : (4, 3), (2, 1)      Divide B to A
+    A : (3), (1), (2), (0)
+    B : (3, 1), (2, 0)      Divide B to A
 
-    A : (4), (3), (2), (1)  Merge A to B
-    B : (3, 4), (1, 2)      
+    A : (3), (1), (2), (0)  Merge A to B
+    B : (1, 3), (0, 2)      
 
-    A : (1, 2, 3, 4)        
-    B : (3, 4), (1, 2)      Merge B to A
+    A : (0, 1, 2, 3)        
+    B : (1, 3), (0, 2)      Merge B to A
 
-    A : (1, 2, 3, 4)        Discard B
+    A : (0, 1, 2, 3)        Discard B
 Copy of the source array require a large memory if N is large.
 This is another **demerit** of merge sort.
 However, limiting N hides 2 demerits of merge sort.  
