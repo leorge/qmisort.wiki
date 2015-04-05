@@ -80,8 +80,8 @@ X axis is a log2(boundary number).
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
 Data is here.  
 N=2^21 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt21)  
-N=2^18 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt21),
-[chart](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
+N=2^18 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt18),
+[chart](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
 ![Bopt12](https://github.com/leorge/qmisort/wiki/images/Bopt12.png)  
 
 
