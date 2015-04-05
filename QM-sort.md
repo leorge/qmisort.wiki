@@ -24,6 +24,8 @@ The following list exhibits comparisons and copies in 3 cases: the worst, a rand
     merge_sort() usec = 26668 call = 99999 compare = 815024  copy = 915023
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 Perl script to generate a worst case.  
+[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+merge sort.  
 
 Comparisons and copies in the worst case is not so different from the random case.  
 Comparisons of merge_sort() is less than qsort_log2() as below.
