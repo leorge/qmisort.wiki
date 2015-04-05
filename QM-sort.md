@@ -24,8 +24,21 @@ The following list exhibits comparisons and copies in 3 cases: the worst, a rand
     merge_sort() usec = 26668 call = 99999 compare = 815024  copy = 915023
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 Perl script to generate a worst case.  
-Comparisons and copies of the worst case is not so different from the random case.
 
+Comparisons and copies in the worst case is not so different from the random case.  
+Comparisons of merge_sort() is less than qsort_log2() as below.
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mB 300 -V 1
+    arguments : -N 100000 -2mB 300 -V 1
+    qsort(3)     usec = 50345 call = 0     compare = 1536499 copy = 0
+    merge_sort() usec = 52763 call = 99999 compare = 1536499 copy = 1636498
+    qsort_log2() usec = 46831 call = 62960 compare = 1722024 copy = 903365
+This is another **merit** of merge_sort().  
+However, merge sort have 2 **demerit**.
+In Quicksort, probability of copies to comparisons is about 0.5; 903364 / 1722024 = 0.54.
+Whereas, copies in merge_sort() are comparisons + calls; 1536499 + 99999 = 1636498.
+Therefore, Copies in merge_sort() are more than qsort_log2().
+This is a **demerit** of merge sort.  
 Space complexity *O*(*n*) is a 
 [issue](https://en.wikipedia.org/wiki/Merge_sort#Variants)
 of simple merge sort.
@@ -51,28 +64,12 @@ that copies an source array and use them alternately.
     B : (3, 4), (1, 2)      Merge B to A
 
     A : (1, 2, 3, 4)        Discard B
-Note that, division change no element.
-Space complexity is a **demerit** of merge sort.
-whereas, that of Quicksort is *O*(log(*n*)).  
-
-The following list exhibits a difference between Quicksort and merge sort.  
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mB 300 -V 1
-    arguments : -N 100000 -2mB 300 -V 1
-    qsort(3)     usec = 50345 call = 0     compare = 1536499 copy = 0
-    merge_sort() usec = 52763 call = 99999 compare = 1536499 copy = 1636498
-    qsort_log2() usec = 46831 call = 62960 compare = 1722024 copy = 903365
-Comparisons in merge_sort() is less than that in qsort_log2().
-This is another **merit** of merge_sort().  
-However, copies are more than qsort_log2().
-Because probability of copy to comparison is about 0.5 in Quicksort.
-Therefore, copies are less than comparisons in quick_log2().
-whereas, copies in merge_sort() are comparisons + calls.
-Therefore, copies are more than comparisons in merge_sort().
-This is another **demerits** of merge sort.  
-
-Quicksort and merge sort are complementary to each other.
-Therefore, I think that a hybrid sorting of them is a good idea.
+Copy of the source array require a large memory if N is large.
+This is another **demerit** of merge sort.
+However, limiting N hides 2 demerits of merge sort.  
+On the contrary, efficiency of Quicksort is decreased when N is small.
+Thus, Quicksort and merge sort are complementary to each other.
+A hybrid sorting of them is a good idea.
 
 
 
