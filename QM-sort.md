@@ -73,7 +73,7 @@ On the contrary, efficiency of Quicksort is decreased when N is small.
 Thus, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good idea.  
 
-I think that a boundary number to change algorithm from Quicksort to merge sort
+I think that a boundary number of elements to change algorithm from Quicksort to merge sort
 should be determined by experimental observation.  
 The following charts are average for 10 random data.
 X axis is a log2(boundary number).
