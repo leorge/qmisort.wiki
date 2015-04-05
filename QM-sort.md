@@ -66,21 +66,22 @@ that copies an source array and use them alternately.
     B : (1, 3), (0, 2)      Merge B to A
 
     A : (0, 1, 2, 3)        Discard B
-Copy of the source array require a large memory if N is large.
+Copy of the source array requires a large memory if N is large.
 This is another **demerit** of merge sort.
-However, limiting N hides 2 demerits of merge sort.  
+However, limiting N hides these demerits of merge sort.  
 On the contrary, efficiency of Quicksort is decreased when N is small.
 Thus, Quicksort and merge sort are complementary to each other.
-A hybrid sorting of them is a good idea.
-
-
-
+A hybrid sorting of them is a good idea.  
 
 I think that a boundary number to change algorithm from Quicksort to merge sort
 should be determined by experimental observation.  
-The following chart is average of 10 times for random data.
+The following chart is average of 10 random data.
 X axis is a log2(boundary number).  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
+Data is here.  
+N=2^21 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt21)  
+N=2^18 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt21),
+[chart](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
 ![Bopt12](https://github.com/leorge/qmisort/wiki/images/Bopt12.png)  
 
 
