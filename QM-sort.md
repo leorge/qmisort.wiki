@@ -75,8 +75,9 @@ A hybrid sorting of them is a good idea.
 
 I think that a boundary number to change algorithm from Quicksort to merge sort
 should be determined by experimental observation.  
-The following chart is average of 10 random data.
-X axis is a log2(boundary number).  
+The following charts are average for 10 random data.
+X axis is a log2(boundary number).
+Y axis is normalized elapsed time, where average of qsort_hole() is 1.  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
 Data is here.  
 N=2^21 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt21)  
