@@ -6,7 +6,10 @@ Whereas, time complex of
 is *O*(*n* log*n*)
 in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 This is a **merit** of merge sort.  
+The following list exhibits comparisons and copies in 3 cases: the worst, a random and the best.  
 
+    $ src/merge.pl 8 | xargs echo
+    7 3 5 1 6 2 4 0
     $ N=100000; src/merge.pl $N | Debug/Sort -N $N -mV 1    # worst case
     arguments : -N 100000 -mV 1
     qsort(3)     usec = 44603 call = 0     compare = 1559521 copy = 0
@@ -20,7 +23,7 @@ This is a **merit** of merge sort.
     qsort(3)     usec = 18803 call = 0     compare = 815024  copy = 0
     merge_sort() usec = 26668 call = 99999 compare = 815024  copy = 915023
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
-Perl script to generate data for worst case.  
+Perl script to generate a worst case.  
 Comparisons and copies of the worst case is not so different from the random case.
 
 Space complexity *O*(*n*) is a 
@@ -52,6 +55,8 @@ Note that, division change no element.
 Space complexity is a **demerit** of merge sort.
 whereas, that of Quicksort is *O*(log(*n*)).  
 
+The following list exhibits a difference between Quicksort and merge sort.  
+
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mB 300 -V 1
     arguments : -N 100000 -2mB 300 -V 1
     qsort(3)     usec = 50345 call = 0     compare = 1536499 copy = 0
@@ -66,13 +71,23 @@ whereas, copies in merge_sort() are comparisons + calls.
 Therefore, copies are more than comparisons in merge_sort().
 This is another **demerits** of merge sort.  
 
-qsort_log2() and merge_sort() are complementary to each other.
-Therefore, I think that the hybrid sorting of them is a good idea.
+Quicksort and merge sort are complementary to each other.
+Therefore, I think that a hybrid sorting of them is a good idea.
 
 
 
 
-When a depth of recursion call is reached to 1/3,
+I think that a boundary number to change algorithm from Quicksort to merge sort
+should be determined by experimental observation.  
+The following chart is average of 10 times for random data.
+X axis is a log2(boundary number).  
+![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
+![Bopt12](https://github.com/leorge/qmisort/wiki/images/Bopt12.png)  
+
+
+
+
+**When a depth of recursion call is reached to 1/3,**
 Quicksort is changed to merge sort.
 Then, number of element **X** passed to a recursive function is decreased to **N^(2/3)**.
 Because...  
