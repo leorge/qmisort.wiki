@@ -1,8 +1,8 @@
-#
-#   Compare 3 schemes with -P option for hybrid sorting of Qsort and MergeSort.
-#
-#       X axis is bounday to change algorithm -B option.
-#
+$ #
+$ #   Compare 3 schemes with -P option for hybrid sorting of Qsort and MergeSort.
+$ #
+$ #       X axis is bounday to change algorithm -B option.
+$ #
 $ a=18; z=16; for p in r 3 2; do for i in `seq 1 10`; do echo "#$i:$p"; src/Boption.sh $a -h2aMZ $z -P $p; done; done
 #1:r
 log2(B)     3     4     5     6     7     8     9     10    11    12    13    14    15    16    17    18
