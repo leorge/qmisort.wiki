@@ -40,9 +40,9 @@ This is another **merit** of merge_sort().
 However, merge sort have 2 **demerit**.
 In Quicksort, probability of copies to comparisons is about 0.5; 903364 / 1722024 = 0.54.
 Whereas, copies in merge_sort() are comparisons + calls; 1536499 + 99999 = 1636498.
-Therefore, Copies in merge_sort() are more than qsort_log2().
+Thus, Copies in merge_sort() are more than qsort_log2().
 This is a **demerit** of merge sort.  
-Space complexity *O*(*n*) is a 
+Space complexity *O*(*n*) is an 
 [issue](https://en.wikipedia.org/wiki/Merge_sort#Variants)
 of simple merge sort.
 For example,
