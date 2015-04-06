@@ -1,6 +1,7 @@
 [**Rewriting now..**]  
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity) of
 Quicksort is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n*^2) in the worst case.
+This is a demerit of Quicksort.  
 Whereas, time complex of
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 is *O*(*n* log*n*)
@@ -25,9 +26,9 @@ The following list exhibits comparisons and copies in 3 cases: the worst, a rand
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 Perl script to generate a worst case.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-merge sort.  
+entire merge sort.  
 
-Comparisons and copies in the worst case is not so different from the random case.  
+Comparisons and copies in the worst case is not so different from a random case.  
 Comparisons of merge_sort() is less than qsort_log2() as below.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mB 300 -V 1
@@ -68,7 +69,7 @@ that copies an source array and use them alternately.
     A : (0, 1, 2, 3)        Discard B
 Copy of the source array requires a large memory if N is large.
 This is another **demerit** of merge sort.
-However, limiting N hides these demerits of merge sort.  
+However, limiting N hides these demerits of merge sort.
 On the contrary, efficiency of Quicksort is decreased when N is small.
 Thus, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good idea.  
