@@ -73,7 +73,7 @@ However, limiting N hides these demerits of merge sort.
 On the contrary, efficiency of Quicksort is decreased when N is small.
 Therefore, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good idea.
-I named it **QM sort**, an abbreviation of **Q**uicksort and **M**erge sort.
+I named it **QM sort**; an abbreviation of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2MhaV 1 -B 1000
     arguments : -N 100000 -2MhaV 1 -B 1000
@@ -89,9 +89,9 @@ Hybrid sorting of Quicksort and index sorting of merge sort.
 
 Comparisons and copies are intermediate between Quicksort and merge sort.
 array_sort() is the fastest at a glance.  
+
 **-B** option sets a boundary number to change algorithm from Quicksort to merge sort.
 I determined it by experimental observation.  
-
 The following charts are tested in various N and boundary number B.
 Series of array_sort() are average of 10 random data.
 Series of other functions are average of 30 random data.
