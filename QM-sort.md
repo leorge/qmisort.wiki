@@ -92,17 +92,20 @@ array_sort() is the fastest at a glance.
 
 **-B** option sets a boundary number to change algorithm from Quicksort to merge sort.
 I determined it by experimental observation.  
-The following charts are tested in various N and boundary number B.
-Series of array_sort() are average of 10 random data.
+The following charts exhibit the performance in various N and boundary number.
+Series of each array_sort() are average of 10 random data.
 Series of other functions are average of 30 random data.
 X axis is a log2(boundary number).
-Y axis is normalized elapsed time, where average of qsort_hole() is 1.  
+Y axis is normalized **elapsed time / *n*log(*n*)**, where average of qsort_hole() is 1.  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
-Data is here.  
-N=2^21 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt21)  
-N=2^18 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt18),
-[chart](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
+![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
+![Bopt15](https://github.com/leorge/qmisort/wiki/images/Bopt15.png)  
 ![Bopt12](https://github.com/leorge/qmisort/wiki/images/Bopt12.png)  
+Data :
+[N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt21),
+[N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18),
+[N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15),
+[N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12)  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
