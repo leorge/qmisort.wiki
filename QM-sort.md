@@ -71,12 +71,30 @@ Copy of the source array requires a large memory if N is large.
 This is another **demerit** of merge sort.
 However, limiting N hides these demerits of merge sort.
 On the contrary, efficiency of Quicksort is decreased when N is small.
-Thus, Quicksort and merge sort are complementary to each other.
-A hybrid sorting of them is a good idea.  
+Therefore, Quicksort and merge sort are complementary to each other.
+A hybrid sorting of them is a good idea.
+I named it **QM sort**, an abbreviation of **Q**uicksort and **M**erge sort.
 
-I think that a boundary number of elements to change algorithm from Quicksort to merge sort
-should be determined by experimental observation.  
-The following charts are average for 10 random data.
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2MhaV 1 -B 1000
+    arguments : -N 100000 -2MhaV 1 -B 1000
+    qsort(3)      usec = 50398 call = 0      compare = 1536131 copy = 0
+    imerge_sort() usec = 59272 call = 99999  compare = 1536131 copy = 100012
+    qsort_hole()  usec = 53890 call = 69552  compare = 2031815 copy = 800265
+    qsort_log2()  usec = 53023 call = 62906  compare = 1768003 copy = 897519
+    array_sort()  usec = 51519 call = 100000 compare = 1741140 copy = 437970
+[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) : 
+[Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting) of merge sort.  
+[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
+Hybrid sorting of Quicksort and index sorting of merge sort.  
+
+Comparisons and copies are intermediate between Quicksort and merge sort.
+array_sort() is the fastest at a glance.  
+**-B** option sets a boundary number to change algorithm from Quicksort to merge sort.
+I determined it by experimental observation.  
+
+The following charts are tested in various N and boundary number B.
+Series of array_sort() are average of 10 random data.
+Series of other functions are average of 30 random data.
 X axis is a log2(boundary number).
 Y axis is normalized elapsed time, where average of qsort_hole() is 1.  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
@@ -85,41 +103,6 @@ N=2^21 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt21)
 N=2^18 : [text](https://github.com/leorge/qmisort/wiki/text/Bopt18),
 [chart](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
 ![Bopt12](https://github.com/leorge/qmisort/wiki/images/Bopt12.png)  
-
-
-
-
-**When a depth of recursion call is reached to 1/3,**
-Quicksort is changed to merge sort.
-Then, number of element **X** passed to a recursive function is decreased to **N^(2/3)**.
-Because...  
-
-    X = N / 2^d   (d:depth)
-    2^d = N / X
-    d = log2(N / X)
-    Here, d = log2(N) / 3   in this hybrid sorting
-    log2(N) / 3 = log2(N) - log2(X)
-    log2(N) = 3log2(N) - 3log2(X)
-    3log2(X) = 2log2(N)
-    X^3 = N^2
-    X = N^(2/3)
-Therefore, space complexity of merge sort is reduced to ***O*(*n*^(2/3))**.
-When N is 2^15=32768, merge sort begin at n < 2^10(=1024).
-The issue of space complexity is solved in this hybrid sorting.  
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1 -A a -P 3
-    arguments : -N 100000 -2maV 1 -A a -P 3
-    qsort(3)     usec = 53222 call = 0      compare = 1536328 copy = 0
-    qsort_log2() usec = 60170 call = 62399  compare = 1719579 copy = 906191
-    merge_sort() usec = 65840 call = 99999  compare = 1536328 copy = 1636327
-    array_sort() usec = 56941 call = 100000 compare = 1611996 copy = 1316226
-[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)
-: Array sorting of hybrid of Quicksort and merge sort.
-Actually, N^(2/3) is used to change algorithm.  
-Comparisons in array_sort() is reduced from qsort_log2().
-Copies in array_sort() is reduced from merge_sort().
-array_sort() is faster than them at a glance.
-**QM sort** is an abbreviation of **Q**uick sort and **M**erge **sort**.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
