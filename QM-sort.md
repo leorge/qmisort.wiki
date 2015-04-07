@@ -94,8 +94,8 @@ Comparisons and copies of array_sort() are intermediate between Quicksort and me
 array_sort() is the fastest at a glance.  
 
 The following charts exhibit the relation of boundary number to various N.
-Series of each array_sort() are average of 10 random data.
-Series of other functions are average of 30 random data.
+Data series of each array_sort() are average of 10 random data.
+Data series of other functions are average of 30 random data.
 X axis is a log2(B), where **B** is a boundary number.
 Y axis is normalized **elapsed time / *n*log(*n*)**, where average of qsort_hole() is 1.  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
@@ -110,11 +110,11 @@ Data :
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18),
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15),
 [N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12)  
-Series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10.
+Data series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10.
 And they are faster than qsort_hole() if B > 2^8.
 I determined the boundary to **1000** here.  
 array_sort(log2) is not faster than array_sort(med.3).
-Therefore, median of random 3 elements is enough to choose a pivot.
+Therefore, median of random 3 elements is enough.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
