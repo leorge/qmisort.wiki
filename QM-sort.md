@@ -1,4 +1,3 @@
-[**Rewriting now..**]  
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity) of
 Quicksort is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n*^2) in the worst case.
 This is a **demerit** of Quicksort.
@@ -71,8 +70,8 @@ Copy of the source array requires a large memory if N is large.
 This is another **demerit** of merge sort.
 However, limiting N hides these demerits.
 On the contrary,
-choice of pivot from several elements prevents from worst case while N is large.
-And efficiency of Quicksort is decreased when N is small.
+Efficiency of Quicksort is decreased when N is small,
+Choice of pivot from several elements prevents from worst case while N is large.
 Therefore, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good idea.
 I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge sort.
@@ -84,17 +83,16 @@ I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge so
     qsort_hole()  usec = 53890 call = 69552  compare = 2031815 copy = 800265
     qsort_log2()  usec = 53023 call = 62906  compare = 1768003 copy = 897519
     array_sort()  usec = 51519 call = 100000 compare = 1741140 copy = 437970
-[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) : 
+[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting) of merge sort.  
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
 Hybrid sorting of Quicksort and index sorting of merge sort.  
+**-B** option sets a boundary number to change algorithm from Quicksort to merge sort.  
 
 Comparisons and copies of array_sort() are intermediate between Quicksort and merge sort.
 array_sort() is the fastest at a glance.  
 
-**-B** option sets a boundary number to change algorithm from Quicksort to merge sort.
-I determined it to 1000 by experimental observation.  
-The following charts exhibit the relation of boundary number to N.
+The following charts exhibit the relation of boundary number to various N.
 Series of each array_sort() are average of 10 random data.
 Series of other functions are average of 30 random data.
 X axis is a log2(B), where **B** is a boundary number.
@@ -111,8 +109,9 @@ Data :
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18),
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15),
 [N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12)  
-Series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10,
-and faster than qsort_hole().
+Series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10.
+And they are faster than qsort_hole() if B > 2^8.
+I determined the boundary to **1000**.  
 array_sort(log2) is not faster than array_sort(med.3).
 Therefore, median of random 3 elements is enough to choose a pivot.
 ***
