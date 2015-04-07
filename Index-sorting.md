@@ -1,3 +1,4 @@
+[**Editing now**]  
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N, and used in qsort(3).  
 Procedure is
@@ -27,15 +28,6 @@ For example.
     ( a,  b,  c,  d)      Pick up 4th index '&d' that points 4th element.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
-Merge sort in array_sort() can be replaced to index sorting with `-A m -P m` option.  
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2maV 1 -A m -P m
-    arguments : -N 100000 -2maV 1
-    qsort(3)     usec = 49777 call = 0      compare = 1536107 copy = 0
-    qsort_log2() usec = 54602 call = 62104  compare = 1677694 copy = 911211
-    merge_sort() usec = 59859 call = 99999  compare = 1536107 copy = 1636106
-    array_sort() usec = 53786 call = 100074 compare = 1572550 copy = 401993
-Copies are reduced than qsort_log2().  
 
 The following charts exhibits accurate elapsed time of array sortings in various element size and N.
 X axis is log(n).
