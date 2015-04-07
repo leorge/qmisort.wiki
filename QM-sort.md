@@ -2,7 +2,6 @@
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity) of
 Quicksort is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n*^2) in the worst case.
 This is a **demerit** of Quicksort.
-However, choice of pivot from several elements hides it while N is large.  
 Time complexity of
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 is *O*(*n* log*n*)
@@ -25,7 +24,7 @@ The following list exhibits comparisons and copies in 3 cases: the worst, a rand
     qsort(3)     usec = 18803 call = 0     compare = 815024  copy = 0
     merge_sort() usec = 26668 call = 99999 compare = 815024  copy = 915023
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
-Perl script to generate a worst case.  
+Perl script to generate data for a worst case.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 entire merge sort.  
 
@@ -70,8 +69,10 @@ that copies an source array and use them alternately.
     A : (0, 1, 2, 3)        Discard B
 Copy of the source array requires a large memory if N is large.
 This is another **demerit** of merge sort.
-However, limiting N hides these demerits of merge sort.
-On the contrary, efficiency of Quicksort is decreased when N is small.
+However, limiting N hides these demerits.
+On the contrary,
+choice of pivot from several elements prevents from worst case while N is large.
+And efficiency of Quicksort is decreased when N is small.
 Therefore, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good idea.
 I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge sort.
@@ -93,12 +94,15 @@ array_sort() is the fastest at a glance.
 
 **-B** option sets a boundary number to change algorithm from Quicksort to merge sort.
 I determined it to 1000 by experimental observation.  
-The following charts exhibit the performance in various N and boundary number.
+The following charts exhibit the relation of boundary number to N.
 Series of each array_sort() are average of 10 random data.
 Series of other functions are average of 30 random data.
-X axis is a log2(boundary number).
+X axis is a log2(B), where **B** is a boundary number.
 Y axis is normalized **elapsed time / *n*log(*n*)**, where average of qsort_hole() is 1.  
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
+Scheme of Quicksort in array_sort() is set by -P option in a command line.
+If B is 8(=2^3), array_sort() is almost Quicksort.
+If B equals to N then array_sort() is entire merge sort.  
 ![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
 ![Bopt15](https://github.com/leorge/qmisort/wiki/images/Bopt15.png)  
 ![Bopt12](https://github.com/leorge/qmisort/wiki/images/Bopt12.png)  
@@ -107,6 +111,10 @@ Data :
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18),
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15),
 [N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12)  
+Series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10,
+and faster than qsort_hole().
+array_sort(log2) is not faster than array_sort(med.3).
+Therefore, median of random 3 elements is enough to choose a pivot.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
