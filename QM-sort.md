@@ -1,6 +1,6 @@
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity) of
 Quicksort is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n*^2) in the worst case.
-This is a **demerit** of Quicksort.
+This is a demerit of Quicksort.
 Time complexity of
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 is *O*(*n* log*n*)
@@ -28,6 +28,7 @@ Perl script to generate data for a worst case.
 entire merge sort.  
 
 Comparisons and copies in the worst case is not so different from a random case.  
+
 Comparisons of merge_sort() is less than qsort_log2() as below.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mB 300 -V 1
@@ -38,7 +39,7 @@ Comparisons of merge_sort() is less than qsort_log2() as below.
 This is another **merit** of merge_sort().  
 However, merge sort have 2 **demerits**.
 In Quicksort, probability of copies to comparisons is about 0.5; 903364 / 1722024 = 0.54.
-Whereas, copies in merge_sort() are comparisons + calls; 1536499 + 99999 = 1636498.
+Copies in merge_sort() are comparisons + calls; 1536499 + 99999 = 1636498.
 Thus, Copies in merge_sort() are more than qsort_log2().
 This is a **demerit** of merge sort.  
 Space complexity *O*(*n*) is an 
@@ -68,9 +69,9 @@ that copies an source array and use them alternately.
     A : (0, 1, 2, 3)        Discard B
 Copy of the source array requires a large memory if N is large.
 This is another **demerit** of merge sort.
-However, limiting N hides these demerits.
+However, limiting N hides these demerits.  
 On the contrary,
-Efficiency of Quicksort is decreased when N is small,
+efficiency of Quicksort is decreased when N is small,
 Choice of pivot from several elements prevents from worst case while N is large.
 Therefore, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good idea.
@@ -86,7 +87,7 @@ I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge so
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting) of merge sort.  
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
-Hybrid sorting of Quicksort and index sorting of merge sort.  
+Hybrid sorting of Quicksort and index sorting of merge sort (QM sort).  
 **-B** option sets a boundary number to change algorithm from Quicksort to merge sort.  
 
 Comparisons and copies of array_sort() are intermediate between Quicksort and merge sort.
@@ -111,7 +112,7 @@ Data :
 [N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12)  
 Series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10.
 And they are faster than qsort_hole() if B > 2^8.
-I determined the boundary to **1000**.  
+I determined the boundary to **1000** here.  
 array_sort(log2) is not faster than array_sort(med.3).
 Therefore, median of random 3 elements is enough to choose a pivot.
 ***
