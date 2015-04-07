@@ -29,7 +29,7 @@ For example.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
-The following charts exhibits accurate elapsed time of array sortings in various element size and N.
+The following charts exhibits performance of array sortings in various element size and N.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
