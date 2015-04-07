@@ -1,4 +1,6 @@
 [**This page will be deleted**]  
+Nが異なると処理時間の比も異なるので、アルゴリズムAがＢより何%速いとは言えない。
+
 input means data sequence.
 [Calc.ods](https://github.com/leorge/qmisort/wiki/Calc.ods)  
 [Drive](https://drive.google.com/open?id=15AdEfMsRsh7SrTfD06YKe-TNysMmW_9XcJ4Z9kz9YuQ&authuser=0)  
