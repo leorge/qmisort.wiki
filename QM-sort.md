@@ -1,8 +1,9 @@
 [**Rewriting now..**]  
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity) of
 Quicksort is [*O*](https://en.wikipedia.org/wiki/Big_O_notation)(*n*^2) in the worst case.
-This is a demerit of Quicksort.  
-Whereas, time complex of
+This is a **demerit** of Quicksort.
+However, choice of pivot from several elements hides it while N is large.  
+Time complexity of
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 is *O*(*n* log*n*)
 in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
@@ -37,7 +38,7 @@ Comparisons of merge_sort() is less than qsort_log2() as below.
     merge_sort() usec = 52763 call = 99999 compare = 1536499 copy = 1636498
     qsort_log2() usec = 46831 call = 62960 compare = 1722024 copy = 903365
 This is another **merit** of merge_sort().  
-However, merge sort have 2 **demerit**.
+However, merge sort have 2 **demerits**.
 In Quicksort, probability of copies to comparisons is about 0.5; 903364 / 1722024 = 0.54.
 Whereas, copies in merge_sort() are comparisons + calls; 1536499 + 99999 = 1636498.
 Thus, Copies in merge_sort() are more than qsort_log2().
@@ -73,7 +74,7 @@ However, limiting N hides these demerits of merge sort.
 On the contrary, efficiency of Quicksort is decreased when N is small.
 Therefore, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good idea.
-I named it **QM sort**; an abbreviation of **Q**uicksort and **M**erge sort.
+I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2MhaV 1 -B 1000
     arguments : -N 100000 -2MhaV 1 -B 1000
@@ -87,11 +88,11 @@ I named it **QM sort**; an abbreviation of **Q**uicksort and **M**erge sort.
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
 Hybrid sorting of Quicksort and index sorting of merge sort.  
 
-Comparisons and copies are intermediate between Quicksort and merge sort.
+Comparisons and copies of array_sort() are intermediate between Quicksort and merge sort.
 array_sort() is the fastest at a glance.  
 
 **-B** option sets a boundary number to change algorithm from Quicksort to merge sort.
-I determined it by experimental observation.  
+I determined it to 1000 by experimental observation.  
 The following charts exhibit the performance in various N and boundary number.
 Series of each array_sort() are average of 10 random data.
 Series of other functions are average of 30 random data.
