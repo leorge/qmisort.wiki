@@ -113,8 +113,8 @@ Data :
 Data series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10.
 And they are faster than qsort_hole() if B > 2^8.
 I determined the boundary to **1000** here.  
-array_sort(log2) is not faster than array_sort(med.3).
-Therefore, median of random 3 elements is enough.
+array_sort(log2) is not faster and more complicated than array_sort(med.3).
+Therefore, median of random 3 elements is enough.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
