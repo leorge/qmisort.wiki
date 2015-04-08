@@ -69,13 +69,13 @@ Differences are exchanging scheme and loop structure.
 Comparisons of qsort_first() is nearly equal to qsort_hole().
 However, Copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build.
-Nevertheless, qsort_hole() appears faster than qsort_first().
+Nevertheless, qsort_hole() appears faster than qsort_first().  
 
 The following chart exhibits accurate elapsed time of sorting functions
 in various N and 16 bytes/element with release build program.
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
+where elapsed time of qsort(3) at N=2^20=1M is 1.  
 
 ![scheme16](https://github.com/leorge/qmisort/wiki/images/scheme16.png)  
 qsort_hole() is the fastest.  
@@ -86,9 +86,9 @@ The following table is a partial
 of the chart.  
 
     size=16     20     21     22      23      24      25       26
-    qsort       316773 677528 1422912 2999205 6214064 13038397 27058092
-    qsort_first 328755 687733 1452648 3025856 6353609 13221666 27773296
-    qsort_hole  292240 616391 1318918 2737139 5814026 12098912 25651490
+    qsort       320390 674250 1397546 2924872 6082158 12730991 26492948
+    qsort_first 324500 671935 1415262 2965215 6241122 13037683 27124555
+    qsort_hole  292641 615609 1289218 2718797 5697327 11926208 24814412
 Differences in 2^26 elements are greater than a processing time in 2^20.  
 Note that the **ratio** is explicit whereas the difference is implicit in each N.  
 
