@@ -78,12 +78,12 @@ Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) at N=2^20=1M is 1.  
 
 ![scheme16](https://github.com/leorge/qmisort/wiki/images/scheme16.png)  
+Raw dat is [here](https://github.com/leorge/qmisort/wiki/text/scheme16).  
+
 qsort_hole() is the fastest.  
 All of series seem parallel or a bit converge,
 nevertheless difference is increased.
-The following table is a partial
-[data](https://github.com/leorge/qmisort/wiki/text/scheme16)
-of the chart.  
+The following table is a partial data of the chart.  
 
     size=16     20     21     22      23      24      25       26
     qsort       320390 674250 1397546 2924872 6082158 12730991 26492948
