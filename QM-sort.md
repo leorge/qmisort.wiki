@@ -127,7 +127,7 @@ Picked up mean and estimated standard deviation are below.
     log2(N)      20             23                26
     qsort_hole   290216 ± 3291  2706439 ± 19510   24801578 ± 155590
     array_sort   285315 ± 3269  2678215 ± 8640    24527924 ± 77285
-**Mean + σ** of qsort_hole are nearly equal to **Mean - σ** of array_sort.
+**Mean - σ** of qsort_hole are nearly equal to **Mean + σ** of array_sort.
 Thus, array_sort is a bit faster than qsort_hole.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
