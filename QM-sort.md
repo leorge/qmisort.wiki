@@ -121,6 +121,7 @@ The following chart exhibits performance of QM sort in various N.
 Every data series are average of 10 random data.
 Y axis is normalized elapsed time where value of qsort(3) at N=2^20 is 1.  
 ![Array16](https://github.com/leorge/qmisort/wiki/images/array16_2.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/array16).  
 Picked up mean and estimated standard deviation are below.  
 
     log2(N)      20             23                26
