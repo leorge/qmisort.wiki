@@ -98,9 +98,12 @@ Data series of each array_sort() are average of 10 random data.
 Data series of other functions are average of 30 random data.
 X axis is a log2(B), where **B** is a boundary number.
 Y axis is normalized **elapsed time / *n*log(*n*)**, where average of qsort_hole() is 1.  
-![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
 Scheme of Quicksort in array_sort() is set by -P option in a command line.
-If B is 8(=2^3), array_sort() is almost Quicksort.
+![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
+qsort_array(rand.) choose an element as a pivot.
+qsort_array(rand.3) choose an median of random 3 elements as a pivot.
+qsort_array(log2) choose an median of random log2 elements as a pivot.  
+If a boundary B is 8(=2^3), array_sort() is almost Quicksort.
 If B equals to N then array_sort() is entire merge sort.  
 ![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
 ![Bopt15](https://github.com/leorge/qmisort/wiki/images/Bopt15.png)  
@@ -111,23 +114,24 @@ Data :
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15),
 [N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12)  
 Data series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10.
-And they are faster than qsort_hole() if B > 2^8.
+And they are faster than qsort_hole() if B > 2^8.  
 I determined the boundary to **1000** here.
 So, Space complexity of merge sort in QM sort is *O*(1).  
 array_sort(log2) is not faster and more complicated than array_sort(med.3).
-Therefore, median of random 3 elements is enough.  
+Therefore, array_sort(med.3) is enough.  
 
 The following chart exhibits performance of QM sort in various N.
 Every data series are average of 10 random data.
 Y axis is normalized elapsed time where value of qsort(3) at N=2^20 is 1.  
 ![Array16](https://github.com/leorge/qmisort/wiki/images/array16_2.png)  
 Raw data is [here](https://github.com/leorge/qmisort/wiki/text/array16).  
-Picked up mean and estimated standard deviation are below.  
+Picked up mean and estimated standard deviation σ are below.  
 
     log2(N)      20             23                26
     qsort_hole   290216 ± 3291  2706439 ± 19510   24801578 ± 155590
     array_sort   285315 ± 3269  2678215 ± 8640    24527924 ± 77285
-**Mean - σ** of qsort_hole are nearly equal to **Mean + σ** of array_sort.
+**Mean - σ** of qsort_hole are nearly equal to **Mean + σ** of array_sort;
+not overlapped.
 Thus, array_sort is a bit faster than qsort_hole.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
