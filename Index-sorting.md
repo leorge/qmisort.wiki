@@ -33,7 +33,7 @@ The following charts exhibits performance of array sortings in various element s
 X axis is log(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
-![Array16](https://github.com/leorge/qmisort/wiki/images/Array16.png)  
+![Array16](https://github.com/leorge/qmisort/wiki/images/array16.png)  
 array_sort() is the fastest.
 All of series seem convergent,
 nevertheless difference is increased.
