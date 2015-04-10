@@ -1,4 +1,4 @@
-[**Editing now**]  
+[**Rewriting now**]  
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N, and used in qsort(3).  
 Procedure is
@@ -8,7 +8,7 @@ Procedure is
 1. Reorder array with **cyclic permutation**
 1. Discard the index
 
-For example.  
+Example of cyclic permutation.  
 
     ( a,  c,  d,  b)      Initial array.
     [&a, &c, &d, &b]      Make an index.
