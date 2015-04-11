@@ -71,7 +71,7 @@ However, Copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build program.
 Nevertheless, qsort_hole() appears faster than qsort_first().  
 
-The following chart exhibits 10 times of average processing time
+The following chart exhibits 10 times of average performance
 in various N with release build program.
 X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
