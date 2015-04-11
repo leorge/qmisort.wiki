@@ -184,7 +184,7 @@ Data  is [here](https://github.com/leorge/qmisort/wiki/text/middle16)
 qsort_middle() is the slowest,
 because the number of copies is much more than that of qsort_hole().
 qsort_random() is slower than qsort_hole(),
-because qsort_hole() is simplest.  
+because qsort_hole() is the simplest.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
