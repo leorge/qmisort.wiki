@@ -179,8 +179,8 @@ Copies in qsort_random() is about copies in qsort_hole() + calls in qsort_random
 because a last element is saved at the beginning of every recursive calls.  
 
 The following chart exhibits accurate elapsed time.  
-![random16](https://github.com/leorge/qmisort/wiki/images/random16.png)  
-Data  is [here](https://github.com/leorge/qmisort/wiki/text/random16)  
+![middle16](https://github.com/leorge/qmisort/wiki/images/middle16.png)  
+Data  is [here](https://github.com/leorge/qmisort/wiki/text/middle16)  
 qsort_middle() is the slowest,
 because the number of copies is much more than that of qsort_hole().
 qsort_random() is slower than qsort_hole(),
