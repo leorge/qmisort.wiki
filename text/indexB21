@@ -3,7 +3,7 @@ $ #   Compare 2 schemes with -P option for index_sort().
 $ #
 $ #       X axis is bounday to change algorithm -B option.
 $ #
-$ z=16; a=15; do for p in 3 2; do for i in `seq 1 10`; do echo "#$i:$p"; src/Boption.sh $a -MhaqZ $z -P $p; done; done
+$ z=16; a=21; do for p in 3 2; do for i in `seq 1 10`; do echo "#$i:$p"; src/Boption.sh $a -MhaqZ $z -P $p; done; done
 #1:3
 log2(B)     3      4      5      6      7      8      9      10     11     12     13     14     15     16     17     18     19     20     21
 qsort       666678 675442 659950 678866 663221 681700 668693 681296 682339 682526 681504 682248 662415 680004 679653 673800 684894 663026 680659
