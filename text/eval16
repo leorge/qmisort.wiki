@@ -1,5 +1,5 @@
 $ #
-$ # Compare performance between qsort_hole and array_sort.
+$ # Evaluate performance
 $ #
 $ for i in `seq 1 10`; do echo $i; src/evaluate.sh 4 26 -Mha -B 1000; done
 1
