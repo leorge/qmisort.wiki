@@ -1,6 +1,6 @@
 [**Rewriting now**]  
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
-reduce copies to nearly N, and used in qsort(3).  
+reduce copies to nearly N.  
 Procedure is
 
 1. Make an index
@@ -29,28 +29,19 @@ Example of cyclic permutation.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
-The following charts exhibits performance of array sortings in various element size and N.
-X axis is log(n).
+index_sort() is an index sorting of QM sort.
+The following charts exhibits performance of it sorting in various boundary size
+to change algorithm from Quicksort to Merge sort.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of qsort(3) in 16 bytes/element and N=2^20(=1Mega) is 1.  
-![Array16](https://github.com/leorge/qmisort/wiki/images/array16.png)  
-array_sort() is the fastest.
-All of series seem convergent,
-nevertheless difference is increased.
-The followings table is a partial
-[data](https://github.com/leorge/qmisort/wiki/text/array16)
-in 16 bytes/element.  
+where average elapsed time of qsort_hole() in N=2^20(=1Mega) is 1.  
+![indexB21](https://github.com/leorge/qmisort/wiki/images/indexB21.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/indexB21).  
+index_sort() is slower than index sorting of merge sort imerge_sort().
+![indexB15](https://github.com/leorge/qmisort/wiki/images/indexB15.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/indexB15).  
 
-    size=16    20     21     22      23      24      25       26
-    qsort      314508 668521 1397363 2933196 6164852 12769360 26371823
-    qsort_med3 326628 681317 1443684 3008520 6292850 13051938 27035865
-    qsort_log2 324744 683406 1421324 2982624 6205506 12900665 26882900
-    merge_sort 314822 659250 1366934 2866692 6005558 12455844 25990553
-    array_sort 277409 585682 1225370 2596246 5461343 11499694 24094550
-Differences in 2^26 elements are greater than a processing time in 2^20.  
-Note that the **ratio** is explicit whereas the difference is implicit in each N.  
-![Array64](https://github.com/leorge/qmisort/wiki/images/Array64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/array64).  
+
+
 qsort(3) is arised.
 It is mentioned later.  
 ![Array1024](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
