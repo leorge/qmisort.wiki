@@ -2,15 +2,18 @@
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMV 1
-    arguments : -N 100000 -mMV 1
-    qsort(3)      usec = 49631 call = 0     compare = 1536187 copy = 0
-    merge_sort()  usec = 56305 call = 99999 compare = 1536187 copy = 1636186
-    imerge_sort() usec = 54101 call = 99999 compare = 1536187 copy = 100009
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMaV 1
+    arguments : -N 100000 -mMaV 1
+    qsort(3)      usec = 56249 call = 0     compare = 1536150 copy = 0
+    merge_sort()  usec = 55292 call = 99999 compare = 1536150 copy = 1636149
+    imerge_sort() usec = 52769 call = 99999 compare = 1536150 copy = 100011
+    array_sort()  usec = 54481 call = 98430 compare = 1799875 copy = 784734
 [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 Array sorting of Merge sort.  
 [imerge_sort](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 Index sorting of Merge sort.  
+
+Thus, index_sort() is faster than array_sort() if size of element is large as shown below.
 
 Procedure of index sorting is  
 
@@ -25,7 +28,7 @@ Example of cyclic permutation is
     [&a, &c, &d, &b]      Make an index.
     [&a, &b, &c, &d]      Sort the index.
     ( a,  c,  d,  b)      Pick up 1st index '&a' that points 1st element.
-                          Do nothing.
+                          'a' doesn't have to move. Do nothing.
     ( a,  -,  d,  b) {c}  Pick up 2nd index '&b' that point 4th element.
                           Remove 2nd element 'c' from array to a stock yard.
     ( a,  b,  d,  -) {c}  Move 4th element 'b' to 2nd position.
@@ -49,80 +52,35 @@ where average elapsed time of qsort_hole() in N=2^20 is 1.
 Raw data is [here](https://github.com/leorge/qmisort/wiki/text/indexB21).  
 ![indexB15](https://github.com/leorge/qmisort/wiki/images/indexB15.png)  
 Raw data is [here](https://github.com/leorge/qmisort/wiki/text/indexB15).  
-index_sort() is slower than imerge_sort().  
+index_sort() is slower than imerge_sort().
+Thus, index_sort() is unnecessary. 
 
-
-
-qsort(3) is arised.
-It is mentioned later.  
-![Array1024](https://github.com/leorge/qmisort/wiki/images/Array1024.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/array1024).  
-merge_sort() is too slow.
-Because copies in merge_sort() is more than Quicksorts.  
-array_sort() is the fastest in every array sortings.
-However, qsort(3) is faster than array_sort(),
-because qsort(3) is entire index sorting of merge sort.  
-
-![Diff16](https://github.com/leorge/qmisort/wiki/images/Diff16.png)  
-Data in 16 bytes/element is [here](https://github.com/leorge/qmisort/wiki/text/diff16).  
-**qsort** is an array sorting,
-passes a continuous data array to qsort(3).
-[**iqsort**](https://github.com/leorge/qmisort/blob/master/index.c)
-is an index sorting.
-**pqsort** is a pointer sorting.
-**`iqsort - pqsort`** is indexing and reordering time.
-rate is **`(iqsort - pqsort) / iqsort`**.  
-![Diff64](https://github.com/leorge/qmisort/wiki/images/Diff64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/diff64).  
-![Diff1024](https://github.com/leorge/qmisort/wiki/images/Diff1024.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/diff1024).  
-qsort(3) behave as an array sorting when 16 bytes/element,
-as an index sorting when 64 bytes/element and more.  
-Index sorting and pointer sorting have a slope.
-It is mentioned later.  
-
-Merge sort in array_sort() can be replaced to index sorting with `-A m -P m` option,
-and `-X m` option for pointer_sort().   
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -32mGaQV 1 -A m -X m -P m
-    arguments : -N 100000 -32mGaQV 1 -A m -X m -P m
-    qsort(3)         usec = 62509 call = 0      compare = 1536295 copy = 0
-    qsort_med3()     usec = 62534 call = 63410  compare = 1992675 copy = 1358814
-    qsort_log2()     usec = 54696 call = 62260  compare = 1680972 copy = 909921
-    merge_sort()     usec = 58439 call = 99999  compare = 1536295 copy = 1636294
-    merge_pointer(*) usec = 52390 call = 99999  compare = 1536295 copy = 100015
-    array_sort()     usec = 54691 call = 100726 compare = 1572553 copy = 396214
-    pointer_sort(*)  usec = 51197 call = 100726 compare = 1572553 copy = 100010
-[merge_pointer(\*)](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
-pointer sorting of 
-[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c)  
-[pointer_sort(\*)](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
-pointer sorting of 
-[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c)  
-Copies in array_sort() are reduced than qsort_log2().
-Copies in merge_pointer() and pointer_sort() are reduced to nearly N.
-array_sort() is the fastest at a glance.  
-
-The following charts are accurate elapsed time of them.  
-![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
-![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
-![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)  
-![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)  
+The following charts exhibits performance in various element size and N
+to compare array sorting and index sorting.
+Y axis is normalized elapsed time where value of qsort(3) at N=2^20 is 1.  
+![eval16](https://github.com/leorge/qmisort/wiki/images/eval16.png)  
+![eval64](https://github.com/leorge/qmisort/wiki/images/eval64.png)  
+![eval256](https://github.com/leorge/qmisort/wiki/images/eval256.png)  
+![eval1024](https://github.com/leorge/qmisort/wiki/images/eval1024.png)  
 Data is here :
-[16](https://github.com/leorge/qmisort/wiki/text/index16)
-, [64](https://github.com/leorge/qmisort/wiki/text/index64)
-, [256 and 1024](https://github.com/leorge/qmisort/wiki/text/index1024)
-bytes/element  
-merge_sort() is impractical for large element.  
-Index sorting and pointer sorting have a slope.
+[16](https://github.com/leorge/qmisort/wiki/text/eval16),
+[64, 256, 1024](https://github.com/leorge/qmisort/wiki/text/eval1024).  
+
+Array sorting are faster than index sorting when the element size is less than 256 bytes.
+Index sorting are faster than array sorting when the element size is greater than 256 bytes.  
+As N becomes big, merge_sort() becomes slow.
+Because copies in merge_sort() is more than other sorting algorithm, cf. top of this page.
+Therefore, merge_sort() is impractical.  
+qsort(3) behaves as an array sorting when 16 bytes/element,
+as an index sorting when 64 bytes/element and more.  
+Index sorting have a slope.
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
 My PC has 9MiB cache memory and sizeof(void \*) is 8
 then log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 Therefore, I guess when all of data can't stay in cache memory,
-memory stall comes up,
-then slopes appear.  
+memory stall comes up.  
 Array sorting have no slope while element size is small.
 Because partition is decreased to be small enough for cache memory after several divisions.  
 ***
