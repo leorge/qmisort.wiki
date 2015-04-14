@@ -1,14 +1,25 @@
 [**Rewriting now**]  
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
-Procedure is
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMV 1
+    arguments : -N 100000 -mMV 1
+    qsort(3)      usec = 49631 call = 0     compare = 1536187 copy = 0
+    merge_sort()  usec = 56305 call = 99999 compare = 1536187 copy = 1636186
+    imerge_sort() usec = 54101 call = 99999 compare = 1536187 copy = 100009
+[merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+Array sorting of Merge sort.  
+[imerge_sort](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
+Index sorting of Merge sort.  
+
+Procedure of index sorting is  
 
 1. Make an index
 1. Sort index (pointer sorting)
 1. Reorder array with **cyclic permutation**
 1. Discard the index
 
-Example of cyclic permutation.  
+Example of cyclic permutation is  
 
     ( a,  c,  d,  b)      Initial array.
     [&a, &c, &d, &b]      Make an index.
@@ -30,15 +41,15 @@ Example of cyclic permutation.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
 index_sort() is an index sorting of QM sort.
-The following charts exhibits performance of it sorting in various boundary size
-to change algorithm from Quicksort to Merge sort.
+The following charts exhibits performance in various boundary size **B**
+to change scheme from Quicksort to Merge sort.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where average elapsed time of qsort_hole() in N=2^20(=1Mega) is 1.  
+where average elapsed time of qsort_hole() in N=2^20 is 1.  
 ![indexB21](https://github.com/leorge/qmisort/wiki/images/indexB21.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/indexB21).  
-index_sort() is slower than index sorting of merge sort imerge_sort().
+Raw data is [here](https://github.com/leorge/qmisort/wiki/text/indexB21).  
 ![indexB15](https://github.com/leorge/qmisort/wiki/images/indexB15.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/indexB15).  
+Raw data is [here](https://github.com/leorge/qmisort/wiki/text/indexB15).  
+index_sort() is slower than imerge_sort().  
 
 
 
