@@ -62,27 +62,22 @@ Y axis is normalized elapsed time where value of qsort(3) at N=2^20 is 1.
 ![eval64](https://github.com/leorge/qmisort/wiki/images/eval64.png)  
 ![eval256](https://github.com/leorge/qmisort/wiki/images/eval256.png)  
 ![eval1024](https://github.com/leorge/qmisort/wiki/images/eval1024.png)  
-Data is here :
-[16](https://github.com/leorge/qmisort/wiki/text/eval16),
-[64, 256, 1024](https://github.com/leorge/qmisort/wiki/text/eval1024).  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/eval1024).  
 
-Array sorting are faster than index sorting when the element size is less than 256 bytes.
 Index sorting are faster than array sorting when the element size is greater than 256 bytes.  
-As N becomes big, merge_sort() becomes slow.
-Because copies in merge_sort() is more than other sorting algorithm, cf. top of this page.
-Therefore, merge_sort() is impractical.  
-qsort(3) behaves as an array sorting when 16 bytes/element,
-as an index sorting when 64 bytes/element and more.  
-Index sorting have a slope.
+imerge_sort() have a slope.
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
 My PC has 9MiB cache memory and sizeof(void \*) is 8
 then log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
-Therefore, I guess when all of data can't stay in cache memory,
-memory stall comes up.  
+I guess when all of data can't stay in cache memory,
+memory stall comes up.
 Array sorting have no slope while element size is small.
 Because partition is decreased to be small enough for cache memory after several divisions.  
+As N becomes big, merge_sort() becomes slow.
+Because copies in merge_sort() is more than other sorting algorithm, cf. top of this page.
+Therefore, merge_sort() is impractical.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
