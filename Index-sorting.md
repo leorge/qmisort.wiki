@@ -75,8 +75,9 @@ I guess when all of data can't stay in cache memory,
 memory stall comes up.
 Array sorting have no slope while element size is small.
 Because partition is decreased to be small enough for cache memory after several divisions.  
-As N becomes big, merge_sort() becomes slow.
-Because copies in merge_sort() is more than other sorting algorithm, cf. top of this page.
+merge_sort() becomes slow as N becomes big,
+because copies in merge_sort() is more than other sorting algorithm,
+cf. top of this page.
 Therefore, merge_sort() is impractical.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
