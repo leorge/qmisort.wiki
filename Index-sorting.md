@@ -15,14 +15,14 @@ Index sorting of Merge sort.
 
 Copies in imerge_sort() is N(100000) + 11.
 
-Procedure of index sorting is  
+Procedure of index sorting is below.  
 
 1. Make an index
 1. Sort index (pointer sorting)
 1. Reorder array with **cyclic permutation**
 1. Discard the index
 
-Example of cyclic permutation is  
+Example of cyclic permutation is below.  
 
     ( a,  c,  d,  b)      Initial array.
     [&a, &c, &d, &b]      Make an index.
