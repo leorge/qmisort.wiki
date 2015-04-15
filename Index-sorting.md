@@ -46,23 +46,32 @@ Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.
 index_sort() is an index sorting of QM sort.
 The following charts exhibits performance in various boundary size **B**
 to change scheme from Quicksort to Merge sort.
-Y axis is normalized ***elapsed time* / *n*log(*n*)**,
+Y axis is normalized **elapsed time / *n*log(*n*)**,
 where average elapsed time of qsort_hole() is 1.  
 ![indexB21](https://github.com/leorge/qmisort/wiki/images/indexB21.png)  
 ![indexB15](https://github.com/leorge/qmisort/wiki/images/indexB15.png)  
 Raw data : [N=2^21](https://github.com/leorge/qmisort/wiki/text/indexB21),
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/indexB15)  
 index_sort() is slower than imerge_sort().
-Thus, index_sort() is unnecessary. 
+Thus, imerge_sort() is better. 
 
 The following charts exhibits performance in various element size and N
 to compare array sorting and index sorting.
-Y axis is normalized elapsed time where value of qsort(3) at N=2^20 is 1.  
+Only imerge_sort() is index sorting.
+Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort(3) at N=2^20 is 1.  
 ![eval16](https://github.com/leorge/qmisort/wiki/images/eval16.png)  
+imerge_sort() rises if N > 2^17.
+merge_sort() is slower than other array sorting algorithms.  
 ![eval64](https://github.com/leorge/qmisort/wiki/images/eval64.png)  
+imerge_sort() rises if N > 2^18.
+merge_sort() is slower than other array sorting algorithms.  
 ![eval256](https://github.com/leorge/qmisort/wiki/images/eval256.png)  
+merge_sort() is slower than other array sorting algorithms.
 ![eval1024](https://github.com/leorge/qmisort/wiki/images/eval1024.png)  
 Raw data : [here](https://github.com/leorge/qmisort/wiki/text/eval1024).  
+
+imerge_sort() is faster than other array sorting algorithms.
+qsort(3) is also index sorting of merge sort in this case.  
 
 Index sorting are faster than array sorting when the element size is greater than 256 bytes.  
 imerge_sort() have a slope.
