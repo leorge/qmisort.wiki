@@ -71,6 +71,9 @@ merge_sort() is slower than other array sorting algorithms.
 Raw data : [here](https://github.com/leorge/qmisort/wiki/text/eval1024).  
 
 imerge_sort() is faster than other array sorting algorithms.
+merge_sort() becomes slow as N becomes big,
+because copies in merge_sort() is more than other sorting algorithm,
+cf. top of this page.  
 qsort(3) is also index sorting of merge sort in this case.  
 
 Index sorting are faster than array sorting when the element size is greater than 256 bytes.  
@@ -84,9 +87,6 @@ I guess when all of data can't stay in cache memory,
 memory stall comes up.
 Array sorting have no slope while element size is small.
 Because partition is decreased to be small enough for cache memory after several divisions.  
-merge_sort() becomes slow as N becomes big,
-because copies in merge_sort() is more than other sorting algorithm,
-cf. top of this page.
 Therefore, merge_sort() is impractical.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
