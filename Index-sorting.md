@@ -60,10 +60,10 @@ to compare array sorting and index sorting.
 Only imerge_sort() is index sorting.
 Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort(3) at N=2^20 is 1.  
 ![eval16](https://github.com/leorge/qmisort/wiki/images/eval16.png)  
-imerge_sort() rises if N > 2^17.
+imerge_sort() rises if N > 2^18.
 merge_sort() is slower than other array sorting algorithms.  
 ![eval64](https://github.com/leorge/qmisort/wiki/images/eval64.png)  
-imerge_sort() rises if N > 2^18.
+imerge_sort() rises if N > 2^17.
 merge_sort() is slower than other array sorting algorithms.  
 ![eval256](https://github.com/leorge/qmisort/wiki/images/eval256.png)  
 merge_sort() is slower than other array sorting algorithms.
