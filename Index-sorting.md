@@ -47,7 +47,7 @@ index_sort() is an index sorting of QM sort.
 The following charts exhibits performance in various boundary size **B**
 to change scheme from Quicksort to Merge sort.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where average elapsed time of qsort_hole() in N=2^20 is 1.  
+where average elapsed time of qsort_hole() is 1.  
 ![indexB21](https://github.com/leorge/qmisort/wiki/images/indexB21.png)  
 ![indexB15](https://github.com/leorge/qmisort/wiki/images/indexB15.png)  
 Raw data : [N=2^21](https://github.com/leorge/qmisort/wiki/text/indexB21),
