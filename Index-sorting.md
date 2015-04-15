@@ -13,8 +13,6 @@ Array sorting of Merge sort.
 [imerge_sort](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 Index sorting of Merge sort.  
 
-Thus, index_sort() is faster than array_sort() if size of element is large as shown below.
-
 Procedure of index sorting is  
 
 1. Make an index
@@ -49,9 +47,9 @@ to change scheme from Quicksort to Merge sort.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where average elapsed time of qsort_hole() in N=2^20 is 1.  
 ![indexB21](https://github.com/leorge/qmisort/wiki/images/indexB21.png)  
-Raw data is [here](https://github.com/leorge/qmisort/wiki/text/indexB21).  
 ![indexB15](https://github.com/leorge/qmisort/wiki/images/indexB15.png)  
-Raw data is [here](https://github.com/leorge/qmisort/wiki/text/indexB15).  
+Raw data : [N=2^21](https://github.com/leorge/qmisort/wiki/text/indexB21),
+[N=2^15](https://github.com/leorge/qmisort/wiki/text/indexB15)  
 index_sort() is slower than imerge_sort().
 Thus, index_sort() is unnecessary. 
 
@@ -62,7 +60,7 @@ Y axis is normalized elapsed time where value of qsort(3) at N=2^20 is 1.
 ![eval64](https://github.com/leorge/qmisort/wiki/images/eval64.png)  
 ![eval256](https://github.com/leorge/qmisort/wiki/images/eval256.png)  
 ![eval1024](https://github.com/leorge/qmisort/wiki/images/eval1024.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/eval1024).  
+Raw data : [here](https://github.com/leorge/qmisort/wiki/text/eval1024).  
 
 Index sorting are faster than array sorting when the element size is greater than 256 bytes.  
 imerge_sort() have a slope.
