@@ -13,6 +13,8 @@ Array sorting of Merge sort.
 [imerge_sort](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
 Index sorting of Merge sort.  
 
+Copies in imerge_sort() is N(100000) + 11.
+
 Procedure of index sorting is  
 
 1. Make an index
