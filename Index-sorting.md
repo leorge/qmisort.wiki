@@ -72,22 +72,21 @@ Raw data : [here](https://github.com/leorge/qmisort/wiki/text/eval1024).
 
 imerge_sort() is faster than other array sorting algorithms.
 merge_sort() becomes slow as N becomes big,
-because copies in merge_sort() is more than other sorting algorithm,
-cf. top of this page.  
+because copies in merge_sort() is more than other sorting algorithm.  
 qsort(3) is also index sorting of merge sort in this case.  
 
-Index sorting are faster than array sorting when the element size is greater than 256 bytes.  
-imerge_sort() have a slope.
+Index sorting are faster than array sorting when the size of element is greater than 256 bytes.  
+imerge_sort() rises
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
-My PC has 9MiB cache memory and sizeof(void \*) is 8
-then log2(9\*1024\*1024/(**16**+8))=**18.58**,
+Size of cache memory affects this.
+The PC has 9MiB and sizeof(void \*) is 8;
+log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 I guess when all of data can't stay in cache memory,
 memory stall comes up.
-Array sorting have no slope while element size is small.
-Because partition is decreased to be small enough for cache memory after several divisions.  
-Therefore, merge_sort() is impractical.  
+Array sorting is flat while element size is small,
+because partition is decreased to be small enough for cache memory after several divisions.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
