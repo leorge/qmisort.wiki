@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
