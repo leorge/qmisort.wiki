@@ -94,7 +94,7 @@ qsort_random() appears flat.
 qsort_random3() gatheres the rates to the center.
 Thus, qsort_random3() is more efficient than qsort_random().  
 The shape of qsort_log2() is sharper than qsort_random3().
-This is the reason why the comparisons of qsort_log() is a bit less than that of qsort_random3().
+This is the reason why the comparisons of qsort_log2() is a bit less than that of qsort_random3().
 Whereas, qsort_log2() is a bit more complicated than qsort_random3().
 This is the reason why processing time of them are not so different.  
 
