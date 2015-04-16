@@ -1,50 +1,45 @@
-Time complexity of
-[insertion sort](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm)
-is *O*(*n*^2).  
-
-    $ for N in 1000 2000 4000; do src/random.awk $N |
-    > Debug/Sort -N $N -iV 1; done
-    arguments : -N 1000 -iV 1
-    qsort(3)      usec = 619   call = 0 compare = 8706    copy = 0
-    insert_sort() usec = 6472  call = 1 compare = 255433  copy = 256438
-    arguments : -N 2000 -iV 1
-    qsort(3)      usec = 693   call = 0 compare = 19396   copy = 0
-    insert_sort() usec = 23759 call = 1 compare = 1010607 copy = 1012612
-    arguments : -N 4000 -iV 1
-    qsort(3)      usec = 1371  call = 0 compare = 42782   copy = 0
-    insert_sort() usec = 94126 call = 1 compare = 3999904 copy = 4003909
+[**Rewriting now..**]  
 [insert_sort()](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
 : Insertion sort  
-However, it is said that insertion sort is relatively efficient for small array,
-and often is used as part of hybrid sorting.  
 
-There is 2 way to find a location to insert element.
-Scanning can make insertion sort to be stable.
-However, time complexity is
-[quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases).
-Time complexity of search can be reduced to *O*(*n* log*n*) by binary search
-ignoring stability.
-However, time complexity of insertion is still quadratic.  
-I have devised **nibble insertion sort** to resolve complexity of insertion when N <= 16.
+It is said that the
+[insertion sort](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm)
+is relatively efficient for small array,
+and often is used as a part of hybrid sorting.  
+
+There is 2 way to find a location to insert an element in an output array.
+Search it from first element to last element can make insertion sort to be stable.
+However, time complexity to search is
+[quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases):
+*O*(*n*^2).
+Because, when length of output array is m, m/2 elements are compared in probability.
+Thus, time complexity to serach is (1+2+...+(n-1))/2 = n(n+1)/4 = *O*(*n*^2).
+It can be reduced to *O*(*n*log*n*) by binary search.
+Nevertheless, stability is lost.
+
+Time complexity to insert is *O*(*n*^2).
+Because when length of output array is m, m/2 elements are moved right in probability.
+I have devised **nibble insertion sort** to reduce it by indexing when N <= 16.
 A nibble is 4 bits, and it can store an index 0 to 0xF.
-Unsigned long long can store 16 nibbles.
-And, Insertion can be described as below.  
+Unsigned long long variable consists of 64 bits, and it can store 16 nibbles: 64/4=16.
+Insertion can be described as below.  
 
     mask = ~(unsigned long long)0 << (pos *= DIGIT_WIDTH);
     index = ((index & mask) << DIGIT_WIDTH)     // make a gap
           | (idx << pos)                        // insert idx
           | (index & ~mask);                    // remained part
-'idx' is index of array to insert.
-'pos' is a positon to insert,
-and is changed from nibble position to bit position in the first statement.
-'DIGIT_WIDTH' is bit width 4.  
-The following code reorder pointers of array.  
+Where **idx** is an index of an input array,
+and **pos** is a positon to insert.
+pos is changed from nibble position to bit position in the first statement.
+**DIGIT_WIDTH** is bit width 4.  
+The following code reorder pointers of array if nmemb <= 16.  
 
     for (size_t i = 0; i < nmemb; index >>= DIGIT_WIDTH)
         store[i++] = load[index & MASK_DIGIT];
-Time complexity of insertion and reordering is *O*(*n*).
-Thus, time complexity of nibble insertion sort with binary search is *O*(*n* log*n*).
-However, **complexity is invalid because N is limited**.  
+Where **load** is an input array of pointers,
+and **store** is an output array of pointers.
+Time complexity to insert is *O*(*n*).
+Therefore, time complexity of nibble insertion sort with binary search is *O*(*n*log(*n*)).
 
 Insertion sort can be used with merge sort.
 There is 3 types of insertion sort.  
@@ -111,5 +106,5 @@ mi_psort(\*) and mi_pnblbin(\*) are a bit faster while N < 1M.
 However, other measurement factor should be estimated.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Measurement](https://github.com/leorge/qmisort/wiki/Measurement)  
+[Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
 [Next] : [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)  
