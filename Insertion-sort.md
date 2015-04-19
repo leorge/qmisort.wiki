@@ -8,19 +8,19 @@ is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
 
 There is 2 way to find a location to insert an element in an output array.
-Search it from first element to last element can make insertion sort to be stable.
+Search a location from the first element to the last element can make insertion sort to be stable.
 However, time complexity to search is
 [quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases):
 *O*(*n*^2).
 Because, when length of output array is m, m/2 elements are compared in probability.
-Thus, time complexity to serach is (1+2+...+(n-1))/2 = n(n+1)/4 = *O*(*n*^2).
+Thus, time complexity to search is (1+2+...+(n-1))/2 = n(n-1)/4 = *O*(*n*^2).
 It can be reduced to *O*(*n*log*n*) by binary search.
 Nevertheless, stability is lost.
 
 Time complexity to insert is *O*(*n*^2).
-Because when length of output array is m, m/2 elements are moved right in probability.
-I have devised **nibble insertion sort** to reduce it by indexing when N <= 16.
-A nibble is 4 bits, and it can store an index 0 to 0xF.
+Because when length of output array is m, m/2 elements should be moved right in probability.
+I have devised **Nibble Insertion Sort** to reduce the complexity when N <= 16.
+A nibble is 4 bits, and it can store an index of array 0 to 0xF.
 Unsigned long long variable consists of 64 bits, and it can store 16 nibbles: 64/4=16.
 Insertion can be described as below.  
 
