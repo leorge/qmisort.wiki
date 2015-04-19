@@ -4,7 +4,7 @@ G is an element that is greater than or equal to a pivot,
 L is an element that is  lesser than or equal to a pivot,
 and { } is a temporary area.
 I suggest to use a **hole** instead of swaps.
-Copied source element is regarded as a empty hole
+Copied element is regarded as a empty hole
 like a positive hole in the electric current.
 A greater or lesser element moves to a hole alternately,
 then a hole appears moving.
