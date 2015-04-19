@@ -1,7 +1,7 @@
-The conventional swap needs 3 copies to exchange 2 elements of array,
+The conventional swap needs 3 copies to exchange 2 elements of array:
 { } <-- G, G <-- L, L <-- {G}.
-G is a greater element than a pivot,
-L is a lesser element
+G is an element that is greater than or equal to a pivot,
+L is an element that is  lesser than or equal to a pivot,
 and { } is a temporary area.
 I suggest to use a **hole** instead of swaps.
 Copied source element is regarded as a empty hole
