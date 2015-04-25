@@ -61,7 +61,7 @@ Where **load** is an input array of pointers,
 and **store** is an output array of pointers.
 **nmemb** is a number of elements: mmemb <= 16.
 Time complexity to insert is *O*(*n*).
-Therefore, time complexity of nibble insertion sort is *O*(*n*).
+Therefore, time complexity of nibble insertion is *O*(*n*).
 
 There is 3 types of insertion sort.  
 
