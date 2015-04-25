@@ -70,7 +70,10 @@ There is 3 types of insertion sort.
 1. Simple search and nibble insertion.
 1. Simple search and conventional insertion.
 
-Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2).  
+Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2).
+Because, time complexity of binary search is *O*(*n*log(*n*)),
+and time complexity of conventinal insertion and simple search are *O*(*n*^2). 
+
 Insertion sort ....  with merge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
