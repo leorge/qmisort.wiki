@@ -40,7 +40,7 @@ indexes are 2, 0, 1.
 Thus **index** is 0x201.
 "c" is the 4th data, then **idx** is 3,
 and must be insert at 3rd position.
-Thus, **index** should be changed to 0x2031.
+**index** should be changed to 0x2031.
 **pos** is 1 at first,
 and becomes 4 by the operation pos \*= DIGIT_WIDTH in the first statement.
 **mask** is 0xFFFFFFFFFFFFFFF0 because ~0 is 0xFFFFFFFFFFFFFFFF,
