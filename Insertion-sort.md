@@ -12,17 +12,17 @@ Search a location from the first element to the last element can make insertion 
 However, time complexity to search is
 [quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases):
 *O*(*n*^2).
-Because, when length of output array is m, m/2 elements are compared in probability.
+Because, when length of output array is m, m/2 elements would be compared.
 Thus, time complexity to search is (1+2+...+(n-1))/2 = n(n-1)/4 = *O*(*n*^2).
 It can be reduced to *O*(*n*log*n*) by binary search.
 Nevertheless, stability is lost.
 
 Time complexity to insert is *O*(*n*^2).
-Because when length of output array is m, m/2 elements should be moved right in probability.
-I have devised **Nibble Insertion Sort** to reduce the complexity when N <= 16.
+Because when length of output array is m, m/2 elements would be moved right.
+I have devised **Nibble Insertion Sort** to insert an element in one statement if N <= 16.
 A nibble is 4 bits, and it can store an index of array 0 to 0xF.
 Unsigned long long variable consists of 64 bits, and it can store 16 nibbles: 64/4=16.
-Insertion can be described as below.  
+Insertion can be described in one statement as below.  
 
     mask = ~(unsigned long long)0 << (pos *= DIGIT_WIDTH);
     index = ((index & mask) << DIGIT_WIDTH)     // make a gap
@@ -31,18 +31,47 @@ Insertion can be described as below.
 Where **idx** is an index of an input array,
 and **pos** is a positon to insert.
 pos is changed from nibble position to bit position in the first statement.
-**DIGIT_WIDTH** is bit width 4.  
-The following code reorder pointers of array if nmemb <= 16.  
+DIGIT_WIDTH is bit width 4.  
+For example, a sequence of data is "b", "d", "a", "c".
+When 3 elements are sorted
+**index** is 0x201 (0x is a prefix of hexadecimal number in C language).
+Because "a", "b", "d" are at 3rd, 1st, 2nd positions,
+indexes are 2, 0, 1.
+Thus **index** is 0x201.
+"c" is the 4th data, then **idx** is 3,
+and must be insert at 3rd position.
+Thus, **index** should be changed to 0x2031.
+**pos** is 1 at first,
+and becomes 4 by the operation pos \*= DIGIT_WIDTH in the first statement.
+**mask** is 0xFFFFFFFFFFFFFFF0 because ~0 is 0xFFFFFFFFFFFFFFFF,
+and is shifted 4(=pos) bits to left.
+In the 2nd statement,
+(index & mask) << DIGIT_WIDTH makes 0x2000,
+idx << pos makes 0x30,
+index & ~mask makes 0x1.
+Bit OR of them is 0x2000 + 0x30 + 0x1 = 0x2031.  
+Note that the statement to insert has no iteration.
+Therefore, the time complexity to insert is reduced to ***O*(1)**.  
 
-    for (size_t i = 0; i < nmemb; index >>= DIGIT_WIDTH)
-        store[i++] = load[index & MASK_DIGIT];
+The following code reorder pointers of array.  
+
+    for (size_t idx = nmemb; idx > 0; index >>= DIGIT_WIDTH)
+        store[--idx] = load[index & MASK_DIGIT];
 Where **load** is an input array of pointers,
 and **store** is an output array of pointers.
+**nmemb** is a number of elements: mmemb <= 16.
 Time complexity to insert is *O*(*n*).
-Therefore, time complexity of nibble insertion sort with binary search is *O*(*n*log(*n*)).
+Therefore, time complexity of nibble insertion sortis *O*(*n*).
 
-Insertion sort can be used with merge sort.
 There is 3 types of insertion sort.  
+
+1. Binary search and nibble insertion.
+1. Binary search and conventional insertion.
+1. Simple search and nibble insertion.
+1. Simple search and conventional insertion.
+
+Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2).  
+Insertion sort ....  with merge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
@@ -62,7 +91,7 @@ There is 3 types of insertion sort.
 : hybrid sorting of merge sort and conventional insersion sort with binary search.  
 [mi_pnblbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
 : hybrid sorting of merge sort and nibble insertion sort with binary search.  
-Comparisons by binary search is the less than by scanning.
+Comparisons by binary search is the less than by Simple search.
 Elapsed time (usec =) is unreliable.  
 
 Sorted data in reverse order is a worst case for insertion sort.  
