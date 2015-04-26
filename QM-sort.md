@@ -137,11 +137,11 @@ sorted data :
     array_sort() usec = 1762   call = 10000 compare = 84589    copy = 56
 same data :
 
-    $ for i in `seq 1 $N`; do echo 99999; done | Debug/Sort -N $N -haV 1 -B 1000
+    $ for i in `seq 1 $N`; do echo 9999; done | Debug/Sort -N $N -haV 1 -B 1000
     arguments : -N 10000 -haV 1 -B 1000
-    qsort(3)     usec = 2165   call = 0    compare = 64608    copy = 0
-    qsort_hole() usec = 719610 call = 9999 compare = 49995000 copy = 19998
-    array_sort() usec = 186    call = 1    compare = 10002    copy = 4
+    qsort(3)     usec = 1839   call = 0    compare = 64608    copy = 0
+    qsort_hole() usec = 694171 call = 9999 compare = 49995000 copy = 19998
+    array_sort() usec = 160    call = 1    compare = 10002    copy = 4
 median-of-3 killer :
 
     $ src/median3.awk $N | Debug/Sort -N $N -haV 1 -B 1000
