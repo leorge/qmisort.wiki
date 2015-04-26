@@ -16,13 +16,14 @@ An array consisted of pointers of them are built and sorted.
 Then, a middle pointer is chosen as a pivot.
 If N < 8, pivot is the middle element like qsort_random3().
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -hw2V 1 -B 300
-    arguments : -N 10000 -hw2V 1 -B 300
-    qsort(3)        usec = 3928 call = 0    compare = 120514 copy = 0
-    qsort_hole()    usec = 3537 call = 6956 compare = 157240 copy = 64771
-    qsort_random3() usec = 3830 call = 6293 compare = 142174 copy = 73190
-    qsort_log2()    usec = 3862 call = 6295 compare = 138786 copy = 73662
-Comparisons are qsort_hole() > qsort_random3() > qsort_log2().  
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -hrw2V 1 -B 300
+    arguments : -N 100000 -hrw2V 1 -B 300
+    qsort(3)        usec = 53259 call = 0     compare = 1536504 copy = 0
+    qsort_hole()    usec = 48666 call = 69435 compare = 1996039 copy = 805664
+    qsort_random()  usec = 50744 call = 62711 compare = 2039010 copy = 878034
+    qsort_random3() usec = 48542 call = 62924 compare = 1801872 copy = 892866
+    qsort_log2()    usec = 48097 call = 62920 compare = 1717260 copy = 904293
+Comparisons are qsort_hole() ~ qsort_random() > qsort_random3() > qsort_log2().  
 
 The following chart exhibits accurate processing time in various N.
 X axis is log2(N).
