@@ -125,14 +125,38 @@ Every data series are average of 10 random data.
 Y axis is normalized elapsed time where value of qsort(3) at N=2^20 is 1.  
 ![Array16](https://github.com/leorge/qmisort/wiki/images/array16.png)  
 Raw data is [here](https://github.com/leorge/qmisort/wiki/text/eval16).  
-Some mean and estimated standard deviation **σ** are below.  
+array_sort() and qsort_hole() are comparable in processing time.  
+However, array_sort() is tolerant of 
+[intentional data](https://github.com/leorge/qmisort/wiki/Intentional-input).  
+sorted data :
 
-    log2(N)      20             23                26
-    qsort_hole   290216 ± 3291  2706439 ± 19510   24801578 ± 155590
-    array_sort   285315 ± 3269  2678215 ± 8640    24527924 ± 77285
-**Mean - σ** of qsort_hole are nearly equal to **Mean + σ** of array_sort;
-not overlapped.
-Thus, array_sort is a bit faster than qsort_hole.  
+    $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -haV 1 -B 1000
+    arguments : -N 10000 -haV 1 -B 1000
+    qsort(3)     usec = 2741   call = 0     compare = 64608    copy = 0
+    qsort_hole() usec = 668925 call = 9999  compare = 49995000 copy = 19998
+    array_sort() usec = 1762   call = 10000 compare = 84589    copy = 56
+same data :
+
+    $ for i in `seq 1 $N`; do echo 99999; done | Debug/Sort -N $N -haV 1 -B 1000
+    arguments : -N 10000 -haV 1 -B 1000
+    qsort(3)     usec = 2165   call = 0    compare = 64608    copy = 0
+    qsort_hole() usec = 719610 call = 9999 compare = 49995000 copy = 19998
+    array_sort() usec = 186    call = 1    compare = 10002    copy = 4
+median-of-3 killer :
+
+    $ src/median3.awk $N | Debug/Sort -N $N -haV 1 -B 1000
+    arguments : -N 10000 -haV 1 -B 1000
+    qsort(3)     usec = 6498   call = 0     compare = 74594    copy = 0
+    qsort_hole() usec = 361583 call = 5000  compare = 25000000 copy = 19999
+    array_sort() usec = 2372   call = 10000 compare = 96285    copy = 10063
+valley pattern :
+
+    $ src/valley.awk $N | Debug/Sort -N $N -haV 1 -B 1000
+    arguments : -N 10000 -haV 1 -B 1000
+    qsort(3)     usec = 1811 call = 0     compare = 71807  copy = 0
+    qsort_hole() usec = 8275 call = 6649  compare = 403154 copy = 67196
+    array_sort() usec = 3202 call = 10000 compare = 96509  copy = 29890
+
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
