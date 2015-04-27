@@ -73,7 +73,7 @@ imerge_sort() is faster than other array sorting algorithms.
 qsort(3) is also index sorting of merge sort in this case.  
 merge_sort() becomes slow as N becomes big,
 because copies in merge_sort() is more than other sorting algorithm.
-Therefore, Merge sort should be index sorting.  
+Therefore, Merge sort should be index sorting in C language.  
 
 Index sorting are faster than array sorting when the size of element is greater than 256 bytes.  
 imerge_sort() rises
