@@ -72,7 +72,8 @@ Raw data : [here](https://github.com/leorge/qmisort/wiki/text/eval1024).
 imerge_sort() is faster than other array sorting algorithms.  
 qsort(3) is also index sorting of merge sort in this case.  
 merge_sort() becomes slow as N becomes big,
-because copies in merge_sort() is more than other sorting algorithm.  
+because copies in merge_sort() is more than other sorting algorithm.
+Therefore, Merge sort should be index sorting.  
 
 Index sorting are faster than array sorting when the size of element is greater than 256 bytes.  
 imerge_sort() rises
