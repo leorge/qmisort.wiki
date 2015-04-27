@@ -51,8 +51,7 @@ idx << pos makes 0x30,
 index & ~mask makes 0x1.
 Bit OR of them is 0x2000 + 0x30 + 0x1 = 0x2031.  
 Note that the statement to insert has no iteration.
-Therefore, the time complexity to insert is ***O*(1)**,
-and the time complexity of nibble insertion for *n* elements is ***O*(*n*)**.  
+Thus, the time complexity of this operation is ***O*(1)**.
 
 The following code reorder pointers of array.  
 
@@ -61,8 +60,8 @@ The following code reorder pointers of array.
 Where **load** is an input array of pointers,
 and **store** is an output array of pointers.
 **nmemb** is a number of elements: mmemb <= 16.
-Time complexity to insert is *O*(*n*).
-Therefore, time complexity of nibble insertion is *O*(*n*).
+Time complexity of this iteration is *O*(*n*).
+Therefore, time complexity of nibble insertion for *n* elements is *O*(*n*).
 
 There is 3 types of insertion sort.  
 
