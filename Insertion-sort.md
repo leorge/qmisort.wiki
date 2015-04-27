@@ -97,18 +97,6 @@ Insertion sort ....  with merge sort.
 Comparisons by binary search is the less than by Simple search.
 Elapsed time (usec =) is unreliable.  
 
-Sorted data in reverse order is a worst case for insertion sort.  
-
-    $ N=100000; seq -w $N -1 1 | Debug/Sort -N $N -GkbnKV 1
-    arguments : -N 100000 -GkbnKV 1
-    qsort(3)         usec = 20463 call = 0     compare = 853904  copy = 0
-    merge_pointer(*) usec = 15435 call = 99999 compare = 853904  copy = 150000
-    mi_psort(*)      usec = 20301 call = 16383 compare = 1213232 copy = 150000
-    mi_pnibble(*)    usec = 21730 call = 16383 compare = 1213232 copy = 150000
-    mi_pbin(*)       usec = 17834 call = 16383 compare = 862096  copy = 150000
-    mi_pnblbin(*)    usec = 16247 call = 16383 compare = 862096  copy = 150000
-Performance is better than the random data.
-
 The following charts are accurate elapsed time in 2 sizes and N.  
 ![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).  
