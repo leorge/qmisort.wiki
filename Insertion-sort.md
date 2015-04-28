@@ -7,15 +7,10 @@ It is said that the
 is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
 
-There is 2 way to find a location to insert an element in an output array.
-Search a location from the first element to the last element can make insertion sort to be stable.
-However, time complexity to search is
-[quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases):
-*O*(*n*^2).
-Because, when length of output array is m, m/2 elements would be compared.
-Thus, time complexity to search is (1+2+...+(n-1))/2 = n(n-1)/4 = *O*(*n*^2).
-It can be reduced to *O*(*n*log*n*) by binary search.
-Nevertheless, stability is lost.
+There is 2 way to find a location to insert an element in an output array;
+linear search and binary search.
+Binary search is faster than linear search,
+However, linear search can make insertion sort to be stable.
 
 Time complexity to insert is *O*(*n*^2).
 Because when length of output array is m, m/2 elements would be moved right.
@@ -63,18 +58,18 @@ and **store** is an output array of pointers.
 Time complexity of this iteration is *O*(*n*).
 Therefore, time complexity of nibble insertion for *n* elements is *O*(*n*).
 
-There is 3 types of insertion sort.  
+There is 4 types of insertion sort.  
 
 1. Binary search and nibble insertion.
 1. Binary search and conventional insertion.
-1. Simple search and nibble insertion.
-1. Simple search and conventional insertion.
+1. Linear search and nibble insertion.
+1. Linear search and conventional insertion.
 
 Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2).  
 Because, time complexity of binary search is *O*(*n*log(*n*)),
-and time complexity of conventinal insertion and simple search are *O*(*n*^2). 
+and time complexity of conventinal insertion and Linear search are *O*(*n*^2). 
 
-Insertion sort ....  with merge sort.
+Merge Insertion Sort is a hybrid indexing sort with the Merge sort and Insertion sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
@@ -94,7 +89,7 @@ Insertion sort ....  with merge sort.
 : hybrid sorting of merge sort and conventional insersion sort with binary search.  
 [mi_pnblbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
 : hybrid sorting of merge sort and nibble insertion sort with binary search.  
-Comparisons by binary search is the less than by Simple search.
+Comparisons by binary search is the less than by Linear search.
 Elapsed time (usec =) is unreliable.  
 
 The following charts are accurate elapsed time in 2 sizes and N.  
