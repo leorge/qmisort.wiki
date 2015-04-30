@@ -8,12 +8,14 @@ is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
 
 There is 2 way to find a location to insert an element in an output array;
-linear search and binary search.
+[linear search](https://en.wikipedia.org/wiki/Linear_search) and
+[binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
 Binary search is faster than linear search,
 However, linear search can make insertion sort to be stable.
 
-Time complexity to insert is *O*(*n*^2).
+How to insert is an issue for binary search.
 Because when length of output array is m, m/2 elements would be moved right.
+Thus, the number of copies is (1+2+..+(n-1))/2 = n(n-1)/4.
 I have devised **Nibble Insertion Sort** to insert an element in one statement if N <= 16.
 A nibble is 4 bits, and it can store an index of array 0 to 0xF.
 Unsigned long long variable consists of 64 bits, and it stores 16 nibbles: 64/4=16.
