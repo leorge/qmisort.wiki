@@ -17,7 +17,7 @@ A nibble is 4 bits, and it can store an index of array 0 to 0xF.
 Unsigned long long variable consists of 64 bits, and it stores 16 nibbles: 64/4=16.
 Insertion can be described in one statement as below.  
 
-    mask = ~(unsigned long long)0 << (pos *= DIGIT_WIDTH);  // make a mask pattern
+    mask = ~(unsigned long long)0 << (pos *= DIGIT_WIDTH);  // mask pattern
     index = ((index & mask) << DIGIT_WIDTH)     // make a gap
           | (idx << pos)                        // insert idx
           | (index & ~mask);                    // remained part
