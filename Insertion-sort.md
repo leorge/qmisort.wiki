@@ -1,8 +1,5 @@
 [**Rewriting now..**]  
-[insert_sort()](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
-: Insertion sort  
-
-It is said that the
+It is said that
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm)
 is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
@@ -10,13 +7,12 @@ and often is used as a part of hybrid sorting.
 There is 2 way to find a location to insert an element in an output array;
 [linear search](https://en.wikipedia.org/wiki/Linear_search) and
 [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
-Binary search is faster than linear search,
-However, linear search can make insertion sort to be stable.
-
-How to insert is an issue for binary search.
-Because when length of output array is m, m/2 elements would be moved right.
-Thus, the number of copies is (1+2+..+(n-1))/2 = n(n-1)/4.
-I have devised **Nibble Insertion Sort** to insert an element in one statement if N <= 16.
+Linear search does a search and insertion at the same time,
+and time complexity is *O*(*n*^2).
+Linear search does a search and insertion separately,
+and time complexity of search is *O*(*n*log(*n*)),
+and time complexity of insertion is *O*(*n*^2).  
+I have devised **Nibble Insertion** to insert an element in one statement if N <= 16.
 A nibble is 4 bits, and it can store an index of array 0 to 0xF.
 Unsigned long long variable consists of 64 bits, and it stores 16 nibbles: 64/4=16.
 Insertion can be described in one statement as below.  
