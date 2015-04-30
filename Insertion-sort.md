@@ -9,7 +9,7 @@ There is 2 way to find a location to insert an element in an output array;
 [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
 Linear search does a search and insertion at the same time,
 and time complexity is *O*(*n*^2).
-Linear search does a search and insertion separately,
+Binary search does a search and insertion separately,
 and time complexity of search is *O*(*n*log(*n*)),
 and time complexity of insertion is *O*(*n*^2).  
 I have devised **Nibble Insertion** to insert an element in one statement if N <= 16.
