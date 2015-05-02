@@ -1,30 +1,23 @@
 [**Rewriting now..**]  
-[insert_sort()](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
-: Insertion sort  
-
-It is said that the
+It is said that
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm)
 is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
 
-There is 2 way to find a location to insert an element in an output array.
-Search a location from the first element to the last element can make insertion sort to be stable.
-However, time complexity to search is
-[quadratic](https://en.wikipedia.org/wiki/Insertion_sort#Best.2C_worst.2C_and_average_cases):
-*O*(*n*^2).
-Because, when length of output array is m, m/2 elements would be compared.
-Thus, time complexity to search is (1+2+...+(n-1))/2 = n(n-1)/4 = *O*(*n*^2).
-It can be reduced to *O*(*n*log*n*) by binary search.
-Nevertheless, stability is lost.
-
-Time complexity to insert is *O*(*n*^2).
-Because when length of output array is m, m/2 elements would be moved right.
-I have devised **Nibble Insertion Sort** to insert an element in one statement if N <= 16.
+There is 2 way to find a location to insert an element in an output array;
+[linear search](https://en.wikipedia.org/wiki/Linear_search) and
+[binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
+Linear search does a search and insertion at the same time,
+and time complexity is *O*(*n*^2).
+Binary search does a search and insertion separately,
+and time complexity of search is *O*(*n*log(*n*)),
+and time complexity of insertion is *O*(*n*^2).  
+I have devised **Nibble Insertion** to insert an element in one statement if N <= 16.
 A nibble is 4 bits, and it can store an index of array 0 to 0xF.
 Unsigned long long variable consists of 64 bits, and it stores 16 nibbles: 64/4=16.
 Insertion can be described in one statement as below.  
 
-    mask = ~(unsigned long long)0 << (pos *= DIGIT_WIDTH);  // make a mask pattern
+    mask = ~(unsigned long long)0 << (pos *= DIGIT_WIDTH);  // mask pattern
     index = ((index & mask) << DIGIT_WIDTH)     // make a gap
           | (idx << pos)                        // insert idx
           | (index & ~mask);                    // remained part
@@ -50,8 +43,6 @@ In the 2nd statement,
 idx << pos makes 0x30,
 index & ~mask makes 0x1.
 Bit OR of them is 0x2000 + 0x30 + 0x1 = 0x2031.  
-Note that the statement to insert has no iteration.
-Thus, the time complexity of this operation is ***O*(1)**.
 
 The following code reorder pointers of array.  
 
@@ -59,22 +50,21 @@ The following code reorder pointers of array.
         store[--idx] = load[index & MASK_DIGIT];
 Where **load** is an input array of pointers,
 and **store** is an output array of pointers.
-**nmemb** is a number of elements: mmemb <= 16.
-Time complexity of this iteration is *O*(*n*).
-Therefore, time complexity of nibble insertion for *n* elements is *O*(*n*).
+**nmemb** is a number of elements: mmemb <= 16.  
+Time complexity of nibble insertion is *O*(*n*).
 
-There is 3 types of insertion sort.  
+There is 4 types of insertion sort.  
 
 1. Binary search and nibble insertion.
 1. Binary search and conventional insertion.
-1. Simple search and nibble insertion.
-1. Simple search and conventional insertion.
+1. Linear search and nibble insertion.
+1. Linear search and conventional insertion.
 
 Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2).  
 Because, time complexity of binary search is *O*(*n*log(*n*)),
-and time complexity of conventinal insertion and simple search are *O*(*n*^2). 
+and time complexity of conventinal insertion and Linear search are *O*(*n*^2). 
 
-Insertion sort ....  with merge sort.
+Merge Insertion Sort is a hybrid indexing sort with the Merge sort and Insertion sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
@@ -94,7 +84,7 @@ Insertion sort ....  with merge sort.
 : hybrid sorting of merge sort and conventional insersion sort with binary search.  
 [mi_pnblbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
 : hybrid sorting of merge sort and nibble insertion sort with binary search.  
-Comparisons by binary search is the less than by Simple search.
+Comparisons by binary search is the less than by Linear search.
 Elapsed time (usec =) is unreliable.  
 
 The following charts are accurate elapsed time in 2 sizes and N.  
