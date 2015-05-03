@@ -55,14 +55,14 @@ Time complexity of nibble insertion is *O*(*n*).
 
 There is 4 types of insertion sort.  
 
-1. Binary search and nibble insertion.
-1. Binary search and conventional insertion.
-1. Linear search and nibble insertion.
 1. Linear search and conventional insertion.
+1. Linear search and nibble insertion.
+1. Binary search and conventional insertion.
+1. Binary search and nibble insertion.
 
 Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2).  
 Because, time complexity of binary search is *O*(*n*log(*n*)),
-and time complexity of conventinal insertion and Linear search are *O*(*n*^2). 
+and time complexity of conventional insertion and Linear search are *O*(*n*^2). 
 
 Merge Insertion Sort is a hybrid indexing sort with the Merge sort and Insertion sort.
 
@@ -87,33 +87,21 @@ Merge Insertion Sort is a hybrid indexing sort with the Merge sort and Insertion
 Comparisons by binary search is the less than by Linear search.
 Elapsed time (usec =) is unreliable.  
 
-The following charts are accurate elapsed time in 2 sizes and N.  
+The following chart is accurate elapsed time in various N.
+Y axis is normalized **elapsed time / *n*log(*n*)**,
+where value of qsort(3) at N=2^20 is 1.  
 ![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).  
-[pqsort(*)](https://github.com/leorge/qmisort/blob/master/index.c)
- : Pointer sort of qsort(3) to compare with other pointer sortings.  
-![insert64](https://github.com/leorge/qmisort/wiki/images/insert64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/insert64).  
-**MI sort**,
-hybrid sorting of **M**erge and **I**nsertion sort,
-are not so different from each other.
-The following table is ratio of elapsed time in **percent** where merge_pointer(\*) is 100%.
-Head line is log2(n).  
+They are not so different from each other.  
+The following chart is ratios of 4 Merge Insertion Sorts to Merge Sort.  
+![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
+The simplest Merge Insertion Sort is the fastest.
+Nevertheless, if amount of data exceeds cache memory,
+difference is very small.
+Therefore, I think that entire Merge sort is enough to index sorting.  
 
-    size=16    12  13  14  15  16  17  18  19  20  21  22  23  24
-    mi_psort   95  93  94  95  94  96  96  97  97  97  98  98  98
-    mi_pnibble 96  94  95  95  96  97  95  98  99  100 100 100 100
-    mi_pbin    101 100 100 100 101 101 98  100 100 100 100 100 100
-    mi_pnblbin 96  95  95  96  98  97  94  97  98  98  98  98  98
 
-    size=64    12  13  14  15  16  17  18  19  20  21  22  23  24
-    mi_psort   93  94  95  95  96  97  97  95  97  99  98  99  99
-    mi_pnibble 95  96  96  97  98  99  101 96  99  100 100 101 100
-    mi_pbin    100 101 100 101 101 104 103 98  100 100 100 100 100
-    mi_pnblbin 93  95  97  96  97  98  100 95  98  99  98  99  99
-Spread of measurement is within 2%.
-mi_psort(\*) and mi_pnblbin(\*) are a bit faster while N < 1M.
-However, other measurement factor should be estimated.  
+
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
