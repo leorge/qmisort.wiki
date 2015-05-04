@@ -8,11 +8,11 @@ There is 2 way to find a location to insert an element into an output array;
 [linear search](https://en.wikipedia.org/wiki/Linear_search) and
 [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
 Time complexity of linear search is *O*(*n*^2),
-and time complexity of binary search is *O*(*n*log(*n*)).  
+and time complexity of binary search is *O*(*n*log(*n*)).
 Insertion sort with linear search inserts an element in the searching loop.
-Thus, time complexity is *O*(*n*^2).  
+Thus, time complexity is *O*(*n*^2).
 Insertion sort with binary search inserts an element after searching loop.
-Time complexity of conventional insertion is *O*(*n*^2).  
+Time complexity of conventional insertion is *O*(*n*^2).
 Thus, time complexity is still *O*(*n*^2).  
 
     $ for N in 1000 2000 4000; do src/random.awk $N | Debug/Sort -N $N -iIV 1; done
