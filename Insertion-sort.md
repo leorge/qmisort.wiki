@@ -4,17 +4,46 @@ It is said that
 is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
 
-There is 2 way to find a location to insert an element in an output array;
+There is 2 way to find a location to insert an element into an output array;
 [linear search](https://en.wikipedia.org/wiki/Linear_search) and
 [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
-Linear search does a search and insertion at the same time,
-and time complexity is *O*(*n*^2).
-Binary search does a search and insertion separately,
-and time complexity of search is *O*(*n*log(*n*)),
-and time complexity of insertion is *O*(*n*^2).  
+Time complexity of linear search is *O*(*n*^2),
+and time complexity of binary search is *O*(*n*log(*n*)).  
+Insertion sort with linear search inserts an element in the searching loop.
+Thus, time complexity is *O*(*n*^2).  
+Insertion sort with binary search inserts an element after searching loop.
+Time complexity of conventional insertion is *O*(*n*^2).  
+Thus, time complexity is still *O*(*n*^2).  
+
+    $ for N in 1000 2000 4000; do src/random.awk $N | Debug/Sort -N $N -iIV 1; done
+    arguments : -N 1000 -iIV 1
+    qsort(3)        usec = 946    call = 0 compare = 8724    copy = 0
+    insert_linear() usec = 5861   call = 1 compare = 241070  copy = 242075
+    insert_binary() usec = 2463   call = 1 compare = 8017    copy = 242541
+    arguments : -N 2000 -iIV 1
+    qsort(3)        usec = 740    call = 0 compare = 19474   copy = 0
+    insert_linear() usec = 27561  call = 1 compare = 1008906 copy = 1010913
+    insert_binary() usec = 9847   call = 1 compare = 18198   copy = 1011786
+    arguments : -N 4000 -iIV 1
+    qsort(3)        usec = 1451   call = 0 compare = 42861   copy = 0
+    insert_linear() usec = 108013 call = 1 compare = 4046091 copy = 4050101
+    insert_binary() usec = 39052  call = 1 compare = 40287   copy = 4051894
+[insert_linear](https://github.com/leorge/qmisort/blob/master/insert_linear.c)
+: Insertion sort with linear search.  
+[insert_binary](https://github.com/leorge/qmisort/blob/master/insert_binary.c)
+: Insertion sort with binary search.  
+
+Comparisons of insert_linear() is really *O*(*n*^2).
+Comparisons of insert_binary() is least.
+Elapsed time of both insert_linear() and insert_binary() are *O*(*n*^2).
+
 I have devised **Nibble Insertion** to insert an element in one statement if N <= 16.
-A nibble is 4 bits, and it can store an index of array 0 to 0xF.
-Unsigned long long variable consists of 64 bits, and it stores 16 nibbles: 64/4=16.
+Thus, time complexity of nibble insertion is *O*(*n*),
+and time complexity of nibble insertion sort with binary search is *O*(*n*log(*n*)).  
+
+A nibble is 4 bits, and it can store an index of array 0 to 0xF
+(0x is a prefix of hexadecimal number in C language).
+Unsigned long long variable consists of 64 bits, i.e. consists of 16 nibbles: 64/4=16.
 Insertion can be described in one statement as below.  
 
     mask = ~(unsigned long long)0 << (pos *= DIGIT_WIDTH);  // mask pattern
@@ -22,12 +51,11 @@ Insertion can be described in one statement as below.
           | (idx << pos)                        // insert idx
           | (index & ~mask);                    // remained part
 Where **idx** is an index of an input array,
-and **pos** is a positon to insert.
+and **pos** is a positon to insert idx.
 pos is changed from nibble position to bit position in the first statement.
 DIGIT_WIDTH is bit width 4.  
 For example, a sequence of data is "b", "d", "a", "c".
-When 3 elements are sorted
-**index** is 0x201 (0x is a prefix of hexadecimal number in C language).
+When 3 elements are sorted,**index** is 0x201.
 Because "a", "b", "d" are at 3rd, 1st, 2nd positions,
 indexes are 2, 0, 1.
 Thus **index** is 0x201.
@@ -44,7 +72,7 @@ idx << pos makes 0x30,
 index & ~mask makes 0x1.
 Bit OR of them is 0x2000 + 0x30 + 0x1 = 0x2031.  
 
-The following code reorder pointers of array.  
+The following code reorder pointers of array from **index**.  
 
     for (size_t idx = nmemb; idx > 0; index >>= DIGIT_WIDTH)
         store[--idx] = load[index & MASK_DIGIT];
