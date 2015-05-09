@@ -34,8 +34,8 @@ Thus, time complexity is still *O*(*n*^2).
 : Insertion sort with binary search.  
 
 Comparisons of insert_linear() is really *O*(*n*^2).
-Comparisons of insert_binary() is least.
-Elapsed time of both insert_linear() and insert_binary() are *O*(*n*^2).
+Comparisons of insert_binary() is the least.
+Elapsed time of both insert_linear() and insert_binary() are quadratic.
 
 I have devised **Nibble Insertion** to insert an element in one statement if N <= 16.
 Thus, time complexity of nibble insertion is *O*(*n*),
@@ -44,7 +44,8 @@ and time complexity of nibble insertion sort with binary search is *O*(*n*log(*n
 A nibble is 4 bits, and it can store an index of array 0 to 0xF
 (0x is a prefix of hexadecimal number in C language).
 Unsigned long long variable consists of 64 bits, i.e. consists of 16 nibbles: 64/4=16.
-Insertion can be described in one statement as below.  
+Insertion a nibble can be described with no iteration.
+Thus, time complexity of Nibble Insertion is *O*(*n*).
 
     mask = ~(unsigned long long)0 << (pos *= DIGIT_WIDTH);  // mask pattern
     index = ((index & mask) << DIGIT_WIDTH)     // make a gap
@@ -79,8 +80,9 @@ The following code reorder pointers of array from **index**.
 Where **load** is an input array of pointers,
 and **store** is an output array of pointers.
 **nmemb** is a number of elements: mmemb <= 16.  
-Time complexity of nibble insertion is *O*(*n*).
 
+MI Sort(Merge Insertion) is a hybrid sorting of Merge Sort and Insertion Sort.
+Merge Sort is switched to Insertion Sort when N<=16.  
 There is 4 types of insertion sort.  
 
 1. Linear search and conventional insertion.
