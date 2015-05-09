@@ -92,9 +92,7 @@ There is 4 types of insertion sort.
 
 Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2).  
 Because, time complexity of binary search is *O*(*n*log(*n*)),
-and time complexity of conventional insertion and Linear search are *O*(*n*^2). 
-
-Merge insertion sort is a hybrid indexing sort with the merge sort and insertion sort.
+and time complexity of conventional insertion and Linear search are *O*(*n*^2).  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
@@ -114,7 +112,8 @@ Merge insertion sort is a hybrid indexing sort with the merge sort and insertion
 : hybrid sorting of merge sort and conventional insersion sort with binary search.  
 [mi_pnblbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
 : hybrid sorting of merge sort and nibble insertion sort with binary search.  
-Comparisons by binary search is the less than by Linear search.
+Comparisons by binary search is a least,
+and Linear search is a most.
 Elapsed time (usec =) is unreliable.  
 
 The following chart is accurate elapsed time in various N.
@@ -123,10 +122,10 @@ where value of qsort(3) at N=2^20 is 1.
 ![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).  
 They are not so different from each other.  
-The following chart is ratios of 4 merge insertion sorts to merge sort.  
+The following chart is ratios of 4 merge insertion sorts to merge_pointer(\*).  
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
-Nevertheless, if amount of data exceeds cache memory,
+Nevertheless, when amount of data exceeds cache memory,
 difference is very small.
 Therefore, I think that entire merge sort is enough to index sorting.  
 
