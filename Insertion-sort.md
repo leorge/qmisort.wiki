@@ -81,8 +81,8 @@ Where **load** is an input array of pointers,
 and **store** is an output array of pointers.
 **nmemb** is a number of elements: mmemb <= 16.  
 
-MI Sort(Merge Insertion) is a hybrid sorting of Merge Sort and Insertion Sort.
-Merge Sort is switched to Insertion Sort when N<=16.  
+MI Sort(Merge Insertion) is a hybrid sorting of merge sort and insertion sort.
+Merge sort is switched to insertion sort when N<=16.  
 There is 4 types of insertion sort.  
 
 1. Linear search and conventional insertion.
@@ -94,7 +94,7 @@ Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2)
 Because, time complexity of binary search is *O*(*n*log(*n*)),
 and time complexity of conventional insertion and Linear search are *O*(*n*^2). 
 
-Merge Insertion Sort is a hybrid indexing sort with the Merge sort and Insertion sort.
+Merge Insertion Sort is a hybrid indexing sort with the merge sort and insertion sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
@@ -123,12 +123,12 @@ where value of qsort(3) at N=2^20 is 1.
 ![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).  
 They are not so different from each other.  
-The following chart is ratios of 4 Merge Insertion Sorts to Merge Sort.  
+The following chart is ratios of 4 merge insertion sorts to merge Sort.  
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest Merge Insertion Sort is the fastest.
 Nevertheless, if amount of data exceeds cache memory,
 difference is very small.
-Therefore, I think that entire Merge sort is enough to index sorting.  
+Therefore, I think that entire merge sort is enough to index sorting.  
 
 
 

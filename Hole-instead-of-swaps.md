@@ -92,7 +92,7 @@ The following table is a partial data of the chart.
 Differences in 2^26 elements are greater than a processing time in 2^20.  
 Note that the **ratio** is explicit whereas the difference is implicit in each N.  
 
-Time complexity of qsort_hole() and qsort_first() is quadratic for Sorted data,
+Time complexity of qsort_hole() and qsort_first() is quadratic for sorted data,
 because every partition is divided to a last/first element and others.
 Thus number of elements decreases one as n-1, n-2, n-3....
 When a number of elements is N, a pivot is compared N-1 times.

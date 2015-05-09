@@ -8,9 +8,9 @@ reduce copies to nearly N.
     imerge_sort() usec = 52769 call = 99999 compare = 1536150 copy = 100011
     array_sort()  usec = 54481 call = 98430 compare = 1799875 copy = 784734
 [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Array sorting of Merge sort.  
+Array sorting of merge sort.  
 [imerge_sort](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
-Index sorting of Merge sort.  
+Index sorting of merge sort.  
 
 Copies in imerge_sort() is N(100000) + 11.
 
@@ -44,7 +44,7 @@ Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.
 
 index_sort() is an index sorting of QM sort.
 The following charts exhibits performance in various boundary size **B**
-to change scheme from Quicksort to Merge sort.
+to change scheme from Quicksort to merge sort.
 Y axis is normalized **elapsed time / *n*log(*n*)**,
 where average elapsed time of qsort_hole() is 1.  
 ![indexB21](https://github.com/leorge/qmisort/wiki/images/indexB21.png)  
@@ -73,7 +73,7 @@ imerge_sort() is faster than other array sorting algorithms.
 qsort(3) is also index sorting of merge sort in this case.  
 merge_sort() becomes slow as N becomes big,
 because copies in merge_sort() is more than other sorting algorithm.
-I think that Merge sort should be index sorting in C language.  
+I think that merge sort should be index sorting in C language.  
 
 Index sorting are faster than array sorting when the size of element is greater than 256 bytes.  
 imerge_sort() rises
