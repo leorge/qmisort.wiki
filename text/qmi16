@@ -1,3 +1,12 @@
+$ #
+$ #  Compare insertion sort in QMI sort.
+$ #  QMI sort is abbr. of hybrid sorting of Quick sort, Merge sort and Insertion sort.
+$ #
+$ #  First 10 data are QM sort, and others are QMI sort with -A m option.
+$ #  Second 10 data use linear search and insertion with -A l option.
+$ #  Last 10 data use binary search and nibble insertion with -A n option.
+$ #
+$ for a in m l n; do for i in `seq 1 10`; do echo "$a:$i"; src/evaluate.sh 4 26 -aB 1000 -A $a; done; done
 m:1
 size=16    12   13   14   15   16    17    18    19     20     21     22      23      24      25       26
 qsort      726  1555 3424 7074 15024 32379 70730 149382 314350 657820 1394009 2911207 6201386 12662256 26375894
