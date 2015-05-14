@@ -59,16 +59,15 @@ and **pos** is a position to insert idx.
 pos is changed from nibble position to bit position in the first statement.
 DIGIT_WIDTH is bit width 4.  
 For example, a sequence of data is "b", "d", "a", "c".
-When 3 elements are sorted, index is **0x201**.
-Because "a", "b", "d" are at 3rd, 1st, 2nd positions,
+First 3 elements "a", "b", "d" are at 3rd, 1st, 2nd positions,
 indexes are 2, 0, 1.
+Therefore, when they are sorted index is **0x201**.
 "c" is the 4th data. Thus, idx is 3,
 and must be insert at 3rd position.
 Therefore, index should be changed to 0x20**3**1.
-pos is 1 at first, because right end position in index is 0.
-pos becomes 4 by the operation pos \*= DIGIT_WIDTH in the first statement.
-mask becomes 0xFFFFFFFFFFFFFFF0 because ~0 is 0xFFFFFFFFFFFFFFFF
-and mask is shifted 4(=pos) bits to left.
+pos is 1 at first and becomes 4 by the operation pos \*= DIGIT_WIDTH in the first statement.
+mask becomes 0xFFFFFFFFFFFFFFF0,
+because ~0 is 0xFFFFFFFFFFFFFFFF and mask is shifted 4(=pos) bits to left.
 In the 2nd statement,
 (index & mask) << DIGIT_WIDTH makes 0x2000,
 idx << pos makes 0x30,
@@ -83,7 +82,7 @@ Where **load** is an input array of pointers,
 and **store** is an output array of pointers.
 **nmemb** is a number of elements.  
 
-MI sort(Merge Insertion) is a hybrid sorting of merge sort and insertion sort.
+**MI** sort is a hybrid sorting of merge sort and insertion sort.
 Merge sort is switched to insertion sort when N<=16.  
 There is 4 types of insertion sort.  
 
@@ -92,9 +91,9 @@ There is 4 types of insertion sort.
 1. Binary search and conventional insertion.
 1. Binary search and nibble insertion.
 
-Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2).  
-Because, time complexity of binary search is *O*(*n*log(*n*)),
-and time complexity of conventional insertion and Linear search are *O*(*n*^2).  
+Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2).
+First type is the simplest,
+and last type is the most complicated.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
@@ -114,8 +113,8 @@ and time complexity of conventional insertion and Linear search are *O*(*n*^2).
 : hybrid sorting of merge sort and conventional insersion sort with binary search.  
 [mi_pnblbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
 : hybrid sorting of merge sort and nibble insertion sort with binary search.  
-Comparisons by binary search is a least,
-and Linear search is a most.
+Comparisons by binary search is the least,
+and Linear search is the most.
 Elapsed time (usec =) is unreliable.  
 
 The following chart is accurate elapsed time in various N.
@@ -127,7 +126,7 @@ They are not so different from each other.
 The following chart is ratios of 4 merge insertion sorts to merge_pointer(\*).  
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
-Nevertheless, when amount of data exceeds cache memory,
+However, when amount of data exceeds cache memory,
 difference is very small.
 Therefore, I think that entire merge sort is enough for index sorting.  
 
