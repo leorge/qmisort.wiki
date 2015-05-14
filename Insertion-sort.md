@@ -56,8 +56,8 @@ Insertion can be described with bit shift operations.
           | (index & ~mask);                    // remained part
 Where **idx** is an index of an element in a input array,
 and **pos** is a position to insert idx.
-pos is changed from nibble position to bit position in the first statement.
-DIGIT_WIDTH is bit width 4.  
+pos is changed from nibble position to bit position in the first statement,
+because DIGIT_WIDTH is bit width 4.  
 For example, a sequence of data is "b", "d", "a", "c".
 First 3 elements "a", "b", "d" are at 3rd, 1st, 2nd positions,
 indexes are 2, 0, 1.
