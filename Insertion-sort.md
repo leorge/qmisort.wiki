@@ -127,8 +127,8 @@ The following chart is ratios of 4 merge insertion sorts to merge_pointer(\*).
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
 However, when amount of data exceeds cache memory,
-difference is very small.
-Therefore, I think that entire merge sort is enough for index sorting.  
+difference is less than 2 percent.
+I think that entire merge sort is enough for index sorting.  
 
 
 
