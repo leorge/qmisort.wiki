@@ -8,13 +8,15 @@ There is 2 way to find a location to insert an element into an output array;
 [linear search](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm) and
 [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
 Time complexity of linear search is *O*(*n*^2).
+An element is inserted in the searching loop.
+Thus, Time complexity of insertion sort with linear search is also *O*(*n*^2).
 Time complexity of binary search is *O*(*n*log(*n*)).
-Nevertheless an element is inserted after the searching loop.
-If a insertion loop shifts elements before insertion,
-time complexity of the insertion loop is *O*(*n*^2).
+However, an element is inserted after the searching loop.
+If greater elements are shifted right by `a[i+i]=a[i]`,
+time complexity of insertion is *O*(*n*^2).
 Thus, time complexity of insertion sort with binary search is still *O*(*n*^2).  
 
-    $ for N in 1000 2000 4000; do src/random.awk $N | Debug/Sort -N $N -iIV 1; done
+    $ for N in 1000 2000 4000; do src/random.awk $N | Debug/Sort -N $N -iIV 1; sleep 1; done
     arguments : -N 1000 -iIV 1
     qsort(3)        usec = 946    call = 0 compare = 8724    copy = 0
     insert_linear() usec = 5861   call = 1 compare = 241070  copy = 242075
