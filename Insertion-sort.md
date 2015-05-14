@@ -16,7 +16,8 @@ If greater elements are shifted right by `a[i+i]=a[i]`,
 time complexity of insertion is *O*(*n*^2).
 Thus, time complexity of insertion sort with binary search is still *O*(*n*^2).  
 
-    $ for N in 1000 2000 4000; do src/random.awk $N | Debug/Sort -N $N -iIV 1; sleep 1; done
+    $ for N in 1000 2000 4000; do src/random.awk $N |
+    > Debug/Sort -N $N -iIV 1; sleep 1; done
     arguments : -N 1000 -iIV 1
     qsort(3)        usec = 946    call = 0 compare = 8724    copy = 0
     insert_linear() usec = 5861   call = 1 compare = 241070  copy = 242075
