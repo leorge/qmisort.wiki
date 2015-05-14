@@ -56,15 +56,15 @@ Insertion can be described with bit shift operations.
           | (index & ~mask);                    // remained part
 Where **idx** is an index of an element in a input array,
 and **pos** is a position to insert idx.
-pos is changed from nibble position to bit position in the first statement,
+pos is changed from nibble position to bit position in the first statement
 because DIGIT_WIDTH is bit width 4.  
 For example, a sequence of data is "b", "d", "a", "c".
 First 3 elements "a", "b", "d" are at 3rd, 1st, 2nd positions,
 indexes are 2, 0, 1.
-Therefore, when they are sorted index is **0x201**.
-"c" is the 4th data. Thus, idx is 3,
-and must be insert at 3rd position.
-Therefore, index should be changed to 0x20**3**1.
+When they are sorted, index is **0x201**.
+"c" is the 4th data, idx is 3.
+"c" should be inserted at 3rd position.
+Thus, index will be changed to 0x20**3**1.
 pos is 1 at first and becomes 4 by the operation pos \*= DIGIT_WIDTH in the first statement.
 mask becomes 0xFFFFFFFFFFFFFFF0,
 because ~0 is 0xFFFFFFFFFFFFFFFF and mask is shifted 4(=pos) bits to left.
@@ -126,7 +126,7 @@ They are not so different from each other.
 The following chart is ratios of 4 merge insertion sorts to merge_pointer(\*).  
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
-However, processing time is small while N is small,
+However, processing time is short while N is small,
 I think that entire merge sort is enough for index sorting.  
 
 
