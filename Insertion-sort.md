@@ -9,7 +9,7 @@ There is 2 way to find a location to insert an element into an output array;
 [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
 Time complexity of linear search is *O*(*n*^2).
 An element is inserted in the searching loop.
-Thus, Time complexity of insertion sort with linear search is also *O*(*n*^2).
+Thus, Time complexity of insertion sort with linear search is *O*(*n*^2).
 Time complexity of binary search is *O*(*n*log(*n*)).
 However, an element is inserted after the searching loop.
 If greater elements are shifted right by `a[i+i]=a[i]`,
