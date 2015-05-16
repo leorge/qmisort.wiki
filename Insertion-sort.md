@@ -12,7 +12,7 @@ An element is inserted in the searching loop.
 Thus, Time complexity of insertion sort with linear search is *O*(*n*^2).
 Time complexity of binary search is *O*(*n*log(*n*)).
 However, an element is inserted after the searching loop.
-If greater elements are shifted right by `a[i+i]=a[i]`,
+If greater elements are shifted right by `a[i+i]=a[i]` conventionally,
 time complexity of insertion is *O*(*n*^2).
 Thus, time complexity of insertion sort with binary search is *O*(*n*^2).  
 
