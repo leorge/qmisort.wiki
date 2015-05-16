@@ -14,7 +14,7 @@ Time complexity of binary search is *O*(*n*log(*n*)).
 However, an element is inserted after the searching loop.
 If greater elements are shifted right by `a[i+i]=a[i]`,
 time complexity of insertion is *O*(*n*^2).
-Thus, time complexity of insertion sort with binary search is still *O*(*n*^2).  
+Thus, time complexity of insertion sort with binary search is *O*(*n*^2).  
 
     $ for N in 1000 2000 4000; do src/random.awk $N |
     > Debug/Sort -N $N -iIV 1; sleep 1; done
