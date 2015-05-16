@@ -36,7 +36,7 @@ Thus, time complexity of insertion sort with binary search is *O*(*n*^2).
 : Insertion sort with binary search.  
 Comparisons of insert_linear() is quadratic.
 Comparisons of insert_binary() is the least and not quadratic.
-Copies of both functions are quadratic.
+However, copies of both functions are quadratic.
 Thus, time complexity of both insertion sorts are *O*(*n*^2).
 
 In stead of conventional insertion,
