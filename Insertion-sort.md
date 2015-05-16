@@ -34,10 +34,9 @@ Thus, time complexity of insertion sort with binary search is still *O*(*n*^2).
 : Insertion sort with linear search.  
 [insert_binary](https://github.com/leorge/qmisort/blob/master/insert_binary.c)
 : Insertion sort with binary search.  
-
-Though comparisons of insert_binary() is the least,
-copies are quadratic.
-Comparisons and copies of insert_linear() is quadratic.
+Comparisons of insert_linear() is quadratic.
+Comparisons of insert_binary() is the least and not quadratic.
+Copies of both functions are quadratic.
 Thus, time complexity of both insertion sorts are *O*(*n*^2).
 
 In stead of conventional insertion,
