@@ -120,8 +120,8 @@ Y axis is normalized **elapsed time / *n*log(*n*)**,
 where value of qsort(3) at N=2^20 is 1.  
 ![insert16](https://github.com/leorge/qmisort/wiki/images/insert16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/insert16).  
-They are not so different from each other.  
-The following chart is ratios of 4 merge insertion sorts to merge_pointer(\*).  
+They are not so different from each other except qsort(3).  
+The following chart is ratios of 4 merge insertion sort to merge_pointer(\*).  
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
 However, processing time is short if N is small,
