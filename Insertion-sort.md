@@ -41,7 +41,6 @@ In stead of conventional insertion,
 I have devised **Nibble Insertion** with no iteration if N <= 16.
 Thus, time complexity of nibble insertion is *O*(*n*),
 and time complexity of nibble insertion sort with binary search is *O*(*n*log(*n*)).  
-
 A nibble is 4 bits, and it can store an index of array 0 to 0xF
 (0x is a prefix of hexadecimal number in C language).
 Unsigned long long variable consists of 64 bits, i.e. consists of 16 nibbles: 64/4=16.
