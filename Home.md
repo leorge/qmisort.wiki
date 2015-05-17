@@ -38,7 +38,7 @@ because it is easy to update files by the following command.
 1. Scripts
 
 ***
-Install [ubuntu](https://sites.google.com/site/qmisort/qmisort/ubuntu),
+How to install [ubuntu](https://sites.google.com/site/qmisort/qmisort/ubuntu),
 [Eclipse](https://sites.google.com/site/qmisort/qmisort/eclipse),
 and [other applications](https://sites.google.com/site/qmisort/qmisort/ubuntu/applications)  
 [How to build](https://sites.google.com/site/qmisort/qmisort/eclipse)  
