@@ -102,15 +102,15 @@ and last type is the most complicated.
     mi_pbin(*)       usec = 49118 call = 16383 compare = 1531680 copy = 100011
     mi_pnblbin(*)    usec = 49839 call = 16383 compare = 1531680 copy = 100011
 [merge_pointer(\*)](https://github.com/leorge/qmisort/blob/master/imerge_sort.c)
-: a simple merge sort.  
+: entire merge sort.  
 [mi_psort(\*)](https://github.com/leorge/qmisort/blob/master/merge_insert.c)
-: hybrid sorting of merge sort and conventional insertion sort.  
+: hybrid sorting of merge sort and insertion sort type 1.  
 [mi_pnibble(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
-: hybrid sorting of merge sort and nibble insertion sort.  
+: type 2.  
 [mi_pbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_insbin.c)
-: hybrid sorting of merge sort and conventional insersion sort with binary search.  
+: type 3.  
 [mi_pnblbin(\*)](https://github.com/leorge/qmisort/blob/master/merge_nblbin.c)
-: hybrid sorting of merge sort and nibble insertion sort with binary search.  
+: type 4.  
 Comparisons by binary search is the least,
 and Linear search is the most.
 Elapsed time (usec =) is unreliable.  
@@ -124,7 +124,8 @@ They are not so different from each other.
 The following chart is ratios of 4 merge insertion sorts to merge_pointer(\*).  
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
-However, processing time is short while N is small,
+However, processing time is short if N is small,
+and difference is within 2% if N is large.
 I think that entire merge sort is enough for index sorting.  
 
 
