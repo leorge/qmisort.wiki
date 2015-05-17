@@ -125,7 +125,7 @@ The following chart is ratios of 4 merge insertion sort to merge_pointer(\*).
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
 However, processing time is short if N is small,
-and difference is within 2% if N is large.
+and the difference is within 2% if N is large.
 I think that entire merge sort is enough for index sorting.  
 
 
