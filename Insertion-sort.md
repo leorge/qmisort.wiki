@@ -56,9 +56,9 @@ and **pos** is a position to insert idx.
 pos is changed from nibble position to bit position in the first statement
 because DIGIT_WIDTH is bit width 4.  
 For example, a sequence of data is "b", "d", "a", "c".
-First 3 elements "a", "b", "d" are at 3rd, 1st, 2nd positions,
-indexes are 2, 0, 1.
-When they are sorted, index is **0x201**.
+When first 3 elements "a", "b", "d" are sorted,
+index is **0x201** because they are at 3rd, 1st, 2nd positions,
+i.e. offsets are 2, 0, 1.
 "c" is the 4th data, idx is 3.
 "c" should be inserted at 3rd position.
 Thus, index will be changed to 0x20**3**1.
