@@ -8,13 +8,12 @@ There is 2 way to find a location to insert an element into an output array;
 [linear search](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm) and
 [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
 Time complexity of linear search is *O*(*n*^2).
-An element is inserted in the searching loop.
+Element are inserted in the searching loop.
 Thus, Time complexity of insertion sort with linear search is *O*(*n*^2).
 Time complexity of binary search is *O*(*n*log(*n*)).
-However, an element is inserted after the searching loop.
-If greater elements are shifted right by `a[i+i]=a[i]` conventionally,
-time complexity of insertion is *O*(*n*^2).
-Thus, time complexity of insertion sort with binary search is *O*(*n*^2).  
+However, elements are inserted after the searching loop.
+If greater elements are shifted right by `a[i+i]=a[i]` before insertion,
+time complexity of insertion sort with binary search is *O*(*n*^2).  
 
     $ for N in 1000 2000 4000; do src/random.awk $N |
     > Debug/Sort -N $N -iIV 1; sleep 1; done
@@ -34,10 +33,9 @@ Thus, time complexity of insertion sort with binary search is *O*(*n*^2).
 : Insertion sort with linear search.  
 [insert_binary](https://github.com/leorge/qmisort/blob/master/insert_binary.c)
 : Insertion sort with binary search.  
-Comparisons of insert_linear() is quadratic.
-Comparisons of insert_binary() is the least and not quadratic.
-However, copies of both functions are quadratic.
-Thus, time complexity of both insertion sorts are *O*(*n*^2).
+Comparisons of insert_binary() is the least.
+However, copies are quadratic.
+Thus, time complexity is *O*(*n*^2).
 
 In stead of conventional insertion,
 I have devised **Nibble Insertion** with no iteration if N <= 16.
