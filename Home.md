@@ -31,7 +31,7 @@ because it is easy to update files by the following command.
 1. [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
 1. [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
 1. [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
-1. [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
+1. [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
 1. [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)
 1. [Measurement](https://github.com/leorge/qmisort/wiki/Measurement) **Writing now**
 1. Files

@@ -53,5 +53,5 @@ and merge_pointer(\*) requires a copy of index.
 Therefore, **merge_pointer(\*)** is better.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)  
+[Prev] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  
 [Next] :  

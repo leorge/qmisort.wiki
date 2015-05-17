@@ -14,7 +14,7 @@ with index sorting of merge sort is fast.
 However, entire
 [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
 is slower than array sorting if amount of data exceed size of cache memory,
-[Insertion sort](https://github.com/leorge/qmisort/wiki/Insertion-sort)
+[QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
 is a bit efficient,
 [Stable Quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort) is slow.  
 ***
