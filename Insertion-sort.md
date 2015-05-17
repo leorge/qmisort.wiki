@@ -59,11 +59,12 @@ For example, a sequence of data is "b", "d", "a", "c".
 When first 3 elements "a", "b", "d" are sorted,
 index is **0x201** because they are at 3rd, 1st, 2nd positions,
 i.e. offsets are 2, 0, 1.
-"c" is the 4th data, idx is 3.
+"c" is the 4th data, i.e. idx is 3.
 "c" should be inserted at 3rd position.
 Thus, index will be changed to 0x20**3**1.
-pos is 1 at first and becomes 4 by the operation pos \*= DIGIT_WIDTH in the first statement.
-mask becomes 0xFFFFFFFFFFFFFFF0,
+pos of **3** is 1 at first,
+and becomes 4 in the first statement.
+mask is 0xFFFFFFFFFFFFFFF0,
 because ~0 is 0xFFFFFFFFFFFFFFFF and mask is shifted 4(=pos) bits to left.
 In the 2nd statement,
 (index & mask) << DIGIT_WIDTH makes 0x2000,
