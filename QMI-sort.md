@@ -93,6 +93,12 @@ Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2)
 First type is the simplest,
 and last type is the most complicated.  
 
+Pointer sorting is best to compare them.
+Because nibble insertion sort uses index,
+merge sort should be index sorting in C language,
+difference of them is small,
+and pointer sorting ignores processing time of indexing and reordering.  
+
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
     qsort(3)         usec = 49148 call = 0     compare = 1536482 copy = 0
@@ -127,6 +133,7 @@ The simplest merge insertion sort is the fastest.
 However, processing time is short if N is small,
 and the difference is within 2% if N is large.
 I think that entire merge sort is enough for index sorting.  
+
 
 
 
