@@ -97,7 +97,7 @@ Pointer sorting is best to compare them.
 Because nibble insertion sort uses index,
 merge sort should be index sorting in C language,
 difference of them is small,
-and pointer sorting ignores processing time of indexing and reordering.  
+and pointer sorting doesn't measure processing time of indexing and reordering.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
     arguments : -N 100000 -GkbnKV 1
