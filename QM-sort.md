@@ -133,8 +133,9 @@ Data :
 [N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12)  
 Data series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10.
 And they are faster than qsort_hole() if B > 2^8.  
+
 I determined the boundary to **1000** here.
-Size of index is 2\*1000*sizeof(void\*)=16000.
+Size of index is 2\*1000\*sizeof(void\*)=16000 bytes.
 Thus, space complexity of merge sort in QM sort is *O*(1).  
 array_sort(log2) is not faster than array_sort(med.3),
 Therefore, array_sort(med.3) is enough.  
