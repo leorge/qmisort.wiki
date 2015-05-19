@@ -79,8 +79,9 @@ and **store** is an output array of pointers.
 **nmemb** is a number of elements.  
 Space complexity is *O*(*n*).
 However, index sorting of merge sort uses double index.
-Thus, hybrid sorting of merge sort and insertion sort require no more space of indexes.
+Thus, hybrid sorting of merge sort and insertion sort requires no more space for indexes.
 Merge sort is changed to insertion sort when N<=16.  
+
 There is 4 types of insertion sort.  
 
 1. Linear search and conventional insertion.
@@ -92,10 +93,8 @@ Time complexity of them are *O*(*n*log(*n*)), *O*(*n*^2), *O*(*n*^2), *O*(*n*^2)
 First type is the simplest,
 and last type is the most complicated.  
 
-Pointer sorting is best to compare them.
-Because nibble insertion sort uses index,
-merge sort should be index sorting in C language,
-difference of them is small,
+Pointer sorting is the best to compare them.
+Because difference of them is small,
 and pointer sorting omitted indexing and reordering from index sorting.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -GkbnKV 1
