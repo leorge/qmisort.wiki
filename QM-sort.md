@@ -89,7 +89,7 @@ Merge sort.
 [array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
 Hybrid sorting of Quicksort and another sorting algorithm set by **-A** option.  
 **-A a** option set merge sort.  
-**-B** option sets a boundary number to change algorithm from Quicksort to merge sort.  
+**-B** option sets a boundary number to change algorithm from Quicksort.  
 
 Copies of merge_sort() and array_sort() is too large,
 and they are slow at a glance.
