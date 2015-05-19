@@ -77,7 +77,27 @@ Therefore, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good idea.
 I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge sort.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2MhaV 1 -B 1000
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mhaV 1 -A a -B 1000
+    arguments : -N 100000 -2mhaV 1 -A a -B 1000
+    qsort(3)     usec = 51451 call = 0      compare = 1536141 copy = 0
+    merge_sort() usec = 53004 call = 99999  compare = 1536141 copy = 1636140
+    qsort_hole() usec = 46056 call = 69524  compare = 2013677 copy = 803086
+    qsort_log2() usec = 52651 call = 62825  compare = 1764970 copy = 898576
+    array_sort() usec = 56821 call = 100000 compare = 1651353 copy = 1256915
+[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+Merge sort.  
+[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
+Hybrid sorting of Quicksort and another sorting algorithm set by **-A** option.  
+**-A a** option set merge sort.  
+**-B** option sets a boundary number to change algorithm from Quicksort to merge sort.  
+
+Copies of merge_sort() and array_sort() is too large,
+and they are slow at a glance.
+Therefore, [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
+of merge sort is better.
+**-A m** option set index sorting of merge sort.
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2MhaV 1 -A m -B 1000
     arguments : -N 100000 -2MhaV 1 -B 1000
     qsort(3)      usec = 50398 call = 0      compare = 1536131 copy = 0
     imerge_sort() usec = 59272 call = 99999  compare = 1536131 copy = 100012
@@ -85,10 +105,7 @@ I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge so
     qsort_log2()  usec = 53023 call = 62906  compare = 1768003 copy = 897519
     array_sort()  usec = 51519 call = 100000 compare = 1741140 copy = 437970
 [imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
-[Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting) of merge sort.  
-[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
-Hybrid sorting of Quicksort and index sorting of merge sort (QM sort).  
-**-B** option sets a boundary number to change algorithm from Quicksort to merge sort.  
+Index sorting of merge sort.  
 
 Comparisons and copies of array_sort() are intermediate between Quicksort and merge sort.
 array_sort() is the fastest at a glance.  
@@ -98,13 +115,13 @@ Data series of each array_sort() are average of 10 random data.
 Data series of other functions are average of 30 random data.
 X axis is a log2(B), where **B** is a boundary number.
 Y axis is normalized **elapsed time / *n*log(*n*)**, where average of qsort_hole() is 1.  
-Scheme of Quicksort in array_sort() is set by -P option in a command line.
 ![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
-qsort_array(rand.) choose an element as a pivot.
+Scheme of Quicksort in array_sort() is set by -P option in a command line.
+qsort_array(rand.) choose an element at random as a pivot.
 qsort_array(rand.3) choose an median of random 3 elements as a pivot.
 qsort_array(log2) choose an median of random log2 elements as a pivot.  
-If a boundary B is 8(=2^3), array_sort() is almost Quicksort.
-If B equals to N then array_sort() is entire merge sort.  
+Array_sort() is almost Quicksort at leftmost,
+merge sort at rightmost.   
 ![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
 ![Bopt15](https://github.com/leorge/qmisort/wiki/images/Bopt15.png)  
 ![Bopt12](https://github.com/leorge/qmisort/wiki/images/Bopt12.png)  
@@ -116,13 +133,13 @@ Data :
 Data series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10.
 And they are faster than qsort_hole() if B > 2^8.  
 I determined the boundary to **1000** here.
-So, Space complexity of merge sort in QM sort is *O*(1).  
-array_sort(log2) is not faster and more complicated than array_sort(med.3).
+Space complexity of merge sort in QM sort is *O*(1).  
+array_sort(log2) is not faster than array_sort(med.3),
 Therefore, array_sort(med.3) is enough.  
 
 The following chart exhibits performance of QM sort in various N.
 Every data series are average of 10 random data.
-Y axis is normalized elapsed time where value of qsort(3) at N=2^20 is 1.  
+Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort(3) at N=2^20 is 1.  
 ![Array16](https://github.com/leorge/qmisort/wiki/images/array16.png)  
 Raw data is [here](https://github.com/leorge/qmisort/wiki/text/eval16).  
 array_sort() and qsort_hole() are comparable in processing time.  
