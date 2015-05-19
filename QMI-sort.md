@@ -80,7 +80,7 @@ and **store** is an output array of pointers.
 Space complexity is *O*(*n*).
 However, index sorting of merge sort uses double index.
 Thus, hybrid sorting of merge sort and insertion sort require no more space of indexes.
-Merge sort is switched to insertion sort when N<=16.  
+Merge sort is changed to insertion sort when N<=16.  
 There is 4 types of insertion sort.  
 
 1. Linear search and conventional insertion.
