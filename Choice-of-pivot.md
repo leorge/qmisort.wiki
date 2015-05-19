@@ -6,7 +6,7 @@ First element is selected randomly: random * N/3.
 Displacement of other elements are +N/3, +2N/3 to the first element.
 A random number [0,1) is gotten once at the beginning of the function.
 If N < 8, pivot is the middle element.
-8 is a default number, that can be changed by **-B** option in a command line.  
+8 is a default number, that can be set by **-B** option in a command line.  
 [**qsort_log2()**](https://github.com/leorge/qmisort/blob/master/qsort_log2.c)
 chooses median of random odd(log2(N)) elements as a pivot.
 odd(x) reduces x to odd number: odd(x) = (x - 1) bit_or 1.
