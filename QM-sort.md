@@ -93,8 +93,9 @@ Hybrid sorting of Quicksort and another sorting algorithm set by **-A** option.
 
 Copies of merge_sort() and array_sort() is too large,
 and they are slow at a glance.
-Therefore, [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
-of merge sort is better.
+Therefore, index sorting of merge sort is better.
+Index sorting is explained in the
+[next page](https://github.com/leorge/qmisort/wiki/Index-sorting).
 **-A m** option set index sorting of merge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2MhaV 1 -A m -B 1000
