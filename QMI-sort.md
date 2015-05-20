@@ -5,16 +5,16 @@ is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
 
 There is 2 way to find a location to insert an element into an output array;
-[linear search](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm) and
+[linear search](https://en.wikipedia.org/wiki/Linear_search) and
 [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
-Time complexity of linear search is *O*(*n*^2).
-Elements are inserted in the searching loop.
-Thus, Time complexity of insertion sort with linear search is *O*(*n*^2).
-For an element, time complexity of binary search is *O*(log(*n*)).
-However, if greater elements are shifted right by a[i+i]=a[i],
-time complexity of insertion is *O*(*n*).
-Thus, time complexity of binary search and insertion for an element is *O*(*n*).
-Time complexity of **insertion sort** with binary search is *O*(*n*^2).  
+Time complexity of linear search for an element is *O*(*n*).
+greater elements are shifted right in the searching loop.
+Thus, time complexity of insertion sort with linear search is *O*(*n*^2).
+On the other hand,
+time complexity of binary search is *O*(log(*n*)).
+If greater elements are shifted right after searching loop,
+the cost is *O*(*n*).
+Thus, time complexity of insertion sort with binary search is also *O*(*n*^2).  
 
     $ for N in 1000 2000 4000; do src/random.awk $N |
     > Debug/Sort -N $N -iIV 1; sleep 1; done
@@ -36,11 +36,11 @@ Time complexity of **insertion sort** with binary search is *O*(*n*^2).
 : Insertion sort with binary search.  
 Comparisons of insert_binary() is the least.
 However, copies are quadratic.
-Thus, time complexity is *O*(*n*^2).
+Thus, time complexity of both insertion sort are *O*(*n*^2).
 
-I have devised **Nibble Insertion** with no iteration if N <= 16.
-Thus, time complexity of nibble insertion is *O*(*n*),
-and time complexity of nibble insertion sort with binary search is *O*(*n*log(*n*)).  
+I devised **Nibble Insertion** with no iteration if N <= 16.
+Thus, time complexity of nibble insertion for an element is *O*(1).
+Time complexity of **nibble insertion sort** with binary search is *O*(*n*log(*n*)).  
 A nibble is 4 bits, and it can store an index of array 0 to 0xF
 (0x is a prefix of hexadecimal number in C language).
 Unsigned long long variable consists of 64 bits, i.e. consists of 16 nibbles: 64/4=16.
