@@ -38,7 +38,7 @@ Comparisons of insert_binary() is the least.
 However, copies are quadratic.
 Thus, time complexity of both insertion sort are *O*(*n*^2).
 
-I devised **Nibble Insertion** with no iteration if N <= 16.
+I invented **Nibble Insertion** with no iteration if N <= 16.
 Thus, time complexity of nibble insertion for an element is *O*(1).
 Time complexity of **nibble insertion sort** with binary search is *O*(*n*log(*n*)).  
 A nibble is 4 bits, and it can store an index of array 0 to 0xF
