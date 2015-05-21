@@ -4,7 +4,7 @@ It is said that
 is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
 
-There is 2 way to find a location to insert an element into an output array;
+There is 2 way to find a location to insert an element in an output array;
 [linear search](https://en.wikipedia.org/wiki/Linear_search) and
 [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
 Time complexity of linear search for an element is *O*(*n*).
