@@ -63,7 +63,7 @@ i.e. offsets are 2, 0, 1.
 "c" should be inserted at 3rd position.
 Thus, pos of **3** is 1 at first,
 and becomes 4 in the first statement.
-mask is 0xFFFFFFFFFFFFFFF0,
+mask becomes 0xFFFFFFFFFFFFFFF0,
 because ~0 is 0xFFFFFFFFFFFFFFFF and mask is shifted 4(=pos) bits to left.
 In the 2nd statement,
 (index & mask) << DIGIT_WIDTH makes 0x2000,
@@ -80,8 +80,8 @@ and **store** is an output array of pointers.
 **nmemb** is a number of elements.  
 Space complexity is *O*(*n*).
 However, index sorting of merge sort uses double index.
-Thus, hybrid sorting of merge sort and insertion sort requires no more space for indexes.
-Merge sort is changed to insertion sort when N<=16.  
+Thus, insertion sort in hybrid sorting with merge sort requires no more space for indexes,
+and is changed from merge sort when N<=16.  
 
 There is 4 types of insertion sort.  
 
@@ -130,8 +130,8 @@ and is not so different from each other when amount of array exceeds cache memor
 The following chart is ratios of 4 merge insertion sort to merge_pointer(\*).  
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
-However, processing time is short if N is small,
-and the difference is within 2% if N is large.
+However, processing time is short when N is small,
+and the difference is within 2% when N is large.
 I think that entire merge sort is enough for index sorting.  
 
 
