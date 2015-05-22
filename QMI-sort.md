@@ -144,7 +144,7 @@ Linear search and insertion is added to QM sort.
 QMI nibble :
 Binary search and nibble insertion is added to QM sort.  
 
-**QMI**(*Q*uick, **M**erge and **I**nsertion sort) is the fastest.
+**QMI**(**Q**uick, **M**erge and **I**nsertion sort) is the fastest.
 Nibble insertion with binary search is not effective.  
 
 Time complexity of the best case for insertion sort is *O*(*n*),
