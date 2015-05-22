@@ -130,13 +130,22 @@ and is not so different from each other when amount of array exceeds cache memor
 The following chart is ratios of 4 merge insertion sort to merge_pointer(\*).  
 ![VsMergeSort](https://github.com/leorge/qmisort/wiki/images/VsMergePointer.png)  
 The simplest merge insertion sort is the fastest.
-However, processing time is short when N is small,
-and the difference is within 2% when N is large.
+However, the difference is within 2% when N is large.
+The demerit of [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
+weakens the merit of insertion sort.
 I think that entire merge sort is enough for index sorting.  
 
+However, insertion sort is effective for array sorting.  
+![qmi16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
+[QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
+: Hybrid sorting of array sorting of quick sort and index sorting of merge sort.  
+QMI linear :
+Linear search and insertion is added to QM sort.  
+QMI nibble :
+Binary search and nibble insertion is added to QM sort.  
 
-
-
+**QMI**(*Q*uick, **M**erge and **I**nsertion sort) is the fastest.
+Nibble insertion with binary search is not effective.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
