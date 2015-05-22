@@ -1,4 +1,3 @@
-[**Rewriting now..**]  
 It is said that
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort#Algorithm)
 is relatively efficient for small array,
