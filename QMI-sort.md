@@ -135,7 +135,7 @@ The demerit of [index sorting](https://github.com/leorge/qmisort/wiki/Index-sort
 weakens the merit of insertion sort.
 I think that entire merge sort is enough for index sorting.  
 
-However, insertion sort is effective for array sorting.  
+However, insertion sort is effective for array sorting as below.  
 ![qmi16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
 [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
 : Hybrid sorting of array sorting of quick sort and index sorting of merge sort.  
@@ -146,6 +146,10 @@ Binary search and nibble insertion is added to QM sort.
 
 **QMI**(*Q*uick, **M**erge and **I**nsertion sort) is the fastest.
 Nibble insertion with binary search is not effective.  
+
+Time complexity of the best case for insertion sort is *O*(*n*),
+and that of merge sort is *O*(*n*log(*n*)).
+I guess, this is the reason why insertion sort is effective.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
