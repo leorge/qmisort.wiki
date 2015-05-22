@@ -75,12 +75,15 @@ merge_sort() becomes slow as N becomes big,
 because copies in merge_sort() is more than other sorting algorithm.
 I think that merge sort should be index sorting in C language.  
 
-Index sorting are faster than array sorting when the size of element is greater than 256 bytes.  
+Index sorting are faster than array sorting when the size of element is greater than 256 bytes.
+This is a merit of index sorting.
+However,
 imerge_sort() rises
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
-Size of cache memory affects this.
-The PC has 9MiB and sizeof(void \*) is 8;
+This is a demerit of index sorting.
+Size of cache memory cause this phenomenon.
+My PC has 9MiB and sizeof(void \*) is 8;
 log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 I guess when all of data can't stay in cache memory,
