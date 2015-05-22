@@ -146,35 +146,6 @@ Binary search and nibble insertion is added to QM sort.
 
 **QMI**(**Q**uick, **M**erge and **I**nsertion) sort is the fastest.
 Nibble insertion with binary search is not effective.  
-
-The worst, random and the best case for merge sort and insertion sort are below.  
-
-    $ N=1024; src/merge.pl $N | Debug/Sort -N $N -mV 1 # worst merge
-    arguments : -N 1024 -miV 1
-    qsort(3)        usec = 269  call = 0    compare = 9217   copy = 0
-    merge_sort()    usec = 285  call = 1023 compare = 9217   copy = 10240
-    $ src/random.awk $N | Debug/Sort -N $N -miV 1   # random for both
-    arguments : -N 1024 -miV 1
-    qsort(3)        usec = 365  call = 0    compare = 8925   copy = 0
-    merge_sort()    usec = 351  call = 1023 compare = 8925   copy = 9948
-    insert_linear() usec = 5738 call = 1    compare = 265841 copy = 266868
-    $ seq -w $N -1 1 | Debug/Sort -N $N -iV 1   # worst insertion
-    arguments : -N 1024 -iV 1
-    qsort(3)        usec = 523   call = 0 compare = 5120   copy = 0
-    insert_linear() usec = 12818 call = 1 compare = 523776 copy = 525822
-    $ seq -w 1 $N | Debug/Sort -N $N -miV 1   # best for both
-    arguments : -N 1024 -miV 1
-    qsort(3)        usec = 189 call = 0    compare = 5120 copy = 0
-    merge_sort()    usec = 182 call = 1023 compare = 5120 copy = 6143
-    insert_linear() usec = 234 call = 1    compare = 1023 copy = 2046
-For merge sort,
-the numbers of comparisons and copies of random case are near to the worst case,
-and those of the best case are half of random case.
-On the contrary,
-for insertion sort,
-the those of random case are half of the worst case,
-and those of the best case are very small.
-I guess, this is the reason why insertion sort is effective.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
