@@ -6,7 +6,8 @@ and often is used as a part of hybrid sorting.
 The following chart exhibits efficiency of hybrid sorting with merge sort and insertion sort.
 X axis is boundary of N to change from merge sort to insertion sort.
 X=1 means entire merge sort.  
-![loption](https://github.com/leorge/qmisort/wiki/images/loption)
+![loption](https://github.com/leorge/qmisort/wiki/images/loption.png)  
+
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
