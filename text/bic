@@ -1,0 +1,99 @@
+$ for N in 8 12 16; do
+>   echo "N = $N"
+>   for i in `seq 1 10`; do
+>       src/random.awk $N | Debug/Sort -bicD 1
+>   done | grep \(\) | sort
+> done
+N = 8
+bubble_sort()	usec = 10	call = 5	compare = 23	copy = 27
+bubble_sort()	usec = 10	call = 5	compare = 23	copy = 27
+bubble_sort()	usec = 111	call = 5	compare = 23	copy = 27
+bubble_sort()	usec = 12	call = 7	compare = 28	copy = 32
+bubble_sort()	usec = 14	call = 7	compare = 28	copy = 32
+bubble_sort()	usec = 17	call = 5	compare = 23	copy = 27
+bubble_sort()	usec = 18	call = 7	compare = 28	copy = 32
+bubble_sort()	usec = 25	call = 7	compare = 28	copy = 32
+bubble_sort()	usec = 40	call = 5	compare = 23	copy = 27
+bubble_sort()	usec = 9	call = 5	compare = 23	copy = 27
+cocktail_sort()	usec = 11	call = 5	compare = 25	copy = 24
+cocktail_sort()	usec = 12	call = 5	compare = 24	copy = 26
+cocktail_sort()	usec = 12	call = 5	compare = 24	copy = 26
+cocktail_sort()	usec = 15	call = 5	compare = 25	copy = 24
+cocktail_sort()	usec = 18	call = 5	compare = 25	copy = 24
+cocktail_sort()	usec = 32	call = 5	compare = 24	copy = 26
+cocktail_sort()	usec = 5	call = 5	compare = 24	copy = 26
+cocktail_sort()	usec = 5	call = 5	compare = 25	copy = 24
+cocktail_sort()	usec = 55	call = 5	compare = 25	copy = 24
+cocktail_sort()	usec = 7	call = 5	compare = 25	copy = 24
+insert_sort()	usec = 13	call = 7	compare = 23	copy = 31
+insert_sort()	usec = 19	call = 7	compare = 23	copy = 31
+insert_sort()	usec = 8	call = 7	compare = 17	copy = 26
+insert_sort()	usec = 8	call = 7	compare = 17	copy = 26
+insert_sort()	usec = 8	call = 7	compare = 17	copy = 26
+insert_sort()	usec = 8	call = 7	compare = 17	copy = 26
+insert_sort()	usec = 8	call = 7	compare = 23	copy = 31
+insert_sort()	usec = 8	call = 7	compare = 23	copy = 31
+insert_sort()	usec = 9	call = 7	compare = 17	copy = 26
+insert_sort()	usec = 9	call = 7	compare = 17	copy = 26
+N = 12
+bubble_sort()	usec = 11	call = 6	compare = 51	copy = 49
+bubble_sort()	usec = 11	call = 6	compare = 51	copy = 49
+bubble_sort()	usec = 11	call = 6	compare = 51	copy = 49
+bubble_sort()	usec = 12	call = 6	compare = 51	copy = 49
+bubble_sort()	usec = 12	call = 6	compare = 51	copy = 49
+bubble_sort()	usec = 14	call = 6	compare = 51	copy = 49
+bubble_sort()	usec = 20	call = 6	compare = 51	copy = 49
+bubble_sort()	usec = 30	call = 6	compare = 51	copy = 49
+bubble_sort()	usec = 40	call = 6	compare = 51	copy = 49
+bubble_sort()	usec = 9	call = 6	compare = 51	copy = 49
+cocktail_sort()	usec = 11	call = 5	compare = 39	copy = 43
+cocktail_sort()	usec = 13	call = 5	compare = 39	copy = 43
+cocktail_sort()	usec = 17	call = 5	compare = 39	copy = 43
+cocktail_sort()	usec = 20	call = 5	compare = 39	copy = 43
+cocktail_sort()	usec = 30	call = 5	compare = 39	copy = 43
+cocktail_sort()	usec = 35	call = 5	compare = 39	copy = 43
+cocktail_sort()	usec = 5	call = 5	compare = 39	copy = 43
+cocktail_sort()	usec = 5	call = 5	compare = 39	copy = 43
+cocktail_sort()	usec = 5	call = 5	compare = 39	copy = 43
+cocktail_sort()	usec = 6	call = 5	compare = 39	copy = 43
+insert_sort()	usec = 10	call = 11	compare = 32	copy = 45
+insert_sort()	usec = 10	call = 11	compare = 32	copy = 45
+insert_sort()	usec = 10	call = 11	compare = 32	copy = 45
+insert_sort()	usec = 44	call = 11	compare = 32	copy = 45
+insert_sort()	usec = 8	call = 11	compare = 32	copy = 45
+insert_sort()	usec = 8	call = 11	compare = 32	copy = 45
+insert_sort()	usec = 8	call = 11	compare = 32	copy = 45
+insert_sort()	usec = 9	call = 11	compare = 32	copy = 45
+insert_sort()	usec = 9	call = 11	compare = 32	copy = 45
+insert_sort()	usec = 9	call = 11	compare = 32	copy = 45
+N = 16
+bubble_sort()	usec = 11	call = 13	compare = 103	copy = 96
+bubble_sort()	usec = 11	call = 13	compare = 103	copy = 96
+bubble_sort()	usec = 12	call = 13	compare = 103	copy = 96
+bubble_sort()	usec = 13	call = 13	compare = 103	copy = 96
+bubble_sort()	usec = 13	call = 13	compare = 103	copy = 96
+bubble_sort()	usec = 14	call = 13	compare = 103	copy = 96
+bubble_sort()	usec = 16	call = 13	compare = 103	copy = 96
+bubble_sort()	usec = 17	call = 13	compare = 103	copy = 96
+bubble_sort()	usec = 20	call = 13	compare = 103	copy = 96
+bubble_sort()	usec = 27	call = 13	compare = 103	copy = 96
+cocktail_sort()	usec = 11	call = 9	compare = 93	copy = 88
+cocktail_sort()	usec = 13	call = 9	compare = 93	copy = 88
+cocktail_sort()	usec = 16	call = 9	compare = 93	copy = 88
+cocktail_sort()	usec = 23	call = 9	compare = 93	copy = 88
+cocktail_sort()	usec = 6	call = 9	compare = 93	copy = 88
+cocktail_sort()	usec = 7	call = 9	compare = 93	copy = 88
+cocktail_sort()	usec = 7	call = 9	compare = 93	copy = 88
+cocktail_sort()	usec = 8	call = 9	compare = 93	copy = 88
+cocktail_sort()	usec = 8	call = 9	compare = 93	copy = 88
+cocktail_sort()	usec = 8	call = 9	compare = 93	copy = 88
+insert_sort()	usec = 10	call = 15	compare = 67	copy = 85
+insert_sort()	usec = 10	call = 15	compare = 67	copy = 85
+insert_sort()	usec = 10	call = 15	compare = 67	copy = 85
+insert_sort()	usec = 10	call = 15	compare = 67	copy = 85
+insert_sort()	usec = 10	call = 15	compare = 67	copy = 85
+insert_sort()	usec = 11	call = 15	compare = 67	copy = 85
+insert_sort()	usec = 17	call = 15	compare = 67	copy = 85
+insert_sort()	usec = 18	call = 15	compare = 67	copy = 85
+insert_sort()	usec = 19	call = 15	compare = 67	copy = 85
+insert_sort()	usec = 9	call = 15	compare = 67	copy = 85
