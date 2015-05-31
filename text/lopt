@@ -3,7 +3,7 @@ $ #  Hybrid sorting of merge sort and insertion sort.
 $ #  X axis is boundary number to change algorithm.
 $ #
 $ #
-$ ./lopt
+$ src/lopt.sh
 16 1
 merge_hybrid()	usec = 23676	spread = 209	  1 % [23870] 23721 23507 23734 23564 23773 23803 23498 24154 (24384) 23508 23494
 merge_hybrid()	usec = 23839	spread = 355	  1 % [23957] (24534) 23812 23518 23750 23530 23764 23529 23520 24204 24400 24367
