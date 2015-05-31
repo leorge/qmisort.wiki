@@ -4,11 +4,15 @@ is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
 
 The following chart exhibits efficiency of hybrid sorting with merge sort and insertion sort.
-X axis is boundary of N to change from merge sort to insertion sort.
+X axis is N to change algorithm from merge sort to insertion sort.
 Y axis is normalized processing time where x=1 is 1.0,
 because X=1 means entire merge sort.  
 ![loption](https://github.com/leorge/qmisort/wiki/images/loption.png)  
-Series 16/64/256 is size of an element.
+Series 16/64/256 is size of an element.  
+
+Really, hybrid sorting is faster than entire merge sort.  
+
+
 
 
 ***
