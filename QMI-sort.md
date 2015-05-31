@@ -7,6 +7,7 @@ The following chart exhibits efficiency of hybrid sorting with merge sort and in
 X axis is boundary of N to change from merge sort to insertion sort.
 X=1 means entire merge sort.  
 ![loption](https://github.com/leorge/qmisort/wiki/images/loption.png)  
+![ption](https://github.com/leorge/qmisort/wiki/images/swap16.png)  
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
