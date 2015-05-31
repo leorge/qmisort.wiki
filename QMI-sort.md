@@ -12,7 +12,7 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/lopt).
 Shell script is [here](https://github.com/leorge/qmisort/blob/master/lopt.sh).  
 Series 16/64/256 is size of an element.  
 
-Really, hybrid sorting is faster than entire merge sort while 5 < X < 23.  
+Hybrid sorting is efficient while 5 < X < 23.  
 
 
 
