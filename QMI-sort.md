@@ -8,7 +8,8 @@ X axis is N to change algorithm from merge sort to insertion sort.
 Y axis is normalized processing time where x=1 is 1.0,
 because X=1 means entire merge sort.  
 ![loption](https://github.com/leorge/qmisort/wiki/images/loption.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/lopt).  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/lopt).
+Shell script is [here](https://github.com/leorge/qmisort/blob/master/lopt.sh).  
 Series 16/64/256 is size of an element.  
 
 Really, hybrid sorting is faster than entire merge sort while 5 < X < 23.  
