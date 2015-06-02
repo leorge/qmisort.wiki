@@ -50,7 +50,7 @@ Command options are shown by **Sort -?**.
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-simplest conventional quick sort with swaps, pivot is the first element.
+simplest conventional quick sort with swaps, pivot is the first element.  
 Loop structure is not 
 [Kernighan and Ritchie](http://algs4.cs.princeton.edu/23quicksort/QuickKR.java.html)
 style, but 
