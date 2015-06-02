@@ -51,36 +51,36 @@ qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
 simplest conventional quick sort with swaps, pivot is the first element.  
-Loop structure is not 
+[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
+prototype of the hole scheme.  
+xargs : linux command to build and execute command lines from standard input  
+echo : linux command to display a line of text  
+Loop structure of qsort_first() is not 
 [Kernighan and Ritchie](http://algs4.cs.princeton.edu/23quicksort/QuickKR.java.html)
 style, but 
 [optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
 style of
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
 [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
-prototype of the hole scheme.  
-xargs : linux command to build and execute command lines from standard input  
-echo : linux command to display a line of text  
 
-qsort_first() corresponds to qsort_hole().
-Comparisons of qsort_first() is nearly equal to qsort_hole().
-However, copies in qsort_hole() is about **2/3** of qsort_first().
+Calls and comparisons of qsort_first() are not so different to qsort_hole().
+However, copies in qsort_hole() is about **2/3** of qsort_first().  
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build program.
 Nevertheless, qsort_hole() appears faster than qsort_first().  
 
-The following chart exhibits 10 times of average performance
-in various N by **release build** program.
+The following chart exhibits performance in various N by **release build** program.
 X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) at N=2^20=1M is 1.  
 
 ![scheme16](https://github.com/leorge/qmisort/wiki/images/scheme16.png)  
-[Data](https://github.com/leorge/qmisort/wiki/text/scheme16) is here.  
-
 qsort_hole() is the fastest.  
+[Data](https://github.com/leorge/qmisort/wiki/text/scheme16)
+is the average of 10 results by the following command.  
+  
+    $ for i in `seq 1 10`; do echo $i; src/evaluate.sh 4 26 -fh; done
 
-Time complexity of qsort_hole() and qsort_first() is quadratic for sorted data.
+Time complexity of them are quadratic for sorted data.
 Because every partition is divided to a last/first element and others.
 Thus number of elements decreases one as n-1, n-2, n-3....
 When a number of elements is N, a pivot is compared N-1 times.
@@ -129,7 +129,7 @@ qsort_middle() and qsort_med3() swap the first and middle elements twice in ever
 and a swap copies 3 times,
 thus number of copies is 6 times of calls 1976*6 = 11856.
 Copies of qsort_hole() is twice of calls (=N-1).
-Calls and copies of array_sort() is about qsort_hole().  
+Calls and copies of array_sort() is not so different to qsort_hole().  
 
 Compare performance for random data.
 
