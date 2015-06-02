@@ -123,6 +123,7 @@ Conventional Quicksort with swaps. Pivot is the median of 3 elements.
 hybrid sorting of quick sort and another algorithm with hole scheme.  
 -V r -L 1 : Options for array_sort().
 Pivot is a random element while N > 1. Thus, not hybrid.
+Random number is generated once in the test program.
 
 Comparisons are reduced from qsort_first() and qsort_hole().  
 qsort_middle() and qsort_med3() swap the first and middle elements twice in every recursive call,
