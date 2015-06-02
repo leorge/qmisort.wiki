@@ -36,34 +36,41 @@ with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-ecli
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
 Each conventional quick sort algorithm is implemented in a respective functions.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -fhV 1
-    arguments : -N 100000 -fhV 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -fhD 1
+    arguments : -N 100000 -fhD 1
     qsort(3)      usec = 55834 call = 0     compare = 1536216 copy = 0
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
     qsort_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
     $ src/random.awk 15 | xargs echo
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
-[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
-: awk script to generate random data.  
+src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
+: awk script to generate random data in src subdirectory.  
 Debug/Sort : A test program of the debugging build.
 Command options are shown by **Sort -?**.  
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-simplest conventional quick sort with swaps, pivot is the first element.  
+simplest conventional quick sort with swaps, pivot is the first element.
+Loop structure is not 
+[Kernighan and Ritchie](http://algs4.cs.princeton.edu/23quicksort/QuickKR.java.html)
+style, but 
+[optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
+style of
+[Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
+[Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 prototype of the hole scheme.  
+xargs : linux command to build and execute command lines from standard input  
+echo : linux command to display a line of text  
 
-qsort_first() corresponds approximately to qsort_hole(),
-because both function chooses the first/last element as a pivot.
-Differences are exchanging scheme and loop structure.  
+qsort_first() corresponds to qsort_hole().
 Comparisons of qsort_first() is nearly equal to qsort_hole().
-However, Copies in qsort_hole() is about **2/3** of qsort_first().
+However, copies in qsort_hole() is about **2/3** of qsort_first().
 Processing time in microseconds (usec = xxx) is inaccurate in a debugging build program.
 Nevertheless, qsort_hole() appears faster than qsort_first().  
 
 The following chart exhibits 10 times of average performance
-in various N with release build program.
+in various N by **release build** program.
 X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) at N=2^20=1M is 1.  
@@ -72,35 +79,25 @@ where elapsed time of qsort(3) at N=2^20=1M is 1.
 [Data](https://github.com/leorge/qmisort/wiki/text/scheme16) is here.  
 
 qsort_hole() is the fastest.  
-All of series seem parallel or a bit converge,
-nevertheless difference is increased.
-The following table is a partial data of the chart.  
 
-    size=16     20     21     22      23      24      25       26
-    qsort       320390 674250 1397546 2924872 6082158 12730991 26492948
-    qsort_first 324500 671935 1415262 2965215 6241122 13037683 27124555
-    qsort_hole  292641 615609 1289218 2718797 5697327 11926208 24814412
-Differences in 2^26 elements are greater than a processing time in 2^20.  
-Note that the **ratio** is explicit whereas the difference is implicit in each N.  
-
-Time complexity of qsort_hole() and qsort_first() is quadratic for sorted data,
-because every partition is divided to a last/first element and others.
+Time complexity of qsort_hole() and qsort_first() is quadratic for sorted data.
+Because every partition is divided to a last/first element and others.
 Thus number of elements decreases one as n-1, n-2, n-3....
 When a number of elements is N, a pivot is compared N-1 times.
 Thus, amount of comparisons is about (N^2)/2 times.
 This is represented to *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
-    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -fhV 1; done
-    arguments : -N 1000 -fhV 1
+    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -fhD 1; done
+    arguments : -N 1000 -fhD 1
     qsort(3)      usec = 262   call = 0    compare = 4932    copy = 0
     qsort_first() usec = 7730  call = 999  compare = 501498  copy = 0
     qsort_hole()  usec = 7697  call = 999  compare = 499500  copy = 1998
-    arguments : -N 2000 -fhV 1
+    arguments : -N 2000 -fhD 1
     qsort(3)      usec = 248   call = 0    compare = 10864   copy = 0
     qsort_first() usec = 43514 call = 1999 compare = 2002998 copy = 0
     qsort_hole()  usec = 37155 call = 1999 compare = 1999000 copy = 3998
-    arguments : -N 3000 -fhV 1
+    arguments : -N 3000 -fhD 1
     qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
     qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
     qsort_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
@@ -108,37 +105,31 @@ seq : linux command to print a sequence of numbers.
 -w option equalize width by padding with leading zeroes.  
 
 Choice of another element as a pivot solve the issue.
-For example, middle, median-of-3, random etc.
-[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c)
-choose a pivot at **random**.
-Random function is not expensive if the use of random is limited in the depth of recursive call.  
+For example, middle, median-of-3, random etc.  
 
-    pivot = a[left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2))];
-If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.  
-When the depth reached to CUTOFF, the pivot selection changes to middle element.
-
-    arguments : -N 3000 -fdhaA d -V r -L 8 -D 1
-    qsort(3)       usec = 846   call = 0    compare = 16828   copy = 0
-    qsort_first()  usec = 75437 call = 2999 compare = 4504498 copy = 0
-    qsort_middle() usec = 802   call = 1976 compare = 31916   copy = 11856
-    qsort_hole()   usec = 55033 call = 2999 compare = 4498500 copy = 5998
-    array_sort()   usec = 567   call = 2465 compare = 30894   copy = 10696
+    $ N=3000; seq -w 1 $N | Debug/Sort -N $N -fd3haV r -L 1 -D 1
+    arguments : -N 3000 -fd3haV r -L 1 -D 1
+    qsort(3)       usec = 620   call = 0    compare = 16828   copy = 0
+    qsort_first()  usec = 72862 call = 2999 compare = 4504498 copy = 0
+    qsort_middle() usec = 861   call = 1976 compare = 31916   copy = 11856
+    qsort_med3()   usec = 690   call = 1976 compare = 33449   copy = 11856
+    qsort_hole()   usec = 59516 call = 2999 compare = 4498500 copy = 5998
+    array_sort()   usec = 2854  call = 2365 compare = 70740   copy = 7729
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
-Conventional Quicksort. Pivot is the middle element.  
-Comparisons in qsort_random() is reduced from qsorst_hole().  
-qsort_random() corresponds to qsort_middle().
-qsort_middle() swaps the first and middle elements twice in every recursive call,
-and a swap copies 3 times,
-thus number of copies is 6 times of calls `1976*6 = 11856`.  
-Differences are exchanging scheme and loop structure.
-Loop structure of qsort_first() and qsort_middle() are not 
-[Kernighan and Ritchie](http://algs4.cs.princeton.edu/23quicksort/QuickKR.java.html)
-style, but 
-[optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
-style of
-[Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
-[Kevin Wayne](http://www.cs.princeton.edu/~wayne).
+Conventional Quicksort with swaps. Pivot is the middle element.  
+[qsort_med3](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
+Conventional Quicksort with swaps. Pivot is the median of 3 elements.  
+[array_sort](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
+hybrid sorting of quick sort and another algorithm with hole scheme.  
+-V r -L 1 : Options for array_sort().
+Pivot is a random element while N > 1. Thus, not hybrid.
 
+Comparisons are reduced from qsort_first() and qsort_hole().  
+qsort_middle() and qsort_med3() swap the first and middle elements twice in every recursive call,
+and a swap copies 3 times,
+thus number of copies is 6 times of calls 1976*6 = 11856.
+Copies of qsort_hole() is twice of calls (=N-1).
+Calls and copies of array_sort() is about qsort_hole().  
 
 Compare performance for random data.
 
