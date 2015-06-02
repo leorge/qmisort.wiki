@@ -1,8 +1,8 @@
 The conventional swap needs 3 copies to exchange 2 elements of array:
 { } <-- G, G <-- L, L <-- {G}.
+{ } is a temporary area,
 G is an element that is greater than or equal to a pivot,
-L is an element that is  lesser than or equal to a pivot,
-and { } is a temporary area.
+and L is less or equal.
 I suggest to use a **hole** instead of swaps.
 Copied element is regarded as a empty hole
 like a positive hole in the electric current.
@@ -10,7 +10,7 @@ A greater or lesser element moves to a hole alternately,
 then a hole appears moving.
 The first hole is dug at a pivot element,
 and the last hole is filled with the saved pivot.  
-The simplest pseudo code is below.
+The simplest code is below.
 
     hole = right;           // Select the last element as a pivot to simplify.
     pivot = a[hole];        // Save an element to dig a hole
@@ -28,16 +28,15 @@ The simplest pseudo code is below.
     a[hole] = pivot;  // fill the final hole
 An array will be divided to less or equal elements in the left partition,
 greater or equal elements in the right partition,
-and a pivot between them.  
+and the pivot will be between them.  
 
 A test program and functions are written in
 [**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
-Each algorithm is implemented in a respective functions.
+Each conventional quick sort algorithm is implemented in a respective functions.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -fhV 1 > tmp$$
-    $ expand -t `tail -3 tmp$$ | src/col.awk` tmp$$
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -fhV 1
     arguments : -N 100000 -fhV 1
     qsort(3)      usec = 55834 call = 0     compare = 1536216 copy = 0
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
@@ -46,25 +45,17 @@ Each algorithm is implemented in a respective functions.
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
 [random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script to generate random data.  
-Debug/Sort : Test program of the debugging build.
+Debug/Sort : A test program of the debugging build.
 Command options are shown by **Sort -?**.  
-tmp$$ : temporary file  
-expand : linux command to convert tabs to spaces.  
-tail : linux command to output the last part of files  
-[col.awk](https://github.com/leorge/qmisort/blob/master/col.awk)
-: awk script to output a list of tab positions.  
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-simplest conventional Quicksort with swaps, pivot is the first element.  
+simplest conventional quick sort with swaps, pivot is the first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
-Implemented pseudo code above.  
-xargs : linux command to build and execute command lines from standard input  
-echo : unix command to display a line of text  
+prototype of the hole scheme.  
 
 qsort_first() corresponds approximately to qsort_hole(),
-because both function chooses the first/last element as a pivot:
-first or last is not essential.
+because both function chooses the first/last element as a pivot.
 Differences are exchanging scheme and loop structure.  
 Comparisons of qsort_first() is nearly equal to qsort_hole().
 However, Copies in qsort_hole() is about **2/3** of qsort_first().
@@ -126,13 +117,12 @@ Random function is not expensive if the use of random is limited in the depth of
 If CUTOFF is 5, random function is called 31 (=1+2+4+8+16) times.  
 When the depth reached to CUTOFF, the pivot selection changes to middle element.
 
-    $ N=3000; seq -w 1 $N | Debug/Sort -N $N -fdhrV 1 | tee tmp$$
-    arguments : -N 3000 -fdhrV 1
-    qsort(3)       usec = 525   call = 0    compare = 16828   copy = 0
-    qsort_first()  usec = 73056 call = 2999 compare = 4504498 copy = 0
-    qsort_middle() usec = 840   call = 1976 compare = 31916   copy = 11856
-    qsort_hole()   usec = 58628 call = 2999 compare = 4498500 copy = 5998
-    qsort_random() usec = 635   call = 1720 compare = 32457   copy = 6442
+    arguments : -N 3000 -fdhaA d -V r -L 8 -D 1
+    qsort(3)       usec = 846   call = 0    compare = 16828   copy = 0
+    qsort_first()  usec = 75437 call = 2999 compare = 4504498 copy = 0
+    qsort_middle() usec = 802   call = 1976 compare = 31916   copy = 11856
+    qsort_hole()   usec = 55033 call = 2999 compare = 4498500 copy = 5998
+    array_sort()   usec = 567   call = 2465 compare = 30894   copy = 10696
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort. Pivot is the middle element.  
 Comparisons in qsort_random() is reduced from qsorst_hole().  
