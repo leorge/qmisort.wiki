@@ -123,19 +123,19 @@ For example, middle, median-of-3, random etc.
 
     $ N=3000; seq -w 1 $N | Debug/Sort -N $N -fd3haV r -L 1 -D 1
     arguments : -N 3000 -fd3haV r -L 1 -D 1
-    qsort(3)       usec = 620   call = 0    compare = 16828   copy = 0
-    qsort_first()  usec = 72862 call = 2999 compare = 4504498 copy = 0
-    qsort_middle() usec = 861   call = 1976 compare = 31916   copy = 11856
-    qsort_med3()   usec = 690   call = 1976 compare = 33449   copy = 11856
-    qsort_hole()   usec = 59516 call = 2999 compare = 4498500 copy = 5998
-    array_sort()   usec = 2854  call = 2365 compare = 70740   copy = 7729
+    qsort(3)       usec = 542   call = 0    compare = 16828   copy = 0
+    qsort_first()  usec = 73319 call = 2999 compare = 4504498 copy = 0
+    qsort_middle() usec = 727   call = 1976 compare = 31916   copy = 11856
+    qsort_med3()   usec = 1169  call = 1976 compare = 33449   copy = 11856
+    qsort_hole()   usec = 65297 call = 2999 compare = 4498500 copy = 5998
+    hybrid_array() usec = 1112  call = 1919 compare = 33582   copy = 6837
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort with swaps. Pivot is the middle element.  
 [qsort_med3](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
 Conventional Quicksort with swaps. Pivot is the median of the first, middle and last elements.  
-[array_sort](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
+[hybrid_array](https://github.com/leorge/qmisort/blob/master/hybrid_array.c) :
 hybrid sorting of quick sort and another algorithm with hole scheme.  
--V r -L 1 : Options for array_sort().
+-V r -L 1 : Options for hybrid_array().
 Pivot is a random element while N > 1. Thus, not hybrid.
 Random number is generated once in the Release Build Program,
 each time in the Debug Build Program.
@@ -145,15 +145,19 @@ Comparisons are reduced.
 and a swap copies 3 times,
 thus number of copies is 6 times of calls 1976*6 = 11856.
 Copies of qsort_hole() is twice of calls (=N-1).
-Calls and copies of array_sort() is not so different to qsort_hole().  -->
+Calls and copies of hybrid_array() is not so different to qsort_hole().  -->
 
 The following chart exhibits accurate elapsed time for random data.  
 ![middle16](https://github.com/leorge/qmisort/wiki/images/middle16.png)  
 Data  is [here](https://github.com/leorge/qmisort/wiki/text/middle16)  
-qsort_middle() is the slowest,
-because the number of copies is much more than that of qsort_hole().
+qsort_hole() is the fastest.
 qsort_random() is slower than qsort_hole(),
-because qsort_hole() is the simplest.  
+because qsort_hole() is the simpler than qsort_random().  
+qsort_first() is faster than qsort_middle(),
+because qsort_first() is the simplest conventional quick sort.
+qsort_med3() is faster than qsort_first() when N is large.
+Probably, median of 3 is effective statistically.
+because the number of copies is much more than that of qsort_hole().
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
