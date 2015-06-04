@@ -140,7 +140,7 @@ Pivot is a random element while N > 1. Thus, not hybrid.
 Random number is generated once in the Release Build Program,
 each time in the Debug Build Program.
 
-Comparisons are reduced.
+Comparisons of qsort_middle(), qsort_med3() and hybrid_array() are reduced.
 <!-- qsort_middle() and qsort_med3() swap the first and middle elements twice in every recursive call,
 and a swap copies 3 times,
 thus number of copies is 6 times of calls 1976*6 = 11856.
@@ -150,14 +150,20 @@ Calls and copies of hybrid_array() is not so different to qsort_hole().  -->
 The following chart exhibits accurate elapsed time for random data.  
 ![middle16](https://github.com/leorge/qmisort/wiki/images/middle16.png)  
 Data  is [here](https://github.com/leorge/qmisort/wiki/text/middle16)  
-qsort_hole() is the fastest.
-qsort_random() is slower than qsort_hole(),
-because qsort_hole() is the simpler than qsort_random().  
+random pivot is hybrid_array, the option is same to above.
+qsort_hole() is the fastest,
+because qsort_hole() is the simplest and do nothing to choose a pivot.
+To choose a pivot at random,
+N\*random_number is calculated in every recursive call.
+Random_number is a double variable,
+Thus, the calculation is floating point processing.
+It is expensive than fixed point processing.  
+In the conventional quick sort,
 qsort_first() is faster than qsort_middle(),
-because qsort_first() is the simplest conventional quick sort.
+because qsort_first() is the simplest.
 qsort_med3() is faster than qsort_first() when N is large.
-Probably, median of 3 is effective statistically.
-because the number of copies is much more than that of qsort_hole().
+Probably, effect of median of 3 is not appeared while N is small.
+
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
