@@ -10,22 +10,31 @@ A greater or lesser element moves to a hole alternately,
 then a hole appears moving.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.  
-The simplest code is below.
+The pseudo code is below.
 
-    hole = right;           // Select the last element as a pivot to simplify.
-    pivot = a[hole];        // Save an element to dig a hole
-    hi = hole - 1;          // Initialize for inner loop
-    for (lo = left; lo < hole; lo++) {  // search a greater element
-        if (a[lo] > pivot) {
-            a[hole] = a[lo]; hole = lo; // move a hole
-            for (; hi > hole; hi--) {   // search a less element
-                if (a[hi] < pivot) {    // symmetric comparison
-                    a[hole] = a[hi]; hole = hi;  // move a hole
-                }
-            }
-        }
-    }
-    a[hole] = pivot;  // fill the final hole
+    Quicksort(a[], lo, hi)
+        IF lo < hi
+            p = Partition(a, lo, hi)
+            Quicksort(a, lo, p - 1)
+            Quicksort(a, p + 1, hi)
+
+    Partition(a[], lo, hi)
+        hole = ChoosePivot(a, lo, hi)
+        pivot = a[hole]
+        a[hole] = a[hi]
+        hole = hi--
+        WHILE lo < hole
+            IF a[lo] > pivot
+                a[hole] = a[lo]
+                hole = lo
+                WHILE hi > hole
+                    IF a[hi] < pivot
+                        a[hole] = a[hi]
+                        hole = hi
+                    hi--
+            lo++
+        a[hole] = pivot
+        RETURN hole
 An array will be divided into less or equal elements in the left partition,
 greater or equal elements in the right partition,
 and the pivot will be between them.  
