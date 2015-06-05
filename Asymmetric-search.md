@@ -8,8 +8,7 @@ less than, equal to, and greater than to the pivot.
 However,
 **watching continuous equal elements** to exclude from partitioning
 is enough to avoid quadratic.  
-The following code is modified
-[previous](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps) pseudo code.
+The following code is new pseudo code.
 
     Quicksort(a[], lo, hi)
         IF lo < hi
