@@ -154,7 +154,7 @@ The option of hybrid_array() is same to above.
 
 The fastest function is qsort_hole() that do nothing to choose a pivot.
 hybrid_array() is slower because that calculate a position of pivot in every recursive call.  
-In the conventional quick sort,
+Among conventional quick sort,
 qsort_first() is faster than qsort_middle(),
 because qsort_first() is the simplest like qsort_hole().
 qsort_med3() is faster than qsort_first() when N is large.
