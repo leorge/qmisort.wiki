@@ -1,37 +1,45 @@
-An issue of repeated input of a several data can't be solved by the choice of pivot.  
-Repeated [**same** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
+An issue of 
+[many repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
+in input data can't be solved by the choice of pivot.  
+Repeated [**equal** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
-is a solution that divides a partition to 3 partitions of
-less-than, equal-to, and greater-than a pivot elements.
+is a solution that divides a partition to 3 partitions;
+less than, equal to, and greater than to the pivot.
 However,
 **watching continuous equal elements** to exclude from partitioning
 is enough to avoid quadratic.  
-The following pseudo code is modified
+The following code is modified
 [previous](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps) pseudo code.
 
-    hole = left + (depth++ < CUTOFF ? random(right-left+1) : ((right-left)/2));
-    pivot = a[hole];        // Save an element as a pivot
-    a[hole] = a[right]; hole = right;   // dig a hole at the last position
-    hi = hole - 1;          // Initialize for inner loop
-    eq = -1;                // Initialize continuous equal elements
-    for (lo = left; lo < hole; lo++) {  // search forward
-        if (a[lo] >= pivot) {   // a greater or equal element
-            a[hole] = a[lo]; hole = lo; // move a hole
-            for (; hi > hole; hi--) {   // search a lesser element
-                cmp = compare(a[hi], pivot);
-                if (cmp < 0) {    // a[i] is less than the pivot
-                    a[hole] = a[hi]; hole = hi;  // move a hole
-                    eq = -1;  // reset
-                }
-                else if (cmp > 0) eq = -1;   // reset
-                else if (eq < 0) eq = hi;    // first position of equal element
-            }
-        }
-    }
-    a[hole] = pivot;  // fill the final hole
-Equal elements in a[hole..eq] is excluded from partitioning if eq != -1.
-Else, a[hole] is excluded.  
+    Quicksort(a[], lo, hi)
+        IF lo < hi
+            p, q = Partition(a, lo, hi) // multiple-return
+            Quicksort(a, lo, p - 1)
+            Quicksort(a, q + 1, hi)
 
+    Partition(a[], lo, hi)
+        hole = ChoosePivot(a, lo, hi)
+        pivot = a[hole]
+        a[hole] = a[hi]
+        hole = hi--
+        eq = -1           // new variable
+        WHILE lo < hole
+            IF a[lo] >= pivot
+                a[hole] = a[lo]
+                hole = lo
+                WHILE hi > hole
+                    IF a[hi] < pivot
+                        a[hole] = a[hi]
+                        hole = hi
+                        eq = -1
+                    ELSE IF a[hi] > pivot
+                        eq = -1
+                    ELSE IF eq < 0  // first position of a[hi] == pivot
+                        eq = hi
+                    hi--
+            lo++
+        a[hole] = pivot
+        RETURN hole, eq < 0 ? hole : eq
 For a same data:
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -hrV 1
