@@ -1,7 +1,7 @@
 An issue of 
 [many repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
 in input data can't be solved by the choice of pivot.  
-Repeated [**equal** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
+Repeated [**same** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divides a partition to 3 partitions;
 less than, equal to, and greater than to the pivot.
