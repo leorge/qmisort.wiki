@@ -150,7 +150,7 @@ Calls and copies of hybrid_array() is not so different to qsort_hole().  -->
 The following chart exhibits accurate elapsed time for random data.  
 ![middle16](https://github.com/leorge/qmisort/wiki/images/middle16.png)  
 Data  is [here](https://github.com/leorge/qmisort/wiki/text/middle16)  
-random pivot is hybrid_array, the option is same to above.  
+The option of hybrid_array() is same to above.  
 
 The fastest function is qsort_hole() that do nothing to choose a pivot.
 hybrid_array() is slower because that calculate a position of pivot in every recursive call.  
@@ -158,7 +158,6 @@ In the conventional quick sort,
 qsort_first() is faster than qsort_middle(),
 because qsort_first() is the simplest like qsort_hole().
 qsort_med3() is faster than qsort_first() when N is large.
-Probably, effect of median of 3 is not appeared while N is small.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
