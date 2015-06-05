@@ -33,7 +33,7 @@ The following code is new pseudo code.
                         eq = -1
                     ELSE IF a[hi] > pivot
                         eq = -1
-                    ELSE IF eq < 0  // first position of a[hi] == pivot
+                    ELSE IF eq < 0  // first position of equal element
                         eq = hi
                     hi--
             lo++
