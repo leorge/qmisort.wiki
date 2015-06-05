@@ -1,4 +1,4 @@
-Random choice of pivot prevents from worst cases.
+Random choice of pivot prevents from worst cases except few data issue.
 On the contrary, choice of pivot from fixed positions have worst cases.　　
 
 Sorted data (0, 1, 2, ..., 9998, 9999) is a worst case
