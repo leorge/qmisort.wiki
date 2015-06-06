@@ -21,7 +21,7 @@ The following code is new pseudo code.
         pivot = a[hole]
         a[hole] = a[hi]
         hole = hi--
-        eq = -1           // new variable
+        eq = -1
         WHILE lo < hole
             IF a[lo] >= pivot
                 a[hole] = a[lo]
@@ -39,9 +39,9 @@ The following code is new pseudo code.
             lo++
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
-For same data, outer loop stops at first element, thus a hole becomes left-end.
-In inner loop, eq becomes right-end, and hi reaches to the hole.
-Thus, Partition() returns left-end and right-end.
+For same data, outer loop stops at first element, thus a hole becomes lo.
+In inner loop, eq becomes initial hi, and hi reaches to the hole.
+Thus, Partition() returns lo and initial hi.
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
@@ -50,28 +50,34 @@ Thus, Partition() returns left-end and right-end.
     hybrid_array() usec = 234     call = 1    compare = 9999      copy = 4
 Calls in hybrid_array() is really **1**.  
 
-Note that outer loop searches a greater or equal element,
-and inner loop searches a lesser element.
-This **asymmetric** search in nested loop solves an issue of zigzag data.
-Asymmetric search divides an array to 3 partitions;
-less, equal, and greater **or equal** elements.  
-
-For [zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) data
-(n, 1, n, 1, ..., n, 1) :  
-
-    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -hrV 1
-    arguments : -N 10000 -hrV 1
-    qsort(3)       usec = 5851   call = 0    compare = 96164    copy = 0
-    qsort_hole()   usec = 549617 call = 7500 compare = 37502499 copy = 17500
-    qsort_random() usec = 389    call = 3    compare = 19996    copy = 5012
-When a pivot is n, most of 1 and n are exchanged,
+Note that outer loop doesn't skip equal element.
+If outer loop watch continuous eq elements like inner loop
+and input data is
+[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk)(n, 1, n, 1, ..., n, 1).
+When pivot is n, outer loop stop at the last element.
+When pivot is 1, outer loop stop at the first element
+and inner loop reaches to the first element.
+Thus, partition() gets rid of only one element,
+and time complexity is quadratic.  
+**Asymmetric** search solves this issue.
+When pivot is 1, partition() gets rid of first two elements.
+when pivot is n,
+all of 1 and n are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
-So, calls in qsort_random() is at least 3.  
+Thus, calls is at least 3 times.
+<!-- Asymmetric search divides an array to 3 partitions;
+less, equal, and greater **or equal** elements.  -->
 
-    $ for i in `seq 1 20`; do N=100; src/n1n1.awk $N | Debug/Sort -N $N -B -5 -rV 1
-    > sleep 1; done | awk '/random/ {print $7}' | xargs echo
-    5 3 4 3 3 4 5 6 3 3 5 5 5 9 3 7 4 5 4 3
-**Asymmetric search with excluding continuous equal elements** solves repeated a several elements.  
+    $ N=1000; src/n1n1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
+    arguments : -N 1000 -haV r -L 1 -D 1
+    qsort(3)       usec = 428  call = 0   compare = 7200   copy = 0
+    qsort_hole()   usec = 5754 call = 750 compare = 375249 copy = 1750
+    hybrid_array() usec = 76   call = 4   compare = 2991   copy = 514
+    $ N=100; src/n1n1.awk $N > data
+    $ for i in `seq 1 20`; do
+    >     Debug/Sort -N $N -aV r -L 1 -D 1 data; sleep 1;
+    > done | awk '/hybrid/{print $7}' | xargs echo
+    3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
 
 For [half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data 
 (n,.., n, 1,.., 1) :  
