@@ -19,9 +19,7 @@ The pseudo code is below.
             Quicksort(a, p + 1, hi)
 
     Partition(a[], lo, hi)
-        hole = ChoosePivot(a, lo, hi)
-        pivot = a[hole]
-        a[hole] = a[hi]
+        pivot = a[hi]
         hole = hi--
         WHILE lo < hole
             IF a[lo] > pivot
