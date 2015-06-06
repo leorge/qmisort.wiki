@@ -50,11 +50,11 @@ Thus, Partition() returns lo and initial hi.
     hybrid_array() usec = 234     call = 1    compare = 9999      copy = 4
 Calls in hybrid_array() is really **1**.  
 
-Note that outer loop doesn't skip equal element.
+Note that outer loop stop at equal element.
 In the case outer loop watch continuous eq elements like inner loop
 and input data is
-[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk)(n, 1, n, 1, ..., n, 1).
-When a pivot is n, outer loop stop at the last element.
+**[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk)**(n, 1, n, 1, ..., n, 1).
+When a pivot is n, outer loop skip all of elements and reaches to the last element.
 When a pivot is 1, outer loop stop at the first element
 and inner loop reaches to the first element.
 Thus, partition() gets rid of only one element,
