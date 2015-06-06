@@ -39,8 +39,8 @@ The following code is new pseudo code.
             lo++
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
-At last for same data, hole is left-end and eq is right-end.
-Thus, returns left-end and right-end.
+At last for same data, hole becomes left-end and eq becomes right-end.
+Thus, Partition() returns left-end and right-end.
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
