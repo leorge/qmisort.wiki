@@ -79,7 +79,7 @@ less, equal, and greater **or equal** elements.  -->
     > done | awk '/hybrid/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
 
-For [half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data 
+[Half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data 
 (n,.., n, 1,.., 1) :  
 
     $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
@@ -88,7 +88,7 @@ For [half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data
     qsort_hole()   usec = 738011 call = 9999 compare = 49995000 copy = 24998
     hybrid_array() usec = 621    call = 5    compare = 39989    copy = 10015
 
-For shuffled half & half data :  
+Shuffled half & half data :  
 
     $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
@@ -97,7 +97,7 @@ For shuffled half & half data :
     hybrid_array() usec = 503    call = 3    compare = 19995    copy = 4990
 shuf : linux command to generate random permutations  
 
-For shuffled 3 data :  
+Shuffled 3 data :  
 
     $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999;
     > done | shuf | Debug/Sort -N $N -haV r -L 1 -D 1
@@ -106,7 +106,7 @@ For shuffled 3 data :
     qsort_hole()   usec = 268087 call = 8893 compare = 18142466 copy = 23336
     hybrid_array() usec = 1256   call = 8    compare = 49891    copy = 7825
 
-For repeated 100 data 100 times and shuffled :    
+Repeated 100 data 100 times and shuffled :    
 
     $ for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done;
     > done | shuf | tee data | Debug/Sort -N 10000 -haV r -L 1 -D 1
