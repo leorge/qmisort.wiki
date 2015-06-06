@@ -39,20 +39,23 @@ The following code is new pseudo code.
             lo++
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
-For a same data:
+At last for same data, hole is left-end and eq is right-end.
+Thus, returns left-end and right-end.
 
-    $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -hrV 1
-    arguments : -N 10000 -hrV 1
-    qsort(3)       usec = 2320   call = 0    compare = 64608    copy = 0
-    qsort_hole()   usec = 707869 call = 9999 compare = 49995000 copy = 19998
-    qsort_random() usec = 170    call = 1    compare = 9999     copy = 4
-Calls in qsort_random() is **1** because all of equal elements are continued.  
+    $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
+    arguments : -N 10000 -haV r -L 1 -D 1
+    qsort(3)       usec = 1788    call = 0    compare = 64608     copy = 0
+    qsort_hole()   usec = 706891  call = 9999 compare = 49995000  copy = 19998
+    hybrid_array() usec = 234     call = 1    compare = 9999      copy = 4
+Calls in hybrid_array() is really **1**.  
+
 
 Note that outer loop searches a greater or equal element,
 and inner loop searches a lesser element.
 This **asymmetric** search in nested loop solves an issue of zigzag data.
 Asymmetric search divides an array to 3 partitions;
 less, equal, and greater **or equal** elements.  
+
 For [zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk) data
 (n, 1, n, 1, ..., n, 1) :  
 
