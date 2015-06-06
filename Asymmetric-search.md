@@ -39,7 +39,8 @@ The following code is new pseudo code.
             lo++
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
-At last for same data, hole becomes left-end and eq becomes right-end.
+For same data, outer loop stops at first element, thus a hole becomes left-end.
+In inner loop, eq becomes right-end, and hi reaches to the hole.
 Thus, Partition() returns left-end and right-end.
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
@@ -48,7 +49,6 @@ Thus, Partition() returns left-end and right-end.
     qsort_hole()   usec = 706891  call = 9999 compare = 49995000  copy = 19998
     hybrid_array() usec = 234     call = 1    compare = 9999      copy = 4
 Calls in hybrid_array() is really **1**.  
-
 
 Note that outer loop searches a greater or equal element,
 and inner loop searches a lesser element.
