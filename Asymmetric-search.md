@@ -53,14 +53,15 @@ Comparisons in hybrid_array() is N-1,
 and calls is **1**.  
 
 Note that outer loop stop at equal element.
-In the case outer loop watch continuous eq elements like inner loop
+If the outer loop watch continuous eq elements like inner loop,
 and input data is
-**[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk)**(n, 1, n, 1, ..., n, 1).
-When a pivot is n, outer loop skip all of elements and reaches to the last element.
-When a pivot is 1, outer loop stop at the first element
-and inner loop reaches to the first element.
-Thus, partition() gets rid of only one element,
-and time complexity is quadratic.  
+**[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk)**(n, 1, n, 1, ..., n, 1),
+time complexity is quadratic.  
+When a pivot is n, outer loop skip every elements and reaches to the last element,
+partition() get rid of the last element,
+When a pivot is 1, outer loop stop at the first element,
+and inner loop reache to the first element,
+partition() gets rid of the first element  
 **Asymmetric** search solves this.
 When pivot is 1, partition() gets rid of first two elements.
 when pivot is n,
