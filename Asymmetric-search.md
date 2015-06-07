@@ -81,8 +81,8 @@ and the partition is divided to (1,1,...,1) and (n,n,...,n).
 Divided sub-partitions are sorted by 1 call as above.
 Thus, calls for zigzag data is at least 3.
 
-    $  src/nnn1.awk 9 | xargs echo
-    9 9 9 9 9 9 9 9 1
+    $  src/n1n1.awk 9 | xargs echo
+    9 1 9 1 9 1 9 1
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 3292   call = 0    compare = 96164    copy = 0
