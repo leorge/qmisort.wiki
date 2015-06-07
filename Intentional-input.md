@@ -139,8 +139,6 @@ Behavior of pivot choosing can be observed by
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
 and change algorithm to insertion sort if N <=8.  
 
-I guess that **randomize function is necessary** to choose a pivot.  
-
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
 is worse than random data for most of Quicksort algorithm.  
 
@@ -169,6 +167,8 @@ for valley data are much more than that for random data below.
     qsort_med3()   usec = 4267 call = 6348 compare = 148299 copy = 112683
     qsort_hole()   usec = 3719 call = 6948 compare = 161087 copy = 64932
     hybrid_array() usec = 3902 call = 6316 compare = 146460 copy = 72778
+
+I guess that **randomize function is necessary** to choose a pivot.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
