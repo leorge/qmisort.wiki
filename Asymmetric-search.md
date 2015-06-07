@@ -99,7 +99,7 @@ The followings are several samples.
     qsort(3)       usec = 2085   call = 0    compare = 74594    copy = 0
     qsort_hole()   usec = 737178 call = 9999 compare = 49995000 copy = 19999
     hybrid_array() usec = 186    call = 1    compare = 9999     copy = 4
-[Last is large](https://github.com/leorge/qmisort/blob/master/nnn1.awk)
+[Last is small](https://github.com/leorge/qmisort/blob/master/nnn1.awk)
 
     $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
