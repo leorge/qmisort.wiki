@@ -45,7 +45,7 @@ less, equal, and greater **or equal** elements.
 For same data, outer loop stop at the first element, thus a hole become lo.
 In inner loop, eq become initial hi, and hi reache to the hole.
 Thus, Partition() return lo and initial hi,
-then recursive call is terminated.
+then the following recursive Quicksort() do nothing.
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
