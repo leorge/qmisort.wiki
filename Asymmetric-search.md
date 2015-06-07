@@ -47,6 +47,8 @@ In inner loop, eq become initial hi, and hi reache to the hole.
 Thus, Partition() return lo and initial hi,
 then the following recursive Quicksort() do nothing.
 
+    $ src/n1n1.awk 9
+    9 1 9 1 9 1 9 1
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 1788    call = 0    compare = 64608     copy = 0
@@ -79,6 +81,8 @@ and the partition is divided to (1,1,...,1) and (n,n,...,n).
 Divided sub-partitions are sorted by 1 call as above.
 Thus, calls for zigzag data is at least 3.
 
+    $  src/nnn1.awk 9 | xargs echo
+    9 9 9 9 9 9 9 9 1
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 3292   call = 0    compare = 96164    copy = 0
@@ -96,6 +100,8 @@ hybrid_array() is efficient.
 [First is large](https://github.com/leorge/qmisort/blob/master/n111.awk)
 (n, 1, 1, ...., 1)
 
+    $ src/n111.awk 9 | xargs echo
+    9 1 1 1 1 1 1 1 1
     $ N=10000; src/n111.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 2085   call = 0    compare = 74594    copy = 0
@@ -104,6 +110,8 @@ hybrid_array() is efficient.
 [Last is small](https://github.com/leorge/qmisort/blob/master/nnn1.awk)
 (n,..., n, n, 1)
 
+    $ src/nnn1.awk 9 | xargs echo
+    9 9 9 9 9 9 9 9 1
     $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 1486   call = 0    compare = 64621    copy = 0
@@ -112,6 +120,8 @@ hybrid_array() is efficient.
 [Half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk)
 (n,.., n, 1,.., 1) :  
 
+    $ src/nn11.awk 9 | xargs echo
+    9 9 9 9 9 1 1 1 1
     $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 1956   call = 0    compare = 64608    copy = 0
