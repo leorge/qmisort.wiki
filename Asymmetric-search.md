@@ -67,8 +67,9 @@ When pivot is 1, partition() get rid of first two elements.
 when pivot is n,
 all of 1 and n are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
-Thus, calls is at least 3 times.
-<!-- Asymmetric search divides an array to 3 partitions;
+Divided sub-partitions are sorted by 1 call.
+Thus, calls for zigzag data is at least 3.
+<!-- Asymmetric search divide an array to 3 partitions;
 less, equal, and greater **or equal** elements.  -->
 
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
