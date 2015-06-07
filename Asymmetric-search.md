@@ -39,7 +39,7 @@ The following code is new pseudo code.
             lo++
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
-For same data, outer loop stop at the first element, thus a hole becomes lo.
+For same data, outer loop stop at the first element, thus a hole become lo.
 In inner loop, eq become initial hi, and hi reache to the hole.
 Thus, Partition() return lo and initial hi,
 then recursive call is terminated.
