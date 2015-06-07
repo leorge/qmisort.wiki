@@ -90,8 +90,22 @@ Thus, calls for zigzag data is at least 3.
     > done | awk '/hybrid/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
 
-The followings are several samples.
+The followings are several samples.  
 
+[First is large](https://github.com/leorge/qmisort/blob/master/n111.awk)
+
+    $ N=10000; src/n111.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
+    arguments : -N 10000 -haV r -L 1 -D 1
+    qsort(3)       usec = 2085   call = 0    compare = 74594    copy = 0
+    qsort_hole()   usec = 737178 call = 9999 compare = 49995000 copy = 19999
+    hybrid_array() usec = 186    call = 1    compare = 9999     copy = 4
+[Last is large](https://github.com/leorge/qmisort/blob/master/nnn1.awk)
+
+    $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
+    arguments : -N 10000 -haV r -L 1 -D 1
+    qsort(3)       usec = 1486   call = 0    compare = 64621    copy = 0
+    qsort_hole()   usec = 663921 call = 9999 compare = 49995000 copy = 19999
+    hybrid_array() usec = 352    call = 2    compare = 18405    copy = 10
 [Half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data 
 (n,.., n, 1,.., 1) :  
 
