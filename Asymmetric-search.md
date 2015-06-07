@@ -90,6 +90,8 @@ Thus, calls for zigzag data is at least 3.
     > done | awk '/hybrid/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
 
+The followings are several samples.
+
 [Half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data 
 (n,.., n, 1,.., 1) :  
 
