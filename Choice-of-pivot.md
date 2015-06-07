@@ -53,10 +53,10 @@ The range of 0.5 is [0.45, 0.55).
     07  9    10  14  3   5   8   4   8   10  8   3
     08       4   3   3   3   6   2   4   6   4   2
     09  2    4   1   2   1   2   2   2   1   5   1
-    10           4   1   1           1       1  
+    10           4   1   1           1       1 
     11       1       2   1           1           1
-    12                   1                   1  
-    13       1                           1      
+    12                   1                   1 
+    13       1                           1
     
     qsort_random3()
         0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
@@ -65,15 +65,15 @@ The range of 0.5 is [0.45, 0.55).
     02  297  30  103 162 91  134 96  57  191 17  111
     03  29   52  62  112 122 107 97  74  77  37 
     04  6    16  45  60  66  66  62  57  46  24  1
-    05  2    10  25  24  40  34  40  20  30  6  
-    06       8   11  21  17  18  16  14  14  5  
+    05  2    10  25  24  40  34  40  20  30  6 
+    06       8   11  21  17  18  16  14  14  5
     07       2   4   7   12  9   13  3   11  2   1
-    08       1   10  2   4   6   5   4   3   4  
-    09       1       1   1   5   2   1   1   2  
-    10           1       2   1   1   1   2   1  
-    11               1   2   1   1           1  
-    12                           1              
-    13                   1                      
+    08       1   10  2   4   6   5   4   3   4
+    09       1       1   1   5   2   1   1   2
+    10           1       2   1   1   1   2   1
+    11               1   2   1   1           1
+    12                           1
+    13                   1
     
     qsort_log2()
         0.0  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
@@ -83,14 +83,14 @@ The range of 0.5 is [0.45, 0.55).
     03  22   60  71  130 121 108 98  62  74  31 
     04  6    31  40  66  71  53  71  49  50  17 
     05       8   14  29  40  36  55  31  18  2   1
-    06       3   7   21  26  20  13  19  9   4  
-    07           2   12  6   19  9   9   6      
-    08       2   3   5   4   7   6   4   1      
-    09               3   1   1   6   4          
-    10                   4   1   1   1          
-    11                   2   1   1              
-    12               2                          
-    13                               1          
+    06       3   7   21  26  20  13  19  9   4
+    07           2   12  6   19  9   9   6
+    08       2   3   5   4   7   6   4   1
+    09               3   1   1   6   4
+    10                   4   1   1   1
+    11                   2   1   1
+    12               2
+    13                               1
 qsort_random() appears flat.
 qsort_random3() gatheres the rates to the center.
 Thus, qsort_random3() is more efficient than qsort_random().  
@@ -105,4 +105,4 @@ I think that a **hybrid** sorting is better than the entire Quicksort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
-[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
+[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
