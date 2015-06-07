@@ -62,8 +62,8 @@ then partition() get rid of the last element.
 If a pivot is 1, outer loop stop at the first element,
 and inner loop reache to the first element,
 then partition() gets rid of the first two elements.  
-**Asymmetric** search solves this.
-When pivot is 1, partition() gets rid of first two elements.
+**Asymmetric** search solve this.
+When pivot is 1, partition() get rid of first two elements.
 when pivot is n,
 all of 1 and n are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
