@@ -61,17 +61,22 @@ If the outer loop watch continuous eq elements like inner loop,
 and input data is
 **[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk)**(n, 1, n, 1, ..., n, 1),
 time complexity is quadratic.  
-If a pivot is n, outer loop skip every elements and reaches to the last element,
-then partition() get rid of the last element.
-If a pivot is 1, outer loop stop at the first element,
-and inner loop reache to the first element,
-then partition() gets rid of the first two elements.  
+If a pivot is n, outer loop reach to the last element and set eq to hi-1,
+then partition() return hi-1 and hi.
+Thus, first recursive call is Quicksort(a, lo, is hi-2);
+number of element decrease 2.
+If a pivot is 1, outer loop stop at the first element n,
+and inner loop reach to the first element and set eq to lo+1,
+then partition() return lo and lo+1.
+Thus, second recursive call is Quicksort(a, lo+2, hi);
+number of element decrease 2.
+This is inefficient.  
 **Asymmetric** search solve this.
-When pivot is 1, partition() get rid of first two elements.
-when pivot is n,
+When pivot is 1, behavior is the same to above.
+However when pivot is n,
 all of 1 and n are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
-Divided sub-partitions are sorted by 1 call.
+Divided sub-partitions are sorted by 1 call as above.
 Thus, calls for zigzag data is at least 3.
 
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
