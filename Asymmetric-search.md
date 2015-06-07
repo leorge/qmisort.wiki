@@ -39,6 +39,9 @@ The following code is new pseudo code.
             lo++
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
+This pseudo code divide an array to 3 partitions;
+less, equal, and greater **or equal** elements.  
+
 For same data, outer loop stop at the first element, thus a hole become lo.
 In inner loop, eq become initial hi, and hi reache to the hole.
 Thus, Partition() return lo and initial hi,
@@ -69,8 +72,6 @@ all of 1 and n are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
 Divided sub-partitions are sorted by 1 call.
 Thus, calls for zigzag data is at least 3.
-<!-- Asymmetric search divide an array to 3 partitions;
-less, equal, and greater **or equal** elements.  -->
 
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
