@@ -47,8 +47,8 @@ In inner loop, eq become initial hi, and hi reache to the hole.
 Thus, Partition() return lo and initial hi,
 then the following recursive Quicksort() do nothing.
 
-    $ src/n1n1.awk 9
-    9 1 9 1 9 1 9 1
+    $ src/nnnn.awk 9 | xargs echo
+    9 9 9 9 9 9 9 9 9
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 1788    call = 0    compare = 64608     copy = 0
