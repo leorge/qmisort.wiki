@@ -63,7 +63,7 @@ and input data is
 time complexity is quadratic.  
 If a pivot is n, outer loop reach to the last element and set eq to hi-1,
 then partition() return hi-1 and hi.
-Thus, first recursive call is Quicksort(a, lo, is hi-2);
+Thus, first recursive call is Quicksort(a, lo, hi-2);
 number of element decrease 2.
 If a pivot is 1, outer loop stop at the first element n,
 and inner loop reach to the first element and set eq to lo+1,
