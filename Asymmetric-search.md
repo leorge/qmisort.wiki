@@ -4,7 +4,7 @@ in input data can't be solved by the choice of pivot.
 Repeated [**same** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divides a partition to 3 partitions;
-less than, equal to, and greater than to the pivot.
+less than, equal to, and greater than to the pivot by J. Bentley and D. McIlroy.
 However,
 **watching continuous equal elements** to exclude from partitioning
 is enough to avoid quadratic.  
