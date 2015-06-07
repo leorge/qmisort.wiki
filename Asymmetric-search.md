@@ -94,6 +94,7 @@ The followings are several samples.
 hybrid_array() is efficient.  
 
 [First is large](https://github.com/leorge/qmisort/blob/master/n111.awk)
+(n, 1, 1, ...., 1)
 
     $ N=10000; src/n111.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
@@ -101,13 +102,14 @@ hybrid_array() is efficient.
     qsort_hole()   usec = 737178 call = 9999 compare = 49995000 copy = 19999
     hybrid_array() usec = 186    call = 1    compare = 9999     copy = 4
 [Last is small](https://github.com/leorge/qmisort/blob/master/nnn1.awk)
+(n,..., n, n, 1)
 
     $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 1486   call = 0    compare = 64621    copy = 0
     qsort_hole()   usec = 663921 call = 9999 compare = 49995000 copy = 19999
     hybrid_array() usec = 352    call = 2    compare = 18405    copy = 10
-[Half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk) data 
+[Half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk)
 (n,.., n, 1,.., 1) :  
 
     $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
