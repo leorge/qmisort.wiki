@@ -104,5 +104,5 @@ Each inefficiency is small, but amount of inefficiency is not small.
 I think that a **hybrid** sorting is better than the entire Quicksort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
-[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)
+[Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
+[Next] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  

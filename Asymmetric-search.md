@@ -123,4 +123,4 @@ However, about 250 calls in hybrid_array() is small enough.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
-[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
+[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  

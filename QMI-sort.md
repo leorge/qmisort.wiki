@@ -19,5 +19,5 @@ Hybrid sorting is efficient while 5 < X < 23.
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
+[Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
 [Next] : [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)  

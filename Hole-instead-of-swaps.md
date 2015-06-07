@@ -143,7 +143,7 @@ Conventional Quicksort with swaps. Pivot is the median of the first, middle and 
 [hybrid_array](https://github.com/leorge/qmisort/blob/master/hybrid_array.c) :
 hybrid sorting of quick sort and another algorithm with hole scheme.  
 -V r -L 1 : Options for hybrid_array().
-Pivot is a random element while N > 1. Thus, not hybrid.
+Pivot is a **random** element while N > 1. Thus, not hybrid.
 Random number is generated once in the Release Build Program,
 each time in the Debug Build Program.
 

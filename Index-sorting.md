@@ -93,4 +93,4 @@ because partition is decreased to be small enough for cache memory after several
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
-[Next] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  
+[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  

@@ -179,5 +179,5 @@ valley pattern :
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
+[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
 [Next] :  [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
