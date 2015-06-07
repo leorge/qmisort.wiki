@@ -39,16 +39,18 @@ The following code is new pseudo code.
             lo++
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
-For same data, outer loop stops at first element, thus a hole becomes lo.
-In inner loop, eq becomes initial hi, and hi reaches to the hole.
-Thus, Partition() returns lo and initial hi.
+For same data, outer loop stop at the first element, thus a hole becomes lo.
+In inner loop, eq become initial hi, and hi reache to the hole.
+Thus, Partition() return lo and initial hi,
+then recursive call is terminated.
 
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 1788    call = 0    compare = 64608     copy = 0
     qsort_hole()   usec = 706891  call = 9999 compare = 49995000  copy = 19998
     hybrid_array() usec = 234     call = 1    compare = 9999      copy = 4
-Calls in hybrid_array() is really **1**.  
+Comparisons in hybrid_array() is N-1,
+and calls is **1**.  
 
 Note that outer loop stop at equal element.
 In the case outer loop watch continuous eq elements like inner loop
