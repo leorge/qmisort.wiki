@@ -1,4 +1,4 @@
-Except the case of repeated data,
+Except the case of many repeated elements,
 random choice of pivot prevents from worst cases.
 On the contrary, choice of pivot from fixed positions have worst cases.　　
 
