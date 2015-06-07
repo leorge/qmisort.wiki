@@ -53,7 +53,8 @@ then the following recursive Quicksort() do nothing.
     qsort_hole()   usec = 706891  call = 9999 compare = 49995000  copy = 19998
     hybrid_array() usec = 234     call = 1    compare = 9999      copy = 4
 Comparisons in hybrid_array() is N-1,
-and calls is **1**.  
+and calls is **1**
+because calls is not counted up if lo==hi.  
 
 Note that outer loop stop at equal element.
 If the outer loop watch continuous eq elements like inner loop,
