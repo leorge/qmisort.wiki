@@ -40,7 +40,9 @@ generates a killer data for **Median of the first, middle and last** elements.
 Conventional Quicksort.
 Pivot is median of first, middle and last elements.  
 
-Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).    
+Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).   
+Note that if pivot is median of **2m-1** elements,
+comparisons is about **(N^2)/2m**.
 
 (1, 2, 3,..., 9998, 9999, 0) is also a worst data for median-of 3.  
 
@@ -49,7 +51,7 @@ Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).
     qsort(3)       usec = 1729    call = 0    compare = 64621     copy = 0
     qsort_med3()   usec = 368958  call = 5001 compare = 25024987  copy = 30009
     hybrid_array() usec = 1411    call = 6745 compare = 115953    copy = 23489
-
+The following case is m=5.  
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an **optimized version of Quicksort**
 written in java
