@@ -1,5 +1,5 @@
 Except an issue of many repeated elements,
-random choice of pivot prevents from worst cases.
+random choice of pivot prevents from most worst cases.
 On the contrary, choice of pivot from fixed positions have worst cases.　　
 
 Sorted data (0, 1, 2, ..., 9998, 9999) is a worst case
