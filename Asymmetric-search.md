@@ -4,11 +4,12 @@ in input data can't be solved by the choice of pivot.
 Repeated [**same** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divides a partition to 3 partitions;
-less than, equal to, and greater than to the pivot by J. Bentley and D. McIlroy.
+less than, equal to, and greater than to the pivot
+developed by J. Bentley and D. McIlroy.
 However,
 **watching continuous equal elements** to exclude from partitioning
 is enough to avoid quadratic.  
-The following code is new pseudo code.
+The following code is improved pseudo code.
 
     Quicksort(a[], lo, hi)
         IF lo < hi
@@ -43,7 +44,8 @@ This pseudo code divide an array to 3 partitions;
 less, equal, and greater **or equal** elements.  
 
 For same data, outer loop stop at the first element, thus a hole become lo.
-In inner loop, eq become initial hi, and hi reache to the hole.
+In inner loop, eq stay at the initial hi,
+and hi reach to the hole.
 Thus, Partition() return lo and initial hi,
 then the following recursive Quicksort() do nothing.
 
@@ -61,8 +63,8 @@ because calls is not counted up if lo==hi.
 Note that outer loop stop at equal element.
 If the outer loop watch continuous eq elements like inner loop,
 and input data is
-**[zigzag](https://github.com/leorge/qmisort/blob/master/n1n1.awk)**(n, 1, n, 1, ..., n, 1),
-time complexity is quadratic.  
+[**zigzag**](https://github.com/leorge/qmisort/blob/master/n1n1.awk)(n, 1, n, 1, ..., n, 1),
+time complexity is quadratic.
 If a pivot is n, outer loop reach to the last element and set eq to hi-1,
 then partition() return hi-1 and hi.
 Thus, first recursive call is Quicksort(a, lo, hi-2);
@@ -78,8 +80,8 @@ When pivot is 1, behavior is the same to above.
 However when pivot is n,
 all of 1 and n are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
-Divided sub-partitions are sorted by 1 call as above.
-Thus, calls for zigzag data is at least 3.
+Divided sub-partitions are sorted by once call as above.
+Therefore, calls for zigzag data is at least 3.
 
     $  src/n1n1.awk 9 | xargs echo
     9 1 9 1 9 1 9 1
