@@ -29,7 +29,25 @@ Perl script to generate data for a worst case.
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 entire merge sort.  
 
-Comparisons and copies in a random case is not so different from the worst case.  
+All of calls are 1+2+4+8+...+2^(n-1)=2^n-1=N-1=65535.  
+If N is power of 2,
+comparisons of the best case and the worst case are exactly computable.  
+In the best case,
+when a list is compared and moved to a merge list,
+another list is remained and appended to the merge list without comparisons.
+Thus, N/2 elements are compared in every recursion depth.
+Depth of recursion is log2(N).
+Therefore total comparisons is log2(N)\*(N/2)=**N\*log2(N)/2**.
+When N=65536, comparisons is 65536\*16/2=524288.
+
+
+Comparisons of **worst** case is exactly N*log2(N)-(N-1)=65536*16-65535=983041.
+At the depth d(=0,1,...,log2(N)-1),
+elements in a partition is
+
+
+
+Comparisons and copies in a random case is not so different from the worst case.
 
 Comparisons of merge_sort() is less than quicksort as below.
 
