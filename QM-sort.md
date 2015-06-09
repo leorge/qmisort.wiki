@@ -12,7 +12,7 @@ the worst, a random and the best.
     $ src/merge.pl 8 | xargs echo
     7 3 5 1 6 2 4 0
     $ N=`echo 2^16 | bc`
-    $ src/merge.pl $N | Debug/Sort -N $N -mD 1    # worst case
+    $ src/merge.pl $N | Debug/Sort -N $N -mD 1    # intentional worst data
     arguments : -N 65536 -mD 1
     qsort(3)     usec = 19596 call = 0     compare = 983041 copy = 0
     merge_sort() usec = 25013 call = 65535 compare = 983041 copy = 1048576
@@ -20,27 +20,37 @@ the worst, a random and the best.
     arguments : -N 65536 -mD 1
     qsort(3)     usec = 36381 call = 0     compare = 965556 copy = 0
     merge_sort() usec = 37699 call = 65535 compare = 965556 copy = 1031091
-    $ seq -w 0 99999| Debug/Sort -N $N -mD 1      # best case
+    $ seq -w 0 99999| Debug/Sort -N $N -mD 1      # best case: sorted data
     arguments : -N 65536 -mD 1
     qsort(3)     usec = 18430 call = 0     compare = 524288 copy = 0
     merge_sort() usec = 15696 call = 65535 compare = 524288 copy = 589823
+<!--
+    $ src/nnnn.awk $N | Debug/Sort -N $N -mD 1    # another best case: same data
+    arguments : -N 65536 -mD 1
+    qsort(3)     usec = 16167 call = 0     compare = 524288 copy = 0
+    merge_sort() usec = 21420 call = 65535 compare = 524288 copy = 589823
+-->
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 Perl script to generate data for a worst case.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 entire merge sort.  
 
-All of calls are 1+2+4+8+...+2^(n-1)=2^n-1=N-1=65535.  
-If N is power of 2,
-comparisons of the best case and the worst case are exactly computable.  
+<!-- All of calls are 1+2+4+8+...+2^15=2^16-1=65535.  -->
+Comparisons of the worst case is less than 2 times of the best case.  
+If N is power of 2, comparisons of both cases are exactly computable.  
 In the best case,
-when a list is compared and moved to a merge list,
-another list is remained and appended to the merge list without comparisons.
+the largest element in a list is smaller than or equal to the smallest element in another list.
+All of elements in a list are merged after comparison.
+When the list become empty,
+another list is entirely remained and appended to the merge list without comparison.
 Thus, N/2 elements are compared in every recursion depth.
 Depth of recursion is log2(N).
-Therefore total comparisons is log2(N)\*(N/2)=**N\*log2(N)/2**.
-When N=65536, comparisons is 65536\*16/2=524288.
-
-
+Therefore total comparisons is **N\*log2(N)/2**.
+When N=2^16=65536, comparisons is 65536\*16/2=524288.  
+In the worst case,
+when a list become empty, another list hold only one element.
+The remained element is appended to the merge list without comparison.
+If a merge list has n elements, comparisons is n-1.
 Comparisons of **worst** case is exactly N*log2(N)-(N-1)=65536*16-65535=983041.
 At the depth d(=0,1,...,log2(N)-1),
 elements in a partition is
