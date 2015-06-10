@@ -51,11 +51,13 @@ Thus, the number of merged list is the number of not compared elements.
 At the depth d(=0,...,log2(N) -1),
 Number of merged list is 2^d.
 Therefore comparisons is about N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))
-= N\*log2(N)-**(N-1)**
+= N\*log2(N)-(N-1)
 ~ **N\*log2(N)-N**.
+About **-N** is the factor of remained elements.
 When N=2^16=65536, comparisons is 65536\*16-65535=983041.  
-**-(N-1)** is the factor of remained elements.
-Therefore comparisons of the worst case is less than 2 times of the best case.  
+Comparisons of worst case is about 2 times of the best case,
+however a factor -N can't be ignored,
+therefore less than 2 times.  
 
 
 Comparisons and copies in a random case is not so different from the worst case.
