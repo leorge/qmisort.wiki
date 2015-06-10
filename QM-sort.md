@@ -36,14 +36,13 @@ Perl script to generate data for a worst case.
 entire merge sort.  
 
 <!-- All of calls are 1+2+4+8+...+2^15=2^16-1=65535.  -->
-Comparisons of the worst case is less than 2 times of the best case.  
 In the best case,
 all of elements in a list is not larger than another list.
 When a list becomes empty,
 the another list is entirely remained and appended to the merge list without comparison.
 Thus, about N/2 elements are compared in every recursion depth.
 Depth of recursion is log2(N).
-Therefore comparisons is about N\*log2(N)/2.
+Therefore comparisons is about **N\*log2(N)/2**.
 When N=2^16=65536, comparisons is 65536\*16/2=524288.  
 In the worst case,
 when a list becomes empty, another list holds only one element.
@@ -51,9 +50,12 @@ The remained element is appended to the merge list without comparison.
 Thus, the number of merged list is the number of not compared elements.
 At the depth d(=0,...,log2(N) -1),
 Number of merged list is 2^d.
-Therefore comparisons is about N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))=N\*log2(N)-(N-1).
-When N=2^16=65536, comparisons is 65536\*16-65535=983041.
-
+Therefore comparisons is about N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))
+= N\*log2(N)-**(N-1)**
+~ N\*log2(N)-N.
+When N=2^16=65536, comparisons is 65536\*16-65535=983041.  
+-(N-1) is a factor of remained elements.
+Therefore comparisons of the worst case is less than 2 times of the best case.  
 
 
 Comparisons and copies in a random case is not so different from the worst case.
