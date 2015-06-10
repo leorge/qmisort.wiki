@@ -43,7 +43,8 @@ the another list is entirely remained and appended to the merge list without com
 Thus, about N/2 elements are compared in every recursion depth.
 Depth of recursion is log2(N).
 Therefore comparisons is about **N\*log2(N)/2**.
-When N=2^16=65536, comparisons is 65536\*16/2=524288.  
+When N=2^16=65536, comparisons is 65536\*16/2=524288.
+See above.  
 In the worst case,
 when a list becomes empty, another list holds **one** element.
 The remained element is appended to the merged list without comparison.
@@ -55,6 +56,7 @@ Therefore comparisons is about N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))
 ~ **N\*log2(N)-N**.
 **-N** is the factor of remained elements.
 When N=2^16=65536, comparisons is 65536\*16-65535=983041.  
+See above.  
 The factor **-N** can't be ignored,
 therefore Comparisons of worst case is less than 2 times of the best case.  
 
