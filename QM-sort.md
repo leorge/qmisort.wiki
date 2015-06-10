@@ -56,7 +56,7 @@ Therefore comparisons is about N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))
 ~ **N\*log2(N)-N**.
 **-N** is the factor of remained elements.
 When N=2^16=65536, comparisons is 65536\*16-65535=983041.
-The factor **-N** can't be ignored,
+**-N** can't be ignored,
 therefore Comparisons of worst case is less than 2 times of the best case.  
 
 Comparisons and copies in a random case is not so different from the worst case.
