@@ -37,24 +37,22 @@ entire merge sort.
 
 <!-- All of calls are 1+2+4+8+...+2^15=2^16-1=65535.  -->
 Comparisons of the worst case is less than 2 times of the best case.  
-If N is power of 2, comparisons of both cases are exactly computable.  
 In the best case,
-the largest element in a list is smaller than or equal to the smallest element in another list.
-All of elements in a list are merged after comparison.
-When the list becomes empty,
-another list is entirely remained and appended to the merge list without comparison.
-Thus, N/2 elements are compared in every recursion depth.
+all of elements in a list is not larger than another list.
+When a list becomes empty,
+the another list is entirely remained and appended to the merge list without comparison.
+Thus, about N/2 elements are compared in every recursion depth.
 Depth of recursion is log2(N).
-Therefore total of comparisons is **N\*log2(N)/2**.
+Therefore comparisons is about `N\log2(N)/2`.
 When N=2^16=65536, comparisons is 65536\*16/2=524288.  
 In the worst case,
 when a list becomes empty, another list holds only one element.
 The remained element is appended to the merge list without comparison.
-Then, if a merged list has n elements, comparisons was n-1.
-At the depth d(=1,...,log2(N)),
-elements in a partition is
-
-Comparisons of **worst** case is exactly N\*log2(N)-(N-1)=65536\*16-65535=983041.
+Thus, the number of merged list is the number of not compared elements.
+At the depth d(=0,...,log2(N) -1),
+Number of merged list is 2^d.
+Therefore comparisons is about `N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))=N\*log2(N)-(N-1)`.
+When N=2^16=65536, comparisons is 65536\*16-65535=983041.
 
 
 
