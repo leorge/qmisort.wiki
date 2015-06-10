@@ -1,9 +1,9 @@
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity)
-of Quicksort is *O*(*n*^2) in the worst case.
+of Quicksort is *O*(*N*^2) in the worst case.
 This is a demerit of Quicksort.
 Time complexity of
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-is *O*(*n* log*n*)
+is *O*(*N*log(*n*))
 in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 This is a **merit** of merge sort.  
 The following list exhibits comparisons and copies of merge sort in 3 cases:
@@ -41,19 +41,20 @@ If N is power of 2, comparisons of both cases are exactly computable.
 In the best case,
 the largest element in a list is smaller than or equal to the smallest element in another list.
 All of elements in a list are merged after comparison.
-When the list become empty,
+When the list becomes empty,
 another list is entirely remained and appended to the merge list without comparison.
 Thus, N/2 elements are compared in every recursion depth.
 Depth of recursion is log2(N).
-Therefore total comparisons is **N\*log2(N)/2**.
+Therefore total of comparisons is **N\*log2(N)/2**.
 When N=2^16=65536, comparisons is 65536\*16/2=524288.  
 In the worst case,
-when a list become empty, another list hold only one element.
+when a list becomes empty, another list holds only one element.
 The remained element is appended to the merge list without comparison.
-If a merge list has n elements, comparisons is n-1.
-Comparisons of **worst** case is exactly N*log2(N)-(N-1)=65536*16-65535=983041.
-At the depth d(=0,1,...,log2(N)-1),
+Then, if a merged list has n elements, comparisons was n-1.
+At the depth d(=1,...,log2(N)),
 elements in a partition is
+
+Comparisons of **worst** case is exactly N\*log2(N)-(N-1)=65536\*16-65535=983041.
 
 
 
