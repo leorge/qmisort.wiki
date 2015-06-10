@@ -52,9 +52,9 @@ At the depth d(=0,...,log2(N) -1),
 Number of merged list is 2^d.
 Therefore comparisons is about N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))
 = N\*log2(N)-**(N-1)**
-~ N\*log2(N)-N.
+~ **N\*log2(N)-N**.
 When N=2^16=65536, comparisons is 65536\*16-65535=983041.  
--(N-1) is a factor of remained elements.
+**-(N-1)** is the factor of remained elements.
 Therefore comparisons of the worst case is less than 2 times of the best case.  
 
 
