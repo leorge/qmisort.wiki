@@ -1,13 +1,12 @@
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 of Quicksort is *O*(*N*^2) in the worst case.
 This is a demerit of Quicksort.
-Time complexity of
-[merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-is *O*(*N*log(*n*))
+Time complexity of [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
+is *O*(*N*log(*N*))
 in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 This is a **merit** of merge sort.  
-The following list exhibits comparisons and copies of merge sort in 3 cases:
-the worst, a random and the best.  
+<!-- The following list exhibits comparisons and copies of merge sort in 3 cases:
+the worst, a random and the best.  -->
 
     $ src/merge.pl 8 | xargs echo
     7 3 5 1 6 2 4 0
@@ -20,11 +19,11 @@ the worst, a random and the best.
     arguments : -N 65536 -mD 1
     qsort(3)     usec = 36381 call = 0     compare = 965556 copy = 0
     merge_sort() usec = 37699 call = 65535 compare = 965556 copy = 1031091
+<!--
     $ seq -w 0 99999| Debug/Sort -N $N -mD 1      # best case: sorted data
     arguments : -N 65536 -mD 1
     qsort(3)     usec = 18430 call = 0     compare = 524288 copy = 0
     merge_sort() usec = 15696 call = 65535 compare = 524288 copy = 589823
-<!--
     $ src/nnnn.awk $N | Debug/Sort -N $N -mD 1    # another best case: same data
     arguments : -N 65536 -mD 1
     qsort(3)     usec = 16167 call = 0     compare = 524288 copy = 0
@@ -36,6 +35,7 @@ Perl script to generate data for a worst case.
 entire merge sort.  
 
 <!-- All of calls are 1+2+4+8+...+2^15=2^16-1=65535.  -->
+<!--
 In the best case,
 all of elements in a list is not larger than another list.
 When a list becomes empty,
@@ -47,41 +47,44 @@ When N=2^16=65536, comparisons is 65536\*16/2=524288.
 See above.  
 In the worst case,
 when a list becomes empty, another list holds **one** element.
-The remained element is appended to the merged list without comparison.
-Thus, the number of merged list is the number of remained elements.
+The remained element is appended to the merge list without comparison.
+Thus, the number of merged lists is the number of remained elements.
 At the depth d(=0,...,log2(N) -1),
-Number of merged list is 2^d.
+There is about 2^d lists.
 Therefore comparisons is about N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))
 = N\*log2(N)-(N-1)
 ~ **N\*log2(N)-N**.
 **-N** is the factor of remained elements.
-When N=2^16=65536, comparisons is 65536\*16-65535=983041.
-**-N** can't be ignored,
-therefore Comparisons of worst case is less than 2 times of the best case.  
-
+When N=2^16=65536, comparisons is 65536\*16-65535=983041.  
+The factor can't be ignored,
+therefore comparisons of worst case is less than 2 times of the best case.  
+-->
 Comparisons and copies in a random case is not so different from the worst case.
+In the case above, comparisons is only 2% increased: 983041/965558=1.018.  
 
 Comparisons of merge_sort() is less than quicksort as below.
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -maV r -L 8 -A 3 -D 1
-    arguments : -N 100000 -maV r -L 8 -A 3 -D 1
-    qsort(3)       usec = 56696 call = 0     compare = 1536119 copy = 0
-    merge_sort()   usec = 61872 call = 99999 compare = 1536119 copy = 1636118
-    hybrid_array() usec = 60641 call = 78793 compare = 2079588 copy = 978691
-hybrid_array() is quick sort with hole.
-Pivot is chosen at random while N>8 else middle element,
-because qsort_med3() choose the middle element if N<=8.
-
 This is another **merit** of merge_sort().  
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhD 1 -aV r -L 8 -A 3
+    arguments : -N 100000 -d3mhD 1 -aV r -L 8 -A 3
+    qsort(3)       usec = 57375 call = 0     compare = 1536218 copy = 0
+    merge_sort()   usec = 57262 call = 99999 compare = 1536218 copy = 1636217
+    qsort_middle() usec = 63825 call = 63678 compare = 2167519 copy = 1348101
+    qsort_med3()   usec = 59899 call = 63542 compare = 1876831 copy = 1368738
+    qsort_hole()   usec = 51711 call = 69525 compare = 2059995 copy = 799227
+    hybrid_array() usec = 58028 call = 78863 compare = 2080648 copy = 978535
+hybrid_array() choose a middle element as a pivot if N<=8 by command options -L 8 -A 3.  
+
+
 However, merge sort have 2 **demerits** against quick sort.
-In Quicksort, probability of copies to comparisons is about 0.5; 978691 / 2079588 = 0.47.
-Copies in merge_sort() are comparisons + calls; 1536119 + 99999 = 1636118.
-Thus, Copies in merge_sort() are much more than hybrid_array().
-This is a **demerit** of merge sort.  
+In Quicksort, probability of copies against comparisons is about 0.5.
+Copies in merge_sort() are comparisons + calls; 1536218 + 99999 = 1636217.
+Thus, Copies in merge_sort() is much more than quick sort.
+This is a **demerit** of merge sort and merit of quick sort.  
 
 Space complexity of quick sort is *O*(log(*n*)),
 and space complexity of conventional merge sort is *O*(*n*).
-This is another demerit of merge sort.  
+This is another **demerit** of merge sort and merit of quick sort.  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
@@ -105,8 +108,11 @@ that copies an source array and use them alternately.
     A : (0, 1, 2, 3)        Discard B
 Copy of the source array requires a large memory if N is large.
 
+<!--   ###################################3
 and efficiency is decreased when N is small.
 Choice of pivot from several elements prevents from worst case while N is large.
+-->
+
 Therefore, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good idea.
 I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge sort.
