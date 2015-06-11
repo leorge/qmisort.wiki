@@ -75,7 +75,6 @@ This is another **merit** of merge_sort().
     hybrid_array() usec = 58028 call = 78863 compare = 2080648 copy = 978535
 hybrid_array() choose a middle element as a pivot if N<=8 by command options -L 8 -A 3.  
 
-
 However, merge sort have 2 **demerits** against quick sort.
 In Quicksort, probability of copies against comparisons is about 0.5.
 Copies in merge_sort() are comparisons + calls; 1536218 + 99999 = 1636217.
@@ -108,13 +107,34 @@ that copies an source array and use them alternately.
     A : (0, 1, 2, 3)        Discard B
 Copy of the source array requires a large memory if N is large.
 
-<!--   ###################################3
-and efficiency is decreased when N is small.
-Choice of pivot from several elements prevents from worst case while N is large.
--->
+The most efficient pivot in quick sort is the median element,
+and the least efficient pivot is the smallest/largest element.  
+The following table is the rate of division in partitioning in median-of-3.
+Rate is `left / (left + right)` in number of elements.
+A range of 0.5 is [0.45, 0.55).  
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -3D 2 |
+    > src/rate.awk | expand -t 4
+    qsort_med3()
+        0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
+    00  640                                     1034
+    01  334         222     465     229         411
+    02  151 25  103 181 118 164 106 66  237 20  180
+    03      39  49  103 104 139 100 94  86  37  4
+    04      14  50  46  62  82  77  51  43  13  6
+    05  1   12  23  29  33  38  36  28  29  6   
+    06      9   7   13  25  19  15  18  13  2   3
+    07      4   7   8   14  12  7   8   7   5   
+    08      1   4   4   3   5   5   4   3   3   
+    09          1   1   6   2       2   1   1   
+    10                  3   2       2   1       
+    11                  2       1               
+    12      1       1       1                   
+    13                          1               
+Efficiency is decreased when N is small.
 
 Therefore, Quicksort and merge sort are complementary to each other.
-A hybrid sorting of them is a good idea.
+A hybrid sorting of them is a good combination.
 I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mhaV 1 -A a -B 1000
