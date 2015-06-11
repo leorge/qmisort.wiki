@@ -111,7 +111,7 @@ The most efficient pivot in quick sort is the median element,
 and the least efficient pivot is the smallest/largest element.  
 The following table is the rate of division in partitioning in median-of-3.
 Rate is `left / (left + right)` in number of elements.
-A range of 0.5 is [0.45, 0.55).  
+Range of 0.5 is [0.45, 0.55).  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -3D 2 |
     > src/rate.awk | expand -t 4
@@ -137,39 +137,32 @@ Therefore, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good combination.
 I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge sort.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2mhaV 1 -A a -B 1000
-    arguments : -N 100000 -2mhaV 1 -A a -B 1000
-    qsort(3)     usec = 51451 call = 0      compare = 1536141 copy = 0
-    merge_sort() usec = 53004 call = 99999  compare = 1536141 copy = 1636140
-    qsort_hole() usec = 46056 call = 69524  compare = 2013677 copy = 803086
-    qsort_log2() usec = 52651 call = 62825  compare = 1764970 copy = 898576
-    array_sort() usec = 56821 call = 100000 compare = 1651353 copy = 1256915
-[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Merge sort.  
-[array_sort()](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
-Hybrid sorting of Quicksort and another sorting algorithm set by **-A** option.  
-**-A a** option set merge sort.  
-**-B** option sets a boundary number to change algorithm from Quicksort.  
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1 | tee tmp$$
+    arguments : -N 100000 -mhaV 3 -L 1000 -A m -D 1
+    qsort(3)       usec = 57464 call = 0      compare = 1536327 copy = 0
+    merge_sort()   usec = 62239 call = 99999  compare = 1536327 copy = 1636326
+    qsort_hole()   usec = 51410 call = 69519  compare = 2109098 copy = 796155
+    hybrid_array() usec = 56296 call = 100000 compare = 1685793 copy = 1255331
+Pivot is median of 3 by -V 3 option while N>1000 by -L 1000 option.  
+merge sort by -A m option when N<=1000.  
 
-Copies of merge_sort() and array_sort() are too large,
+Copies of merge_sort() and hybrid_array() are too large,
 and they are slow at a glance.
 Therefore, index sorting of merge sort is better.
-Index sorting is explained in the
+Index sorting is explained later in the
 [next page](https://github.com/leorge/qmisort/wiki/Index-sorting).
-**-A m** option set index sorting of merge sort.
+**-A M** option set index sorting of merge sort.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -2MhaV 1 -A m -B 1000
-    arguments : -N 100000 -2MhaV 1 -B 1000
-    qsort(3)      usec = 50398 call = 0      compare = 1536131 copy = 0
-    imerge_sort() usec = 59272 call = 99999  compare = 1536131 copy = 100012
-    qsort_hole()  usec = 53890 call = 69552  compare = 2031815 copy = 800265
-    qsort_log2()  usec = 53023 call = 62906  compare = 1768003 copy = 897519
-    array_sort()  usec = 51519 call = 100000 compare = 1741140 copy = 437970
-[imerge_sort()](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -MhaV 3 -L 1000 -A M -D 1
+    arguments : -N 100000 -MhaV 3 -L 1000 -A M -D 1
+    qsort(3)       usec = 52639 call = 0      compare = 1536522 copy = 0
+    merge_index()  usec = 57824 call = 99999  compare = 1536522 copy = 100010
+    qsort_hole()   usec = 51731 call = 69475  compare = 1937343 copy = 809268
+    hybrid_array() usec = 57634 call = 100000 compare = 1661061 copy = 445177
+[merge_index()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 Index sorting of merge sort.  
 
 Comparisons and copies of array_sort() are intermediate between Quicksort and merge sort.
-array_sort() is the fastest at a glance.  
 
 The following charts exhibit the relation of boundary number to various N.
 Data series of each array_sort() are average of 10 random data.
