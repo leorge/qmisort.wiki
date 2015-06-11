@@ -137,7 +137,7 @@ Therefore, Quicksort and merge sort are complementary to each other.
 A hybrid sorting of them is a good combination.
 I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge sort.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1 | tee tmp$$
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
     arguments : -N 100000 -mhaV 3 -L 1000 -A m -D 1
     qsort(3)       usec = 57464 call = 0      compare = 1536327 copy = 0
     merge_sort()   usec = 62239 call = 99999  compare = 1536327 copy = 1636326
