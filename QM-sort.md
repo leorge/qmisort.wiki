@@ -1,16 +1,10 @@
-[Time complexity](https://en.wikipedia.org/wiki/Time_complexity)
-of Quicksort is *O*(*N*^2) in the worst case.
-This is a demerit of Quicksort.
-Time complexity of [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-is *O*(*N*log(*N*))
-in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
-This is a **merit** of merge sort.  
-Merge sort divides a list to two sub-list,
-sorts them recursively and merge them back.
-In the worst case of merging,
+Merge sort divides a list to two sub-lists,
+sorts them recursively and merges them back to the list.
+In the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).  
+of merging,
 when a sub-list becomes empty,
-another list holds only **one** element.
-Thus, the number of times to compare is the largest.
+another sub-list holds only **one** element.
+Thus, comparisons is the largest.
 <!-- The following list exhibits comparisons and copies of merge sort in 3 cases:
 the worst, a random and the best.  -->
 
@@ -64,20 +58,28 @@ The factor can't be ignored,
 therefore comparisons of worst case is less than 2 times of the best case.  
 -->
 Comparisons and copies in a random case is not so different from the worst case.
-In the case above, comparisons is only 2% increased: 983041/965558=1.018.  
+In the case above, comparisons is only 2% increased: 983041/965558=1.018.
+This is a **merit** of merge sort.
+In the worst case,
+[time complexity](https://en.wikipedia.org/wiki/Time_complexity)
+of [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
+is *O*(*N*log(*N*)),
+and quick sort is *O*(*N*^2).
+This is a demerit of Quicksort.
 
-Comparisons of merge_sort() is less than quicksort as below.
+For random data,
+comparisons of merge_sort() is less than quicksort as below.
 This is another **merit** of merge_sort().  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhD 1 -aV r -L 8 -A 3
-    arguments : -N 100000 -d3mhD 1 -aV r -L 8 -A 3
-    qsort(3)       usec = 57375 call = 0     compare = 1536218 copy = 0
-    merge_sort()   usec = 57262 call = 99999 compare = 1536218 copy = 1636217
-    qsort_middle() usec = 63825 call = 63678 compare = 2167519 copy = 1348101
-    qsort_med3()   usec = 59899 call = 63542 compare = 1876831 copy = 1368738
-    qsort_hole()   usec = 51711 call = 69525 compare = 2059995 copy = 799227
-    hybrid_array() usec = 58028 call = 78863 compare = 2080648 copy = 978535
-hybrid_array() choose a middle element as a pivot if N<=8 by command options -L 8 -A 3.  
+    $ N=100000; src/random.awk $N | Debug/Sort -N 10000 -d3mhaV r -L 1 -D 1
+    arguments : -N 10000 -d3mhaV r -L 1 -D 1
+    qsort(3)       usec = 5839 call = 0    compare = 120431 copy = 0
+    merge_sort()   usec = 4194 call = 9999 compare = 120431 copy = 130430
+    qsort_middle() usec = 4498 call = 6393 compare = 160705 copy = 112239
+    qsort_med3()   usec = 4494 call = 6365 compare = 149373 copy = 112737
+    qsort_hole()   usec = 3755 call = 6964 compare = 159319 copy = 65398
+    hybrid_array() usec = 3674 call = 6249 compare = 148664 copy = 72019
+hybrid_array() chooses a pivot at random.
 
 However, merge sort have 2 **demerits** against quick sort.
 In Quicksort, probability of copies against comparisons is about 0.5.
