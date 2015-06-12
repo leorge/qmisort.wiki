@@ -117,7 +117,7 @@ Therefore, quick sort is faster than merge sort.
 In quick sort,
 the most efficient pivot is the median element,
 and the least efficient pivot is the smallest/largest element.  
-The following table is the rate of division in partitioning by median-of-3.
+The following table is the rate of division in partitioning by median-of-3.  
 Rate is `left / (left + right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).  
 
