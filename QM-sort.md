@@ -79,7 +79,7 @@ This is another **merit** of merge_sort().
     qsort_med3()   usec = 4494 call = 6365 compare = 149373 copy = 112737
     qsort_hole()   usec = 3755 call = 6964 compare = 159319 copy = 65398
     hybrid_array() usec = 3674 call = 6249 compare = 148664 copy = 72019
-hybrid_array() chooses a pivot at random.
+hybrid_array() chooses a pivot at random by -V r -L 1 option.
 
 However, merge sort have 2 **demerits** against quick sort.
 In Quicksort, probability of copies against comparisons is about 0.5.
