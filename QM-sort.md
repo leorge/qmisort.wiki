@@ -5,6 +5,12 @@ Time complexity of [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 is *O*(*N*log(*N*))
 in the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 This is a **merit** of merge sort.  
+Merge sort divides a list to two sub-list,
+sorts them recursively and merge them back.
+In the worst case of merging,
+when a sub-list becomes empty,
+another list holds only **one** element.
+Thus, the number of times to compare is the largest.
 <!-- The following list exhibits comparisons and copies of merge sort in 3 cases:
 the worst, a random and the best.  -->
 
@@ -45,8 +51,6 @@ Depth of recursion is log2(N).
 Therefore comparisons is about **N\*log2(N)/2**.
 When N=2^16=65536, comparisons is 65536\*16/2=524288.
 See above.  
-In the worst case,
-when a list becomes empty, another list holds **one** element.
 The remained element is appended to the merge list without comparison.
 Thus, the number of merged lists is the number of remained elements.
 At the depth d(=0,...,log2(N) -1),
