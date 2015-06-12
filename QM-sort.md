@@ -111,11 +111,13 @@ that copies an source array and use them alternately.
     B : (1, 3), (0, 2)      Merge B to A
 
     A : (0, 1, 2, 3)        Discard B
-Copy of the source array requires a large memory if N is large.
+Copy of the source array requires a large memory if N is large.  
+Therefore, quick sort is faster than merge sort.
 
-The most efficient pivot in quick sort is the median element,
+In quick sort,
+the most efficient pivot is the median element,
 and the least efficient pivot is the smallest/largest element.  
-The following table is the rate of division in partitioning in median-of-3.
+The following table is the rate of division in partitioning of median-of-3 quick sort.
 Rate is `left / (left + right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).  
 
