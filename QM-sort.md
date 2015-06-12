@@ -1,6 +1,6 @@
 Merge sort divides a list to two sub-lists,
 sorts them recursively and merges them back to the list.
-In the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).  
+In the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms)
 of merging,
 when a sub-list becomes empty,
 another sub-list holds only **one** element.
