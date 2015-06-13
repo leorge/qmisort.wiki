@@ -88,7 +88,7 @@ Thus, Copies in merge_sort() is much more than quick sort.
 This is a **demerit** of merge sort and merit of quick sort.  
 
 Space complexity of quick sort is *O*(log(*n*)),
-and space complexity of conventional merge sort is *O*(*n*).
+and space complexity of merge sort is *O*(*n*).
 This is another **demerit** of merge sort and merit of quick sort.  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
@@ -112,7 +112,7 @@ that copies an source array and use them alternately.
 
     A : (0, 1, 2, 3)        Discard B
 Copy of the source array requires a large memory if N is large.  
-Therefore, quick sort is faster than merge sort.
+<!-- Therefore, quick sort is faster than merge sort.-->
 
 In quick sort,
 the most efficient pivot is the median element,
