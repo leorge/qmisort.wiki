@@ -63,8 +63,8 @@ In the case above, comparisons is only 2% increased: 983041/965558=1.018.
 This is a **merit** of merge sort.
 In the worst case,
 [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
-of merge sort is *O*(*N*log(*N*)),
-and quick sort is *O*(*N*^2).
+of merge sort is *O*(*n*log(*n*)),
+and quick sort is *O*(*n*^2).
 This is a demerit of Quicksort.
 
 For random data,
