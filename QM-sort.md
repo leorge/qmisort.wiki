@@ -114,7 +114,7 @@ Thus, Copies in merge_sort() is much more than quick sort.
 This is another **demerit** of merge sort and merit of quick sort.  
 Therefore, quick sort is faster than merge sort.
 
-In quick sort,
+In quick sort
 the most efficient pivot is the median element,
 and the least efficient pivot is the smallest/largest element.  
 The following table is the rate of division in partitioning by median-of-3.  
@@ -139,11 +139,13 @@ Range of 0.5 is [0.45, 0.55).
     11                  2       1               
     12      1       1       1                   
     13                          1       
-Left index is N of sub-list.  
-        
-Efficiency is decreased when N is small.
+Left index is log2(N).  
+If a pivot is chosen from several elements,
+efficiency is decreased when N is small.
+This is another **demerit** of quick sort.
 
-Therefore, change to merge sort when N becomes small is a good solution.
+I think that quick sort and merge sort are complementary to each other.
+Thus, hybrid sorting with merge sort is better than entire quick sort.
 I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
@@ -152,10 +154,10 @@ I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
     merge_sort()   usec = 62239 call = 99999  compare = 1536327 copy = 1636326
     qsort_hole()   usec = 51410 call = 69519  compare = 2109098 copy = 796155
     hybrid_array() usec = 56296 call = 100000 compare = 1685793 copy = 1255331
-Pivot is median of 3 by -V 3 option while N>1000 by -L 1000 option.  
+Pivot is median of 3 while N>1000 by -V 3 -L 1000 option.  
 merge sort by -A m option when N<=1000.  
 
-Copies of merge_sort() and hybrid_array() are too large,
+Copies of merge_sort() and hybrid_array() are larger than qsort_hole(),
 and they are slow at a glance.
 Therefore, index sorting of merge sort is better.
 Index sorting is explained later in the
