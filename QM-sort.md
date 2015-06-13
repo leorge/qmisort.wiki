@@ -81,15 +81,10 @@ This is another **merit** of merge_sort().
     hybrid_array() usec = 3674 call = 6249 compare = 148664 copy = 72019
 hybrid_array() chooses a pivot at random by -V r -L 1 option.
 
-However, merge sort have 2 **demerits** against quick sort.
-In Quicksort, probability of copies against comparisons is about 0.5.
-Copies in merge_sort() are comparisons + calls; 1536218 + 99999 = 1636217.
-Thus, Copies in merge_sort() is much more than quick sort.
-This is a **demerit** of merge sort and merit of quick sort.  
-
+However, merge sort have 2 **demerits** against quick sort.  
 Space complexity of quick sort is *O*(log(*n*)),
 and space complexity of merge sort is *O*(*n*).
-This is another **demerit** of merge sort and merit of quick sort.  
+This is a **demerit** of merge sort and merit of quick sort.  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
@@ -112,7 +107,12 @@ that copies an source array and use them alternately.
 
     A : (0, 1, 2, 3)        Discard B
 Copy of the source array requires a large memory if N is large.  
-<!-- Therefore, quick sort is faster than merge sort.-->
+
+In Quicksort, probability of copies after comparisons is about 0.5.
+Copies in merge_sort() are comparisons + calls; 1536218 + 99999 = 1636217.
+Thus, Copies in merge_sort() is much more than quick sort.
+This is another **demerit** of merge sort and merit of quick sort.  
+Therefore, quick sort is faster than merge sort.
 
 In quick sort,
 the most efficient pivot is the median element,
@@ -138,12 +138,13 @@ Range of 0.5 is [0.45, 0.55).
     10                  3   2       2   1       
     11                  2       1               
     12      1       1       1                   
-    13                          1               
+    13                          1       
+Left index is N of sub-list.  
+        
 Efficiency is decreased when N is small.
 
-Therefore, Quicksort and merge sort are complementary to each other.
-A hybrid sorting of them is a good combination.
-I named it **QM sort** that is an abbreviation of **Q**uicksort and **M**erge sort.
+Therefore, change to merge sort when N becomes small is a good solution.
+I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
     arguments : -N 100000 -mhaV 3 -L 1000 -A m -D 1
