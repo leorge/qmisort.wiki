@@ -1,3 +1,17 @@
+Index is an array of pointers.
+A pointer is a memory address of variable,
+array element,
+base address of array,
+entry point of a function
+and so on.
+Memory access with a pointer is faster than array indexing A[x],
+because the calculation is required before memory access as below.
+
+    A[x] = base_address_of_array + element_size * offset_x
+Copy of array element by memcpy(3) is slower than pointer operation.
+Because memcpy(3) is a subroutine that requires several or many CPU instructions.
+On the contrary, pointer operation is one CPU instruction.
+
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
