@@ -154,7 +154,7 @@ I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
     merge_sort()   usec = 62239 call = 99999  compare = 1536327 copy = 1636326
     qsort_hole()   usec = 51410 call = 69519  compare = 2109098 copy = 796155
     hybrid_array() usec = 56296 call = 100000 compare = 1685793 copy = 1255331
-Pivot is median of 3 while N>1000 by -V 3 -L 1000 option.  
+Pivot is median of random 3 elements while N>1000 by -V 3 -L 1000 option.  
 merge sort by -A m option when N<=1000.  
 
 Copies of merge_sort() and hybrid_array() are larger than qsort_hole(),
@@ -185,7 +185,7 @@ hybrid_array become faster than qsort_hole.
 Behavior of merge_index is described
 [later](https://github.com/leorge/qmisort/wiki/Index-sorting).  
 
-
+<!--
 The following charts exhibit the relation of boundary number to various N.
 Data series of each array_sort() are average of 10 random data.
 Data series of other functions are average of 30 random data.
@@ -221,29 +221,32 @@ Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort(3) at N
 ![Array16](https://github.com/leorge/qmisort/wiki/images/array16.png)  
 Raw data is [here](https://github.com/leorge/qmisort/wiki/text/eval16).  
 array_sort() and qsort_hole() are comparable in processing time.  
-However, array_sort() is tolerant of 
+-->
+
+hybrid_array() is tolerant of 
 [intentional data](https://github.com/leorge/qmisort/wiki/Intentional-input).  
 sorted data :
 
-    $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -haV 1 -B 1000
-    arguments : -N 10000 -haV 1 -B 1000
-    qsort(3)     usec = 2741   call = 0     compare = 64608    copy = 0
-    qsort_hole() usec = 668925 call = 9999  compare = 49995000 copy = 19998
-    array_sort() usec = 1762   call = 10000 compare = 84589    copy = 56
+    $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -haV 3 -L 1000 -A M -D 1
+    arguments : -N 10000 -haV 3 -L 1000 -A M -D 1
+    qsort(3)       usec = 1429   call = 0     compare = 64608    copy = 0
+    qsort_hole()   usec = 651791 call = 9999  compare = 49995000 copy = 19998
+    hybrid_array() usec = 2460   call = 10000 compare = 84362    copy = 56
 same data :
 
-    $ for i in `seq 1 $N`; do echo 9999; done | Debug/Sort -N $N -haV 1 -B 1000
-    arguments : -N 10000 -haV 1 -B 1000
-    qsort(3)     usec = 1839   call = 0    compare = 64608    copy = 0
-    qsort_hole() usec = 694171 call = 9999 compare = 49995000 copy = 19998
-    array_sort() usec = 160    call = 1    compare = 10002    copy = 4
+    $ for i in `seq 1 $N`; do echo 9999; done |
+    > Debug/Sort -N $N -haV 3 -L 1000 -A M -D 1
+    arguments : -N 10000 -haV 3 -L 1000 -A M -D 1
+    qsort(3)       usec = 1644   call = 0    compare = 64608    copy = 0
+    qsort_hole()   usec = 684384 call = 9999 compare = 49995000 copy = 19998
+    hybrid_array() usec = 167    call = 1    compare = 10002    copy = 4
 median-of-3 killer :
 
-    $ src/median3.awk $N | Debug/Sort -N $N -haV 1 -B 1000
-    arguments : -N 10000 -haV 1 -B 1000
-    qsort(3)     usec = 6498   call = 0     compare = 74594    copy = 0
-    qsort_hole() usec = 361583 call = 5000  compare = 25000000 copy = 19999
-    array_sort() usec = 2372   call = 10000 compare = 96285    copy = 10063
+    $ src/median3.awk $N | Debug/Sort -N $N -haV 3 -L 1000 -A M -D 1
+    arguments : -N 10000 -haV 3 -L 1000 -A M -D 1
+    qsort(3)       usec = 1828   call = 0     compare = 74594    copy = 0
+    qsort_hole()   usec = 358938 call = 5000  compare = 25000000 copy = 19999
+    hybrid_array() usec = 870    call = 10000 compare = 96206    copy = 10063
 valley pattern :
 
     $ src/valley.awk $N | Debug/Sort -N $N -haV 1 -B 1000
