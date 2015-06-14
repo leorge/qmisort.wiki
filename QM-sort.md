@@ -144,8 +144,10 @@ If a pivot is chosen from several elements,
 efficiency is decreased when N is small.
 This is another **demerit** of quick sort.
 I think that hybrid sorting with merge sort is better than entire quick sort.
-Because, comparisons of merge sort is less than that of quick sort in random data,
-Worst case of merge sort is not so degraded.  
+Because,
+comparisons of merge sort is less than that of quick sort in random data,
+worst case of merge sort is not so degraded,
+demerit of merge sort is not severe if N is small.  
 I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
