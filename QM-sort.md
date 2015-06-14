@@ -143,6 +143,7 @@ Left index is log2(N).
 If a pivot is chosen from several elements,
 efficiency is decreased when N is small.
 This is another **demerit** of quick sort.  
+
 I think that hybrid sorting with merge sort is better than entire quick sort,
 because
 comparisons of merge sort is less than that of quick sort in random data,
