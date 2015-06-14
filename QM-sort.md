@@ -119,7 +119,8 @@ the most efficient pivot is the median element,
 and the least efficient pivot is the smallest/largest element.  
 The following table is the rate of division in partitioning by median-of-3.  
 Rate is `left/(left+right)` in number of elements.
-Range of 0.5 is [0.45, 0.55).  
+Range of 0.5 is [0.45, 0.55).
+Left index is log2(N).  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -3D 2 |
     > src/rate.awk | expand -t 4
@@ -139,13 +140,12 @@ Range of 0.5 is [0.45, 0.55).
     11                  2       1               
     12      1       1       1                   
     13                          1       
-Left index is log2(N).  
 If a pivot is chosen from several elements,
 efficiency is decreased when N is small.
 This is another **demerit** of quick sort.
-
-I think that quick sort and merge sort are complementary to each other.
-Thus, hybrid sorting with merge sort is better than entire quick sort.
+I think that hybrid sorting with merge sort is better than entire quick sort.
+Because, comparisons of merge sort is less than that of quick sort in random data,
+Worst case of merge sort is not so degraded.
 I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
@@ -173,7 +173,17 @@ Index sorting is explained later in the
 [merge_index()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 Index sorting of merge sort.  
 
-Comparisons and copies of array_sort() are intermediate between Quicksort and merge sort.
+Comparisons and copies of array_sort() are intermediate between Quicksort and merge sort.  
+The following chart exhibits performance in various N.
+X axis is log2(n).
+Y axis is normalized ***elapsed time* / *n*log(*n*)**,
+where elapsed time of qsort(3) at N=2^20=1M is 1.  
+![QMsort](https://github.com/leorge/qmisort/wiki/images/QMsort.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/QMsort).
+hybrid_array become faster than qsort_hole.
+Behavior of merge_index is described
+[later](https://github.com/leorge/qmisort/wiki/Index-sorting).  
+
 
 The following charts exhibit the relation of boundary number to various N.
 Data series of each array_sort() are average of 10 random data.
