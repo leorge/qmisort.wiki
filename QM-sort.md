@@ -174,6 +174,7 @@ Index sorting is explained later in the
 Index sorting of merge sort.  
 
 Comparisons and copies of array_sort() are intermediate between Quicksort and merge sort.  
+
 The following chart exhibits performance in various N.
 X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
