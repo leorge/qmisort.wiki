@@ -249,12 +249,11 @@ median-of-3 killer :
     hybrid_array() usec = 870    call = 10000 compare = 96206    copy = 10063
 valley pattern :
 
-    $ src/valley.awk $N | Debug/Sort -N $N -haV 1 -B 1000
-    arguments : -N 10000 -haV 1 -B 1000
-    qsort(3)     usec = 1811 call = 0     compare = 71807  copy = 0
-    qsort_hole() usec = 8275 call = 6649  compare = 403154 copy = 67196
-    array_sort() usec = 3202 call = 10000 compare = 96509  copy = 29890
-
+    $ src/valley.awk $N | Debug/Sort -N $N -haV 3 -L 1000 -A M -D 1
+    arguments : -N 10000 -haV 3 -L 1000 -A M -D 1
+    qsort(3)       usec = 2666 call = 0     compare = 71807  copy = 0
+    qsort_hole()   usec = 8777 call = 6649  compare = 403154 copy = 67196
+    hybrid_array() usec = 2683 call = 10000 compare = 97473  copy = 31394  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
