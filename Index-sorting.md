@@ -1,12 +1,11 @@
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMaV 1
-    arguments : -N 100000 -mMaV 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMD 1
+    arguments : -N 100000 -mMD 1
     qsort(3)      usec = 56249 call = 0     compare = 1536150 copy = 0
     merge_sort()  usec = 55292 call = 99999 compare = 1536150 copy = 1636149
     imerge_sort() usec = 52769 call = 99999 compare = 1536150 copy = 100011
-    array_sort()  usec = 54481 call = 98430 compare = 1799875 copy = 784734
 [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 Array sorting of merge sort.  
 [imerge_sort](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
