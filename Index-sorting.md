@@ -40,7 +40,7 @@ Example of cyclic permutation is below.
     ( a,  b,  c,  d)      Pick up 4th index '&d' that points 4th element.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
-
+<!--
 index_sort() is an index sorting of QM sort.
 The following charts exhibits performance in various boundary size **B**
 to change scheme from Quicksort to merge sort.
@@ -52,7 +52,8 @@ Raw data : [N=2^21](https://github.com/leorge/qmisort/wiki/text/indexB21),
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/indexB15)  
 index_sort() is slower than imerge_sort().
 Thus, imerge_sort() is better. 
-
+-->
+hybrid_index() is an index sorting of QM sort.
 The following charts exhibits performance in various element size and N
 to compare array sorting and index sorting.
 Only imerge_sort() is index sorting.
