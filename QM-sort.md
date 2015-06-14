@@ -164,8 +164,8 @@ merge sort by -A m option when N<=1000.
 Copies of merge_sort() and hybrid_array() are larger than qsort_hole(),
 and they are slow at a glance.
 Therefore, index sorting of merge sort is better.
-Index sorting is explained later in the
-[next page](https://github.com/leorge/qmisort/wiki/Index-sorting).  
+Index sorting is explained
+[later](https://github.com/leorge/qmisort/wiki/Index-sorting).  
 **-A M** option set index sorting of merge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -MhaV 3 -L 1000 -A M -D 1
