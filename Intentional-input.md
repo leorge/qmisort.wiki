@@ -179,7 +179,7 @@ the first element is chosen if N is less than 1/p when p\<0.5,
 the last element is chosen if N is less than 1/(1-p) when p>0.5.
 For example,
 if p=0.01 or 0.09 and N<100 then the first or last element is chosen as a pivot.
-It is not a rare case.
+This is not a rare case.
 
 The following test tries **N times** with sorted data.
 
