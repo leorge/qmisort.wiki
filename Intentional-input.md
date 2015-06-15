@@ -172,13 +172,21 @@ for valley data are much more than that for random data below.
 
 I guess that randomize function should be used to choose a pivot.  
 And moreover, pivot must be median of plural elements.
-If an element is chosen at random as a pivot,
+If one element is chosen as a pivot at random,
 sorted data is sometimes worst data.
 Because if a random number is p in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
-the last element is chosen if N is less than 1/(1-p) when p\>0.5.
+the last element is chosen if N is less than 1/(1-p) when p>0.5.
 For example,
 if p=0.01 or 0.09 and N<100 then the first or last element is chosen as a pivot.
+
+The following test tries **N times** with sorted data.
+
+    $ for i in `seq 1 $N`; do seq -w 0 9999 |
+    $ Debug/Sort -N $N -aV r -L 1 -D 1; sleep 1; done | grep hybrid > result
+-V r option chooses an element as a pivot at random.
+
+The following test get comparisons of worst case and random case in quick sort.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -hD 1
     arguments : -N 10000 -hD 1
@@ -188,13 +196,8 @@ if p=0.01 or 0.09 and N<100 then the first or last element is chosen as a pivot.
     arguments : -N 10000 -hD 1 data
     qsort(3)     usec = 2068   call = 0    compare = 64608    copy = 0
     qsort_hole() usec = 675115 call = 9999 compare = 49995000 copy = 19998
-Comparisons of worst case is 291(=49995000/171434) times of random data in quick sort.  
-The following test tries **N times** with sorted data.
-
-    $ for i in `seq 1 $N`; do seq -w 0 9999 |
-    $ Debug/Sort -N $N -aV r -L 1 -D 1; sleep 1; done | grep hybrid > result
--V r option chooses an element as a pivot at random.
-
+    $ echo 49995000/171434 | bc
+    291
 100 times of comparisons for random data is near to the worst case.
 
     $ awk '$10>17143400{print NR, $0}' result
@@ -204,11 +207,14 @@ The following test tries **N times** with sorted data.
     6045 hybrid_array() usec = 271770 call = 7277 compare = 19280588 copy = 24553
     8469 hybrid_array() usec = 260392 call = 7302 compare = 18217670 copy = 24603
     8997 hybrid_array() usec = 472101 call = 7979 compare = 33877420 copy = 25957
-about 30 times of comparisons for random is worse case.
+10 times of comparisons is a wrong case.
 
-    $ awk '$10>500000' result | wc
-        670    9380   50341
-670 times is 7% of tries: 670/10000=0.067.  
+    $ awk '$10>1714340' result | wc
+        124    1612    8836
+about 30 times is below.
+<!-- 10^1.5=31.6 : intermediate of 10 and 100 in logarithm -->
+    $ awk '$10>5000000' result | wc
+         25     325    1807
 
 Therefore,
 
