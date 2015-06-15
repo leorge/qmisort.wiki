@@ -214,8 +214,8 @@ The following test gets comparisons of worst case and random case in quick sort.
         124    1612    8836
     $ echo 10000/124 | bc
     80
-Once for 80 times is wrong.  
-about 30 times is below.
+Once for 80 times is a wrong case.  
+About 30 times of comparisons is below.
 <!-- 10^1.5=31.6 : intermediate of 10 and 100 in logarithm -->
     $ awk '$10>5000000' result | wc
          25     325    1807
