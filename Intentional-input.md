@@ -186,7 +186,7 @@ The following test tries **N times** with sorted data.
     $ Debug/Sort -N $N -aV r -L 1 -D 1; sleep 1; done | grep hybrid > result
 -V r option chooses an element as a pivot at random.
 
-The following test get comparisons of worst case and random case in quick sort.
+The following test gets comparisons of worst case and random case in quick sort.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -hD 1
     arguments : -N 10000 -hD 1
