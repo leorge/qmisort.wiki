@@ -175,9 +175,10 @@ And moreover, pivot must be median of plural elements.
 If an element is chosen at random as a pivot,
 sorted data is sometimes worst data.
 Because if a random number is p in [0.0, 1.0),
-the first element is chosen if N is less than 1/p when p<0.5,
-the last element is chosen if N is greater than 1/(1-p) when p>0.5.
-For example, if p=0.01 and N<100 then the first element is chosen as a pivot.
+the first element is chosen if N is less than 1/p when p\<0.5,
+the last element is chosen if N is less than 1/(1-p) when p\>0.5.
+For example,
+if p=0.01 or 0.09 and N<100 then the first or last element is chosen as a pivot.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -hD 1
     arguments : -N 10000 -hD 1
