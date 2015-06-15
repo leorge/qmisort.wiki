@@ -183,13 +183,13 @@ It is not a rare case.
 
 The following test tries **N times** with sorted data.
 
-    $ for i in `seq 1 $N`; do seq -w 0 9999 |
+    $ N=10000; for i in `seq 1 $N`; do seq -w 0 9999 |
     $ Debug/Sort -N $N -aV r -L 1 -D 1; sleep 1; done | grep hybrid > result
 -V r option chooses an element as a pivot at random.
 
 The following test gets comparisons of worst case and random case in quick sort.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -hD 1
+    $ src/random.awk $N | Debug/Sort -N $N -hD 1
     arguments : -N 10000 -hD 1
     qsort(3)     usec = 9729 call = 0    compare = 120385 copy = 0
     qsort_hole() usec = 4874 call = 6966 compare = 171434 copy = 64596
