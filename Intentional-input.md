@@ -185,7 +185,7 @@ The following test gets the comparisons with sorted data **N times**.
 
     $ N=10000; src/sorted.awk $N > data    # output 0000 to 9999
     $ Debug/Sort -N $N -R $N -aV r -r 1 -L 1 -D 1 data > depth1
--R $N tests N times
+-R $N tests N times  
 -V r chooses an element as a pivot at random.  
 -r 1 generates a random number once (until depth of recursive call is 1).  
 -L 1 while N>1  
@@ -239,11 +239,12 @@ As One way, random numbers are generated in every choice of a pivot.
     $ awk '1{sum+=$7}END{print sum/(NR-1)}' depth1  # average of call
     6749.51
 Average of Calls is about 6700.
-N/3 times of randomize seems expensively.
+2N/3 times of randomize seems expensively.
 
 As another way,
-randomize is limited by the depth of recursive call.
-
+randomize is limited by the depth of recursive call,
+then reuse random numbers.
+However, while reusing,
 
 Therefore,
 
