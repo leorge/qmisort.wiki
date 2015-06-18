@@ -172,22 +172,25 @@ for valley data are much more than that for random data below.
 
 I guess that randomize function should be used to choose a pivot.  
 And moreover, pivot must be median of plural elements.
-If one element is chosen as a pivot at random,
+If one element is chosen,
 sorted data is sometimes worst data.
 Because if a random number is p in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
 the last element is chosen if N is less than 1/(1-p) when p>0.5.
 For example,
-if p=0.01 or 0.09 and N<100 then the first or last element is chosen as a pivot.
+if p=0.01 or 0.09 and N<100 then the first or last element becomes a pivot.
 This is not a rare case.
 
-The following test tries **N times** with sorted data.
+The following test gets the comparisons with sorted data **N times**.
 
-    $ N=10000; for i in `seq 1 $N`; do seq -w 0 9999 |
-    $ Debug/Sort -N $N -aV r -L 1 -D 1; sleep 1; done | grep hybrid > result
--V r option chooses an element as a pivot at random.
+    $ N=10000; src/sorted.awk $N > data
+    $ Debug/Sort -N $N -R $N -aV r -r 1 -L 1 -D 1 data > depth1
+-R $N tests N times
+-V r chooses an element as a pivot at random.  
+-r 1 generates a random number once (until depth of recursive call is 1).  
+-L 1 while N>1  
 
-The following test gets comparisons of worst case and random case in quick sort.
+The following test gets the comparisons with worst case and random case in quick sort.
 
     $ src/random.awk $N | Debug/Sort -N $N -hD 1
     arguments : -N 10000 -hD 1
@@ -201,7 +204,7 @@ The following test gets comparisons of worst case and random case in quick sort.
     291
 100 times of comparisons for random data is near to the worst case.
 
-    $ awk '$10>17143400{print NR, $0}' result
+    $ awk '$10>17143400{print NR, $0}' depth1
     4103 hybrid_array() usec = 516165 call = 7468 compare = 30182960 copy = 29872
     4420 hybrid_array() usec = 617526 call = 9345 compare = 43883370 copy = 28689
     5261 hybrid_array() usec = 448489 call = 7324 compare = 25761278 copy = 29296
