@@ -190,7 +190,8 @@ The following test gets the comparisons with sorted data **N times**.
 -r 1 generates a random number once (until depth of recursive call is 1).  
 -L 1 while N>1  
 
-The following test gets the comparisons with worst case and random case in quick sort.
+The following test gets the comparisons with worst case and random case
+in the simplest quick sort.
 
     $ src/random.awk $N | Debug/Sort -N $N -hD 1
     arguments : -N 10000 -hD 1
