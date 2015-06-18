@@ -189,6 +189,7 @@ The following test gets the comparisons with sorted data **N times**.
 -V r chooses an element as a pivot at random.  
 -r 1 generates a random number once (until depth of recursive call is 1).  
 -L 1 while N>1  
+data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
 The following test gets the comparisons with worst case and random case
 in the simplest quick sort.
@@ -206,26 +207,28 @@ in the simplest quick sort.
 100 times of comparisons for random data is near to the worst case.
 
     $ awk '$10>17143400{print NR, $0}' depth1
-    4103 hybrid_array() usec = 516165 call = 7468 compare = 30182960 copy = 29872
-    4420 hybrid_array() usec = 617526 call = 9345 compare = 43883370 copy = 28689
-    5261 hybrid_array() usec = 448489 call = 7324 compare = 25761278 copy = 29296
-    6045 hybrid_array() usec = 271770 call = 7277 compare = 19280588 copy = 24553
-    8469 hybrid_array() usec = 260392 call = 7302 compare = 18217670 copy = 24603
-    8997 hybrid_array() usec = 472101 call = 7979 compare = 33877420 copy = 25957
+    287 hybrid_array() usec = 1268 call = 7316 compare = 17884060 copy = 24631
+    959 hybrid_array() usec = 1268 call = 7242 compare = 23631476 copy = 24483
+    1131 hybrid_array() usec = 1268 call = 9999 compare = 49995000 copy = 29997
+    1222 hybrid_array() usec = 1268 call = 7236 compare = 22029563 copy = 24471
+    1228 hybrid_array() usec = 1268 call = 7368 compare = 27024060 copy = 24735
+    2441 hybrid_array() usec = 1268 call = 9999 compare = 49995000 copy = 29997
+    5234 hybrid_array() usec = 1268 call = 7332 compare = 17535203 copy = 24663
+    6833 hybrid_array() usec = 1268 call = 7263 compare = 20172935 copy = 24525
+    7429 hybrid_array() usec = 1268 call = 7266 compare = 19973946 copy = 29064
+    7529 hybrid_array() usec = 1268 call = 7273 compare = 19541320 copy = 24545
+49995000 times of comparisons means that a random number less than 0.00001 is generated.  
+
 10 times of comparisons is a wrong case.
 
-    $ awk '$10>1714340' result | wc
-        124    1612    8836
-    $ echo 10000/124 | bc
-    80
-Once for 80 times is a wrong case.  
-About 30 times of comparisons is below.
-<!-- 10^1.5=31.6 : intermediate of 10 and 100 in logarithm -->
-    $ awk '$10>5000000' result | wc
-         25     325    1807
-    $ echo 10000/25 | bc
-    400
-Once for 400 times.
+    $ awk '$10>1714340' depth1 | wc
+        128    1664    9088
+    $ echo 10000/128 | bc
+    78
+Once for 78 times is a wrong case.
+I guess that this is not a rare case.
+
+
 
 Therefore,
 
