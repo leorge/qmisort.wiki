@@ -66,6 +66,7 @@ As One way, random numbers are generated in every choice of a pivot.
 As another way,
 randomize is limited by the depth of recursive call,
 1回だけと同じリスクがある。
+この辺りはQMソートの後で良い。マージソートに至るまでは乱数を生成しても良いのではないか。
 
 Therefore, pivot must be median of plural elements.
 
