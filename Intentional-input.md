@@ -174,4 +174,4 @@ I guess that randomize function should be used to choose a pivot.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
-[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Randomize)  
+[Next] : [Randomize](https://github.com/leorge/qmisort/wiki/Randomize)  
