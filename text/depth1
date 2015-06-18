@@ -1,16 +1,3 @@
-$ #
-$ # Pivot is a random element against sorted data.
-$ #
-$ #     A random number is created once and reused.
-$ #
-$ #     -R $N : repeat $N times
-$ #     -V r  : an element is chosen as a pivot
-$ #     -r 1  : generate a random number until depth of recursive call is 1
-$ #     -L 1  : while N>1
-$ #     -D 1  : debugging level is 1, show counts
-$ #
-$ N=10000; src/sorted.awk $N | Debug/Sort -N $N -R $N -aV r -r 1 -L 1 -D 1
-arguments : -N 10000 -R 10000 -aV r -r 1 -L 1 -D 1
 qsort(3)       usec = 1268 call = 0    compare = 64608    copy = 0
 hybrid_array() usec = 1268 call = 5811 compare = 117366   copy = 21621
 hybrid_array() usec = 1268 call = 8309 compare = 837374   copy = 33236
