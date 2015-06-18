@@ -164,5 +164,5 @@ Calls in 3-way Quicksort would be 99.
 However, about 250 calls in hybrid_array() is small enough.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
+[Prev] : [Randomize](https://github.com/leorge/qmisort/wiki/Randomize)  
 [Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
