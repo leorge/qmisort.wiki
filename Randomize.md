@@ -17,15 +17,14 @@ The following test gets the comparisons with sorted **N** data **N times**.
 -L 1 while N>1  
 data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
-    $ head -4 depth1
+    $ head -5 depth1
     arguments : -N 10000 -R 10000 -aV r -r 1 -L 1 -D 1 data
-    qsort(3)       usec = 1268 call = 0    compare = 64608    copy = 0
-    hybrid_array() usec = 1268 call = 5811 compare = 117366   copy = 21621
-    hybrid_array() usec = 1268 call = 8309 compare = 837374   copy = 33236
-    hybrid_array() usec = 1268 call = 6366 compare = 129395   copy = 22731
+    qsort(3)       usec = 1503   call = 0    compare = 64608    copy = 0
+    hybrid_array() usec = 3375   call = 6317 compare = 128460   copy = 22633
+    hybrid_array() usec = 2997   call = 7075 compare = 158515   copy = 24149
+    hybrid_array() usec = 2496   call = 5658 compare = 120237   copy = 22632
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
-    19973946 20172935 22029563 23631476 27024060 49995000 49995000
-49995000 comparisons means that random number less than 0.00001 are generated twice.  
+    29205092 31951132 40756930 41044030 44806950 49995000 49995000
 
 Median of random 3 elements resolve this problem.
 The first element is at p\*(N/3) in the list, here p is a random number [0,1).
