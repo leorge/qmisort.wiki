@@ -18,27 +18,38 @@ The following test gets the comparisons with sorted **N** data **N times**.
 data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
     $ head -4 depth1
+    arguments : -N 10000 -R 10000 -aV r -r 1 -L 1 -D 1 data
     qsort(3)       usec = 1268 call = 0    compare = 64608    copy = 0
     hybrid_array() usec = 1268 call = 5811 compare = 117366   copy = 21621
     hybrid_array() usec = 1268 call = 8309 compare = 837374   copy = 33236
     hybrid_array() usec = 1268 call = 6366 compare = 129395   copy = 22731
-    $ awk 'NR>1{print $10}' depth1 | sort -n > tmp$$    # get comparisons
-    $ head -7 tmp$$ | xargs echo    # min.
-    113631 113631 113631 113631 113631 113631 113631
-    $ tail -7 tmp$$ | xargs echo    # max.
+    $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     19973946 20172935 22029563 23631476 27024060 49995000 49995000
-49995000 comparisons means that randoms number less than 0.00001 are generated twice.  
+49995000 comparisons means that random number less than 0.00001 are generated twice.  
 
-To avoid the worst cases, there is several ways.
-As One way, random numbers are generated in every choice of a pivot.
+Median of random 3 elements resolve this problem.
+The first element is at p\*(N/3) in the list, here p is a random number [0,1).
+Distance between other elements are N/3.
+
+    $ N=10000; Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 data > depth3
+    $ awk 'NR>2{print $10}' depth3 | sort -n > tmp$$  # extract comparisons
+    $ head -7 tmp$$ | xargs echo         # min.
+    130241 130259 130398 130430 130444 130471 130487
+    $ tail -7 tmp$$ | xargs echo         # max.
+    137083 137097 137247 137295 137306 137321 137433
+Not quadratic.
+
+For a random data
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -haV 3 -r 1 -L 1 -D 1
+    arguments : -N 10000 -haV 3 -r 1 -L 1 -D 1
+    qsort(3)       usec = 6518 call = 0    compare = 120485 copy = 0
+    qsort_hole()   usec = 4021 call = 6980 compare = 151737 copy = 65545
+    hybrid_array() usec = 4279 call = 5742 compare = 150613 copy = 72908
 
 
-As another way,
-randomize is limited by the depth of recursive call,
-1回だけと同じリスクがある。
-この辺りはQMソートの後で良い。マージソートに至るまでは乱数を生成しても良いのではないか。
 
-Therefore, pivot must be median of plural elements.
+
 
 ***
 [up] :  
