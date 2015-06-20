@@ -33,9 +33,9 @@ Distance between other elements are N/3.
     $ N=10000; Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 data > depth3
     $ awk 'NR>2{print $10}' depth3 | sort -n > tmp$$  # extract comparisons
     $ head -7 tmp$$ | xargs echo         # min.
-    130241 130259 130398 130430 130444 130471 130487
+    130367 130371 130371 130371 130373 130374 130374
     $ tail -7 tmp$$ | xargs echo         # max.
-    137083 137097 137247 137295 137306 137321 137433
+    139166 139166 139166 139166 139166 139166 139166
 Not quadratic.
 
 For a random data
