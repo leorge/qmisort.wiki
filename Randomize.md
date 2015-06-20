@@ -40,16 +40,17 @@ The reason is AND of below.
 1. A random number is reused.
 1. One element is chosen as a pivot.
 
-
 Therefore, there is 2 way to solve this problem.
-Generate a random number in every choice of pivot or
-choose a median of elements as a pivot.
+One is to generate a random number in every choice of pivot
+and another way is to choose a median of plural elements.
 
     $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 data |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     186219 186444 187286 190944 191663 196105 196598
 -r $N generates random numbers until depth of recursive call is $N.
-$N is unreachable.
+$N is unreachable.  
+It is impossible to generate a intentional data to make the worst case.
+However, random function may be expensive.
 
     $ Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 data |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
@@ -59,23 +60,18 @@ The first element is at p\*(N/3) in the list,
 here p is a random number [0,1).
 Distance between elements are N/3.
 
+If a random number is reused,
+it is possible to generate a intentional data to make the worst case.
+The script supposes a certain random number such as 0.0 or 0.5,
+and generates data closely like a script quickx.pl.
+The probability to match the supposed random number and actual random number is 3/N.
+However,
+if random numbers are generated until several depth of recursive call,
+the probability becomes nearly to 0,
+and random function is not expensive.
 
 
 
 
-For a random data
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -haV 3 -r 1 -L 1 -D 1
-    arguments : -N 10000 -haV 3 -r 1 -L 1 -D 1
-    qsort(3)       usec = 6518 call = 0    compare = 120485 copy = 0
-    qsort_hole()   usec = 4021 call = 6980 compare = 151737 copy = 65545
-    hybrid_array() usec = 4279 call = 5742 compare = 150613 copy = 72908
 
 
-
-
-
-***
-[up] :  
-[Prev] :  
-[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
