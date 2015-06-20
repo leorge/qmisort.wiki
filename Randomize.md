@@ -14,7 +14,7 @@ The following test gets the comparisons with sorted **N** data **N times**.
 -R $N repeat test N times  
 -V r chooses an element as a pivot at random.  
 -r 1 generates a random number once (until depth of recursive call is 1).  
--L 1 while N>1  
+-L 1 while N>1: entire quick sort  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
     $ head -5 depth1
@@ -41,7 +41,7 @@ The reason is AND of below.
 1. One element is chosen as a pivot.
 
 Therefore, there is 2 way to solve this problem.
-One is to generate a random number in every choice of pivot
+One is to generate a random number in every choice of pivot,
 and another way is to choose a median of plural elements.
 
     $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 data |
