@@ -7,7 +7,7 @@ less than, equal to, and greater than the pivot
 developed by J. Bentley and D. McIlroy.
 However,
 **watching continuous equal elements** to exclude from partitioning
-is enough to avoid quadratic.  
+is enough to prevent from quadratic.  
 The following code is improved pseudo code.
 
     Quicksort(a[], lo, hi)
