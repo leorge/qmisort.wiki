@@ -59,8 +59,8 @@ then the following recursive Quicksort() do nothing.
 awk script to output the same data.  
 [hybrid_array](https://github.com/leorge/qmisort/blob/master/hybrid_array.c) :
 hybrid sorting of quick sort and another algorithm with hole scheme.  
--V r : Pivot is a random element for hybrid_array().  
--L 1 : Change algorithm if N<=1 for hybrid_array(); i.e. not hybrid.  
+-V r : pivot is a random element for hybrid_array().  
+-L 1 : change algorithm if N<=1 for hybrid_array(); i.e. not hybrid.  
 
 Comparisons in hybrid_array() is N-1,
 and calls is **1**
