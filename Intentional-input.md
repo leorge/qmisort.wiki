@@ -211,7 +211,7 @@ Therefore, there is 2 way to solve this problem.
 One is to generate a random number in every choice of pivot,
 and another way is to choose from plural elements.
 
-    $ # generate in every choice 
+    $ # generate random number in every choice 
     $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 data |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     186219 186444 187286 190944 191663 196105 196598
@@ -222,7 +222,7 @@ It is impossible to generate a intentional data to make the worst case,
 because the probability of the worst case for random data is 1/N!.
 However, random function may be expensive.
 
-    $ # choose from plural elements
+    $ # choose a pivot from plural elements
     $ Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 data |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     139162 139162 139166 139166 139166 139166 139166
