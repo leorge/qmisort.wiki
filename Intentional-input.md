@@ -29,29 +29,22 @@ Pivot is a middle element.
 
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
 generates a killer data for **Median of the first, middle and last** elements.  
-(n-1, 0, 1, 2,..., n-2)  
+(1, 2,..., n-2, n-1, 0)  
 
     $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3aV r -L 1 -D 1
     arguments : -N 10000 -3aV r -L 1 -D 1
     qsort(3)       usec = 1939    call = 0    compare = 74594     copy = 0
-    qsort_med3()   usec = 390210  call = 5001 compare = 25019992  copy = 29997
-    hybrid_array() usec = 3928    call = 7972 compare = 223491    copy = 30041
+    qsort_med3()   usec = 368958  call = 5001 compare = 25024987  copy = 30009
+    hybrid_array() usec = 1411    call = 6745 compare = 115953    copy = 23489
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
 Conventional Quicksort.
 Pivot is median of first, middle and last elements.  
 
 Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).   
 Note that if pivot is median of **2m-1** elements,
-comparisons is about **(N^2)/2m**.
-
-(1, 2, 3,..., 9998, 9999, 0) is also a worst data for median-of 3.  
-
-    $ (seq -w 1 9999; echo 0000) | Debug/Sort -N 10000 -3aV r -L 1 -D 1
-    arguments : -N 10000 -3aV r -L 1 -D 1
-    qsort(3)       usec = 1729    call = 0    compare = 64621     copy = 0
-    qsort_med3()   usec = 368958  call = 5001 compare = 25024987  copy = 30009
-    hybrid_array() usec = 1411    call = 6745 compare = 115953    copy = 23489
+comparisons is about **(N^2)/2m**.  
 The following case is m=5.  
+
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an **optimized version of Quicksort**
 written in java
@@ -215,7 +208,7 @@ The reason is AND of below.
 
 Therefore, there is 2 way to solve this problem.
 One is to generate a random number in every choice of pivot,
-and another way is to choose in plural elements.
+and another way is to choose of plural elements.
 
     $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 data |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
