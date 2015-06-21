@@ -64,7 +64,7 @@ hybrid sorting of quick sort and another algorithm with hole scheme.
 
 Comparisons in hybrid_array() is N-1,
 and calls is **1**
-because calls is not counted up if N==1.  
+because calls is not counted up if N=1.  
 
 Note that outer loop stop at equal element.
 If the outer loop watch continuous eq elements like inner loop,
