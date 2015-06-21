@@ -43,15 +43,17 @@ with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-ecli
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
 Each conventional quick sort algorithm is implemented in a respective functions.
 
+    $ src/random.awk 15 | xargs echo  # Sample of random data
+    07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -fhD 1
     arguments : -N 100000 -fhD 1
     qsort(3)      usec = 55834 call = 0     compare = 1536216 copy = 0
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
     qsort_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
-    $ src/random.awk 15 | xargs echo
-    07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
 src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script to generate random data in src subdirectory.  
+xargs : linux command to build and execute command lines from standard input  
+echo : linux command to display a line of text  
 Debug/Sort : Test program of the debugging build.
 **Sort -?** shows command options.  
 qsort(3) : GNU C library.
@@ -60,8 +62,7 @@ Calls and copies are uncountable.
 simplest conventional quick sort with swaps, pivot is the first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 prototype of the hole scheme.  
-xargs : linux command to build and execute command lines from standard input  
-echo : linux command to display a line of text  
+
 Loop structure of qsort_first() is not 
 [Kernighan and Ritchie](http://algs4.cs.princeton.edu/23quicksort/QuickKR.java.html)
 style, but 
