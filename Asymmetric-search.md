@@ -69,12 +69,12 @@ Note that outer loop stop at equal element.
 If the outer loop watch continuous eq elements like inner loop,
 and input data is
 [**zigzag**](https://github.com/leorge/qmisort/blob/master/n1n1.awk)(n, 1, n, 1, ..., n, 1),
-time complexity is quadratic.
-If a pivot is n, outer loop reach to the last element and set eq to hi-1,
+time complexity becomes quadratic.
+When a pivot is n, outer loop reach to the last element and set eq to hi-1,
 then partition() return hi-1 and hi.
 Thus, first recursive call is Quicksort(a, lo, hi-2);
 number of element decrease 2.
-If a pivot is 1, outer loop stop at the first element n,
+When a pivot is 1, outer loop stop at the first element n,
 and inner loop reach to the first element and set eq to lo+1,
 then partition() return lo and lo+1.
 Thus, second recursive call is Quicksort(a, lo+2, hi);
