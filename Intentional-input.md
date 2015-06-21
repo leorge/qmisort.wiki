@@ -190,6 +190,7 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)
     hybrid_array() usec = 3375   call = 6317 compare = 128460   copy = 22633
     hybrid_array() usec = 2997   call = 7075 compare = 158515   copy = 24149
     hybrid_array() usec = 2496   call = 5658 compare = 120237   copy = 22632
+    $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     29205092 31951132 40756930 41044030 44806950 49995000 49995000
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are encountered twice.
@@ -208,8 +209,9 @@ The reason is AND of below.
 
 Therefore, there is 2 way to solve this problem.
 One is to generate a random number in every choice of pivot,
-and another way is to choose of plural elements.
+and another way is to choose from plural elements.
 
+    $ # generate in every choice 
     $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 data |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     186219 186444 187286 190944 191663 196105 196598
@@ -220,6 +222,7 @@ It is impossible to generate a intentional data to make the worst case,
 because the probability of the worst case for random data is 1/N!.
 However, random function may be expensive.
 
+    $ # choose from plural elements
     $ Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 data |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     139162 139162 139166 139166 139166 139166 139166
@@ -240,9 +243,9 @@ the probability becomes almost 0.
 When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ 27/N^3,
 because median-of-3 reduce 2 elements in the worst division.
 
-After all, the difference of 2 methods is the number of elements to choose a pivot
+After all, the difference of 2 methods is the number of elements to choose a pivot,
 and depth of recursive call.
-Both methods are secure.
+<!-- Both methods are secure. -->
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
