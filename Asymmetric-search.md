@@ -138,6 +138,8 @@ hybrid_array() is efficient.
 
 Shuffled half & half data :  
 
+    $ src/nn11.awk 9 | shuf | xargs echo | code
+    1 1 9 1 1 9 9 9 9
     $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -haV r -L 1 -D 1
     arguments : -N 10000 -haV r -L 1 -D 1
     qsort(3)       usec = 4712   call = 0    compare = 94489    copy = 0
