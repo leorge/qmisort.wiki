@@ -42,7 +42,7 @@ The following code is improved pseudo code.
 This pseudo code divide an array to 3 partitions;
 less, equal, and greater **or equal** elements.  
 
-For same data, outer loop stop at the first element, thus a hole become lo.
+For the same data, outer loop stop at the first element, thus a hole become lo.
 In inner loop, eq stay at the initial hi,
 and hi reach to the hole.
 Thus, Partition() return lo and initial hi,
