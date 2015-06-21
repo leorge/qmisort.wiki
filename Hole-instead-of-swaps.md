@@ -52,7 +52,7 @@ Each conventional quick sort algorithm is implemented in a respective functions.
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
 src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script to generate random data in src subdirectory.  
-Debug/Sort : A test program of the debugging build.
+Debug/Sort : Test program of the debugging build.
 Command options are shown by **Sort -?**.  
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
