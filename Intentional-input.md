@@ -3,7 +3,7 @@ random choice of pivot prevents from most worst cases.
 On the contrary, choice of pivot from fixed positions have worst cases.　　
 
 Sorted data (0, 1, 2, ..., 9998, 9999) is a worst case
-if pivot is the **first** or **last** element as described in the previous page.  
+if a pivot is the **first** or **last** element as described in the previous page.  
 Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
 
     $ seq -w 9999 -1 0 | Debug/Sort -N 10000 -fhaV r -L 1 -D 1
@@ -46,11 +46,11 @@ comparisons is about **(N^2)/2m**.
 The following case is m=5.  
 
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
-is an **optimized version of Quicksort**
+is an optimized version of Quicksort
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-The following code chooses a pivot from elements at **fixed positions** while N > 40;
+The following code chooses a pivot from **9** elements at fixed positions while N > 40;
 positions are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
 
     // use Tukey ninther as partitioning element
@@ -134,6 +134,7 @@ Behavior of pivot choosing can be observed by
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
 and change algorithm to insertion sort if N <=8.  
 
+<!--
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
 is worse than random data for most of Quicksort algorithm.  
 
@@ -162,9 +163,8 @@ for valley data are much more than that for random data below.
     qsort_med3()   usec = 4267 call = 6348 compare = 148299 copy = 112683
     qsort_hole()   usec = 3719 call = 6948 compare = 161087 copy = 64932
     hybrid_array() usec = 3902 call = 6316 compare = 146460 copy = 72778
-
-I think that randomize function should be used to choose a pivot.  
-
+-->
+A random number is necessary but insufficient to choose a secure pivot.  
 If one element is chosen as a pivot at random,
 sorted data is sometimes worst data.
 Because if a random number is **p** in [0.0, 1.0),
@@ -231,7 +231,7 @@ Distances between elements are N/3.
 If a random number is reused,
 it is possible to generate a intentional data to make the worst case by a program.
 The program supposes a certain random number such as 0.0 or 0.5,
-and generates data closely like a script quickx.pl.
+and generates data closely like a script KillerQuickX.pl.
 The probability to match the supposed random number and actual random number is 3/N.
 3/N may not be small.
 However,
