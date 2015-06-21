@@ -1,6 +1,5 @@
-An issue of 
-[many repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
-in input data can't be solved by the choice of pivot.  
+[Many repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
+in input data is an issue of quick sort.
 Repeated [**same** data](https://github.com/leorge/qmisort/blob/master/nnnn.awk) is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divides a partition to 3 partitions;
@@ -56,6 +55,11 @@ then the following recursive Quicksort() do nothing.
     qsort(3)       usec = 1788    call = 0    compare = 64608     copy = 0
     qsort_hole()   usec = 706891  call = 9999 compare = 49995000  copy = 19998
     hybrid_array() usec = 234     call = 1    compare = 9999      copy = 4
+[hybrid_array](https://github.com/leorge/qmisort/blob/master/hybrid_array.c) :
+hybrid sorting of quick sort and another algorithm with hole scheme.  
+-V r : Pivot is a random element for hybrid_array().  
+-L 1 : Change algorithm if N<=1 for hybrid_array(); i.e. not hybrid.  
+
 Comparisons in hybrid_array() is N-1,
 and calls is **1**
 because calls is not counted up if lo==hi.  
