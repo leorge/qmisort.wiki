@@ -63,8 +63,7 @@ hybrid sorting of quick sort and another algorithm with hole scheme.
 -L 1 : change algorithm if N<=1 for hybrid_array(); i.e. not hybrid.  
 
 Comparisons in hybrid_array() is N-1,
-and calls is **1**
-because calls is not counted up if N=1.  
+Calls is **1** because calls is not counted up if N=1.  
 
 Note that outer loop stop at equal element.
 If the outer loop watch continuous eq elements like inner loop,
