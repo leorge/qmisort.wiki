@@ -62,7 +62,6 @@ Calls and copies are uncountable.
 simplest conventional quick sort with swaps, pivot is the first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 prototype of the hole scheme.  
-
 Loop structure of qsort_first() is not 
 [Kernighan and Ritchie](http://algs4.cs.princeton.edu/23quicksort/QuickKR.java.html)
 style, but 
