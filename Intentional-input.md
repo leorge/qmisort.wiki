@@ -243,9 +243,9 @@ the probability becomes almost 0.
 When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ 27/N^3,
 because median-of-3 reduce 2 elements in the worst division.
 
-After all, the difference of 2 methods is the number of elements to choose a pivot,
+Both methods are secure.
+The difference of 2 methods is the number of elements to choose a pivot,
 and depth of recursive call.
-<!-- Both methods are secure. -->
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
