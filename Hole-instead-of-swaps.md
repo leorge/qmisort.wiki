@@ -168,4 +168,4 @@ qsort_med3() is faster than qsort_first() when N is large.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Next] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)
+[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  

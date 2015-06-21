@@ -260,5 +260,5 @@ valley pattern :
     hybrid_array() usec = 2683 call = 10000 compare = 97473  copy = 31394  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
+[Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
 [Next] :  [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  

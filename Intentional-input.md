@@ -248,5 +248,5 @@ The difference of 2 methods is the number of elements to choose a pivot,
 and depth of recursive call.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
-[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
+[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
+[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
