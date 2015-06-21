@@ -56,7 +56,7 @@ then the following recursive Quicksort() do nothing.
     qsort_hole()   usec = 706891  call = 9999 compare = 49995000  copy = 19998
     hybrid_array() usec = 234     call = 1    compare = 9999      copy = 4
 [nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
-Awk script to output the same data.  
+awk script to output the same data.  
 [hybrid_array](https://github.com/leorge/qmisort/blob/master/hybrid_array.c) :
 hybrid sorting of quick sort and another algorithm with hole scheme.  
 -V r : Pivot is a random element for hybrid_array().  
