@@ -53,7 +53,7 @@ Each conventional quick sort algorithm is implemented in a respective functions.
 src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script to generate random data in src subdirectory.  
 Debug/Sort : Test program of the debugging build.
-Command options are shown by **Sort -?**.  
+**Sort -?** shows command options.  
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
