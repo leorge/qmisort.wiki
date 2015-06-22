@@ -232,16 +232,16 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)
 Pivot of qsort_hole() is the last element,
 and compares 49995000 times in sorted data as above.
 -->
-The reason is AND of below.  
+The reason is AND of the followings.  
 
-1. A random number is reused.
-1. One element is chosen as a pivot.
+1. Random number is reused.
+1. Single element is chosen as a pivot.
 
 Therefore, there is 2 way to solve this problem.
-One is to generate a random number in every choice of pivot,
+One is to generate random numbers in every choice of pivot,
 and another way is to choose from plural elements.
 
-    $ # generate random number in every choice 
+    $ # generate random numbers in every choice 
     $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 data |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     186219 186444 187286 190944 191663 196105 196598
@@ -250,7 +250,7 @@ $N is unreachable.
 
 It is impossible to generate a intentional data to make the worst case,
 because the probability of the worst case for random data is 1/N!.
-However, random function may be expensive.
+However, a function to generate a random number may be expensive.
 
     $ # choose a pivot from plural elements
     $ Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 data |
@@ -261,10 +261,10 @@ The first element is at p\*(N/3) in the list,
 here p is a random number [0,1).
 Distances between elements are N/3.
 
-If a random number is reused,
+If a random number is reused in this case,
 it is possible to generate a intentional data to make the worst case by a program.
 The program supposes a certain random number such as 0.0 or 0.5,
-and generates data closely like a script KillerQuickX.pl.
+and generates data closely like a script QuickX_Killer.pl.
 The probability to match the supposed random number and actual random number is 3/N.
 3/N may not be small.
 However,
@@ -274,8 +274,6 @@ When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ 27/N^3,
 because median-of-3 reduce 2 elements in the worst division.
 
 Both methods are secure.
-The difference of 2 methods is the number of elements to choose a pivot,
-and depth of recursive call.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
