@@ -59,7 +59,7 @@ generates a killer data for it.
     qsort_middle() usec = 849399  call = 9999 compare = 50014998  copy = 29997
     hybrid_array() usec = 3058    call = 6323 compare = 134184    copy = 55503
 
-qsort_med3() has alse a weak point.
+qsort_med3() has also a weak point.
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
 generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
@@ -69,15 +69,14 @@ generates a killer data for it.
     qsort(3)       usec = 1939    call = 0    compare = 74594     copy = 0
     qsort_med3()   usec = 368958  call = 5001 compare = 25024987  copy = 30009
     hybrid_array() usec = 1411    call = 6745 compare = 115953    copy = 23489
-[qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
-Conventional Quicksort.
-Pivot is median of first, middle and last elements.  
-
 Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).   
 Note that if pivot is median of **2m-1** elements,
 comparisons is about **(N^2)/2m**.  
-The following case is m=5.  
+If the elements are at the fixed positions,
+an intentional data may be generated.
 
+For example,
+the following case is median of 3 median of 3.  
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an optimized version of Quicksort
 written in java
