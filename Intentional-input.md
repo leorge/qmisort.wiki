@@ -198,7 +198,7 @@ for valley data are much more than that for random data below.
 -->
 Elements for a pivot should be at random position.
 However, a single element chosen as a pivot is not secure.
-sorted data is sometimes worst data.
+Sorted data is sometimes worst data.
 Because if a random number is **p** in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
 the last element is chosen if N is less than 1/(1-p) when p>0.5.
