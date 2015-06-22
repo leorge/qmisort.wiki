@@ -210,10 +210,8 @@ The following test gets the comparisons with sorted **N** data **N times**.
 
     $ N=10000; src/sorted.awk $N > data    # output 0000 to 9999
     $ Debug/Sort -N $N -R $N -aV r -r 1 -L 1 -D 1 data > depth1
--R $N repeat test N times  
--V r chooses an element as a pivot at random.  
--r 1 generates a random number once (until depth of recursive call is 1).  
--L 1 while N>1: entire quick sort  
+-R $N : repeat test N times  
+-r 1 : generates a random number once (until depth of recursive call is 1).  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
     $ head -5 depth1
