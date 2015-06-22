@@ -6,7 +6,7 @@ is a solution that divides a partition to 3 partitions;
 less than, equal to, and greater than the pivot
 developed by J. Bentley and D. McIlroy.
 However,
-**watching continuous equal elements** to exclude from partitioning
+**exclude continuous equal elements** from partitioning
 is enough to prevent from quadratic.  
 The following code is improved pseudo code.
 
