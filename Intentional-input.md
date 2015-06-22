@@ -223,15 +223,15 @@ The following test gets the comparisons with sorted **N** data **N times**.
 -r 1 : generates a random number once (until depth of recursive call is 1).  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
-49995000 comparisons means that the random numbers less than 1/N (=0.0001) are encountered twice.
-
+49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
+<!--
     $ Debug/Sort -N $N -hD 1 data
     arguments : -N 10000 -hD 1
     qsort(3)     usec = 1967   call = 0    compare = 64608    copy = 0
     qsort_hole() usec = 693923 call = 9999 compare = 49995000 copy = 19998
 Pivot of qsort_hole() is the last element,
 and compares 49995000 times in sorted data as above.
-
+-->
 The reason is AND of below.  
 
 1. A random number is reused.
