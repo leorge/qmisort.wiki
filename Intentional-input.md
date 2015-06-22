@@ -73,7 +73,7 @@ Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).
 Note that if pivot is median of **2m-1** elements,
 comparisons is about **(N^2)/2m**.  
 If the elements are at the fixed positions,
-an intentional data may be generated.
+it may be possible to make an intentional data for the worst case.
 
 For example,
 the following case is median of 3 median of 3.  
@@ -125,8 +125,10 @@ Time complexity is exhibited as quadratic while N < 40000.
 If N is 40000 this program is **crashed!**  
 QuickX is modified to output elapsed time.
 [CrashX.sh](https://github.com/leorge/qmisort/blob/master/CrashX.sh)
-is a shell script to download files and crash QuickX.java.    
-Behavior of pivot choosing can be observed by
+is a shell script to download files,
+build QuickX.java,
+launch it then crash.  
+<!-- Behavior of pivot choosing can be observed by
 [QuickX.pl](https://github.com/leorge/QuickJava/blob/master/QuickX.pl).  
 
     $ ./KillQuickX.pl 64 | xargs ./QuickX.pl
@@ -164,8 +166,7 @@ Behavior of pivot choosing can be observed by
     40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59
     60 61 62 63
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
-and change algorithm to insertion sort if N <=8.  
-
+and change algorithm to insertion sort if N <=8.  -->
 <!--
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
 is worse than random data for most of Quicksort algorithm.  
