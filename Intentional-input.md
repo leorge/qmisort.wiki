@@ -44,17 +44,9 @@ Comparisons of qsort_middle(), qsort_med3() and hybrid_array() are reduced.
 <!-- qsort_middle() and qsort_med3() swap the first and middle elements twice in every recursive call,
 and a swap copies 3 times,
 thus number of copies is 6 times of calls 1976*6 = 11856.
-Copies of qsort_hole() is twice of calls (=N-1).  -->
+Copies of qsort_hole() is twice of calls (=N-1).  
 
-Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
-
-    $ seq -w 9999 -1 0 | Debug/Sort -N 10000 -fhaV r -L 1 -D 1
-    arguments : -N 10000 -fhaV r -L 1 -D 1
-    qsort(3)       usec = 1654   call = 0    compare = 69008    copy = 0
-    qsort_first()  usec = 744134 call = 9999 compare = 50009998 copy = 15000
-    qsort_hole()   usec = 649925 call = 9999 compare = 49995000 copy = 24998
-    hybrid_array() usec = 2939   call = 6673 compare = 132240   copy = 35220
-Comparisons of qsort_first() and qsort_hole() is about **(N^2)/2**, i.e. *O*(*n*^2).  
+Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is not a worst case. -->
 
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
 generates a killer data if a pivot is the **middle** element.  
