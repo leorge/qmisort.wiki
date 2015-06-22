@@ -239,7 +239,7 @@ The reason is AND of the followings.
 
 Therefore, there is 2 way to solve this problem.
 One is to generate random numbers in every choice of pivot,
-and another way is to choose from plural elements.
+and another is to choose from plural elements.
 
     $ # generate random numbers in every choice 
     $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 data |
