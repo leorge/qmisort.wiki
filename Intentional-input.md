@@ -39,19 +39,12 @@ For example, middle, median-of-3, random etc.
 Conventional Quicksort with swaps. Pivot is the middle element.  
 [qsort_med3](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
 Conventional Quicksort with swaps. Pivot is the median of the first, middle and last elements.  
-[hybrid_array](https://github.com/leorge/qmisort/blob/master/hybrid_array.c) :
-hybrid sorting of quick sort and another algorithm with hole scheme.  
--V r -L 1 : Options for hybrid_array().
-Pivot is a **random** element while N > 1. Thus, not hybrid.
-Random number is generated once in the Release Build Program,
-each time in the Debug Build Program.
 
 Comparisons of qsort_middle(), qsort_med3() and hybrid_array() are reduced.
 <!-- qsort_middle() and qsort_med3() swap the first and middle elements twice in every recursive call,
 and a swap copies 3 times,
 thus number of copies is 6 times of calls 1976*6 = 11856.
-Copies of qsort_hole() is twice of calls (=N-1).
-Calls and copies of hybrid_array() is not so different to qsort_hole().  -->
+Copies of qsort_hole() is twice of calls (=N-1).  -->
 
 The following chart exhibits accurate elapsed time for random data.  
 ![middle16](https://github.com/leorge/qmisort/wiki/images/middle16.png)  
