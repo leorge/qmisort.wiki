@@ -3,7 +3,7 @@ I have improved an implementation of
 in [C language](http://en.wikipedia.org/wiki/C_(programming_language)).
 [Hole scheme](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
 reduces copies about 2/3 from swap scheme.
-[Asymmetric search](https://github.com/leorge/qmisort/wiki/Time-complexity)
+[Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
 and excluding continuous elements from partitioning solves
 the issue of [repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
 simply.

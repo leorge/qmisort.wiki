@@ -102,4 +102,4 @@ Sample output of the Release Build Program is below.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Next] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
+[Next] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
