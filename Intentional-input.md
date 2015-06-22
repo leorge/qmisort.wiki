@@ -128,7 +128,7 @@ QuickX is modified to output elapsed time.
 is a shell script to download files,
 build QuickX and launch it.
 Caution : Try it in a temporary directory.  
-<!-- Behavior of pivot choosing can be observed by
+Behavior of pivot choosing can be observed by
 [QuickX.pl](https://github.com/leorge/QuickJava/blob/master/QuickX.pl).  
 
     $ ./KillQuickX.pl 64 | xargs ./QuickX.pl
@@ -166,7 +166,7 @@ Caution : Try it in a temporary directory.
     40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59
     60 61 62 63
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
-and change algorithm to insertion sort if N <=8.  -->
+and change algorithm to insertion sort if N <=8.  
 <!--
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
 is worse than random data for most of Quicksort algorithm.  
@@ -265,13 +265,13 @@ Distances between elements are N/3.
 If a random number is reused in this case,
 it is possible to generate a intentional data to make the worst case by a program.
 The program supposes a certain random number such as 0.0 or 0.5,
-and generates data closely like a script QuickX_Killer.pl.
+and generates data like a script QuickX_Killer.pl.
 The probability to match the supposed random number and actual random number is 3/N.
 3/N may not be small.
 However,
 if random numbers are generated until several depth of recursive call,
 the probability becomes almost 0.
-When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ 27/N^3,
+When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ (3/N)^3,
 because median-of-3 reduce 2 elements in the worst division.
 
 Both methods are secure.
