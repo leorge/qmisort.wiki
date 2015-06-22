@@ -46,24 +46,6 @@ and a swap copies 3 times,
 thus number of copies is 6 times of calls 1976*6 = 11856.
 Copies of qsort_hole() is twice of calls (=N-1).  -->
 
-The following chart exhibits accurate elapsed time for random data.  
-![middle16](https://github.com/leorge/qmisort/wiki/images/middle16.png)  
-Data  is [here](https://github.com/leorge/qmisort/wiki/text/middle16)  
-The option of hybrid_array() is same to above.  
-
-The fastest function is qsort_hole() that do nothing to choose a pivot.
-hybrid_array() is slower because that calculate a position of pivot in every recursive call.  
-Among conventional quick sort,
-qsort_first() is faster than qsort_middle(),
-because qsort_first() is the simplest like qsort_hole().
-qsort_med3() is faster than qsort_first() when N is large.
-
-
-
-Except an issue of many repeated elements,
-random choice of pivot prevents from most worst cases.
-On the contrary, choice of pivot from fixed positions have worst cases.　　
-
 Sorted data (0, 1, 2, ..., 9998, 9999) is a worst case
 if a pivot is the **first** or **last** element as described in the previous page.  
 Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
