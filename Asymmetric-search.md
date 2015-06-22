@@ -41,8 +41,8 @@ The following code is improved pseudo code.
         RETURN hole, eq < 0 ? hole : eq
 This pseudo code divide an array to 3 partitions;
 less, equal, and greater **or equal** elements.  
-
-For the same data, outer loop stops at the first element, thus a hole becomes lo.
+For the same data, outer loop stops at the first element,
+then a hole becomes lo.
 In inner loop, eq stays at the initial hi,
 and hi reaches to the hole.
 Thus, Partition() returns lo and initial hi,
