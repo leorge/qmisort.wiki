@@ -46,8 +46,6 @@ and a swap copies 3 times,
 thus number of copies is 6 times of calls 1976*6 = 11856.
 Copies of qsort_hole() is twice of calls (=N-1).  -->
 
-Sorted data (0, 1, 2, ..., 9998, 9999) is a worst case
-if a pivot is the **first** or **last** element as described in the previous page.  
 Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is also a worst case.
 
     $ seq -w 9999 -1 0 | Debug/Sort -N 10000 -fhaV r -L 1 -D 1
