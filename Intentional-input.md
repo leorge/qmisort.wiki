@@ -276,5 +276,5 @@ because median-of-3 reduce 2 elements in the worst division.
 Both methods are secure.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Asymmetric search](https://github.com/leorge/qmisort/wiki/Asymmetric-search)  
+[Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
 [Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
