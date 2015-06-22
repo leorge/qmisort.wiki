@@ -136,6 +136,7 @@ Behavior of pivot choosing can be observed by
     pivot 56 is at 59 in (57,..,58,......,59,..,53,49,54,56) N = 60
     pivot 52 is at 55 in (53,..,54,......,55,..,49,45,00,52) N = 56
     pivot 48 is at 51 in (49,..,50,......,51,..,45,37,46,48) N = 52
+<!--
     pivot 44 is at 47 in (45,..,46,......,47,..,41,37,01,44) N = 48
     pivot 40 is at 43 in (41,..,42,......,43,..,39,37,02,40) N = 44
     pivot 38 is at 39 in (39,..,18,..,38) N = 40
@@ -166,7 +167,7 @@ Behavior of pivot choosing can be observed by
     40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59
     60 61 62 63
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
-and change algorithm to insertion sort if N <=8.  
+and change algorithm to insertion sort if N <=8.  -->
 <!--
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
 is worse than random data for most of Quicksort algorithm.  
