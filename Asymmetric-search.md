@@ -95,7 +95,7 @@ Therefore, calls for zigzag data is at least 3.
     qsort(3)       usec = 3292   call = 0    compare = 96164    copy = 0
     qsort_hole()   usec = 525095 call = 7500 compare = 37502499 copy = 17500
     hybrid_array() usec = 387    call = 3    compare = 19996    copy = 5012
-    $ # observe the calls in the 7th field.
+    $ # pick up the calls in the 7th field.
     $ N=100; src/n1n1.awk $N > data  # make a data file.
     $ for i in `seq 1 20`; do
     >     Debug/Sort -N $N -aV r -L 1 -D 1 data; sleep 1;
