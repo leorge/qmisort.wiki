@@ -48,8 +48,9 @@ Copies of qsort_hole() is twice of calls (=N-1).
 
 Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is not a worst case. -->
 
+However, qsort_middle() has a weak point.
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
-generates a killer data if a pivot is the **middle** element.  
+generates a killer data for qsort_middle().  
 (2, 5002, 4, 7502, 6, ..., 4998, 7500, 5000, 9376, 1, 3, 5, 7, ... , 9995, 9997, 9999)  
 
     $ N=10000; src/middle.pl $N | Debug/Sort -N $N -daV r -L 1 -D 1
