@@ -58,12 +58,10 @@ generates a killer data for it.
     qsort(3)       usec = 2631    call = 0    compare = 95808     copy = 0
     qsort_middle() usec = 849399  call = 9999 compare = 50014998  copy = 29997
     hybrid_array() usec = 3058    call = 6323 compare = 134184    copy = 55503
-[qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
-Conventional Quicksort.
-Pivot is a middle element.  
 
+qsort_med3() has alse a weak point.
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
-generates a killer data for **Median of the first, middle and last** elements.  
+generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
 
     $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3aV r -L 1 -D 1
