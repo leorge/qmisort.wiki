@@ -126,7 +126,7 @@ If N is 40000 this program is **crashed!**
 QuickX is modified to output elapsed time.
 [CrashX.sh](https://github.com/leorge/qmisort/blob/master/CrashX.sh)
 is a shell script to download files,
-build QuickX.java and launch it.  
+build QuickX and launch it.  
 <!-- Behavior of pivot choosing can be observed by
 [QuickX.pl](https://github.com/leorge/QuickJava/blob/master/QuickX.pl).  
 
