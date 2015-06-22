@@ -210,10 +210,6 @@ The following test gets the comparisons with sorted **N** data **N times**.
 
     $ N=10000; src/sorted.awk $N > data    # output 0000 to 9999
     $ Debug/Sort -N $N -R $N -aV r -r 1 -L 1 -D 1 data > depth1
--R $N : repeat test N times  
--r 1 : generates a random number once (until depth of recursive call is 1).  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
-
     $ head -5 depth1
     arguments : -N 10000 -R 10000 -aV r -r 1 -L 1 -D 1 data
     qsort(3)       usec = 1503   call = 0    compare = 64608    copy = 0
@@ -223,6 +219,10 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)
     $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     29205092 31951132 40756930 41044030 44806950 49995000 49995000
+-R $N : repeat test N times  
+-r 1 : generates a random number once (until depth of recursive call is 1).  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
+
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are encountered twice.
 
     $ Debug/Sort -N $N -hD 1 data
