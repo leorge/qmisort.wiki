@@ -196,8 +196,8 @@ for valley data are much more than that for random data below.
     qsort_hole()   usec = 3719 call = 6948 compare = 161087 copy = 64932
     hybrid_array() usec = 3902 call = 6316 compare = 146460 copy = 72778
 -->
-A random number is necessary but insufficient to choose a secure pivot.  
-If one element is chosen as a pivot at random,
+Elements to choose a pivot should be at random position.
+However, a single element chosen as a pivot is not secure.
 sorted data is sometimes worst data.
 Because if a random number is **p** in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
