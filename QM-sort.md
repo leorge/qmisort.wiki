@@ -178,9 +178,9 @@ Copies of merge_index() is decreased nearly to N.
 Comparisons and copies of array_sort() are intermediate between Quicksort and merge_index().  
 
 The following chart exhibits performance in various N.
-X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of qsort(3) at N=2^20=1M is 1.  
+where elapsed time of qsort(3) at N=2^20=1M is 1.
+X axis is log2(n).  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/QMsort.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/QMsort).  
 hybrid_array is faster than qsort_hole.
