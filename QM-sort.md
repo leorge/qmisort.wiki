@@ -144,7 +144,7 @@ merge sort is not so degraded by worst input data,
 comparisons of merge sort is less than quick sort in random data,
 demerit of merge sort is not severe if N is small.
 Demerit of quick sort is not appeared while N is large.
-Quick sort and merge sort is complementary to each other.  
+Quick sort and merge sort is complementary to each other.
 I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
