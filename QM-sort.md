@@ -155,25 +155,27 @@ I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
     hybrid_array() usec = 56296 call = 100000 compare = 1685793 copy = 1255331
 -V 3 : choose median of random 3 elements for hybrid_array()  
 -L 1000 : while N>1000  
--A m : change algorithm to merge sort.
+-A m : change algorithm to merge sort.  
 
 Copies of merge_sort() and hybrid_array() are larger than qsort_hole(),
 and they are slow at a glance.
 Therefore,
 [index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
 of merge sort is better.  
-**-A M** option set index sorting of merge sort.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -MhaV 3 -L 1000 -A M -D 1
-    arguments : -N 100000 -MhaV 3 -L 1000 -A M -D 1
-    qsort(3)       usec = 52639 call = 0      compare = 1536522 copy = 0
-    merge_index()  usec = 57824 call = 99999  compare = 1536522 copy = 100010
-    qsort_hole()   usec = 51731 call = 69475  compare = 1937343 copy = 809268
-    hybrid_array() usec = 57634 call = 100000 compare = 1661061 copy = 445177
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMhaV 3 -L 1000 -A M -D 1
+    arguments : -N 100000 -mMhaV 3 -L 1000 -A M -D 1
+    qsort(3)       usec = 58828 call = 0      compare = 1536125 copy = 0
+    merge_sort()   usec = 57563 call = 99999  compare = 1536125 copy = 1636124
+    merge_index()  usec = 55125 call = 99999  compare = 1536125 copy = 100005
+    qsort_hole()   usec = 48252 call = 69490  compare = 1979555 copy = 804721
+    hybrid_array() usec = 50191 call = 100000 compare = 1656360 copy = 447271
 [merge_index()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 Index sorting of merge sort.  
+-A M : change algorithm to index sorting of merge sort.  
 
-Comparisons and copies of array_sort() are intermediate between Quicksort and merge sort.  
+Copies of merge_index() is decreased nearly to N.
+Comparisons and copies of array_sort() are intermediate between Quicksort and merge_index().  
 
 The following chart exhibits performance in various N.
 X axis is log2(n).
