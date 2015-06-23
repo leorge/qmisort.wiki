@@ -273,7 +273,7 @@ However,
 if random numbers are generated until several depth of recursive call,
 the probability becomes almost 0.
 When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ (3/N)^3,
-because median-of-3 reduce 2 elements in the worst division.
+this is the default value of -r option.
 
 Both methods are secure.
 ***
