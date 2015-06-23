@@ -111,8 +111,7 @@ In merge_sort(), copies are comparisons + calls; 1536218 + 99999 = 1636217.
 This is another **demerit** of merge sort.
 <!-- Therefore, quick sort is faster than merge sort.(described later) -->
 
-In quick sort,
-if a pivot is chosen from several elements,
+If a pivot is chosen from several elements in quick sort,
 efficiency is decreased when N is small.
 This is another **demerit** of quick sort.  
 The following table is the rate of division in partitioning by median-of-3.  
