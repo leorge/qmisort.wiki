@@ -140,9 +140,11 @@ Left index is log2(N).
 
 I think that hybrid sorting with merge sort is better than entire quick sort,
 because
-comparisons of merge sort is less than that of quick sort in random data,
-worst case of merge sort is not so degraded,
-demerit of merge sort is not severe if N is small.  
+merge sort is not so degraded by worst input data,
+comparisons of merge sort is less than quick sort in random data,
+demerit of merge sort is not severe if N is small.
+Demerit of quick sort is not appeared while N is large.
+Quick sort and merge sort is complementary to each other.  
 I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
