@@ -31,7 +31,7 @@ the worst, a random and the best.  -->
     merge_sort() usec = 21420 call = 65535 compare = 524288 copy = 589823
 -->
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
-Perl script to generate data for a worst case.  
+Perl script to generate data for the worst case.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 entire merge sort.  
 
