@@ -71,14 +71,14 @@ For random data,
 comparisons of merge_sort() is less than quicksort as below.
 This is another **merit** of merge_sort().  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N 10000 -d3mhaV r -L 1 -D 1
-    arguments : -N 10000 -d3mhaV r -L 1 -D 1
-    qsort(3)       usec = 5839 call = 0    compare = 120431 copy = 0
-    merge_sort()   usec = 4194 call = 9999 compare = 120431 copy = 130430
-    qsort_middle() usec = 4498 call = 6393 compare = 160705 copy = 112239
-    qsort_med3()   usec = 4494 call = 6365 compare = 149373 copy = 112737
-    qsort_hole()   usec = 3755 call = 6964 compare = 159319 copy = 65398
-    hybrid_array() usec = 3674 call = 6249 compare = 148664 copy = 72019
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhaV r -r $N -L 1 -D 1
+    arguments : -N 100000 -d3mhaV r -r 100000 -L 1 -D 1
+    qsort(3)       usec = 60409 call = 0     compare = 1536190 copy = 0
+    merge_sort()   usec = 60687 call = 99999 compare = 1536190 copy = 1636189
+    qsort_middle() usec = 59434 call = 63567 compare = 2002769 copy = 1364979
+    qsort_med3()   usec = 57303 call = 63502 compare = 1833230 copy = 1375038
+    qsort_hole()   usec = 51493 call = 69547 compare = 1974461 copy = 808510
+    hybrid_array() usec = 50735 call = 62684 compare = 1938061 copy = 878995
 However, merge sort have 2 **demerits** against quick sort.  
 Space complexity of quick sort is *O*(log(*n*)),
 and space complexity of merge sort is *O*(*n*).  
