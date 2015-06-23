@@ -226,7 +226,7 @@ array_sort() and qsort_hole() are comparable in processing time.
 -->
 
 hybrid_array() is tolerant of 
-[intentional data](https://github.com/leorge/qmisort/wiki/Intentional-input).  
+[intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input) data.  
 sorted data :
 
     $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -haV 3 -L 1000 -A M -D 1
