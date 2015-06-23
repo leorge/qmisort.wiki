@@ -229,11 +229,12 @@ hybrid_array() is tolerant of
 [intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input) data.  
 sorted data :
 
-    $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -haV 3 -L 1000 -A M -D 1
-    arguments : -N 10000 -haV 3 -L 1000 -A M -D 1
-    qsort(3)       usec = 1429   call = 0     compare = 64608    copy = 0
-    qsort_hole()   usec = 651791 call = 9999  compare = 49995000 copy = 19998
-    hybrid_array() usec = 2460   call = 10000 compare = 84362    copy = 56
+    $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -fhaV 3 -L 1000 -A M -D 1
+    arguments : -N 10000 -fhaV 3 -L 1000 -A M -D 1
+    qsort(3)       usec = 2001   call = 0     compare = 64608    copy = 0
+    qsort_first()  usec = 752962 call = 9999  compare = 50014998 copy = 0
+    qsort_hole()   usec = 681275 call = 9999  compare = 49995000 copy = 19998
+    hybrid_array() usec = 1697   call = 10000 compare = 85387    copy = 56
 same data :
 
     $ for i in `seq 1 $N`; do echo 9999; done |
@@ -244,18 +245,22 @@ same data :
     hybrid_array() usec = 167    call = 1    compare = 10002    copy = 4
 median-of-3 killer :
 
-    $ src/median3.awk $N | Debug/Sort -N $N -haV 3 -L 1000 -A M -D 1
-    arguments : -N 10000 -haV 3 -L 1000 -A M -D 1
-    qsort(3)       usec = 1828   call = 0     compare = 74594    copy = 0
-    qsort_hole()   usec = 358938 call = 5000  compare = 25000000 copy = 19999
-    hybrid_array() usec = 870    call = 10000 compare = 96206    copy = 10063
-valley pattern :
+    $  N=10000; src/median3.awk $N | Debug/Sort -N $N -3haV 3 -L 1000 -A M -D 1
+    arguments : -N 10000 -3haV 3 -L 1000 -A M -D 1
+    qsort(3)       usec = 2454   call = 0     compare = 64621    copy = 0
+    qsort_med3()   usec = 361727 call = 5001  compare = 25024987 copy = 30009
+    qsort_hole()   usec = 678003 call = 9999  compare = 49995000 copy = 29997
+    hybrid_array() usec = 1468   call = 10000 compare = 84209    copy = 10053
+valley pattern : wrong input data for most algorithms
 
-    $ src/valley.awk $N | Debug/Sort -N $N -haV 3 -L 1000 -A M -D 1
-    arguments : -N 10000 -haV 3 -L 1000 -A M -D 1
-    qsort(3)       usec = 2666 call = 0     compare = 71807  copy = 0
-    qsort_hole()   usec = 8777 call = 6649  compare = 403154 copy = 67196
-    hybrid_array() usec = 2683 call = 10000 compare = 97473  copy = 31394  
+    $ src/valley.awk $N | Debug/Sort -N $N -fd3haV 3 -L 1000 -A M -D 1
+    arguments : -N 10000 -fd3haV 3 -L 1000 -A M -D 1
+    qsort(3)       usec = 2351  call = 0     compare = 71807   copy = 0
+    qsort_first()  usec = 7900  call = 6720  compare = 380894  copy = 93984
+    qsort_middle() usec = 31675 call = 5696  compare = 1973602 copy = 79428
+    qsort_med3()   usec = 7622  call = 6511  compare = 343974  copy = 107412
+    qsort_hole()   usec = 6487  call = 6649  compare = 403154  copy = 67196
+    hybrid_array() usec = 2484  call = 10000 compare = 97177   copy = 30636
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
