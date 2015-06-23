@@ -114,7 +114,7 @@ This is another **demerit** of merge sort.
 In quick sort,
 if a pivot is chosen from several elements,
 efficiency is decreased when N is small.
-This is another **demerit** of quick sort.
+This is another **demerit** of quick sort.  
 The following table is the rate of division in partitioning by median-of-3.  
 Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
