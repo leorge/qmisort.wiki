@@ -46,7 +46,7 @@ and a swap copies 3 times,
 thus number of copies is 6 times of calls 1976*6 = 11856.
 Copies of qsort_hole() is twice of calls (=N-1).  
 
-Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is not a worst case. -->
+Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is not the worst case. -->
 
 However, qsort_middle() has a weak point.
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
