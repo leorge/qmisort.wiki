@@ -105,15 +105,16 @@ that copies an source array and use them alternately.
     A : (0, 1, 2, 3)        Discard B
 Copy of the source array requires a large memory if N is large.  
 
+Copies in merge_sort() is much more than quick sort.
 In Quicksort, probability of copies after comparisons is about 0.5.
 In merge_sort(), copies are comparisons + calls; 1536218 + 99999 = 1636217.
-Thus, Copies in merge_sort() is much more than quick sort.
 This is another **demerit** of merge sort.
 <!-- Therefore, quick sort is faster than merge sort.(described later) -->
 
-In quick sort
-the most efficient pivot is the median element,
-and the least efficient pivot is the smallest/largest element.  
+In quick sort,
+if a pivot is chosen from several elements,
+efficiency is decreased when N is small.
+This is another **demerit** of quick sort.
 The following table is the rate of division in partitioning by median-of-3.  
 Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
@@ -137,9 +138,6 @@ Left index is log2(N).
     11                  2       1               
     12      1       1       1                   
     13                          1       
-If a pivot is chosen from several elements,
-efficiency is decreased when N is small.
-This is another **demerit** of quick sort.  
 
 I think that hybrid sorting with merge sort is better than entire quick sort,
 because
