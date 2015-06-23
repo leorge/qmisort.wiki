@@ -109,7 +109,7 @@ In Quicksort, probability of copies after comparisons is about 0.5.
 In merge_sort(), copies are comparisons + calls; 1536218 + 99999 = 1636217.
 Thus, Copies in merge_sort() is much more than quick sort.
 This is another **demerit** of merge sort.
-Therefore, quick sort is faster than merge sort.
+<!-- Therefore, quick sort is faster than merge sort.(described later) -->
 
 In quick sort
 the most efficient pivot is the median element,
