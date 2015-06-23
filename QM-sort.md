@@ -253,7 +253,7 @@ median-of-3 killer :
     hybrid_array() usec = 1468   call = 10000 compare = 84209    copy = 10053
 valley pattern : wrong input data for most algorithms
 
-    $ src/valley.awk $N | Debug/Sort -N $N -fd3haV 3 -L 1000 -A M -D 1
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3haV 3 -L 1000 -A M -D 1
     arguments : -N 10000 -fd3haV 3 -L 1000 -A M -D 1
     qsort(3)       usec = 2351  call = 0     compare = 71807   copy = 0
     qsort_first()  usec = 7900  call = 6720  compare = 380894  copy = 93984
