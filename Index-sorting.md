@@ -1,4 +1,5 @@
-Index is an array of pointers in C language.
+[Index](https://en.wikipedia.org/wiki/Index#Computer_science)
+is an array of pointers in C language.
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
 holds a memory address of a variable,
 an array element,
@@ -18,12 +19,6 @@ reduce copies to nearly N.
     qsort(3)      usec = 56249 call = 0     compare = 1536150 copy = 0
     merge_sort()  usec = 55292 call = 99999 compare = 1536150 copy = 1636149
     imerge_sort() usec = 52769 call = 99999 compare = 1536150 copy = 100011
-[merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Array sorting of merge sort.  
-[imerge_sort](https://github.com/leorge/qmisort/blob/master/imerge_sort.c) :
-Index sorting of merge sort.  
-
-Copies in imerge_sort() is N(100000) + 11.
 
 Procedure of index sorting is below.  
 
