@@ -41,7 +41,7 @@ Example of index sorting is below.
                           Move 3rd element 'd' to 4th position.
     ( a,  b,  c,  d)      3rd index '&c' points 2nd element.
                           That is the picked up position.
-                          Restore saved 'b' to 2nd position.
+                          Thus, restore saved 'b' to 2nd position.
     ( a,  b,  c,  d)      Pick up 3rd index '&c' that points 3rd element.
                           Do nothing.
     ( a,  b,  c,  d)      Pick up 4th index '&d' that points 4th element.
