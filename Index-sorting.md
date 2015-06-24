@@ -63,7 +63,6 @@ Thus, imerge_sort() is better.
 hybrid_index() is an index sorting of QM sort.
 The following charts exhibits performance in various element size and N
 to compare array sorting and index sorting.
-Only imerge_sort() is index sorting.
 Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort(3) at N=2^20 is 1.  
 ![eval16](https://github.com/leorge/qmisort/wiki/images/eval16.png)  
 imerge_sort() rises if N > 2^18.
