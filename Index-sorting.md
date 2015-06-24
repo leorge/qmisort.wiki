@@ -27,7 +27,7 @@ Procedure of index sorting is below.
 1. Reorder array with **cyclic permutation**
 1. Discard the index
 
-Example of cyclic permutation is below.  
+Example of index sorting is below.  
 
     ( a,  c,  d,  b)      Initial array.
     [&a, &c, &d, &b]      Make an index.
