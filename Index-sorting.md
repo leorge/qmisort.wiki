@@ -1,4 +1,4 @@
-Index is an array of pointers.
+Index is an array of pointers in C language.
 A pointer is a memory address of variable,
 array element,
 base address of array,
