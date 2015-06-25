@@ -53,15 +53,15 @@ hybrid_index() is an index sorting of QM sort.
 The following charts exhibits performance in various element size and N
 to compare array sorting and index sorting.
 Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort(3) at N=2^20 is 1.  
-![eval16](https://github.com/leorge/qmisort/wiki/images/eval16.png)  
+![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
 imerge_sort() rises if N > 2^18.
 merge_sort() is slower than other array sorting algorithms.  
-![eval64](https://github.com/leorge/qmisort/wiki/images/eval64.png)  
+![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
 imerge_sort() rises if N > 2^17.
 merge_sort() is slower than other array sorting algorithms.  
-![eval256](https://github.com/leorge/qmisort/wiki/images/eval256.png)  
+![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)  
 merge_sort() is slower than other array sorting algorithms.
-![eval1024](https://github.com/leorge/qmisort/wiki/images/eval1024.png)  
+![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)  
 Raw data : [here](https://github.com/leorge/qmisort/wiki/text/eval1024).  
 
 imerge_sort() is faster than other array sorting algorithms.  
