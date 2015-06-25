@@ -20,6 +20,8 @@ reduce copies to nearly N.
     qsort(3)       usec = 49236 call = 0     compare = 1536332 copy = 0
     hybrid_array() usec = 51358 call = 57419 compare = 1906244 copy = 884178
     hybrid_index() usec = 75381 call = 57140 compare = 1929809 copy = 100007
+hybrid_index() is an index sorting of entire quick sort by -L 1 option.
+It chooses a median of random 3 elements as a pivot.
 
 Procedure of index sorting is below.  
 
@@ -49,7 +51,6 @@ Example of index sorting is below.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
-hybrid_index() is an index sorting of QM sort.
 The following charts exhibits performance in various element size and N
 to compare array sorting and index sorting.
 Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort(3) at N=2^20 is 1.  
