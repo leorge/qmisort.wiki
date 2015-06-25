@@ -31,7 +31,7 @@ comparisons of merge sort is the largest.
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 Perl script to generate data for the worst case.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-merge sort.  
+Array sorting of merge sort.  
 
 <!-- All of calls are 1+2+4+8+...+2^15=2^16-1=65535.  -->
 <!--
