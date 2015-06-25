@@ -22,6 +22,7 @@ reduce copies to nearly N.
     hybrid_index() usec = 75381 call = 57140 compare = 1929809 copy = 100007
 hybrid_index() is an index sorting of entire quick sort by -L 1 option.
 It chooses a median of random 3 elements as a pivot.
+100007 copies is nearly to N (=100000).
 
 Procedure of index sorting is below.  
 
