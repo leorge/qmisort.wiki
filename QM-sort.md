@@ -1,13 +1,11 @@
 [Merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 divides a list to two sub-lists,
 sorts them recursively and merges them back to the list.
-In the [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms)
-of merging,
-when a sub-list becomes empty,
-another sub-list holds only **one** element.
-Thus, comparisons is the largest.
-<!-- The following list exhibits comparisons and copies of merge sort in 3 cases:
-the worst, a random and the best.  -->
+In the merging,
+when a sub-list empties,
+another sub-list is appended to the list without comparison.
+Therefore, if only **one** element is held then,
+comparisons of merge sort is the largest.
 
     $ src/merge.pl 8 | xargs echo
     7 3 5 1 6 2 4 0
@@ -65,11 +63,11 @@ In the worst case,
 [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 of merge sort is *O*(*n*log(*n*)),
 and quick sort is *O*(*n*^2).
-This is a demerit of Quicksort.
+This is an advantage of merge sort to quick sort.
 
 For random data,
 comparisons of merge_sort() is less than quicksort as below.
-This is another **merit** of merge_sort().  
+This is another **advantage**.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhaV r -r $N -L 1 -D 1
     arguments : -N 100000 -d3mhaV r -r 100000 -L 1 -D 1
@@ -79,7 +77,7 @@ This is another **merit** of merge_sort().
     qsort_med3()   usec = 57303 call = 63502 compare = 1833230 copy = 1375038
     qsort_hole()   usec = 51493 call = 69547 compare = 1974461 copy = 808510
     hybrid_array() usec = 50735 call = 62684 compare = 1938061 copy = 878995
-However, merge sort have 2 **demerits** against quick sort.  
+However, the merge sort have 2 **disadvantages** to the quick sort.  
 Space complexity of quick sort is *O*(log(*n*)),
 and space complexity of merge sort is *O*(*n*).  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
