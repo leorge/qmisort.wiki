@@ -58,26 +58,15 @@ The following charts exhibits performance in various element size and N
 to compare array sorting and index sorting.
 Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort(3) at N=2^20 is 1.  
 ![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
-imerge_sort() rises if N > 2^18.
-merge_sort() is slower than other array sorting algorithms.  
 ![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
-imerge_sort() rises if N > 2^17.
-merge_sort() is slower than other array sorting algorithms.  
-![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)  
-merge_sort() is slower than other array sorting algorithms.
-![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)  
+![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)    
+![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)    
 Raw data : [here](https://github.com/leorge/qmisort/wiki/text/index).  
-
-imerge_sort() is faster than other array sorting algorithms.  
-qsort(3) is also index sorting of merge sort in this case.  
-merge_sort() becomes slow as N becomes big,
-because copies in merge_sort() is more than other sorting algorithm.
-I think that merge sort should be index sorting in C language.  
 
 Index sorting are faster than array sorting when the size of element is greater than 256 bytes.
 This is a merit of index sorting.
 However,
-imerge_sort() rises
+Index sorting rises
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
 This is a demerit of index sorting.
@@ -88,7 +77,8 @@ and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 I guess when all of data can't stay in cache memory,
 memory stall comes up.
 Array sorting is flat while element size is small,
-because partition is decreased to be small enough for cache memory after several divisions.  
+because partition is decreased to be small enough for cache memory after several divisions.
+This **space locality** is a merit of array sorting of quick sort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
