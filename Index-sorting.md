@@ -77,8 +77,8 @@ and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 I guess when all of data can't stay in cache memory,
 memory stall comes up.
 Array sorting is flat while element size is small,
-because partition is decreased to be small enough for cache memory after several divisions.
-This **space locality** is a merit of array sorting of quick sort.
+because partition is shrinked enough for cache memory after several divisions.
+**Space locality** is a merit of array sorting of quick sort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
