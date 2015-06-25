@@ -1,3 +1,4 @@
+[**Rewriting now**]
 qsort_random() is slower than qsort_hole().
 However, choice of pivot from several elements make it faster.  
 [**qsort_random3()**](https://github.com/leorge/qmisort/blob/master/qsort_random3.c)
