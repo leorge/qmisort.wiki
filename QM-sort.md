@@ -181,8 +181,6 @@ where elapsed time of qsort(3) at N=2^20=1M is 1.
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/QMsort.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/QMsort).  
 hybrid_array is faster than qsort_hole.
-Behavior of merge_index is described
-[later](https://github.com/leorge/qmisort/wiki/Index-sorting).  
 
 <!--
 The following charts exhibit the relation of boundary number to various N.
