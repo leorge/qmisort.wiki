@@ -1,3 +1,15 @@
+[Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
+reduce copies to nearly N.  
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -axV 3 -L 1 -D 1
+    arguments : -N 100000 -axV 3 -L 1 -D 1
+    qsort(3)       usec = 49236 call = 0     compare = 1536332 copy = 0
+    hybrid_array() usec = 51358 call = 57419 compare = 1906244 copy = 884178
+    hybrid_index() usec = 75381 call = 57140 compare = 1929809 copy = 100007
+hybrid_index() is an index sorting of entire quick sort by -L 1 option.
+It chooses a median of random 3 elements as a pivot.
+100007 copies is nearly to N (=100000).
+
 [Index](https://en.wikipedia.org/wiki/Index#Computer_science)
 is an array of pointers in C language.
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
@@ -13,18 +25,6 @@ memory address is calculated as below.
 A pointer holds the result of it.  
 
     base_address_of_array+element_size\*offset_x.  
-
-[Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
-reduce copies to nearly N.  
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -axV 3 -L 1 -D 1
-    arguments : -N 100000 -axV 3 -L 1 -D 1
-    qsort(3)       usec = 49236 call = 0     compare = 1536332 copy = 0
-    hybrid_array() usec = 51358 call = 57419 compare = 1906244 copy = 884178
-    hybrid_index() usec = 75381 call = 57140 compare = 1929809 copy = 100007
-hybrid_index() is an index sorting of entire quick sort by -L 1 option.
-It chooses a median of random 3 elements as a pivot.
-100007 copies is nearly to N (=100000).
 
 Procedure of index sorting is below.  
 
