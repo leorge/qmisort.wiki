@@ -98,5 +98,5 @@ Array sorting is flat while element size is small,
 because partition is decreased to be small enough for cache memory after several divisions.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
-[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
+[Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
+[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  oice-of-pivot)  

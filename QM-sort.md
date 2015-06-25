@@ -263,5 +263,5 @@ valley pattern : wrong input data for most algorithms
     hybrid_array() usec = 2484  call = 10000 compare = 97177   copy = 30636
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
-[Next] :  [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
+[Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
+[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Ch

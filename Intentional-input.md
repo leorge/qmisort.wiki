@@ -279,4 +279,4 @@ Both methods are secure.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
-[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
+[Next] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
