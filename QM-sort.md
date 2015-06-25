@@ -63,7 +63,7 @@ In the worst case,
 [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 of merge sort is *O*(*n*log(*n*)),
 and quick sort is *O*(*n*^2).
-This is an advantage of merge sort to quick sort.
+This is an **advantage** of merge sort to quick sort.
 
 For random data,
 comparisons of merge_sort() is less than quicksort as below.
@@ -106,12 +106,12 @@ Copy of the source array requires a large memory if N is large.
 Copies in merge_sort() is much more than quick sort.
 In Quicksort, probability of copies after comparisons is about 0.5.
 In merge_sort(), copies are comparisons + calls; 1536218 + 99999 = 1636217.
-This is another **demerit** of merge sort.
+This is another **disadvantage**.
 <!-- Therefore, quick sort is faster than merge sort.(described later) -->
 
 If a pivot is chosen from several elements in quick sort,
 efficiency is decreased when N is small.
-This is another **demerit** of quick sort.  
+This is another **disadvantage** of quick sort.  
 The following table is the rate of division in partitioning by median-of-3.  
 Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
@@ -143,7 +143,7 @@ comparisons of merge sort is less than quick sort in random data,
 demerit of merge sort is not severe if N is small.
 Demerit of quick sort is not appeared while N is large.
 Quick sort and merge sort is complementary to each other.
-I named it **QM sort** that is an abbr. of **Q**uicksort and **M**erge sort.
+**QM sort**, title of this page, is an abbr. of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
     arguments : -N 100000 -mhaV 3 -L 1000 -A m -D 1
