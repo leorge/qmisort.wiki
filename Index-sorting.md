@@ -9,8 +9,9 @@ and so on.
 Therefore,
 CPU instructions to access with a pointer \*p is fewer than array indexing A[x].
 To access A[x],
-memory address is calculated as base_address_of_array+element_size\*offset_x.  
-A pointer holds the result of it.
+memory address is calculated as below.
+A pointer holds the result of it.  
+base_address_of_array+element_size\*offset_x.  
 
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
