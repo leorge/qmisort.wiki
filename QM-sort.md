@@ -264,4 +264,4 @@ valley pattern : wrong input data for most algorithms
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
-[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Ch
+[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)

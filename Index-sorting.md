@@ -99,4 +99,4 @@ because partition is decreased to be small enough for cache memory after several
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
-[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  oice-of-pivot)  
+[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
