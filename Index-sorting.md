@@ -9,16 +9,17 @@ and so on.
 Therefore,
 CPU instructions to access with a pointer \*p is fewer than array indexing A[x].
 To access A[x],
-memory address should be calculated as base_address_of_array+element_size\*offset_x.
+memory address should be calculated as base_address_of_array+element_size\*offset_x.  
+A pointer holds the result of it.
 
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMD 1
-    arguments : -N 100000 -mMD 1
-    qsort(3)      usec = 56249 call = 0     compare = 1536150 copy = 0
-    merge_sort()  usec = 55292 call = 99999 compare = 1536150 copy = 1636149
-    imerge_sort() usec = 52769 call = 99999 compare = 1536150 copy = 100011
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -axV 3 -L 1 -D 1
+    arguments : -N 100000 -axV 3 -L 1 -D 1
+    qsort(3)       usec = 49236 call = 0     compare = 1536332 copy = 0
+    hybrid_array() usec = 51358 call = 57419 compare = 1906244 copy = 884178
+    hybrid_index() usec = 75381 call = 57140 compare = 1929809 copy = 100007
 
 Procedure of index sorting is below.  
 
@@ -47,19 +48,7 @@ Example of index sorting is below.
     ( a,  b,  c,  d)      Pick up 4th index '&d' that points 4th element.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
-<!--
-index_sort() is an index sorting of QM sort.
-The following charts exhibits performance in various boundary size **B**
-to change scheme from Quicksort to merge sort.
-Y axis is normalized **elapsed time / *n*log(*n*)**,
-where average elapsed time of qsort_hole() is 1.  
-![indexB21](https://github.com/leorge/qmisort/wiki/images/indexB21.png)  
-![indexB15](https://github.com/leorge/qmisort/wiki/images/indexB15.png)  
-Raw data : [N=2^21](https://github.com/leorge/qmisort/wiki/text/indexB21),
-[N=2^15](https://github.com/leorge/qmisort/wiki/text/indexB15)  
-index_sort() is slower than imerge_sort().
-Thus, imerge_sort() is better. 
--->
+
 hybrid_index() is an index sorting of QM sort.
 The following charts exhibits performance in various element size and N
 to compare array sorting and index sorting.
