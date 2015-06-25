@@ -73,7 +73,8 @@ Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).
 Note that if pivot is median of **2m-1** elements,
 comparisons is about **(N^2)/2m**.  
 If the elements are at the fixed positions,
-it may be possible to make an intentional data for the worst case.
+it may be possible to make an intentional data for the
+[worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 
 For example,
 the following case is median of 3 median of 3.  
