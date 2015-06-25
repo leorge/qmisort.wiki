@@ -62,7 +62,7 @@ merge_sort() is slower than other array sorting algorithms.
 ![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)  
 merge_sort() is slower than other array sorting algorithms.
 ![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)  
-Raw data : [here](https://github.com/leorge/qmisort/wiki/text/eval1024).  
+Raw data : [here](https://github.com/leorge/qmisort/wiki/text/index).  
 
 imerge_sort() is faster than other array sorting algorithms.  
 qsort(3) is also index sorting of merge sort in this case.  
