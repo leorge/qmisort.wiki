@@ -30,8 +30,8 @@ The following chart exhibits accurate processing time in various N.
 X axis is log2(N).
 Y axis is normalized ***elapsed time* / *nlog(n)***,
 where elapsed time of qsort(3) in N=2^20(=1Mega) is 1.  
-![Holes16](https://github.com/leorge/qmisort/wiki/images/holes16.png)  
-[Raw data is here](https://github.com/leorge/qmisort/wiki/text/holes16).
+![choice16](https://github.com/leorge/qmisort/wiki/images/choice16.png)  
+[Raw data is here](https://github.com/leorge/qmisort/wiki/text/choice16).
 Detail of measurement is
 [mentioned later](https://github.com/leorge/qmisort/wiki/Measurement).  
 qsort(3) and qsort_random() are in a slower group,

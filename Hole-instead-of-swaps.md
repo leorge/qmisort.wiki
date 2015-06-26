@@ -80,9 +80,9 @@ X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) at N=2^20=1M is 1.  
 
-![scheme16](https://github.com/leorge/qmisort/wiki/images/scheme16.png)  
+![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
 qsort_hole() is the fastest.  
-[Data](https://github.com/leorge/qmisort/wiki/text/scheme16)
+[Data](https://github.com/leorge/qmisort/wiki/text/hole16)
 is the average of 10 results by the following command.  
   
     $ for i in `seq 1 10`; do echo $i; src/evaluate.sh 4 26 -fh; done
