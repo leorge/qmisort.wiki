@@ -180,45 +180,7 @@ Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort(3) at N=2^20=1M is 1.  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/QMsort.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/QMsort).  
-hybrid_array is faster than qsort_hole.
-
-<!--
-The following charts exhibit the relation of boundary number to various N.
-Data series of each array_sort() are average of 10 random data.
-Data series of other functions are average of 30 random data.
-X axis is a log2(B), where **B** is a boundary number.
-Y axis is normalized **elapsed time / *n*log(*n*)**, where average of qsort_hole() is 1.  
-![Bopt21](https://github.com/leorge/qmisort/wiki/images/Bopt21.png)  
-Scheme of Quicksort in array_sort() is set by -P option in a command line.
-qsort_array(rand.) choose an element at random as a pivot.
-qsort_array(rand.3) choose an median of random 3 elements as a pivot.
-qsort_array(log2) choose an median of random log2 elements as a pivot.  
-Array_sort() is almost Quicksort at leftmost,
-merge sort at rightmost.   
-![Bopt18](https://github.com/leorge/qmisort/wiki/images/Bopt18.png)  
-![Bopt15](https://github.com/leorge/qmisort/wiki/images/Bopt15.png)  
-![Bopt12](https://github.com/leorge/qmisort/wiki/images/Bopt12.png)  
-Data :
-[N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt21),
-[N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18),
-[N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15),
-[N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12)  
-Data series of array_sort(med.3) and array_sort(log2) are resembles if B < 2^10.
-And they are faster than qsort_hole() if B > 2^8.  
-
-I determined the boundary to **1000** here.
-Size of index is 2\*1000\*sizeof(void\*)=16000 bytes.
-Thus, space complexity of merge sort in QM sort is *O*(1).  
-array_sort(log2) is not faster than array_sort(med.3),
-Therefore, array_sort(med.3) is enough.  
-
-The following chart exhibits performance of QM sort in various N.
-Every data series are average of 10 random data.
-Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort(3) at N=2^20 is 1.  
-![Array16](https://github.com/leorge/qmisort/wiki/images/array16.png)  
-Raw data is [here](https://github.com/leorge/qmisort/wiki/text/eval16).  
-array_sort() and qsort_hole() are comparable in processing time.  
--->
+QM sort (hybrid_array) is the fastest.
 
 hybrid_array() is tolerant of 
 [intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input) data.  
