@@ -177,7 +177,7 @@ Comparisons and copies of array_sort() are intermediate between Quicksort and me
 The following chart exhibits performance in various N.
 X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of qsort(3) at N=2^20=1M is 1.  
+where elapsed time of qsort_hole() at N=2^20=1M is 1.  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/QMsort.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/QMsort).  
 QM sort (hybrid_array) is the fastest.
