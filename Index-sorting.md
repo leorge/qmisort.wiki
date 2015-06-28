@@ -57,7 +57,8 @@ Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.
 
 The following charts exhibits performance in various element size and N
 to compare array sorting and index sorting.
-Y axis is normalized **elapsed time / *n*log(*n*)** where value of qsort_hole() at N=2^20 is 1.  
+Y axis is normalized **elapsed time / *n*log(*n*)** 
+where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.  
 ![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
 ![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
 ![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)    
