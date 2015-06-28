@@ -6,8 +6,9 @@ reduce copies to nearly N.
     qsort(3)       usec = 49236 call = 0     compare = 1536332 copy = 0
     hybrid_array() usec = 51358 call = 57419 compare = 1906244 copy = 884178
     hybrid_index() usec = 75381 call = 57140 compare = 1929809 copy = 100007
-hybrid_index() is an index sorting of entire quick sort by -L 1 option.
-That chooses a median of random 3 elements as a pivot.
+hybrid_index() is an index sorting of quick sort.
+Both hybrid_array() and hybrid_index() are entire sort by -L 1 option.
+These choose median of random 3 elements as a pivot.
 <!-- 100007 copies is nearly to N (=100000).-->
 
 [Index](https://en.wikipedia.org/wiki/Index#Computer_science)
