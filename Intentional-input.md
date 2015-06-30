@@ -211,10 +211,10 @@ This is not a rare case.
 
 The following test gets the comparisons with sorted **N** data **N times**.
 
-    $ N=10000; src/sorted.awk $N > data    # output 0000 to 9999
-    $ Debug/Sort -N $N -R $N -aV r -r 1 -L 1 -D 1 data > depth1
+    $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
+    $ Debug/Sort -N $N -R $N -aV r -r 1 -L 1 -D 1 sorted > depth1
     $ head -5 depth1
-    arguments : -N 10000 -R 10000 -aV r -r 1 -L 1 -D 1 data
+    arguments : -N 10000 -R 10000 -aV r -r 1 -L 1 -D 1 sorted
     qsort(3)       usec = 1503   call = 0    compare = 64608    copy = 0
     hybrid_array() usec = 3375   call = 6317 compare = 128460   copy = 22633
     hybrid_array() usec = 2997   call = 7075 compare = 158515   copy = 24149
@@ -228,7 +228,7 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
 <!--
-    $ Debug/Sort -N $N -hD 1 data
+    $ Debug/Sort -N $N -hD 1 sorted
     arguments : -N 10000 -hD 1
     qsort(3)     usec = 1967   call = 0    compare = 64608    copy = 0
     qsort_hole() usec = 693923 call = 9999 compare = 49995000 copy = 19998
@@ -245,7 +245,7 @@ One is to generate random numbers in every choice of pivot,
 and another is to choose from plural elements.
 
     $ # generate random numbers in every choice 
-    $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 data |
+    $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     186219 186444 187286 190944 191663 196105 196598
 -r $N generates random numbers until depth of recursive call is $N.
@@ -256,7 +256,7 @@ because the probability of the worst case for random data is 1/N!.
 However, a function to generate a random number may be expensive.
 
     $ # choose a pivot from plural elements
-    $ Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 data |
+    $ Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     139162 139162 139166 139166 139166 139166 139166
 -V 3 chooses a median of random 3 elements.
