@@ -93,8 +93,7 @@ Thus, QuickX chooses n-3 as m1, n-4 as m3, and m2 is less than n-4,
 then m3(=n-4) is chosen as ninther.
 As a result,
 an array is divided to 3 greater elements(n-1, n-2, n-3) and a pivot(n-4) and others.
-This input makes space complexity in stack to *O*(*n*)
-and time complexity to *O*(*n*^2).  
+Thus, time complexity is *O*(*n*^2).  
 
     $ for N in 10000 20000 30000 40000; do
     > ./KillQuickX.pl $N | java -cp :. QuickX 2> tmp$$; done |
