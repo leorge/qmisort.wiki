@@ -96,12 +96,9 @@ Therefore, calls for zigzag data is at least 3.
     qsort_hole()   usec = 525095 call = 7500 compare = 37502499 copy = 17500
     hybrid_array() usec = 387    call = 3    compare = 19996    copy = 5012
     $ # pick up the calls in the 7th field.
-    $ N=100; src/n1n1.awk $N > data  # make a data file.
-    $ for i in `seq 1 20`; do  # repeat 20 times
-    >     Debug/Sort -N $N -aV r -L 1 -D 1 data; sleep 1;
-    > done | awk '/hybrid/{print $7}' | xargs echo
+    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -aV r -L 1 -R 20 -D 1 |
+    > awk '/hybrid/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
-seq : linux command to print a sequence of numbers.
 
 The followings are several samples of repeated data.
 hybrid_array() is efficient.  
@@ -156,6 +153,7 @@ Shuffled 3 data :
     qsort(3)       usec = 2765   call = 0    compare = 103957   copy = 0
     qsort_hole()   usec = 268087 call = 8893 compare = 18142466 copy = 23336
     hybrid_array() usec = 1256   call = 8    compare = 49891    copy = 7825
+seq : linux command to print a sequence of numbers.
 
 Repeated 100 data 100 times and shuffled :    
 
