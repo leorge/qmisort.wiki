@@ -166,7 +166,7 @@ Repeated 100 data 100 times and shuffled :
     qsort(3)       usec = 2759 call = 0    compare = 120288 copy = 0
     qsort_hole()   usec = 7627 call = 8799 compare = 484313 copy = 47114
     hybrid_array() usec = 2301 call = 241  compare = 101453 copy = 32284
-    $ Debug/Sort -N 10000 -aV r -L 1 -r $N -R 20 -D 1 data |
+    $ Debug/Sort -N 10000 -aV r -L 1 -r $N -R 15 -D 1 data |
     > awk '/hybrid/ {print $7}' | xargs echo  # pickup calls
     253 252 251 250 239 260 248 230 245 246 224 258 234 233 250
 Calls in 3-way Quicksort would be 99.
