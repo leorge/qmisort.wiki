@@ -61,13 +61,13 @@ awk script to output the same data.
 hybrid sorting of quick sort and another algorithm with hole scheme.  
 -V r : pivot is a random element for hybrid_array().  
 -L 1 : changes algorithm if N<=1 for hybrid_array(); i.e. not hybrid.  
--r 3 : generates a random number until depth of recursive call is 3.
+-r 3 : generates a random number until depth of recursive call reaches to 3.  
 
-Comparisons in hybrid_array() is N-1,
+Comparisons in hybrid_array() decreased to N-1,
 Calls is **1** because calls is not counted up if N=1.  
 
-Note that outer loop stop at equal element.
-If the outer loop watchs continuous eq elements like inner loop,
+Note that outer loop stops at equal element.
+If the outer loop watches continuous eq elements like inner loop,
 and input data is
 [**zigzag**](https://github.com/leorge/qmisort/blob/master/n1n1.awk)(n, 1, n, 1, ..., n, 1),
 time complexity becomes quadratic.
@@ -82,7 +82,7 @@ Thus, the second recursive call is Quicksort(a, lo+2, hi);
 number of element decreases 2.
 This is inefficient.  
 **Asymmetric loop** solve this.
-When pivot is 1, behavior is the same to above.
+When pivot is 1, behavior is same to above.
 However when pivot is n,
 all of 1 and n are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
@@ -100,18 +100,19 @@ Therefore, calls for zigzag data is at least 3.
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -aV r -L 1 -r $N -R 20 -D 1 |
     > awk '/hybrid/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
--R 20 : Repeat 20 times
+-r $N : generates a random number in every recursive call because $N is unreachable depth.  
+-R 20 : Repeat the test 20 times
 
 The followings are several samples of repeated data.
-hybrid_array() is efficient.  
+All of hybrid_array() is efficient.  
 
 [First is large](https://github.com/leorge/qmisort/blob/master/n111.awk)
 (n, 1, 1, ...., 1)
 
     $ src/n111.awk 9 | xargs echo
     9 1 1 1 1 1 1 1 1
-    $ N=10000; src/n111.awk $N | Debug/Sort -N $N -haV r -L 1 -r 3 -D 1
-    arguments : -N 10000 -haV r -L 1 -r 3 -D 1
+    $ N=10000; src/n111.awk $N | Debug/Sort -N $N -haV r -L 1 -r $N -D 1
+    arguments : -N 10000 -haV r -L 1 -r 10000 -D 1
     qsort(3)       usec = 2085   call = 0    compare = 74594    copy = 0
     qsort_hole()   usec = 737178 call = 9999 compare = 49995000 copy = 19999
     hybrid_array() usec = 186    call = 1    compare = 9999     copy = 4
@@ -120,8 +121,8 @@ hybrid_array() is efficient.
 
     $ src/nnn1.awk 9 | xargs echo
     9 9 9 9 9 9 9 9 1
-    $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -haV r -L 1 -r 9 -D 1
-    arguments : -N 10000 -haV r -L 1 -r 9 -D 1
+    $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -haV r -L 1 -r $N -D 1
+    arguments : -N 10000 -haV r -L 1 -r 10000 -D 1
     qsort(3)       usec = 1486   call = 0    compare = 64621    copy = 0
     qsort_hole()   usec = 663921 call = 9999 compare = 49995000 copy = 19999
     hybrid_array() usec = 352    call = 2    compare = 18405    copy = 10
@@ -130,8 +131,8 @@ hybrid_array() is efficient.
 
     $ src/nn11.awk 9 | xargs echo
     9 9 9 9 9 1 1 1 1
-    $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -haV r -L 1 -r 9 -D 1
-    arguments : -N 10000 -haV r -L 1 -r 9 -D 1
+    $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -haV r -L 1 -r $N -D 1
+    arguments : -N 10000 -haV r -L 1 -r 10000 -D 1
     qsort(3)       usec = 1956   call = 0    compare = 64608    copy = 0
     qsort_hole()   usec = 738011 call = 9999 compare = 49995000 copy = 24998
     hybrid_array() usec = 621    call = 5    compare = 39989    copy = 10015
@@ -140,8 +141,8 @@ Shuffled half & half data :
 
     $ src/nn11.awk 9 | shuf | xargs echo
     1 1 9 1 1 9 9 9 9
-    $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -haV r -L 1 -r 9 -D 1
-    arguments : -N 10000 -haV r -L 1 -r 9 -D 1
+    $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -haV r -L 1 -r $N -D 1
+    arguments : -N 10000 -haV r -L 1 -r 10000 -D 1
     qsort(3)       usec = 4712   call = 0    compare = 94489    copy = 0
     qsort_hole()   usec = 554986 call = 8763 compare = 37371768 copy = 20016
     hybrid_array() usec = 503    call = 3    compare = 19995    copy = 4990
@@ -150,8 +151,8 @@ shuf : linux command to generate random permutations
 Shuffled 3 data :  
 
     $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999;
-    > done | shuf | Debug/Sort -N $N -haV r -L 1 -r 9 -D 1
-    arguments : -N 10000 -haV r -L 1 -r 9 -D 1
+    > done | shuf | Debug/Sort -N $N -haV r -L 1 -r $N -D 1
+    arguments : -N 10000 -haV r -L 1 -r 10000 -D 1
     qsort(3)       usec = 2765   call = 0    compare = 103957   copy = 0
     qsort_hole()   usec = 268087 call = 8893 compare = 18142466 copy = 23336
     hybrid_array() usec = 1256   call = 8    compare = 49891    copy = 7825
