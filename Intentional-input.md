@@ -18,23 +18,21 @@ This is represented to *O*(*n*^2) in
     qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
     qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
     qsort_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
-seq : linux command to print a sequence of numbers. 
--w option equalize width by padding with leading zeroes.  
-
+-w : option to equalize width by padding with leading zeroes.  
 <!-- Comparisons of qsort_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
 Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1.  -->
 
 Choice of another element as a pivot solve the issue.
 For example, middle, median-of-3, random etc.  
 
-    $ N=3000; seq -w 1 $N | Debug/Sort -N $N -fd3haV r -L 1 -D 1
-    arguments : -N 3000 -fd3haV r -L 1 -D 1
-    qsort(3)       usec = 542   call = 0    compare = 16828   copy = 0
-    qsort_first()  usec = 73319 call = 2999 compare = 4504498 copy = 0
-    qsort_middle() usec = 727   call = 1976 compare = 31916   copy = 11856
-    qsort_med3()   usec = 1169  call = 1976 compare = 33449   copy = 11856
-    qsort_hole()   usec = 65297 call = 2999 compare = 4498500 copy = 5998
-    hybrid_array() usec = 1112  call = 1919 compare = 33582   copy = 6837
+    $ N=3000; seq -w 1 $N | Debug/Sort -N $N -fd3haV r -r $N -L 1 -D 1
+    arguments : -N 3000 -fd3haV r -L 1 -r 3000 -D 1
+    qsort(3)       usec = 735   call = 0    compare = 16828   copy = 0
+    qsort_first()  usec = 70425 call = 2999 compare = 4504498 copy = 0
+    qsort_middle() usec = 1595  call = 1976 compare = 31916   copy = 11856
+    qsort_med3()   usec = 760   call = 1976 compare = 33449   copy = 11856
+    qsort_hole()   usec = 65207 call = 2999 compare = 4498500 copy = 5998
+    hybrid_array() usec = 826   call = 1991 compare = 36032   copy = 7469
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort with swaps. Pivot is the middle element.  
 [qsort_med3](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
@@ -223,7 +221,6 @@ The following test gets the comparisons with sorted **N** data **N times**.
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     29205092 31951132 40756930 41044030 44806950 49995000 49995000
 -R $N : repeat test N times  
--r 1 : generates a random number once (until depth of recursive call is 1).  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
@@ -240,16 +237,15 @@ The reason is AND of the followings.
 1. Random number is reused.
 1. Single element is chosen as a pivot.
 
-Therefore, there is 2 way to solve this problem.
-One is to generate random numbers in every choice of pivot,
-and another is to choose from plural elements.
+Therefore, there is 2 ways to solve this problem.
+One is to inhibit reuse of random number,
+and another is to choose from several elements.
+I think that the simplest way to inhibit is to set the random number 0.5 after several randomization.
 
     $ # generate random numbers in every choice 
-    $ Debug/Sort -N $N -R $N -aV r -r $N -L 1 -D 1 sorted |
+    $ Debug/Sort -N $N -R $N -aV r -r 3 -L 1 -D 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    186219 186444 187286 190944 191663 196105 196598
--r $N generates random numbers until depth of recursive call is $N.
-$N is unreachable.  
+    144860 145208 145370 145486 145570 145939 145954
 
 It is impossible to generate a intentional data to make the worst case,
 because the probability of the worst case for random data is 1/N!.
@@ -273,8 +269,7 @@ The probability to match the supposed random number and actual random number is 
 However,
 if random numbers are generated until several depth of recursive call,
 the probability becomes almost 0.
-When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ (3/N)^3,
-this is the default value of -r option.
+When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ (3/N)^3.
 
 Both methods are secure.
 ***
