@@ -51,19 +51,19 @@ However, qsort_middle() has a weak point.
 generates a killer data for it.  
 (2, 5002, 4, 7502, 6, ..., 4998, 7500, 5000, 9376, 1, 3, 5, 7, ... , 9995, 9997, 9999)  
 
-    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -daV r -L 1 -D 1
-    arguments : -N 10000 -daV r -L 1 -D 1
-    qsort(3)       usec = 2631    call = 0    compare = 95808     copy = 0
-    qsort_middle() usec = 849399  call = 9999 compare = 50014998  copy = 29997
-    hybrid_array() usec = 3058    call = 6323 compare = 134184    copy = 55503
+    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -daV r -L 1 -r $N -D 1
+    arguments : -N 10000 -daV r -L 1 -r 10000 -D 1
+    qsort(3)       usec = 2723   call = 0    compare = 95808    copy = 0
+    qsort_middle() usec = 877650 call = 9999 compare = 50014998 copy = 29997
+    hybrid_array() usec = 3864   call = 6672 compare = 150673   copy = 53547
 
 qsort_med3() has also a weak point.
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
 generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
 
-    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3aV r -L 1 -D 1
-    arguments : -N 10000 -3aV r -L 1 -D 1
+    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3aV r -L 1 -r $N -D 1
+    arguments : -N 10000 -3aV r -L 1 -r 10000 -D 1
     qsort(3)       usec = 1939    call = 0    compare = 74594     copy = 0
     qsort_med3()   usec = 368958  call = 5001 compare = 25024987  copy = 30009
     hybrid_array() usec = 1411    call = 6745 compare = 115953    copy = 23489
@@ -135,6 +135,8 @@ Behavior of pivot choosing can be observed by
     pivot 56 is at 59 in (57,..,58,......,59,..,53,49,54,56) N = 60
     pivot 52 is at 55 in (53,..,54,......,55,..,49,45,00,52) N = 56
     pivot 48 is at 51 in (49,..,50,......,51,..,45,37,46,48) N = 52
+          :
+          :
 <!--
     pivot 44 is at 47 in (45,..,46,......,47,..,41,37,01,44) N = 48
     pivot 40 is at 43 in (41,..,42,......,43,..,39,37,02,40) N = 44
