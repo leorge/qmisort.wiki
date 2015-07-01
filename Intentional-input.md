@@ -69,7 +69,6 @@ it may be possible to make a killer data for the
 [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 
 For example,
-the following case is median of 3 median of 3.  
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an optimized version of Quicksort
 written in java
