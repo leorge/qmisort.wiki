@@ -101,6 +101,7 @@ Therefore, calls for zigzag data is at least 3.
     >     Debug/Sort -N $N -aV r -L 1 -D 1 data; sleep 1;
     > done | awk '/hybrid/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
+seq : linux command to print a sequence of numbers.
 
 The followings are several samples of repeated data.
 hybrid_array() is efficient.  
