@@ -81,7 +81,7 @@ then partition() returns lo and lo+1.
 Thus, the second recursive call is Quicksort(a, lo+2, hi);
 number of element decreases 2.
 This is inefficient.  
-I found **asymmetric loop** to solve this issue.
+I found **asymmetric loop** to solve this issue as above.
 When pivot is 1, behavior is same to above.
 However when pivot is n,
 all of 1 and n are exchanged
