@@ -74,9 +74,8 @@ the following case is median of 3 median of 3.
 is an optimized version of Quicksort
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
-and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-The following code chooses a pivot from **9** elements at fixed positions while N > 40;
-positions are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
+and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
+Positions are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
 
     // use Tukey ninther as partitioning element
     else  {
