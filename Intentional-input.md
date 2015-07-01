@@ -39,12 +39,6 @@ Conventional Quicksort with swaps. Pivot is the middle element.
 Conventional Quicksort with swaps. Pivot is the median of the first, middle and last elements.  
 
 Comparisons of qsort_middle(), qsort_med3() and hybrid_array() are reduced.
-<!-- qsort_middle() and qsort_med3() swap the first and middle elements twice in every recursive call,
-and a swap copies 3 times,
-thus number of copies is 6 times of calls 1976*6 = 11856.
-Copies of qsort_hole() is twice of calls (=N-1).  
-
-Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is not the worst case. -->
 
 However, qsort_middle() has a weak point.
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
@@ -71,7 +65,7 @@ Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).
 Note that if pivot is median of **2m-1** elements,
 comparisons is about **(N^2)/2m**.  
 If the elements are at the fixed positions,
-it may be possible to make an intentional data for the
+it may be possible to make a killer data for the
 [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 
 For example,
