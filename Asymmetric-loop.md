@@ -97,7 +97,7 @@ Therefore, calls for zigzag data is at least 3.
     hybrid_array() usec = 387    call = 3    compare = 19996    copy = 5012
     $ # pick up the calls in the 7th field.
     $ N=100; src/n1n1.awk $N > data  # make a data file.
-    $ for i in `seq 1 20`; do
+    $ for i in `seq 1 20`; do  # repeat 20 times
     >     Debug/Sort -N $N -aV r -L 1 -D 1 data; sleep 1;
     > done | awk '/hybrid/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
