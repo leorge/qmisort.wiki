@@ -61,7 +61,7 @@ generates a killer data for it.
     qsort(3)       usec = 1939    call = 0    compare = 74594     copy = 0
     qsort_med3()   usec = 368958  call = 5001 compare = 25024987  copy = 30009
     hybrid_array() usec = 1411    call = 6745 compare = 115953    copy = 23489
-Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).
+Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).  
 Note that if pivot is median of **2m-1**(m=1,2,..) elements,
 comparisons is about **(N^2)/2m**.  
 If the elements are at the fixed positions,
