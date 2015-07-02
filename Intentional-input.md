@@ -120,7 +120,7 @@ QuickX is modified to output elapsed time.
 is a shell script to download files,
 build QuickX and launch it.
 Caution : Try it in a temporary directory.  
-Behavior of pivot choosing can be observed by
+Behavior of pivot choice can be observed by
 [QuickX.pl](https://github.com/leorge/QuickJava/blob/master/QuickX.pl).  
 
     $ ./KillQuickX.pl 64 | xargs ./QuickX.pl
