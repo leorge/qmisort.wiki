@@ -92,10 +92,10 @@ is a perl script that generates a killer data for QuickX.java.
 Largest 4 elements n-3, n-2, n-1, n-4 are stored at lo, lo+eps, hi-eps, hi in an array.
 Other elements are less than n-4.
 Thus, QuickX chooses n-3 as m1, n-4 as m3, and m2 is less than n-4,
-then m3(=n-4) is chosen as ninther.
+then m3(=n-4) is chosen as a pivot.
 As a result,
 an array is divided to 3 greater elements(n-1, n-2, n-3) and a pivot(n-4) and others.
-Thus, time complexity is *O*(*n*^2).  
+Therefore, time complexity is *O*(*n*^2).  
 
     $ for N in 10000 20000 30000 40000; do
     > ./KillQuickX.pl $N | java -cp :. QuickX 2> tmp$$; done |
