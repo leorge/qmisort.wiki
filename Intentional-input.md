@@ -73,7 +73,7 @@ For example,
 is an optimized version of Quicksort
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
-and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
+and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
 Pivot is median of 3 median of 3.
 Positions of 9 elements are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
 
