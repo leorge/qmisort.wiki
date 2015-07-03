@@ -216,7 +216,8 @@ The following test gets the comparisons with sorted **N** data **N times**.
     $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     29205092 31951132 40756930 41044030 44806950 49995000 49995000
--R $N : repeat test N times  
+-R $N : repeat test N times.  
+-u : reuse random number in DEBUG release program.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
