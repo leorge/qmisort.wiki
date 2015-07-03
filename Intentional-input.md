@@ -221,23 +221,11 @@ The following test gets the comparisons with sorted **N** data **N times**.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
-<!--
-    $ Debug/Sort -N $N -hD 1 sorted
-    arguments : -N 10000 -hD 1
-    qsort(3)     usec = 1967   call = 0    compare = 64608    copy = 0
-    qsort_hole() usec = 693923 call = 9999 compare = 49995000 copy = 19998
-Pivot of qsort_hole() is the last element,
-and compares 49995000 times in sorted data as above.
--->
-The reason is AND of the followings.  
 
-1. Random number is reused.
-1. Single element is chosen as a pivot.
-
-Therefore, there is 2 ways to solve this problem.
+There is 2 ways to solve this problem.
 One is to inhibit reuse of random number,
 and another is to choose from several elements.
-I think that the simplest way to inhibit is to set the random number 0.5 after several randomization.
+I think that the simplest way to inhibit reuse is to set the random number 0.5 after several randomization.
 
     $ # generate random numbers in every choice 
     $ Debug/Sort -N $N -R $N -aV r -r 3 -L 1 -D 1 sorted |
