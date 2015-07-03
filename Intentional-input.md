@@ -192,8 +192,9 @@ for valley data are much more than that for random data below.
     qsort_hole()   usec = 3719 call = 6948 compare = 161087 copy = 64932
     hybrid_array() usec = 3902 call = 6316 compare = 146460 copy = 72778
 -->
-Elements for a pivot should be at random position.
-However, a single element chosen as a pivot is not secure.
+Randomness is required to choose a pivot.
+If an element is chosen at random as a pivot,
+reuse of the random number is not secure.
 Sorted data is sometimes worst data.
 Because if a random number is **p** in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
@@ -205,9 +206,9 @@ This is not a rare case.
 The following test gets the comparisons with sorted **N** data **N times**.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
-    $ Debug/Sort -N $N -R $N -aV r -r 1 -L 1 -D 1 sorted > depth1
+    $ Debug/Sort -N $N -R $N -aV r -ur 1 -L 1 -D 1 sorted > depth1
     $ head -5 depth1
-    arguments : -N 10000 -R 10000 -aV r -r 1 -L 1 -D 1 sorted
+    arguments : -N 10000 -R 10000 -aV r -ur 1 -L 1 -D 1 sorted
     qsort(3)       usec = 1503   call = 0    compare = 64608    copy = 0
     hybrid_array() usec = 3375   call = 6317 compare = 128460   copy = 22633
     hybrid_array() usec = 2997   call = 7075 compare = 158515   copy = 24149
