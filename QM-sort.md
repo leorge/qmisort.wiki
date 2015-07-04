@@ -77,7 +77,7 @@ This is another **advantage**.
     qsort_med3()   usec = 57303 call = 63502 compare = 1833230 copy = 1375038
     qsort_hole()   usec = 51493 call = 69547 compare = 1974461 copy = 808510
     hybrid_array() usec = 50735 call = 62684 compare = 1938061 copy = 878995
-However, the merge sort have 2 **disadvantages** to the quick sort.  
+However, the merge sort have 2 **disadvantages** to quick sort.  
 Space complexity of quick sort is *O*(log(*n*)),
 and space complexity of merge sort is *O*(*n*).  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
