@@ -230,8 +230,8 @@ The simplest way to prevent from this is to reset to the random number 0.5 after
 -u option is not used.
 
 Worst cases are disappeared.
-However, if the random number is 0.5 then
-it is impossible to generate a data for the worst case.
+However, if the first random number is 0.5 then
+it is possible to generate a data for the worst case.
 
     $ src/hole_middle.pl 8 | xargs echo  # sample
     2 6 4 0 1 3 5 7
@@ -244,26 +244,11 @@ it is impossible to generate a data for the worst case.
 [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
 perl script to generate a killer data if a pivot is the middle element for hole scheme quick sort.
 
-
-
-
--V 3 chooses a median of random 3 elements.
-The first element is at p\*(N/3) in the list,
-here p is a random number [0,1).
-Distances between elements are N/3.
-
-If a random number is reused in this case,
-it is possible to generate a intentional data to make the worst case by a program.
-The program supposes a certain random number such as 0.0 or 0.5,
-and generates data like a script QuickX_Killer.pl.
-The probability to match the supposed random number and actual random number is 3/N.
-3/N may not be small.
-However,
-if random numbers are generated until several depth of recursive call,
+Probability of the worst case is 1/N.  
+if random numbers are generated until recursive call reached to several depth,
 the probability becomes almost 0.
-When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ (3/N)^3.
-
-Both methods are secure.
+When the depth is 3, probability is about (3/N)^3.
+Default option is -r 3, I think that it is secure enough.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
