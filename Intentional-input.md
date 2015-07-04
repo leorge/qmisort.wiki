@@ -68,10 +68,10 @@ generates a killer data for it.
 Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).  
 Note that if pivot is median of **2m-1**(m=1,2,..) elements,
 comparisons is about **(N^2)/2m**.  
+
 If the elements are at the fixed positions,
 it may be possible to make a killer data for the
 [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
-
 For example,
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an optimized version of Quicksort
