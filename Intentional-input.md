@@ -119,7 +119,7 @@ Therefore, time complexity is *O*(*n*^2).
             at QuickX.sort(QuickX.java:92)
 head : unix command to output the first part of files
 
-Time complexity is exhibited as quadratic while N < 40000.
+Time complexity is quadratic as exhibited while N < 40000.
 If N is 40000 this program is **crashed!**  
 QuickX is modified to output elapsed time.
 [CrashX.sh](https://github.com/leorge/qmisort/blob/master/CrashX.sh)
