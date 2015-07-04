@@ -229,6 +229,7 @@ The simplest way to prevent from this is to reset to the random number 0.5 after
     123604 123604 123617 123617 123617 123617 123617
 -u option is not used.
 
+Worst cases are disappeared.
 However, if the random number is 0.5 then
 it is impossible to generate a data for the worst case.
 
