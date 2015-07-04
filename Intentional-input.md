@@ -5,6 +5,8 @@ Thus, amount of comparisons is about (N^2)/2 times.
 This is represented to *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
+    $ src/sorted.awk 8 | xargs echo | code   # output sample
+    0 1 2 3 4 5 6 7
     $ for N in 1000 2000 3000; do src/sorted.awk $N |
     > Debug/Sort -N $N -fhD 1; done
     arguments : -N 1000 -fhD 1
