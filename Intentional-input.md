@@ -222,7 +222,7 @@ The following test gets the comparisons with sorted **N** data **N times**.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
-The simplest way to prevent from this is to reset the random number 0.5 after several randomization.
+The simplest way to prevent from this is to reset to the random number 0.5 after several randomization.
 
     $ Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
