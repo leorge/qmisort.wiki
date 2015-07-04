@@ -1,11 +1,11 @@
 [Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -axV 3 -L 1 -D 1
-    arguments : -N 100000 -axV 3 -L 1 -D 1
-    qsort(3)       usec = 49236 call = 0     compare = 1536332 copy = 0
-    hybrid_array() usec = 51358 call = 57419 compare = 1906244 copy = 884178
-    hybrid_index() usec = 75381 call = 57140 compare = 1929809 copy = 100007
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -axV r -L 1 -D 1
+    arguments : -N 100000 -axV r -L 1 -D 1
+    qsort(3)       usec = 56620 call = 0     compare = 1536327 copy = 0
+    hybrid_array() usec = 57644 call = 62904 compare = 1989181 copy = 877478
+    hybrid_index() usec = 69641 call = 57382 compare = 1912898 copy = 100009
 hybrid_index() is an index sorting of quick sort.
 Both hybrid_array() and hybrid_index() are entire sort by -L 1 option.
 Pivot is median of random 3 elements.
