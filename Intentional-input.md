@@ -21,6 +21,8 @@ This is represented to *O*(*n*^2) in
     qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
     qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
     qsort_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
+[sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
+print a sequence of numbers (0..$N-1).  
 <!-- Comparisons of qsort_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
 Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1.  -->
 
