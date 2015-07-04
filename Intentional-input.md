@@ -252,6 +252,7 @@ perl script to generate a killer data if a pivot is the middle element for hole 
 Probability of the worst case is 1/N.  
 if random numbers are generated until recursive call reached to several depth,
 the probability becomes almost 0.
+<!-- This killer data is fragile.-->
 When the depth is 3, probability is about (1/N)^3.
 
     $ N=10000; src/hole_middle.pl $N |
