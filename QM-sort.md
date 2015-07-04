@@ -66,7 +66,7 @@ and quick sort is *O*(*n*^2).
 This is an **advantage** of merge sort to quick sort.
 
 For random data,
-comparisons of merge_sort() is less than quicksort as below.
+comparisons of merge_sort() is less than quicksort.
 This is another **advantage**.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhaV r -r $N -L 1 -D 1
