@@ -5,7 +5,8 @@ Thus, amount of comparisons is about (N^2)/2 times.
 This is represented to *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
-    $ for N in 1000 2000 3000; do src/sorted.awk $N | Debug/Sort -N $N -fhD 1; done
+    $ for N in 1000 2000 3000; do src/sorted.awk $N |
+    > Debug/Sort -N $N -fhD 1; done
     arguments : -N 1000 -fhD 1
     qsort(3)      usec = 262   call = 0    compare = 4932    copy = 0
     qsort_first() usec = 7730  call = 999  compare = 501498  copy = 0
