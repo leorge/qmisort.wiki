@@ -7,7 +7,7 @@ reduce copies to nearly N.
     hybrid_array() usec = 56870 call = 57478 compare = 1871024 copy = 887146
     hybrid_index() usec = 65566 call = 57436 compare = 1891533 copy = 100009
 hybrid_index() is an index sorting of quick sort.
-Pivot is median of random 3 elements by V 3 option.
+Pivot is median of random 3 elements by -V 3 option.
 Both hybrid_array() and hybrid_index() are entire quick sort by -L 1 option.
 <!-- 100007 copies is nearly to N (=100000).-->
 
@@ -20,7 +20,7 @@ base address of an array,
 entry point of a function
 and so on.
 Therefore,
-CPU instructions to access with a pointer \*p is fewer than array indexing A[x].
+CPU instructions to access with a pointer \*p is shorter than array indexing A[x].
 To access A[x],
 memory address is calculated as below.
 A pointer holds the result of it.  
@@ -40,7 +40,7 @@ Example of index sorting is below.
     [&a, &c, &d, &b]      Make an index.
     [&a, &b, &c, &d]      Sort the index.
     ( a,  c,  d,  b)      Pick up 1st index '&a' that points 1st element.
-                          'a' doesn't have to move. Do nothing.
+                          Do nothing.
     ( a,  -,  d,  b) {c}  Pick up 2nd index '&b' that point 4th element.
                           Remove 2nd element 'c' from array to a stock yard.
     ( a,  b,  d,  -) {c}  Move 4th element 'b' to 2nd position.
@@ -72,7 +72,7 @@ Index sorting rises
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
 This is a demerit of index sorting.
-Size of cache memory cause this phenomenon.
+Size of cache memory cause this behavior.
 My PC has 9MiB and sizeof(void \*) is 8;
 log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
@@ -80,7 +80,11 @@ I guess when all of data can't stay in cache memory,
 memory stall comes up.
 Array sorting is flat while element size is small,
 because partition is shrinked enough for cache memory after several divisions.
-**Space locality** is a merit of array sorting of quick sort.
+**Space locality** is a merit of array sorting of quick sort.  
+If an external bench mark tool is used,
+it shares cache memory and index sorting may rise at another point.
+I'm afraid of
+[observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)). 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
