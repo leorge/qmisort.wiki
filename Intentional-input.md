@@ -248,6 +248,11 @@ Probability of the worst case is 1/N.
 if random numbers are generated until recursive call reached to several depth,
 the probability becomes almost 0.
 When the depth is 3, probability is about (3/N)^3.
+
+    $ N=10000; src/hole_middle.pl $N |
+    > Debug/Sort -N $N -aV r -r 3 -L 1 -D 1 -R $N |
+    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
+    505998 510125 521094 526519 531814 562657 748773
 Default option is -r 3, I think that it is secure enough.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
