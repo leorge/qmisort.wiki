@@ -223,7 +223,7 @@ The following test gets the comparisons with sorted **N** data **N times**.
 -R $N : repeat test N times.  
 -u : reuse random number in DEBUG release program.  
 -r 1 : generate random number until depth become 1. i.e. generate once.  
-[depth1](https://github.com/leorge/qmisort/wiki/text/depth1)  
+depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
 The simplest way to prevent from this is to reset to the random number 0.5 after several randomization.
