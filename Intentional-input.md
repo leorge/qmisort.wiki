@@ -193,7 +193,7 @@ for valley data are much more than that for random data below.
     hybrid_array() usec = 3902 call = 6316 compare = 146460 copy = 72778
 -->
 Randomness is required to choose a pivot.
-If an element is chosen at random as a pivot,
+If an element is chosen as a pivot at random position,
 reuse of the random number is not secure.
 Sorted data is sometimes worst data.
 Because if a random number is **p** in [0.0, 1.0),
@@ -218,28 +218,34 @@ The following test gets the comparisons with sorted **N** data **N times**.
     29205092 31951132 40756930 41044030 44806950 49995000 49995000
 -R $N : repeat test N times.  
 -u : reuse random number in DEBUG release program.  
+-r 1 : generate random number until depth become 1. i.e. generate once.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
+The simplest way to prevent from this is to reset the random number 0.5 after several randomization.
 
-There is 2 ways to solve this problem.
-One is to inhibit reuse of random number,
-and another is to choose from several elements.
-I think that the simplest way to inhibit reuse is to set the random number 0.5 after several randomization.
-
-    $ # generate random numbers in every choice 
-    $ Debug/Sort -N $N -R $N -aV r -r 3 -L 1 -D 1 sorted |
+    $ Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    144860 145208 145370 145486 145570 145939 145954
+    123604 123604 123617 123617 123617 123617 123617
+-u option is not used.
 
-It is impossible to generate a intentional data to make the worst case,
-because the probability of the worst case for random data is 1/N!.
-However, a function to generate a random number may be expensive.
+However, if the random number is 0.5 then
+it is impossible to generate a data for the worst case.
 
-    $ # choose a pivot from plural elements
-    $ Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 sorted |
+    $ src/hole_middle.pl 8 | xargs echo  # sample
+    2 6 4 0 1 3 5 7
+    $ src/hole_middle.pl 10 | xargs echo
+    2 9 4 8 0 1 3 5 7 6
+    $ N=10000; src/hole_middle.pl $N |
+    > Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    139162 139162 139166 139166 139166 139166 139166
+    370057 370057 372031 373673 375755 379863 49995000
+[hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
+perl script to generate a killer data if a pivot is the middle element for hole scheme quick sort.
+
+
+
+
 -V 3 chooses a median of random 3 elements.
 The first element is at p\*(N/3) in the list,
 here p is a random number [0,1).
