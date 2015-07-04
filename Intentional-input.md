@@ -40,7 +40,7 @@ For example, middle, median-of-3, random etc.
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort with swaps. Pivot is the middle element.  
 [qsort_med3](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
-Conventional Quicksort with swaps. Pivot is the median of the first, middle and last elements.  
+Conventional Quicksort with swaps. Pivot is median of the first, middle and last elements.  
 
 Comparisons of qsort_middle(), qsort_med3() and hybrid_array() are reduced.
 
