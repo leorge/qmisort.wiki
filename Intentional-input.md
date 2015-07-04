@@ -229,7 +229,7 @@ tail : unix command to output the last part of files
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
-The simplest solution is to reset the random number to 0.5 after several recursive call.
+The simplest solution is to reset the random number to 0.5 after use.
 
     $ Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
