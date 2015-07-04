@@ -250,8 +250,8 @@ it is possible to generate a data for the worst case.
 perl script to generate a killer data if a pivot is the middle element for hole scheme quick sort.
 
 <!-- Killer data is fragile. Sorted data is tough. -->
-Probability of the worst case is 1/N.  
-if the depth is more than 1,
+Probability of the worst case is 1/N.
+If the depth is more than 1,
 the probability becomes almost 0.
 When the depth is 3, probability is about (1/N)^3.
 
