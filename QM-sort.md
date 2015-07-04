@@ -151,7 +151,7 @@ Quick sort and merge sort is complementary to each other.
     merge_sort()   usec = 62239 call = 99999  compare = 1536327 copy = 1636326
     qsort_hole()   usec = 51410 call = 69519  compare = 2109098 copy = 796155
     hybrid_array() usec = 56296 call = 100000 compare = 1685793 copy = 1255331
--L 1000 : while N>1000  
+-L 1000 : quick sort while N>1000.  
 -A m : change algorithm to merge sort.  
 
 Copies of merge_sort() and hybrid_array() are larger than qsort_hole(),
