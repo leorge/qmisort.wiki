@@ -30,7 +30,7 @@ A pointer holds the result of it.
 Procedure of index sorting is below.  
 
 1. Make an index
-1. Sort index (pointer sorting)
+1. Sort the index (pointer sorting)
 1. Reorder array with **cyclic permutation**
 1. Discard the index
 
