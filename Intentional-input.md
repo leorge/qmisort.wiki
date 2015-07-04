@@ -253,7 +253,7 @@ When the depth is 3, probability is about (3/N)^3.
     > Debug/Sort -N $N -aV r -r 3 -L 1 -D 1 -R `echo $N+$N | bc` | # 2N times
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     525113 530868 536831 537312 544055 572877 2588253
-Default option is -r 3, I think that it is secure enough.
+Default option is -r 3, I think that it is **secure** enough.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
