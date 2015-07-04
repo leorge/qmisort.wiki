@@ -233,7 +233,7 @@ The simplest solution is to reset to the random number to 0.5 after several rand
     123604 123604 123617 123617 123617 123617 123617
 -u option is not used.
 
-Worst cases are disappeared.
+There is no worst case.
 However, if the first random number is 0.5 then
 it is possible to generate a data for the worst case.
 
