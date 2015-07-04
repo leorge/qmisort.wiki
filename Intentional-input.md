@@ -262,14 +262,14 @@ When the depth is 3, probability is about (1/N)^3.
 Default option is -r 3.
 This is secure enough.
 
-Choice of pivot from median of random 3 elements is more secure.
+Choice of pivot from median of random 2m-1(m=1,2,..) elements is more secure.
 
     $ N=10000; src/hole_middle.pl $N |
     > Debug/Sort -N $N -aV 3 -r 3 -L 1 -D 1 -R $N |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     154905 155036 155172 155217 155354 156003 158010
 -V 3 : median of random 3 elements.
-The first element is in the first block, size is N/3.
+The first element is in the first block; size is N/3.
 Distances between elements are also N/3.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
