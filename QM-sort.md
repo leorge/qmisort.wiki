@@ -4,8 +4,8 @@ sorts them recursively and merges them back to the list.
 In the merging,
 when a sub-list empties,
 another sub-list is appended to the list without comparison.
-Therefore, if only **one** element is held then,
-comparisons of merge sort is the largest.
+Therefore, if only **one** element is held,
+then comparisons of merge sort is the largest.
 
     $ src/merge.pl 8 | xargs echo
     7 3 5 1 6 2 4 0
