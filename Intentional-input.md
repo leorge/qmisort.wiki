@@ -254,6 +254,7 @@ Probability of the worst case is 1/N.
 If the depth is more than 1,
 the probability becomes almost 0.
 When the depth is 3, probability is about (1/N)^3.
+This is **secure** enough.
 
     $ N=10000; src/hole_middle.pl $N |
     > Debug/Sort -N $N -aV r -r 3 -L 1 -D 1 -R `echo 2*$N | bc` | # 2N times
