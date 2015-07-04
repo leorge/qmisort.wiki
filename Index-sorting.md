@@ -82,10 +82,9 @@ Array sorting is flat while element size is small,
 because partition is shrinked enough for cache memory after several divisions.
 **Space locality** is a merit of array sorting of quick sort.  
 If an external benchmark tool is used,
-it shares cache memory and index sorting might rise at another point.
-I'm afraid of
-[observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).
-This is a reason why an external benchmark took is not used.  
+it shares cache memory and index sorting
+[might](https://en.wikipedia.org/wiki/Observer_effect_(information_technology))
+rise at another point.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
