@@ -5,7 +5,7 @@ Thus, amount of comparisons is about (N^2)/2 times.
 This is represented to *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
-    $ for N in 1000 2000 3000; do seq -w 1 $N | Debug/Sort -N $N -fhD 1; done
+    $ for N in 1000 2000 3000; do src/sorted.awk $N | Debug/Sort -N $N -fhD 1; done
     arguments : -N 1000 -fhD 1
     qsort(3)      usec = 262   call = 0    compare = 4932    copy = 0
     qsort_first() usec = 7730  call = 999  compare = 501498  copy = 0
@@ -18,14 +18,13 @@ This is represented to *O*(*n*^2) in
     qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
     qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
     qsort_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
--w : option to equalize width by padding with leading zeroes.  
 <!-- Comparisons of qsort_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
 Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1.  -->
 
 Choice of another element as a pivot solve the issue.
 For example, middle, median-of-3, random etc.  
 
-    $ N=3000; seq -w 1 $N | Debug/Sort -N $N -fd3haV r -r $N -L 1 -D 1
+    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fd3haV r -r $N -L 1 -D 1
     arguments : -N 3000 -fd3haV r -L 1 -r 3000 -D 1
     qsort(3)       usec = 735   call = 0    compare = 16828   copy = 0
     qsort_first()  usec = 70425 call = 2999 compare = 4504498 copy = 0
