@@ -25,7 +25,7 @@ To access A[x],
 memory address is calculated as below.
 A pointer holds the result of it.  
 
-    base_address_of_array+element_size\*offset_x.  
+    base_address_of_array + element_size * offset_x.  
 
 Procedure of index sorting is below.  
 
