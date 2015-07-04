@@ -43,7 +43,7 @@ Comparisons of qsort_middle(), qsort_med3() and hybrid_array() are reduced.
 However, qsort_middle() has a weak point.
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
 generates a killer data for it.  
-(2, 5002, 4, 7502, 6, ..., 4998, 7500, 5000, 9376, 1, 3, 5, 7, ... , 9995, 9997, 9999)  
+(1, 5001, 3, 7501, 5, ..., 4997, 7499, 4999, 9375, 0, 2, 4, 6, ... , 9994, 9996, 9998)  
 
     $ N=10000; src/middle.pl $N | Debug/Sort -N $N -daV r -L 1 -r $N -D 1
     arguments : -N 10000 -daV r -L 1 -r 10000 -D 1
