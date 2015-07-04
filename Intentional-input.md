@@ -254,13 +254,23 @@ Probability of the worst case is 1/N.
 If the depth is more than 1,
 the probability becomes almost 0.
 When the depth is 3, probability is about (1/N)^3.
-This is **secure** enough.
 
     $ N=10000; src/hole_middle.pl $N |
     > Debug/Sort -N $N -aV r -r 3 -L 1 -D 1 -R `echo 2*$N | bc` | # 2N times
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     525113 530868 536831 537312 544055 572877 2588253
-Default option is -r 3.  
+Default option is -r 3.
+This is secure enough.
+
+Choice of pivot from median of random 3 elements is more secure.
+
+    $ N=10000; src/hole_middle.pl $N |
+    > Debug/Sort -N $N -aV 3 -r 3 -L 1 -D 1 -R $N |
+    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
+    154905 155036 155172 155217 155354 156003 158010
+-V 3 : median of random 3 elements.
+The first element is in the first block, size is N/3.
+Distances between elements are also N/3.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
