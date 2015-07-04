@@ -249,14 +249,14 @@ it is possible to generate a data for the worst case.
 [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
 perl script to generate a killer data if a pivot is the middle element for hole scheme quick sort.
 
+<!-- Killer data is fragile. Sorted data is tough. -->
 Probability of the worst case is 1/N.  
 if random numbers are generated until recursive call reached to several depth,
 the probability becomes almost 0.
-<!-- This killer data is fragile.-->
 When the depth is 3, probability is about (1/N)^3.
 
     $ N=10000; src/hole_middle.pl $N |
-    > Debug/Sort -N $N -aV r -r 3 -L 1 -D 1 -R `echo $N+$N | bc` | # 2N times
+    > Debug/Sort -N $N -aV r -r 3 -L 1 -D 1 -R `echo 2*$N | bc` | # 2N times
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     525113 530868 536831 537312 544055 572877 2588253
 Default option is -r 3.  
