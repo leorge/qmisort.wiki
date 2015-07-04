@@ -237,8 +237,6 @@ There is no worst case.
 However, if the first random number is 0.5 then
 it is possible to generate a data for the worst case.
 
-    $ src/hole_middle.pl 8 | xargs echo  # sample
-    2 6 4 0 1 3 5 7
     $ src/hole_middle.pl 10 | xargs echo
     2 9 4 8 0 1 3 5 7 6
     $ N=10000; src/hole_middle.pl $N |
