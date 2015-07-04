@@ -39,17 +39,11 @@ Conventional Quicksort with swaps. Pivot is the middle element.
 Conventional Quicksort with swaps. Pivot is the median of the first, middle and last elements.  
 
 Comparisons of qsort_middle(), qsort_med3() and hybrid_array() are reduced.
-<!-- qsort_middle() and qsort_med3() swap the first and middle elements twice in every recursive call,
-and a swap copies 3 times,
-thus number of copies is 6 times of calls 1976*6 = 11856.
-Copies of qsort_hole() is twice of calls (=N-1).  
-
-Sorted data in reversed order(9999, 9998,..., 2, 1, 0) is not the worst case. -->
 
 However, qsort_middle() has a weak point.
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
 generates a killer data for it.  
-(2, 5002, 4, 7502, 6, ..., 4998, 7500, 5000, 9376, 1, 3, 5, 7, ... , 9995, 9997, 9999)  
+(1, 5001, 3, 7501, 5, ..., 4997, 7499, 4999, 9375, 0, 2, 4, 6, ... , 9994, 9996, 9998)  
 
     $ N=10000; src/middle.pl $N | Debug/Sort -N $N -daV r -L 1 -r $N -D 1
     arguments : -N 10000 -daV r -L 1 -r 10000 -D 1
@@ -67,22 +61,21 @@ generates a killer data for it.
     qsort(3)       usec = 1939    call = 0    compare = 74594     copy = 0
     qsort_med3()   usec = 368958  call = 5001 compare = 25024987  copy = 30009
     hybrid_array() usec = 1411    call = 6745 compare = 115953    copy = 23489
-Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).   
-Note that if pivot is median of **2m-1** elements,
+Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).  
+Note that if pivot is median of **2m-1**(m=1,2,..) elements,
 comparisons is about **(N^2)/2m**.  
 If the elements are at the fixed positions,
-it may be possible to make an intentional data for the
+it may be possible to make a killer data for the
 [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 
 For example,
-the following case is median of 3 median of 3.  
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an optimized version of Quicksort
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
-and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-The following code chooses a pivot from **9** elements at fixed positions while N > 40;
-positions are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
+and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
+Pivot is median of 3 median of 3.
+Positions of 9 elements are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
 
     // use Tukey ninther as partitioning element
     else  {
@@ -96,13 +89,13 @@ positions are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.
     }
 [KillQuickX.pl](https://github.com/leorge/QuickJava/blob/master/KillQuickX.pl)
 is a perl script that generates a killer data for QuickX.java.
-Largest 4 elements n-3, n-2, n-1, n-4 are inserted at lo, lo+eps, hi-eps, hi in an array.
+Largest 4 elements n-3, n-2, n-1, n-4 are stored at lo, lo+eps, hi-eps, hi in an array.
+Other elements are less than n-4.
 Thus, QuickX chooses n-3 as m1, n-4 as m3, and m2 is less than n-4,
-then m3(=n-4) is chosen as ninther.
+then m3(=n-4) is chosen as a pivot.
 As a result,
 an array is divided to 3 greater elements(n-1, n-2, n-3) and a pivot(n-4) and others.
-This input makes space complexity in stack to *O*(*n*)
-and time complexity to *O*(*n*^2).  
+Therefore, time complexity is *O*(*n*^2).  
 
     $ for N in 10000 20000 30000 40000; do
     > ./KillQuickX.pl $N | java -cp :. QuickX 2> tmp$$; done |
@@ -127,7 +120,7 @@ QuickX is modified to output elapsed time.
 is a shell script to download files,
 build QuickX and launch it.
 Caution : Try it in a temporary directory.  
-Behavior of pivot choosing can be observed by
+Behavior of pivot choice can be observed by
 [QuickX.pl](https://github.com/leorge/QuickJava/blob/master/QuickX.pl).  
 
     $ ./KillQuickX.pl 64 | xargs ./QuickX.pl
@@ -199,8 +192,9 @@ for valley data are much more than that for random data below.
     qsort_hole()   usec = 3719 call = 6948 compare = 161087 copy = 64932
     hybrid_array() usec = 3902 call = 6316 compare = 146460 copy = 72778
 -->
-Elements for a pivot should be at random position.
-However, a single element chosen as a pivot is not secure.
+Randomness is required to choose a pivot.
+If an element is chosen as a pivot at random position,
+reuse of the random number is not secure.
 Sorted data is sometimes worst data.
 Because if a random number is **p** in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
@@ -212,9 +206,9 @@ This is not a rare case.
 The following test gets the comparisons with sorted **N** data **N times**.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
-    $ Debug/Sort -N $N -R $N -aV r -r 1 -L 1 -D 1 sorted > depth1
+    $ Debug/Sort -N $N -R $N -aV r -ur 1 -L 1 -D 1 sorted > depth1
     $ head -5 depth1
-    arguments : -N 10000 -R 10000 -aV r -r 1 -L 1 -D 1 sorted
+    arguments : -N 10000 -R 10000 -aV r -ur 1 -L 1 -D 1 sorted
     qsort(3)       usec = 1503   call = 0    compare = 64608    copy = 0
     hybrid_array() usec = 3375   call = 6317 compare = 128460   copy = 22633
     hybrid_array() usec = 2997   call = 7075 compare = 158515   copy = 24149
@@ -222,58 +216,44 @@ The following test gets the comparisons with sorted **N** data **N times**.
     $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     29205092 31951132 40756930 41044030 44806950 49995000 49995000
--R $N : repeat test N times  
+-R $N : repeat test N times.  
+-u : reuse random number in DEBUG release program.  
+-r 1 : generate random number until depth become 1. i.e. generate once.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/depth1)  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
-<!--
-    $ Debug/Sort -N $N -hD 1 sorted
-    arguments : -N 10000 -hD 1
-    qsort(3)     usec = 1967   call = 0    compare = 64608    copy = 0
-    qsort_hole() usec = 693923 call = 9999 compare = 49995000 copy = 19998
-Pivot of qsort_hole() is the last element,
-and compares 49995000 times in sorted data as above.
--->
-The reason is AND of the followings.  
+The simplest way to prevent from this is to reset to the random number 0.5 after several randomization.
 
-1. Random number is reused.
-1. Single element is chosen as a pivot.
-
-Therefore, there is 2 ways to solve this problem.
-One is to inhibit reuse of random number,
-and another is to choose from several elements.
-I think that the simplest way to inhibit is to set the random number 0.5 after several randomization.
-
-    $ # generate random numbers in every choice 
-    $ Debug/Sort -N $N -R $N -aV r -r 3 -L 1 -D 1 sorted |
+    $ Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    144860 145208 145370 145486 145570 145939 145954
+    123604 123604 123617 123617 123617 123617 123617
+-u option is not used.
 
-It is impossible to generate a intentional data to make the worst case,
-because the probability of the worst case for random data is 1/N!.
-However, a function to generate a random number may be expensive.
+Worst cases are disappeared.
+However, if the first random number is 0.5 then
+it is possible to generate a data for the worst case.
 
-    $ # choose a pivot from plural elements
-    $ Debug/Sort -N $N -R $N -aV 3 -r 1 -L 1 -D 1 sorted |
+    $ src/hole_middle.pl 8 | xargs echo  # sample
+    2 6 4 0 1 3 5 7
+    $ src/hole_middle.pl 10 | xargs echo
+    2 9 4 8 0 1 3 5 7 6
+    $ N=10000; src/hole_middle.pl $N |
+    > Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    139162 139162 139166 139166 139166 139166 139166
--V 3 chooses a median of random 3 elements.
-The first element is at p\*(N/3) in the list,
-here p is a random number [0,1).
-Distances between elements are N/3.
+    370057 370057 372031 373673 375755 379863 49995000
+[hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
+perl script to generate a killer data if a pivot is the middle element for hole scheme quick sort.
 
-If a random number is reused in this case,
-it is possible to generate a intentional data to make the worst case by a program.
-The program supposes a certain random number such as 0.0 or 0.5,
-and generates data like a script QuickX_Killer.pl.
-The probability to match the supposed random number and actual random number is 3/N.
-3/N may not be small.
-However,
-if random numbers are generated until several depth of recursive call,
+Probability of the worst case is 1/N.  
+if random numbers are generated until recursive call reached to several depth,
 the probability becomes almost 0.
-When depth is 3, the probability is (3/N)\*(3/(N-2))\*(3/(N-4)) ~ (3/N)^3.
+When the depth is 3, probability is about (3/N)^3.
 
-Both methods are secure.
+    $ N=10000; src/hole_middle.pl $N |
+    > Debug/Sort -N $N -aV r -r 3 -L 1 -D 1 -R `echo $N+$N | bc` | # 2N times
+    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
+    525113 530868 536831 537312 544055 572877 2588253
+Default option is -r 3, I think that it is **secure** enough.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
