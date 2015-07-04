@@ -117,6 +117,8 @@ Therefore, time complexity is *O*(*n*^2).
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
+head : unix command to output the first part of files
+
 Time complexity is exhibited as quadratic while N < 40000.
 If N is 40000 this program is **crashed!**  
 QuickX is modified to output elapsed time.
@@ -223,6 +225,7 @@ The following test gets the comparisons with sorted **N** data **N times**.
 -R $N : repeat test N times.  
 -u : reuse random number in DEBUG release program.  
 -r 1 : generate random number until depth become 1. i.e. generate once.  
+tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
