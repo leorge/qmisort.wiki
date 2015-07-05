@@ -41,7 +41,7 @@ A test program and functions are written in
 [**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
-Each conventional quick sort algorithm is implemented in a respective functions.
+Each conventional quicksort algorithm is implemented in a respective functions.
 
     $ src/random.awk 15 | xargs echo  # Sample of random data
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
@@ -59,7 +59,7 @@ Debug/Sort : Test program of the debugging build.
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-simplest conventional quick sort with swaps, pivot is the first element.  
+simplest conventional quicksort with swaps, pivot is the first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 prototype of the hole scheme.  
 Loop structure of qsort_first() is not 
