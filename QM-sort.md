@@ -62,7 +62,7 @@ This is a **merit** of merge sort.
 In the worst case,
 [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 of merge sort is *O*(*n*log(*n*)),
-and quick sort is *O*(*n*^2).
+and quicksort is *O*(*n*^2).
 This is an **advantage** of merge sort to quick sort.
 
 For random data,
@@ -78,7 +78,7 @@ This is another **advantage**.
     qsort_hole()   usec = 51493 call = 69547 compare = 1974461 copy = 808510
     hybrid_array() usec = 50735 call = 62684 compare = 1938061 copy = 878995
 However, the merge sort have 2 **disadvantages** to quick sort.  
-Space complexity of quick sort is *O*(log(*n*)),
+Space complexity of quicksort is *O*(log(*n*)),
 and space complexity of merge sort is *O*(*n*).  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
@@ -107,7 +107,7 @@ Copies in merge_sort() is much more than quick sort.
 In Quicksort, probability of copies after comparisons is about 0.5.
 In merge_sort(), copies are comparisons + calls; 1536218 + 99999 = 1636217.
 This is another **disadvantage**.
-<!-- Therefore, quick sort is faster than merge sort.(described later) -->
+<!-- Therefore, quicksort is faster than merge sort.(described later) -->
 
 If a pivot is chosen from several elements in quick sort,
 efficiency is decreased when N is small.
@@ -139,10 +139,10 @@ Left index is log2(N).
 I think that hybrid sorting with merge sort is better than entire quick sort,
 because
 merge sort is not so degraded by worst input data,
-comparisons of merge sort is less than quick sort in random data,
+comparisons of merge sort is less than quicksort in random data,
 demerit of merge sort is not severe if N is small.
-Demerit of quick sort is not appeared while N is large.
-Quick sort and merge sort is complementary to each other.
+Demerit of quicksort is not appeared while N is large.
+Quicksort and merge sort is complementary to each other.
 **QM sort**, title of this page, is an abbr. of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
@@ -151,7 +151,7 @@ Quick sort and merge sort is complementary to each other.
     merge_sort()   usec = 62239 call = 99999  compare = 1536327 copy = 1636326
     qsort_hole()   usec = 51410 call = 69519  compare = 2109098 copy = 796155
     hybrid_array() usec = 56296 call = 100000 compare = 1685793 copy = 1255331
--L 1000 : quick sort while N>1000.  
+-L 1000 : quicksort while N>1000.  
 -A m : change algorithm to merge sort.  
 
 Copies of merge_sort() and hybrid_array() are larger than qsort_hole(),
