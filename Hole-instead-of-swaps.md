@@ -33,9 +33,9 @@ The simplest pseudo code is below.
             lo++
         a[hole] = pivot
         RETURN hole
-An array will be divided into less or equal elements in the left partition,
+An array is divided into less or equal elements in the left partition,
 greater or equal elements in the right partition,
-and the pivot will be between them.  
+and the pivot between them.  
 
 A test program and functions are written in
 [**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
