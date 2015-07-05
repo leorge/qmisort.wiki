@@ -10,9 +10,9 @@ simply.
 [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
 from **random** 3 elements in the array prevents from the worst cases.
 [Hybrid sorting](https://github.com/leorge/qmisort/wiki/QM-sort)
-with index sorting of merge sort is fast.  
+with indirect sorting of merge sort is fast.  
 However, entire
-[index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
+[indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)
 is slower than array sorting if amount of data exceed size of cache memory,
 [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
 is a bit efficient,
