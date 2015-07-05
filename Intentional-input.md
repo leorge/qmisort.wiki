@@ -243,7 +243,7 @@ it is possible to generate a data for the worst case.
     $ src/hole_middle.pl 10 | xargs echo
     2 9 4 8 0 1 3 5 7 6
     $ N=10000; src/hole_middle.pl $N |
-    > Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N |
+    > Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N | # Repeat N times.
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     370057 370057 372031 373673 375755 379863 49995000
 [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
