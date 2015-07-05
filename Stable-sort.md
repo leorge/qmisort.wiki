@@ -3,7 +3,7 @@ There are 2 types of array passed to a sorting function in C language.
 One is continuous elements, another is an array of pointers.  
 The former is easy.
 Insert one step between pointer sorting and reordering in the
-[index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting).
+[indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting).
 
 1. Make an index
 1. Sort index (pointer sorting)
@@ -12,9 +12,9 @@ Insert one step between pointer sorting and reordering in the
 1. Discard the index
 
 3rd step make any algorithm to be stable.
-Index sorting requires an *O*(*n*) index as a work space.
+Indirect sorting requires an *O*(*n*) index as a work space.
 
-The latter requires an array of the following struct like the index sorting.
+The latter requires an array of the following struct like the indirect sorting.
 
     struct {
         size_t  index;          // 0..N-1
