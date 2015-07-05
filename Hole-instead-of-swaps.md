@@ -89,8 +89,8 @@ is the average of 10 results by the following command.
 
 evaluate.sh is a shell script that generates a random data file and
 execute the Release Build Program in various size of element and various N.
-In this case, size is 2^4 up to 2^4 (=16),
-and N is 2^12 up to 2^26.  
+In this case, size is from 2^4 up to 2^4 (=16),
+and N is from 2^12 up to 2^26.  
 Sample output of the Release Build Program is below.  
 
     $ N=1000; src/random.awk $N | Release/Sort -N $N -f
