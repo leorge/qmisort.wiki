@@ -6,5 +6,5 @@ Measurement uncertainties come from the followings.
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
+[Prev] : [Indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)  
 [Next] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  
