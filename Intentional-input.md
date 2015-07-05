@@ -275,4 +275,4 @@ Distances between elements are also N/3.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
-[Next] : [Index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)  
+[Next] : [Indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)  
