@@ -10,7 +10,7 @@ A greater or smaller element moves to a hole alternately,
 then a hole appears moving.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.  
-The pseudo code is below.
+The simplest pseudo code is below.
 
     Quicksort(a[], lo, hi)
         IF lo < hi
