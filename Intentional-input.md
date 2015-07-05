@@ -240,8 +240,8 @@ There is no worst case because -u option is not used.
 However, if the first random number is 0.5,
 it is possible to generate a data for the worst case.
 
-    $ src/hole_middle.pl 10 | xargs echo
-    2 9 4 8 0 1 3 5 7 6
+    $ src/hole_middle.pl 12 | xargs echo
+    02 08 04 11 06 00 01 03 05 07 09 10
     $ N=10000; src/hole_middle.pl $N |
     > Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N | # Repeat test N times.
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
