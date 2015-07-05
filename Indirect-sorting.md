@@ -1,4 +1,4 @@
-[Index sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
+[Indirect sorting](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -axV 3 -L 1 -D 1
@@ -6,7 +6,7 @@ reduce copies to nearly N.
     qsort(3)       usec = 51934 call = 0     compare = 1536285 copy = 0
     hybrid_array() usec = 56870 call = 57478 compare = 1871024 copy = 887146
     hybrid_index() usec = 65566 call = 57436 compare = 1891533 copy = 100009
-hybrid_index() is an index sorting of quick sort.
+hybrid_index() is an indirect sorting of quick sort.
 Pivot is median of random 3 elements by -V 3 option.
 Both hybrid_array() and hybrid_index() are entire quick sort by -L 1 option.
 <!-- 100007 copies is nearly to N (=100000).-->
@@ -27,14 +27,14 @@ A pointer holds the result of it.
 
     base_address_of_array + element_size * offset_x.  
 
-Procedure of index sorting is below.  
+Procedure of indirect sorting is below.  
 
 1. Make an index
 1. Sort the index (pointer sorting)
 1. Reorder array with **cyclic permutation**
 1. Discard the index
 
-Example of index sorting is below.  
+Example of indirect sorting is below.  
 
     ( a,  c,  d,  b)      Initial array.
     [&a, &c, &d, &b]      Make an index.
@@ -56,7 +56,7 @@ Example of index sorting is below.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
 The following charts exhibits performance in various element size and N
-to compare array sorting and index sorting.
+to compare array sorting and indirect sorting.
 Y axis is normalized **elapsed time / *n*log(*n*)** 
 where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.  
 ![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
@@ -65,13 +65,13 @@ where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.
 ![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)    
 Raw data : [here](https://github.com/leorge/qmisort/wiki/text/index).  
 
-Index sorting are faster than array sorting when the size of element is greater than 256 bytes.
-This is a merit of index sorting.
+Indirect sorting are faster than array sorting when the size of element is greater than 256 bytes.
+This is a merit of indirect sorting.
 However,
-Index sorting rises
+Indirect sorting rises
 when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
-This is a demerit of index sorting.
+This is a demerit of indirect sorting.
 Size of cache memory cause this behavior.
 My PC has 9MiB and sizeof(void \*) is 8;
 log2(9\*1024\*1024/(**16**+8))=**18.58**,
@@ -82,7 +82,7 @@ Array sorting is flat while element size is small,
 because partition is shrinked enough for cache memory after several divisions.
 **Space locality** is a merit of array sorting of quick sort.  
 If an external benchmark tool is used,
-it shares cache memory and index sorting might rise at another point by
+it shares cache memory and indirect sorting might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
