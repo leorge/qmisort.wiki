@@ -157,7 +157,7 @@ Quick sort and merge sort is complementary to each other.
 Copies of merge_sort() and hybrid_array() are larger than qsort_hole(),
 and they are slow at a glance.
 Therefore,
-[index sorting](https://github.com/leorge/qmisort/wiki/Index-sorting)
+[indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)
 of merge sort is better.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMhaV 3 -L 1000 -A M -D 1
@@ -168,8 +168,8 @@ of merge sort is better.
     qsort_hole()   usec = 48252 call = 69490  compare = 1979555 copy = 804721
     hybrid_array() usec = 50191 call = 100000 compare = 1656360 copy = 447271
 [merge_index()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Index sorting of merge sort.  
--A M : change algorithm to index sorting of merge sort.  
+Indirect sorting of merge sort.  
+-A M : change algorithm to indirect sorting of merge sort.  
 
 Copies of merge_index() is decreased nearly to N.
 Comparisons and copies of array_sort() are intermediate between Quicksort and merge_index().  
