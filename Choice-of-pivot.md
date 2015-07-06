@@ -26,11 +26,13 @@ in every boundary set by -L option
 where average of qsort_hole() is 1.0.
 X axis is log2(boundary).  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
 Series names of random, median3, various and log2 mean how to choose a pivot.  
 
 Right end of these series converge at merge_index()
-because -N $N -L $N option skips quicksort to indirect sorting of merge sort.
+because -N $N -L $N option skips quicksort to indirect sorting of merge sort merge_index().
+Left end of these series are hybrid sorting;
+change algorithm to merge_index() when N<=8.
 Median3 seem the fastest at the bottom of series.  
 
 
