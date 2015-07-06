@@ -26,7 +26,7 @@ where average of qsort_hole() is 1.0.
 X axis is log2(boundary).  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16)  
-
+Series names of random, median3, various and log2 means how to choose a pivot.
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
