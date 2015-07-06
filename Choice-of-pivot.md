@@ -33,10 +33,14 @@ Right end of these series converge to merge_index()
 because -N $N -L $N option skips quicksort to indirect sorting of merge sort merge_index().
 Left end of these series are hybrid sorting;
 change algorithm to merge_index() when N<=8.
-Median3 seem the fastest at the bottom of series.  
+Median3 seems the fastest at the bottom of series.  
 ![Bopt12_16](https://github.com/leorge/qmisort/wiki/images/Bopt12_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_16).  
-
+When merge sort is a bit faster than quicksort then merge_index() is the fastest,
+partially median3 is the fastest.  
+![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_16).  
+When quicksort is a bit faster than merge sort then median3 is the fastest.
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
