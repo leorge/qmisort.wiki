@@ -15,8 +15,9 @@ An index array in size k is created and pointers of elements are stored,
 the first element is chosen in the first N/k elements at random,
 and distances between element are also N/k.
 Then the index is sorted to choose a median element.
-**-V l** option chooses a median of log2(n) elements like -V v option;
+**-V l** option chooses a median of about log2(n) elements like -V v option;
 n is number of elements in a partition.
+In precise, number of elements is calculated as (log2(n)-1)&1 to be odd. 
 
 
 
