@@ -47,7 +47,7 @@ See above.
 The remained element is appended to the merge list without comparison.
 Thus, the number of merged lists is the number of remained elements.
 At the depth d(=0,...,log2(N) -1),
-There is about 2^d lists.
+There are about 2^d lists.
 Therefore comparisons is about N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))
 = N\*log2(N)-(N-1)
 ~ **N\*log2(N)-N**.
