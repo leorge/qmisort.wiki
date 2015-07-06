@@ -1,4 +1,20 @@
-[**Rewriting now**]
+[**Rewriting now**]  
+There are 2 considerations about QM sort:
+How many elements to choose for a pivot,
+When should algorithm be changed to merge sort.  
+-V r option for hybrid_array() chooses a random element.  
+-V 3 option chooses a median of random 3 elements;
+the first element is chosen from the first N/3 elements at random,
+and distances between element are also N/3.
+Three pointers \*p1, \*p2, \*p3 holds these addresses,
+and elements are compared to find a median element.
+-V v option chooses a median of k elements;
+Default of k is 5.
+
+
+
+
+
 qsort_random() is slower than qsort_hole().
 However, choice of pivot from several elements make it faster.  
 [**qsort_random3()**](https://github.com/leorge/qmisort/blob/master/qsort_random3.c)
