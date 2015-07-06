@@ -21,12 +21,18 @@ log2(n) is modified to odd number as above.
 if n=31 then median of 3 elements: not too small.
 if n=2M then median of 21 elements: not too large.
 
-The following charts exhibit performance in every boundary set by -L option
+The following charts exhibit performance of hybrid_array()
+in every boundary set by -L option
 where average of qsort_hole() is 1.0.
 X axis is log2(boundary).  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16)  
-Series names of random, median3, various and log2 means how to choose a pivot.
+Series names of random, median3, various and log2 mean how to choose a pivot.  
+
+Right end of these series converge at merge_index()
+because -N $N -L $N option skips quicksort to indirect sorting of merge sort.
+Median3 seem the fastest at the bottom of series.  
+
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
