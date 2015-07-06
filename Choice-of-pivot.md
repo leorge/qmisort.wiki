@@ -25,6 +25,7 @@ The following charts exhibit performance in every boundary set by -L option
 where average of qsort_hole() is 1.0.
 X axis is log2(boundary).  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16)  
 
 
 ***
