@@ -21,8 +21,10 @@ log2(n) is modified to odd number as above.
 if n=31 then median of 3 elements: not too small.
 if n=2M then median of 21 elements: not too large.
 
-The following charts are .....
-![Bopt](https://github.com/leorge/qmisort/wiki/images/index1024.png)    
+The following charts exhibit performance in every boundary set by -L option
+where average of qsort_hole() is 1.0.
+X axis is log2(boundary).  
+![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
 
 
 ***
