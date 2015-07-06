@@ -2,17 +2,19 @@
 There are 2 considerations about QM sort:
 How many elements to choose for a pivot,
 When should algorithm be changed to merge sort.  
-**-V r** option for hybrid_array() chooses a random element.  
+There are 4 options of hybrid_array() to choose a pivot.
+**-V r** option chooses a single random element.
 **-V 3** option chooses a median of random 3 elements;
 the first element is chosen in the first N/3 elements at random,
 and distances between element are also N/3.
 Three pointers \*p1, \*p2, \*p3 holds addresses of these elements,
-and elements are compared to find a median element.  
-**-V v** option chooses a median of k (default is 5) elements;
-creates an index table with size k and store pointers of element,
+and elements are compared to find a median element.
+**-V v** option chooses a median of k (default is 5) elements.
+k is odd number. if it is even then decrease one.
+An index array in size k is created and pointers of elements are stored,
 the first element is chosen in the first N/k elements at random,
 and distances between element are also N/k.
-then sorts the table to choose a median element.  
+Then the index is sorted to choose a median element.
 **-V l** option chooses a median of log2(n) elements like -V v option;
 n is number of elements in a partition.
 
