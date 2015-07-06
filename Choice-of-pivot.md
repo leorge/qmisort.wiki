@@ -18,8 +18,8 @@ Then the index is sorted to choose a median element.
 **-V l** option chooses a median of about log2(n) elements like -V v option;
 n is number of elements in a partition.
 In precise, number of elements is calculated as `(log2(n)-1) bit_OR 1` to be odd. 
-if n=2M then median of 10 elements: Not too large.
-if n=9 then median of 3 elements: Not too small.
+if n=31 then median of 3 elements: not too small.
+if n=2M then median of 21 elements: not too large.
 
 
 
