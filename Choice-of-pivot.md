@@ -26,24 +26,24 @@ in every boundary to change algorithm.
 where average of qsort_hole() is 1.0.
 X axis is log2(**B**oundary N).
 Series names of random, median3, various and log2 mean how to choose a pivot in hybrid_array().  
-![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
-Right end of these series converge to merge_index()
-because -N $N -L $N option skips quicksort to merge_index().
-Left end of these series are hybrid sorting;
-hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.
-Median3 seems the fastest at the bottom of series.  
 ![Bopt12_16](https://github.com/leorge/qmisort/wiki/images/Bopt12_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_16).  
-When merge_idnex() is a bit faster than qsort_hole() thus merge_index() is the fastest,
+At the Left end,
+hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
+merge_index() is the fastest,
 partially median3 is the fastest.  
 ![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_16).  
-When qsort_hole() is a bit faster than merge_index().
-median3 is the fastest at the bottom of curve.  
+Median3 seems the fastest at the bottom of curve.
+Right end of hybrid_array() converge to merge_index()
+because -N $N -L $N option skips quicksort to merge_index().
+All of hybrid_array() is faster than merge_index() at the bottom of curve
+when qsort_hole() is faster than merge_index().  
+![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
+![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_16).  
 
-When qsort_hole() is faster than merge_index(),
-median3 of hybrid_array() is fastest while 2^10 < N
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
