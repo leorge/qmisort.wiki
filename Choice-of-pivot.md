@@ -28,17 +28,17 @@ X axis is log2(**B**oundary N).
 Series names of random, median3, various and log2 mean how to choose a pivot in hybrid_array().  
 ![Bopt12_16](https://github.com/leorge/qmisort/wiki/images/Bopt12_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_16).  
-At the Left end,
-hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
+At the left end,
+hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.
+At the right end,
+hybrid_array() converge to merge_index()
+because -N $N -L $N option skips quicksort to merge_index().  
 merge_index() is the fastest,
 partially median3 is the fastest.  
 ![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_16).  
-Median3 seems the fastest at the bottom of curve.
-Right end of hybrid_array() converge to merge_index()
-because -N $N -L $N option skips quicksort to merge_index().
-All of hybrid_array() is faster than merge_index() at the bottom of curve
-when qsort_hole() is faster than merge_index().  
+All of hybrid_array() is faster than merge_index() at the bottom of curve.
+Especially Median3 seems the fastest.  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
 ![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
