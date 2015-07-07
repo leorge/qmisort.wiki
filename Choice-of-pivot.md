@@ -46,6 +46,7 @@ merge_index() becomes very slow because of
 and right of hybrid_array() are pulled up.
 ![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_16).  
+Appropriate boundary seems in range (2^9, 2^16).  
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
