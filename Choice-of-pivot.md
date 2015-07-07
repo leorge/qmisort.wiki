@@ -22,17 +22,16 @@ if n=31 then median of 3 elements: not too small.
 if n=2M then median of 21 elements: not too large.
 
 The following charts exhibit performance of hybrid_array()
-in every boundary set by -L option
+in every boundary to change algorithm.
 where average of qsort_hole() is 1.0.
-X axis is log2(boundary).  
+X axis is log2(**B**oundary N).
+Series names of random, median3, various and log2 mean how to choose a pivot in hybrid_array().  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
-Series names of random, median3, various and log2 mean how to choose a pivot.  
-
 Right end of these series converge to merge_index()
 because -N $N -L $N option skips quicksort to merge_index().
 Left end of these series are hybrid sorting;
-change algorithm to merge_index() when N<=8.
+hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.
 Median3 seems the fastest at the bottom of series.  
 ![Bopt12_16](https://github.com/leorge/qmisort/wiki/images/Bopt12_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_16).  
@@ -41,8 +40,10 @@ partially median3 is the fastest.
 ![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_16).  
 When qsort_hole() is a bit faster than merge_index().
-median3 is the fastest at the bottom of curve.
+median3 is the fastest at the bottom of curve.  
 
+When qsort_hole() is faster than merge_index(),
+median3 of hybrid_array() is fastest while 2^10 < N
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
