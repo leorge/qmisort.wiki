@@ -41,6 +41,9 @@ All of hybrid_array() is faster than merge_index() at the bottom of curve.
 Especially Median3 seems the fastest.  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
+merge_index() becomes very slow because of
+[indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting),
+and right of hybrid_array() are pulled up.
 ![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_16).  
 
