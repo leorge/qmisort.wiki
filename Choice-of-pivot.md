@@ -50,7 +50,7 @@ Appropriate boundary seems in range (2^9, 2^16).
 
 Conclusion to here is that,
 if imerge_sort() is faster than qsort_hole() then imerge_sort() is the fastest,
-if imerge_sort() is very slower than qsort_hole() then median3 hybrid_sort() is the fastest.  
+if imerge_sort() is very slower than qsort_hole() then median3 hybrid_sort() is the fastest.
 It is necessary to observe when imerge_sort() and qsort_hole() is not so different.  
 ![Bopt18_256](https://github.com/leorge/qmisort/wiki/images/Bopt18_256.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_256).  
