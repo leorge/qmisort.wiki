@@ -48,6 +48,14 @@ and right of hybrid_array() are pulled up.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_16).  
 Appropriate boundary seems in range (2^9, 2^16).  
 
+![Bopt12_256](https://github.com/leorge/qmisort/wiki/images/Bopt12_256.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_256).  
+![Bopt15_256](https://github.com/leorge/qmisort/wiki/images/Bopt15_256.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_256).  
+![Bopt18_256](https://github.com/leorge/qmisort/wiki/images/Bopt18_256.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_256).  
+![Bopt21_256](https://github.com/leorge/qmisort/wiki/images/Bopt21_256.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_256).  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
