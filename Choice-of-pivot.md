@@ -27,49 +27,41 @@ where average of qsort_hole() is 1.0.
 X axis is log2(**B**oundary N).
 Series names random, median3, various and log2 means how to choose a pivot in hybrid_array().  
 ![Bopt12_16](https://github.com/leorge/qmisort/wiki/images/Bopt12_16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_16).  
-At the left end,
-hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.
+![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
+![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
+![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
+Data for 16 bytes/element :
+[N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12_16)
+[N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15_16),
+[N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18_16),
+[N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
+![Bopt12_64](https://github.com/leorge/qmisort/wiki/images/Bopt12_64.png)  
+![Bopt15_64](https://github.com/leorge/qmisort/wiki/images/Bopt15_64.png)  
+![Bopt18_64](https://github.com/leorge/qmisort/wiki/images/Bopt18_64.png)  
+![Bopt21_64](https://github.com/leorge/qmisort/wiki/images/Bopt21_64.png)  
+Data for 64 bytes/element :
+[N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12_64),
+[N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15_64),
+[N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18_64),
+[N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt21_64).
+![Bopt12_256](https://github.com/leorge/qmisort/wiki/images/Bopt12_256.png)  
+![Bopt15_256](https://github.com/leorge/qmisort/wiki/images/Bopt15_256.png)  
+![Bopt18_256](https://github.com/leorge/qmisort/wiki/images/Bopt18_256.png)  
+![Bopt21_256](https://github.com/leorge/qmisort/wiki/images/Bopt21_256.png)  
+Data for 256 bytes/element :
+[N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12_256),
+[N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15_256),
+[N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18_256),
+[N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt21_256).
+
 At the right end,
 hybrid_array() converge to merge_index()
 because -N $N -L $N option skips quicksort to merge_index().  
-merge_index() is the fastest,
-partially median3 is the fastest.  
-![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_16).  
-All of hybrid_array() is faster than merge_index() at the bottom of curve.
-Especially Median3 seems the fastest.  
-![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
-merge_index() becomes very slow because of
-[indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting),
-and right of hybrid_array() are pulled up.
-![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_16).  
-Appropriate boundary seems in range (2^9, 2^16).  
-
-Conclusion to here is that,
+At the left end,
+hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
 if imerge_sort() is faster than qsort_hole() then imerge_sort() is the fastest,
-if imerge_sort() is very slower than qsort_hole() then median3 hybrid_sort() is the fastest.
-It is necessary to observe when imerge_sort() and qsort_hole() is not so different.  
-
-![Bopt12_64](https://github.com/leorge/qmisort/wiki/images/Bopt12_64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_64).  
-![Bopt15_64](https://github.com/leorge/qmisort/wiki/images/Bopt15_64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_64).  
-![Bopt18_64](https://github.com/leorge/qmisort/wiki/images/Bopt18_64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_64).  
-![Bopt21_64](https://github.com/leorge/qmisort/wiki/images/Bopt21_64.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_64).  
-
-![Bopt12_256](https://github.com/leorge/qmisort/wiki/images/Bopt12_256.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_256).  
-![Bopt15_256](https://github.com/leorge/qmisort/wiki/images/Bopt15_256.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_256).  
-![Bopt18_256](https://github.com/leorge/qmisort/wiki/images/Bopt18_256.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_256).  
-![Bopt21_256](https://github.com/leorge/qmisort/wiki/images/Bopt21_256.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_256).  
+else bottom of hybrid_sort() is the fastest.  
+Especially Median3 seems the fastest.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
