@@ -62,6 +62,10 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_264).
 ![Bopt21_64](https://github.com/leorge/qmisort/wiki/images/Bopt21_264.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_264).  
 
+![Bopt12_256](https://github.com/leorge/qmisort/wiki/images/Bopt12_256.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_256).  
+![Bopt15_256](https://github.com/leorge/qmisort/wiki/images/Bopt15_256.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_256).  
 ![Bopt18_256](https://github.com/leorge/qmisort/wiki/images/Bopt18_256.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_256).  
 ![Bopt21_256](https://github.com/leorge/qmisort/wiki/images/Bopt21_256.png)  
