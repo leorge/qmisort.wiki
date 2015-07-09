@@ -53,14 +53,14 @@ if imerge_sort() is faster than qsort_hole() then imerge_sort() is the fastest,
 if imerge_sort() is very slower than qsort_hole() then median3 hybrid_sort() is the fastest.
 It is necessary to observe when imerge_sort() and qsort_hole() is not so different.  
 
-![Bopt12_64](https://github.com/leorge/qmisort/wiki/images/Bopt12_264.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_264).  
-![Bopt15_64](https://github.com/leorge/qmisort/wiki/images/Bopt15_264.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_264).  
-![Bopt18_64](https://github.com/leorge/qmisort/wiki/images/Bopt18_264.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_264).  
-![Bopt21_64](https://github.com/leorge/qmisort/wiki/images/Bopt21_264.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_264).  
+![Bopt12_64](https://github.com/leorge/qmisort/wiki/images/Bopt12_64.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_64).  
+![Bopt15_64](https://github.com/leorge/qmisort/wiki/images/Bopt15_64.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt15_64).  
+![Bopt18_64](https://github.com/leorge/qmisort/wiki/images/Bopt18_64.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt18_64).  
+![Bopt21_64](https://github.com/leorge/qmisort/wiki/images/Bopt21_64.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt21_64).  
 
 ![Bopt12_256](https://github.com/leorge/qmisort/wiki/images/Bopt12_256.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Bopt12_256).  
