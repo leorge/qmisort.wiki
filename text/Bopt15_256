@@ -1,12 +1,20 @@
-$ # 
-$ # Search boundary from quick sort to merge sort.
-$ # 
-$ #     r : random
-$ #     3 : median of random 3
-$ #     v : median of various elements
-$ #     l : median of log2(N) elements
-$ # 
-$ B=15; Z=256; for V in r 3 v l; do for i in `seq 1 10`; do echo "$V:$i"; src/Boption.sh $B -hMaV $V -r 3 -A M -Z $Z; done; done
+#!/bin/sh
+sed -i -e '1,/^!/!d' $0	# Get rid of data part
+#
+# Scan large boundary size.
+#
+#     r : random
+#     3 : median of random 3
+#     v : median of various elements
+#     l : median of log2(N) elements
+#
+B=15; Z=256; for V in r 3 v l; do for i in `seq 1 10`; do 
+    echo "$V:$i"; src/Boption.sh $B -hMaV $V -r 3 -A M -Z $Z
+done; done | tee tmp$$
+expand -t `src/col.awk tmp$$` tmp$$ | tee -a $0
+rm tmp$$
+exit
+!
 r:1
 log2(B)      3     4     5     6     7     8     9     10    11    12    13    14    15
 qsort        10768 10695 10656 10683 10715 10694 10788 10686 10674 10714 10786 10792 10667
