@@ -1,5 +1,5 @@
 #!/usr/bin/awk -f
-/:[0-9]+/ { # type of pivot
+/:[0-9]+$/ { # get types of pivot
     pivot = $1;
     sub(/:.*/, "", pivot);
     if (! match(types ":", ":" pivot ":")) {
