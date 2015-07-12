@@ -1,0 +1,20 @@
+#!/bin/sh
+sed -i -e '1,/^@$/!d' $0    # Get rid of data part
+#
+# Scan large boundary size for median of random 3 elements.
+#
+V=3; Z=64; for B in `seq 12 21`; do for i in `seq 1 10`; do 
+    echo "$V:$B:$i"; src/Boption.sh $B -hMaV $V -r 3 -A M -Z $Z
+done; done | tee tmp$$
+expand -t `src/col.awk tmp$$` tmp$$ | tee -a $0
+rm tmp$$
+exit
+@
+r:1
+log2(B)      3    4    5    6    7    8    9    10   11   12
+qsort        727  728  727  723  714  703  728  1059 718  728
+merge_index  661  661  661  661  661  631  661  661  661  661
+qsort_hole   660  660  657  657  657  646  658  658  660  658
+hybrid_array 772  761  745  712  700  657  663  662  660  660
+r:2
+
