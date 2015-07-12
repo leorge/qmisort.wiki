@@ -14,7 +14,7 @@ done; done | tee tmp$$
 expand -t `src/col.awk tmp$$` tmp$$ | tee -a $0
 rm tmp$$
 exit
-!
+@
 r:1
 log2(B)      3    4    5    6    7    8    9    10   11   12   13   14   15
 qsort        7334 7358 7295 7328 7372 7462 7318 7296 7303 7299 7400 7412 7389
