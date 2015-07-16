@@ -63,7 +63,7 @@ because -N $N -L $N option skips quicksort.
 At the left end,
 hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
 If imerge_sort() is faster than qsort_hole() then imerge_sort() is the fastest,
-else bottom of hybrid_sort() is the fastest.  
+else bottom of hybrid_sort() is the fastest.
 Especially Median3 seems the fastest.  
 
 The following chart consists of median3 above.  
@@ -72,6 +72,8 @@ Note that the processing time depends on N.
 For example when 16 bytes/element,
 the average is **686** microseconds when **N=2^12**,
 and is **636906** microseconds when **N=2^21**.  
+The following chart exhibits N>2^18.  
+![Bopt_median3](https://github.com/leorge/qmisort/wiki/images/Bopt_median3_LargeN.png)  
 
     $ ./Bopt.awk Bopt*
     log2(B)	  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
