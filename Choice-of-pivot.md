@@ -7,7 +7,7 @@ There are 4 options of hybrid_array() to choose a pivot.
 **-V 3** option chooses a median of random 3 elements;
 the first element is chosen in the first N/3 elements at random,
 and distances between element are also N/3.
-3 pointers hold addresses and compare to determine a pivot.
+3 pointers are used to hold addresses and compare with ternary operator `? :`.
 **-V v** option chooses a median of k (default is 5) elements.
 k is modified by `(k-1) OR 1` to be odd number.
 An index array in size k is created and pointers of elements are stored.
