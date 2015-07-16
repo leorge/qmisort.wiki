@@ -75,7 +75,7 @@ Note that the processing time depends on N.
 For example when 16 bytes/element,
 the average is **686** microseconds when **N=2^12**,
 and is **636906** microseconds when **N=2^21**.  
-The following chart exhibits N>2^18.  
+The following chart exhibits when N>=2^18.  
 ![Bopt_median3](https://github.com/leorge/qmisort/wiki/images/Bopt_median3_LargeN.png)  
 
     $ ./Bopt.awk Bopt*
