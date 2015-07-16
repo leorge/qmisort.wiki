@@ -68,7 +68,10 @@ Especially Median3 seems the fastest.
 
 The following chart consists of median3 above.  
 ![Bopt_median3](https://github.com/leorge/qmisort/wiki/images/Bopt_median3.png)  
-
+Note that the processing time depends on N.
+For example when 16 bytes/element,
+the average is **686** microseconds when **N=2^12**,
+and is **636906** microseconds when **N=2^21**.  
 
     $ ./Bopt.awk Bopt*
     log2(B)	  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
