@@ -63,8 +63,11 @@ because -N $N -L $N option skips quicksort.
 At the left end,
 hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
 If imerge_sort() is faster than qsort_hole() then imerge_sort() is the fastest,
-else bottom of hybrid_sort() is the fastest.
-Especially Median3 seems the fastest.  
+else bottom of hybrid_sort() is the fastest.  
+A single random element is slow.
+Thus median of several elements is efficient.
+However, the differences of efficiency is small.
+Especially *median of random 3 elements seems the fastest because of simpleness.  
 
 The following chart consists of median3 above.  
 ![Bopt_median3](https://github.com/leorge/qmisort/wiki/images/Bopt_median3.png)  
