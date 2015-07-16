@@ -59,7 +59,7 @@ Data for 256 bytes/element :
 
 At the right end,
 hybrid_array() converge to merge_index()
-because -N $N -L $N option skips quicksort to merge_index().  
+because -N $N -L $N option skips quicksort.  
 At the left end,
 hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
 if imerge_sort() is faster than qsort_hole() then imerge_sort() is the fastest,
