@@ -81,7 +81,7 @@ memory stall comes up.
 Array sorting is flat while element size is small,
 because partition is shrinked enough for cache memory after several divisions.
 **Space locality** is a merit of array sorting of quick sort.  
-If an external benchmark tool is used,
+If an external benchmark tool is used to measure performances,
 it shares cache memory and indirect sorting might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).
 ***
