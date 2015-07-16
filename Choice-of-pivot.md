@@ -28,7 +28,7 @@ The following charts exhibit performance of hybrid_array()
 in various boundary to change algorithm.
 where average of qsort_hole() is 1.0.
 X axis is log2(**B**oundary).
-Series names random, median3, various and log2 means how to choose a pivot in hybrid_array().  
+Data series names random, median3, various and log2 means how to choose a pivot in hybrid_array().  
 ![Bopt12_16](https://github.com/leorge/qmisort/wiki/images/Bopt12_16.png)  
 ![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
