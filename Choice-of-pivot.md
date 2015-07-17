@@ -17,7 +17,7 @@ and are used as below;
 k is modified by `(k-1) OR 1` to be odd number.
 The first element is chosen in the first N/k elements at random,
 and distances between element are also N/k.
-The index is sorted to choose a median element.
+The index is partially sorted to choose a median element.
 **-V l** option chooses a median of about log2(n) elements like -V v option;
 n is number of elements in a partition.
 log2(n) is modified to odd number as above.
