@@ -62,11 +62,11 @@ hybrid_array() converge to merge_index()
 because -N $N -L $N option skips quicksort.
 At the left end,
 hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
-If imerge_sort() is faster than qsort_hole() then imerge_sort() is the fastest,
+If merge_index() is faster than qsort_hole() then merge_index() is the fastest,
 else bottom of hybrid_sort() is the fastest.  
 A single random element is slow.
 Thus median of several elements is efficient,
-however the differences are small.  
+however the differences are small between median3, various and log2.  
 
 Median of random 3 elements seems the fastest because of simpleness.
 The following chart consists of median3 above.  
