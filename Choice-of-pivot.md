@@ -11,8 +11,8 @@ Three pointers p1, p2, p3 hold pointer to them,
 and compared.
 
     pivot = (comp(p1, p3) < 0 ?
-        (comp(p2, p1) < 0 ? p1: (comp(p2, p3) < 0 ? p2 : p3)) :
-        (comp(p2, p3) < 0 ? p3: (comp(p2, p1) < 0 ? p2 : p1)));
+            (comp(p2, p1) < 0 ? p1: (comp(p2, p3) < 0 ? p2 : p3)) :
+            (comp(p2, p3) < 0 ? p3: (comp(p2, p1) < 0 ? p2 : p1)));
 **-V v** option chooses a median of k (default is 5) elements with index table.
 k is modified by `(k-1) OR 1` to be odd number.
 The first element is chosen in the first N/k elements at random,
