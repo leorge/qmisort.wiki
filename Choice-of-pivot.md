@@ -32,10 +32,10 @@ When n=2M, median of 21 elements is not too large.
 When n=31, median of 3 elements is not too small.
 
 The following charts exhibit performance of hybrid_array()
-in various boundary to change algorithm.
+with options above in various boundary to change algorithm.
 where average of qsort_hole() is 1.0.
 X axis is log2(**B**oundary).
-Names of data series (random, median3, various, log2) mean how to choose a pivot in hybrid_array().  
+Names of data series (random, median3, various, log2) mean how to choose a pivot.  
 ![Bopt12_16](https://github.com/leorge/qmisort/wiki/images/Bopt12_16.png)  
 At the right end,
 hybrid_array() converge to merge_index()
