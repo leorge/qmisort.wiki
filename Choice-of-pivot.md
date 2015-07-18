@@ -42,7 +42,9 @@ At the right end,
 hybrid_array() converge to merge_index()
 because -N $N -L $N option skips quicksort.
 At the left end,
-hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
+hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.
+merge_index() is indirect sorting of merge sort, and is the fastest.
+qsort_hole() is faster than hybrid_array() because of simpleness.  
 ![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
 ![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
