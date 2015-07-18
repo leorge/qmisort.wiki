@@ -32,7 +32,8 @@ When n=2M, median of 21 elements is not too large.
 When n=31, median of 3 elements is not too small.
 
 The following charts exhibit performance of hybrid_array()
-to decide a cut off number to change algorithm
+to decide a cut off number to change algorithm.
+Y axis is normalized **elapsed time / *n*log(*n*)**
 where average of qsort_hole() is 1.0.
 X axis is log2(**B**oundary).
 Names of data series (random, median3, various, log2) mean how to choose a pivot.  
