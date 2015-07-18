@@ -1,5 +1,5 @@
 [**Rewriting now**]  
-There are 2 considerations about QM sort:
+There are 2 issues of QM sort:
 How many elements to choose for a pivot,
 When should algorithm be changed to merge sort.  
 There are 4 options of hybrid_array() to choose a pivot.
