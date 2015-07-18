@@ -30,6 +30,11 @@ where average of qsort_hole() is 1.0.
 X axis is log2(**B**oundary).
 Names of data series (random, median3, various, log2) mean how to choose a pivot in hybrid_array().  
 ![Bopt12_16](https://github.com/leorge/qmisort/wiki/images/Bopt12_16.png)  
+At the right end,
+hybrid_array() converge to merge_index()
+because -N $N -L $N option skips quicksort.
+At the left end,
+hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
 ![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
 ![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
@@ -56,12 +61,6 @@ Data for 256 bytes/element :
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15_256),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18_256),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt21_256).
-
-At the right end,
-hybrid_array() converge to merge_index()
-because -N $N -L $N option skips quicksort.
-At the left end,
-hybrid_array() changes algorithm from quicksort to merge_index() when N<=8.  
 If merge_index() is faster than qsort_hole() then merge_index() is the fastest,
 else bottom of hybrid_sort() is the fastest.  
 A single random element is slow.
