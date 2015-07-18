@@ -8,7 +8,7 @@ hybrid_array() has 4 options to choose a pivot.
 the first element is chosen in the first N/3 elements at random,
 and distances between element are also N/3.
 Three pointers p1, p2, p3 hold pointer to them,
-and compared.
+and compared as below.
 
     pivot = (comp(p1, p3) < 0 ?
             (comp(p2, p1) < 0 ? p1: (comp(p2, p3) < 0 ? p2 : p3)) :
