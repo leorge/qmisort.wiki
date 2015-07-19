@@ -99,7 +99,7 @@ There is some way to decide the boundary;
 a fixed number, a number correspond to a fixed depth
 or fractional depth such as log2(N)/3.
 In this projcet, I decided the default boundary to 2^13=8192 elements.
-More investigation is required in various configurations of computer.   
+More investigations are required in various configurations of computer.   
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
