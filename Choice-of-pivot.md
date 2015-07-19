@@ -50,12 +50,14 @@ qsort_hole() is faster than hybrid_array() because of simpleness.
 qsort_hole() is faster than merge_index(),
 then bottom of hybrid_array() is the fastest.
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
+merge_index() is very slow because amount of array exceeds cache memory.
 ![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
 Data for 16 bytes/element :
 [N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12_16)
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15_16),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18_16),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
+The appropriate range of boundary is guessed with 2^16 from 2^8.  
 ![Bopt12_64](https://github.com/leorge/qmisort/wiki/images/Bopt12_64.png)  
 ![Bopt15_64](https://github.com/leorge/qmisort/wiki/images/Bopt15_64.png)  
 ![Bopt18_64](https://github.com/leorge/qmisort/wiki/images/Bopt18_64.png)  
@@ -74,6 +76,7 @@ Data for 256 bytes/element :
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15_256),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18_256),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt21_256).
+
 If merge_index() is faster than qsort_hole() then merge_index() is the fastest,
 else bottom of hybrid_sort() is the fastest.  
 A single random element is slow.
@@ -81,7 +84,7 @@ Thus median of several elements is efficient,
 however the differences are small between median3, various and log2.  
 
 Median of random 3 elements seems the fastest because of simpleness.
-The following chart consists of median3 above.  
+The following chart consists of median3 extracted from above.  
 ![Bopt_median3](https://github.com/leorge/qmisort/wiki/images/Bopt_median3.png)  
 Note that the processing time depends on N.
 For example when 16 bytes/element,
