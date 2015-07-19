@@ -94,8 +94,12 @@ the average is **686** microseconds when **N=2^12**,
 and is **636906** microseconds when **N=2^21**.  
 The following chart exhibits when N>=2^18.  
 ![Bopt_median3](https://github.com/leorge/qmisort/wiki/images/Bopt_median3_LargeN.png)  
-The appropriate range of boundary is guessed with 2^14 from 2^8.  
-In this projcet, I decided the default value of the boundary to 2^13=8192.  
+The appropriate range of boundary is guessed with 2^14 from 2^8.
+There is some way to decide the boundary;
+a fixed number, a number correspond to a fixed depth
+or fractional depth such as log2(N)/3.
+In this projcet, I decided the default boundary to 2^13=8192 elements.
+More investigation is required in various configurations of computer.   
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
