@@ -47,8 +47,8 @@ hybrid_array() is almost quicksort.
 merge_index() is indirect sorting of merge sort, and is the fastest.
 qsort_hole() is faster than hybrid_array() because of simpleness.  
 ![Bopt15_16](https://github.com/leorge/qmisort/wiki/images/Bopt15_16.png)  
-qsort_hole() is faster,
-and bottom of hybrid_array() is the fastest.
+qsort_hole() is faster than merge_index(),
+then bottom of hybrid_array() is the fastest.
 ![Bopt18_16](https://github.com/leorge/qmisort/wiki/images/Bopt18_16.png)  
 ![Bopt21_16](https://github.com/leorge/qmisort/wiki/images/Bopt21_16.png)  
 Data for 16 bytes/element :
