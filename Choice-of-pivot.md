@@ -56,6 +56,7 @@ Data for 16 bytes/element :
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15_16),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18_16),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
+The following charts increase size of element to 64.  
 ![Bopt12_64](https://github.com/leorge/qmisort/wiki/images/Bopt12_64.png)  
 ![Bopt15_64](https://github.com/leorge/qmisort/wiki/images/Bopt15_64.png)  
 ![Bopt18_64](https://github.com/leorge/qmisort/wiki/images/Bopt18_64.png)  
@@ -64,7 +65,8 @@ Data for 64 bytes/element :
 [N=2^12](https://github.com/leorge/qmisort/wiki/text/Bopt12_64),
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15_64),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18_64),
-[N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt21_64).
+[N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt21_64).  
+The following charts increase size of element to 256.  
 ![Bopt12_256](https://github.com/leorge/qmisort/wiki/images/Bopt12_256.png)  
 ![Bopt15_256](https://github.com/leorge/qmisort/wiki/images/Bopt15_256.png)  
 ![Bopt18_256](https://github.com/leorge/qmisort/wiki/images/Bopt18_256.png)  
