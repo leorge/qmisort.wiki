@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 There are 2 issues in QM sort:
 How many elements to choose for a pivot,
 and when should algorithm be changed to merge sort.  
@@ -57,7 +56,6 @@ Data for 16 bytes/element :
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Bopt15_16),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Bopt18_16),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Bopt18_16).  
-The appropriate range of boundary is guessed with 2^16 from 2^8.  
 ![Bopt12_64](https://github.com/leorge/qmisort/wiki/images/Bopt12_64.png)  
 ![Bopt15_64](https://github.com/leorge/qmisort/wiki/images/Bopt15_64.png)  
 ![Bopt18_64](https://github.com/leorge/qmisort/wiki/images/Bopt18_64.png)  
@@ -92,14 +90,8 @@ the average is **686** microseconds when **N=2^12**,
 and is **636906** microseconds when **N=2^21**.  
 The following chart exhibits when N>=2^18.  
 ![Bopt_median3](https://github.com/leorge/qmisort/wiki/images/Bopt_median3_LargeN.png)  
-
-    $ ./Bopt.awk Bopt*
-    log2(B)	  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21
-    random	        1     8  6 10 12 27 18 25 10  3                  
-    median3	        1  5 16 19 24 15 18 14  5  3                     
-    various	           1 12 10 16 22 28 12 13  6                     
-    log2(N)	           1  8  5 17 16 29 16 14 12     1  1            
-
+The appropriate range of boundary is guessed with 2^14 from 2^8.  
+In this projcet, I decided the default value of the boundary to 2^13=8192.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
