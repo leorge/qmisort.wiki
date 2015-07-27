@@ -1,18 +1,13 @@
 #!/bin/sh
-sed -i -e '1,/^@$/!d' $0    # Get rid of data part
+sed -i -e '1,/^@/!d' $0    # Get rid of data part
 #
 # Scan large boundary size.
 #
-#     r : random
-#     3 : median of random 3
-#     v : median of various elements
-#     l : median of log2(N) elements
-#
-B=18; Z=16; for V in r 3 v l; do for i in `seq 1 10`; do 
-    echo "$V:$i"; src/Boption.sh $B -hMaV $V -r 3 -A M -Z $Z
-done; done | tee tmp$$
-expand -t `src/col.awk tmp$$` tmp$$ | tee -a $0
-rm tmp$$
+OUT=tmp.`basename $0`
+B=18; Z=16; for i in `seq 1 10`; do 
+    echo "$i"; src/Loption.sh $B $Z
+done | tee $OUT
+expand -t `src/col.awk $OUT` $OUT | tee -a $0
 exit
 @
 r:1
