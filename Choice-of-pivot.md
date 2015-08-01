@@ -87,19 +87,10 @@ however the differences are small between median3, various and log2.
 
 Median of random 3 elements seems the fastest because of simpleness.
 The following chart consists of median3 extracted from above.  
-![Lopt_median3](https://github.com/leorge/qmisort/wiki/images/Lopt_median3.png)  
-Note that the processing time depends on N.
-For example when 16 bytes/element,
-the average is **686** microseconds when **N=2^12**,
-and is **636906** microseconds when **N=2^21**.  
-The following chart exhibits when N>=2^18.  
-![Lopt_median3](https://github.com/leorge/qmisort/wiki/images/Lopt_median3_LargeN.png)  
-The appropriate range of boundary is guessed with 2^14 from 2^8.
-There is some way to decide the boundary;
-a fixed number, a number correspond to a fixed depth
-or fractional depth such as log2(N)/3.
-In this projcet, I decided the default boundary to 2^13=8192 elements.
-More investigations are required in various configurations of computer.   
+![Lopt_median3](https://github.com/leorge/qmisort/wiki/images/Median3_16.png)  
+![Lopt_median3](https://github.com/leorge/qmisort/wiki/images/Median3_64.png)  
+![Lopt_median3](https://github.com/leorge/qmisort/wiki/images/Median3_256.png)  
+In this projcet, I decided the default boundary to 2^13=8192 elements.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
