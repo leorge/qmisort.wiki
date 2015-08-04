@@ -91,6 +91,8 @@ The following chart consists of median3 extracted from above.
 ![Lopt_median3](https://github.com/leorge/qmisort/wiki/images/Median3_64.png)  
 ![Lopt_median3](https://github.com/leorge/qmisort/wiki/images/Median3_256.png)  
 In this projcet, I decided the default boundary to 2^13=8192 elements.  
+
+
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
