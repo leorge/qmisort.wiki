@@ -38,10 +38,10 @@ For example, middle, median-of-3, random etc.
     qsort_hole()   usec = 65207 call = 2999 compare = 4498500 copy = 5998
     hybrid_array() usec = 826   call = 1991 compare = 36032   copy = 7469
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
-Conventional Quicksort with swaps by **-d** option.
+Conventional Quicksort with swaps called by **-d** option.
 Pivot is the middle element.  
 [qsort_med3](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
-Conventional Quicksort with swaps by **-c** option.
+Conventional Quicksort with swaps called by **-c** option.
 Pivot is median of the first, middle and last elements.  
 
 Comparisons of qsort_middle(), qsort_med3() and hybrid_array() are reduced.
