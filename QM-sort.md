@@ -63,7 +63,7 @@ In the worst case,
 [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 of merge sort is *O*(*n*log(*n*)),
 and quicksort is *O*(*n*^2).
-This is an **advantage** of merge sort to quick sort.
+This is an **advantage** of merge sort to quicksort.
 
 For random data,
 comparisons of merge_sort() is less than quicksort.
@@ -77,7 +77,7 @@ This is another **advantage**.
     qsort_med3()   usec = 57303 call = 63502 compare = 1833230 copy = 1375038
     qsort_hole()   usec = 51493 call = 69547 compare = 1974461 copy = 808510
     hybrid_array() usec = 50735 call = 62684 compare = 1938061 copy = 878995
-However, the merge sort have 2 **disadvantages** to quick sort.  
+However, the merge sort have 2 **disadvantages** to quicksort.  
 Space complexity of quicksort is *O*(log(*n*)),
 and space complexity of merge sort is *O*(*n*).  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
@@ -103,15 +103,15 @@ that copies an source array and use them alternately.
     A : (0, 1, 2, 3)        Discard B
 Copy of the source array requires a large memory if N is large.  
 
-Copies in merge_sort() is much more than quick sort.
+Copies in merge_sort() is much more than quicksort.
 In Quicksort, probability of copies after comparisons is about 0.5.
 In merge_sort(), copies are comparisons + calls; 1536218 + 99999 = 1636217.
 This is another **disadvantage**.
 <!-- Therefore, quicksort is faster than merge sort.(described later) -->
 
-If a pivot is chosen from several elements in quick sort,
+If a pivot is chosen from several elements in quicksort,
 efficiency is decreased when N is small.
-This is another **disadvantage** of quick sort.  
+This is another **disadvantage** of quicksort.  
 The following table is the rate of division in partitioning by median-of-3.  
 Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
@@ -136,7 +136,7 @@ Left index is log2(N).
     12      1       1       1                   
     13                          1       
 
-I think that hybrid sorting with merge sort is better than entire quick sort,
+I think that hybrid sorting with merge sort is better than entire quicksort,
 because
 merge sort is not so degraded by worst input data,
 comparisons of merge sort is less than quicksort in random data,
