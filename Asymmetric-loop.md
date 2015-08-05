@@ -58,7 +58,7 @@ then the following recursive Quicksort() do nothing.
 [nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
 awk script to output the same data.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
-quicksort with hole, pivot is a random element by **-1** option.  
+quicksort with hole called by **-1** option, pivot is a random element.  
 
 Comparisons in qsort_random() decreased to N-1,
 Calls is **1** because calls is not counted up if N=1.  
