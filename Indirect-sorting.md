@@ -6,7 +6,7 @@ reduce copies to nearly N.
     qsort(3)       usec = 51934 call = 0     compare = 1536285 copy = 0
     hybrid_array() usec = 56870 call = 57478 compare = 1871024 copy = 887146
     hybrid_index() usec = 65566 call = 57436 compare = 1891533 copy = 100009
-hybrid_index() is an indirect sorting of quick sort.
+hybrid_index() is an indirect sorting of quicksort.
 Pivot is median of random 3 elements by -V 3 option.
 Both hybrid_array() and hybrid_index() are entire quicksort by -L 1 option.
 <!-- 100007 copies is nearly to N (=100000).-->
@@ -80,7 +80,7 @@ I guess when all of data can't stay in cache memory,
 memory stall comes up.
 Array sorting is flat while element size is small,
 because partition is shrinked enough for cache memory after several divisions.
-**Space locality** is a merit of array sorting of quick sort.  
+**Space locality** is a merit of array sorting of quicksort.  
 If an external benchmark tool is used to measure performances,
 it shares cache memory and indirect sorting might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).
