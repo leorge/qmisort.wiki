@@ -247,7 +247,7 @@ it is possible to generate a data for the worst case.
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     370057 370057 372031 373673 375755 379863 49995000
 [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
-perl script to generate a killer data if a pivot is the middle element for a quick sort with hole.
+perl script to generate a killer data if a pivot is the middle element for a quicksort with hole.
 
 <!-- Killer data is fragile. Sorted data is tough. -->
 Probability of the worst case is 1/N.
