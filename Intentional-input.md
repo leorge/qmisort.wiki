@@ -214,7 +214,7 @@ This is not a rare case.
 The following test gets the comparisons with sorted **N** data **N times**.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
-    $ Debug/Sort -N $N -R $N -aV r -ur 1 -L 1 -D 1 sorted > depth1
+    $ Debug/Sort -N $N -R $N -1D 1 sorted > depth1
     $ head -5 depth1
     arguments : -N 10000 -R 10000 -1D 1 sorted
     qsort(3)       usec = 1541 call = 0    compare = 64608  copy = 0
@@ -226,7 +226,6 @@ The following test gets the comparisons with sorted **N** data **N times**.
     29205092 31951132 40756930 41044030 44806950 49995000 49995000
 -R $N : repeat test N times.  
 -u : reuse random number in DEBUG release program.  
--r 1 : generate random number until depth become 1. i.e. generate once.  
 tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
