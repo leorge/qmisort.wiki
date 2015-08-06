@@ -60,14 +60,15 @@ qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
 simplest conventional quicksort with swaps called by **-f** option.
-Pivot is the first element.  
-[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
-prototype of the hole scheme called by **-h** option.
-Loop structure of qsort_first() is
+Pivot is the first element.
+Loop structure is
 [optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
 style written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
 [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
+[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
+Implemented pseudo code above,
+called by **-h** option.  
 
 Calls and comparisons of qsort_hole() are not so different to qsort_first().
 However, copies of qsort_hole() is about **2/3** of qsort_first().  
