@@ -29,14 +29,14 @@ Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1.  -->
 Choice of another element as a pivot solve the issue.
 For example, middle, median-of-3, random etc.  
 
-    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fdchaV r -r $N -L 1 -D 1
-    arguments : -N 3000 -fdchaV r -L 1 -r 3000 -D 1
-    qsort(3)       usec = 735   call = 0    compare = 16828   copy = 0
-    qsort_first()  usec = 70425 call = 2999 compare = 4504498 copy = 0
-    qsort_middle() usec = 1595  call = 1976 compare = 31916   copy = 11856
-    qsort_med3()   usec = 760   call = 1976 compare = 33449   copy = 11856
-    qsort_hole()   usec = 65207 call = 2999 compare = 4498500 copy = 5998
-    hybrid_array() usec = 826   call = 1991 compare = 36032   copy = 7469
+    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fdch1D 1
+    arguments : -N 3000 -fdch1D 1
+    qsort(3)       usec = 470   call = 0    compare = 16828   copy = 0
+    qsort_first()  usec = 73166 call = 2999 compare = 4504498 copy = 0
+    qsort_middle() usec = 659   call = 1976 compare = 31916   copy = 11856
+    qsort_med3()   usec = 749   call = 1976 compare = 33449   copy = 11856
+    qsort_hole()   usec = 61999 call = 2999 compare = 4498500 copy = 5998
+    qsort_random() usec = 643   call = 1810 compare = 31950   copy = 6619
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort with swaps called by **-d** option.
 Pivot is the middle element.  
@@ -44,29 +44,29 @@ Pivot is the middle element.
 Conventional Quicksort with swaps called by **-c** option.
 Pivot is median of the first, middle and last elements.  
 
-Comparisons of qsort_middle(), qsort_med3() and hybrid_array() are reduced.
+Comparisons of qsort_middle(), qsort_med3() and qsort_random() are reduced.
 
 However, qsort_middle() has a weak point.
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
 generates a killer data for it.  
 (1, 5001, 3, 7501, 5, ..., 4997, 7499, 4999, 9375, 0, 2, 4, 6, ... , 9994, 9996, 9998)  
 
-    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -daV r -L 1 -r $N -D 1
-    arguments : -N 10000 -daV r -L 1 -r 10000 -D 1
-    qsort(3)       usec = 2723   call = 0    compare = 95808    copy = 0
-    qsort_middle() usec = 877650 call = 9999 compare = 50014998 copy = 29997
-    hybrid_array() usec = 3864   call = 6672 compare = 150673   copy = 53547
+    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -d1D 1
+    arguments : -N 10000 -d1D 1
+    qsort(3)       usec = 3523   call = 0    compare = 95808    copy = 0
+    qsort_middle() usec = 822688 call = 9999 compare = 50014998 copy = 29997
+    qsort_random() usec = 3287   call = 6577 compare = 138535   copy = 49709
 
 qsort_med3() has also a weak point.
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
 generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
 
-    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -caV r -L 1 -r $N -D 1
-    arguments : -N 10000 -caV r -L 1 -r 10000 -D 1
-    qsort(3)       usec = 1939    call = 0    compare = 74594     copy = 0
-    qsort_med3()   usec = 368958  call = 5001 compare = 25024987  copy = 30009
-    hybrid_array() usec = 1411    call = 6745 compare = 115953    copy = 23489
+    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -c1D 1
+    arguments : -N 10000 -c1D 1
+    qsort(3)       usec = 2317   call = 0    compare = 64621    copy = 0
+    qsort_med3()   usec = 362372 call = 5001 compare = 25024987 copy = 30009
+    qsort_random() usec = 3584   call = 7226 compare = 129781   copy = 26451
 Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).  
 Note that if pivot is median of **2m-1**(m=1,2,..) elements,
 comparisons is about **(N^2)/2m**.  
@@ -176,14 +176,14 @@ is worse than random data for most of Quicksort algorithm.
 
     $ src/valley.awk 16 | xargs echo
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fdchaV r -L 1 -D 1
-    arguments : -N 10000 -fdchaV r -L 1 -D 1
-    qsort(3)       usec = 2701  call = 0    compare = 71807   copy = 0
-    qsort_first()  usec = 7779  call = 6720 compare = 380894  copy = 93984
-    qsort_middle() usec = 30564 call = 5696 compare = 1973602 copy = 79428
-    qsort_med3()   usec = 7828  call = 6511 compare = 343974  copy = 107412
-    qsort_hole()   usec = 6885  call = 6649 compare = 403154  copy = 67196
-    hybrid_array() usec = 3343  call = 6585 compare = 138537  copy = 80416
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fdcha1D 1
+    arguments : -N 10000 -fdch1D 1
+    qsort(3)       usec = 1828  call = 0    compare = 71807   copy = 0
+    qsort_first()  usec = 7175  call = 6720 compare = 380894  copy = 93984
+    qsort_middle() usec = 30031 call = 5696 compare = 1973602 copy = 79428
+    qsort_med3()   usec = 6740  call = 6511 compare = 343974  copy = 107412
+    qsort_hole()   usec = 8348  call = 6649 compare = 403154  copy = 67196
+    qsort_random() usec = 51247 call = 6033 compare = 2990314 copy = 59067
 [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
 
@@ -191,14 +191,14 @@ Especially, qsort_middle() is the slowest.
 Comparisons of qsort_first(), qsort_middle(), qsort_med3() and qsort_hole()
 for valley data are much more than that for random data below.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fdchaV r -L 1 -D 1
-    arguments : -N 10000 -fdchaV r -L 1 -D 1
-    qsort(3)       usec = 4081 call = 0    compare = 120367 copy = 0
-    qsort_first()  usec = 4760 call = 6483 compare = 165838 copy = 92973
-    qsort_middle() usec = 4733 call = 6351 compare = 161957 copy = 111441
-    qsort_med3()   usec = 4267 call = 6348 compare = 148299 copy = 112683
-    qsort_hole()   usec = 3719 call = 6948 compare = 161087 copy = 64932
-    hybrid_array() usec = 3902 call = 6316 compare = 146460 copy = 72778
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fdch1D 1
+    arguments : -N 10000 -fdch1D 1
+    qsort(3)       usec = 10792 call = 0    compare = 120451 copy = 0
+    qsort_first()  usec = 4388  call = 6466 compare = 160602 copy = 93906
+    qsort_middle() usec = 3232  call = 6350 compare = 157338 copy = 113343
+    qsort_med3()   usec = 3668  call = 6342 compare = 153781 copy = 112047
+    qsort_hole()   usec = 4058  call = 6937 compare = 168804 copy = 63851
+    qsort_random() usec = 4223  call = 6322 compare = 174834 copy = 72013
 -->
 **A pivot should be chosen at random position**.  
 If a single element is chosen as a pivot,
@@ -216,11 +216,11 @@ The following test gets the comparisons with sorted **N** data **N times**.
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
     $ Debug/Sort -N $N -R $N -aV r -ur 1 -L 1 -D 1 sorted > depth1
     $ head -5 depth1
-    arguments : -N 10000 -R 10000 -aV r -ur 1 -L 1 -D 1 sorted
-    qsort(3)       usec = 1503   call = 0    compare = 64608    copy = 0
-    hybrid_array() usec = 3375   call = 6317 compare = 128460   copy = 22633
-    hybrid_array() usec = 2997   call = 7075 compare = 158515   copy = 24149
-    hybrid_array() usec = 2496   call = 5658 compare = 120237   copy = 22632
+    arguments : -N 10000 -R 10000 -1D 1 sorted
+    qsort(3)       usec = 1541 call = 0    compare = 64608  copy = 0
+    qsort_random() usec = 1994 call = 5826 compare = 117976 copy = 21651
+    qsort_random() usec = 1816 call = 5892 compare = 125901 copy = 21783
+    qsort_random() usec = 2370 call = 6040 compare = 124497 copy = 22079
     $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     29205092 31951132 40756930 41044030 44806950 49995000 49995000
