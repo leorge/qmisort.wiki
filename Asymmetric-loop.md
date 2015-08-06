@@ -60,7 +60,8 @@ awk script to output the same data.
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
 quicksort with hole called by **-1** option, pivot is a random element.  
 
-qsort_hole() has symmetric loop, and qsort_random() has asymmetric loop.
+qsort_hole() has simple symmetric loop,
+and qsort_random() has asymmetric loop above.
 Thus, comparisons in qsort_random() decreased to N-1,
 Calls is **1** because calls is not counted up if N=1.  
 
