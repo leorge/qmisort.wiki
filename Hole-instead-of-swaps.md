@@ -62,10 +62,10 @@ Calls and copies are uncountable.
 simplest conventional quicksort with swaps called by **-f** option.
 Pivot is the first element.  
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
-prototype of the hole scheme called by **-h** option.  
+prototype of the hole scheme called by **-h** option.
 Loop structure of qsort_first() is
 [optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
-style written bye
+style written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
 [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
 
