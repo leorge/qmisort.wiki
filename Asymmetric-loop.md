@@ -88,13 +88,20 @@ and the partition is divided to (1,1,...,1) and (n,n,...,n).
 Divided sub-partitions are sorted by once call as above.
 Therefore, calls for zigzag data is at least 3.
 
-    $  src/n1n1.awk 9 | xargs echo    # sample of zigzag data
-    9 1 9 1 9 1 9 1
-    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -h1D 1
-    arguments : -N 10000 -h1D 1
-    qsort(3)       usec = 3699   call = 0    compare = 96164    copy = 0
-    qsort_hole()   usec = 554485 call = 7500 compare = 37502499 copy = 17500
-    qsort_random() usec = 381    call = 3    compare = 19996    copy = 5012
+    $  src/n1n1.awk 12 | xargs echo    # sample of zigzag data
+    12 01 12 01 12 01 12 01 12 01 12 01
+    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -h1r $N -D 1
+    arguments : -N 10000 -h1r 10000 -D 1
+    qsort(3)       usec = 4643   call = 0    compare = 96164    copy = 0
+    qsort_hole()   usec = 557411 call = 7500 compare = 37502499 copy = 17500
+    qsort_random() usec = 836    call = 6    compare = 49975    copy = 5020
+-r : depth of Recursion to generate random to choose a pivot in ChoosePivot().  
+
+rand() function is more expensive than a single floating point number operation.
+Therefore, -r option limits calls of rand() by depth of recursion.
+For example, -r 3 option generates random number 7 times because 1+2+4=7.
+-r $N generates random number in every ChoosePivot().
+
     $ # pick up the calls in the 7th field.
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -1D 1 -R 20 |
     > awk '/random/{print $7}' | xargs echo
