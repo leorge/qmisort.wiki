@@ -62,8 +62,7 @@ quicksort with hole called by **-1** option, pivot is a random element.
 
 qsort_hole() has simple symmetric loop,
 and qsort_random() has asymmetric loop as above.
-Thus, qsort_random() exits loop soon thus calls is 1,
-and comparisons is decreased to N-1,
+Thus, qsort_random() exits loop soon then calls is 1 and comparisons is N-1,
 
 Note that outer loop stops at equal element.
 If the outer loop watches continuous eq elements like inner loop,
