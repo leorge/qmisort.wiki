@@ -201,41 +201,41 @@ for valley data are much more than that for random data below.
     qsort_random() usec = 4223  call = 6322 compare = 174834 copy = 72013
 -->
 **A pivot should be chosen at random position**.  
-If a single element is chosen as a pivot,
-reuse of the random number is not secure.
-Sorted data is sometimes worst data.
-Because if a random number is **p** in [0.0, 1.0),
+When a single element is chosen as a pivot,
+reuse of the random number is not secure against sorted data.
+Because when a random number is **p** in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
 the last element is chosen if N is less than 1/(1-p) when p>0.5.
 For example,
-if p=0.01 or 0.09 and N<100 then the first or last element is chosen as a pivot.
+if p<=0.01 or p>=0.09 and N<100 then the first or last element is chosen as a pivot.
 This is not a rare case.
 
-The following test gets the comparisons with sorted **N** data **N times**.
+The following test reuses a random number by **-u** option,
+an repeats N times by **-R** option for with sorted data.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
-    $ Debug/Sort -N $N -R $N -1D 1 sorted > depth1
+    $ Debug/Sort -N $N -R 10000 -1ur 1 -D 1 sorted > depth1
     $ head -5 depth1
-    arguments : -N 10000 -R 10000 -1D 1 sorted
-    qsort(3)       usec = 1541 call = 0    compare = 64608  copy = 0
-    qsort_random() usec = 1994 call = 5826 compare = 117976 copy = 21651
-    qsort_random() usec = 1816 call = 5892 compare = 125901 copy = 21783
-    qsort_random() usec = 2370 call = 6040 compare = 124497 copy = 22079
+    arguments : -N 10000 -R 10000 -1ur 1 -D 1 sorted
+    qsort(3)       usec = 1558 call = 0    compare = 64608  copy = 0
+    qsort_random() usec = 3437 call = 7426 compare = 221247 copy = 24851
+    qsort_random() usec = 2236 call = 6032 compare = 116425 copy = 24128
+    qsort_random() usec = 3472 call = 7063 compare = 162432 copy = 24125
     $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
-    29205092 31951132 40756930 41044030 44806950 49995000 49995000
+    23088630 25933802 26965166 28006838 34988760 39988512 49995000
 -R $N : repeat test N times.  
--u : reuse random number in DEBUG release program.  
+-r 1 : depth is 1 then random number is generated once.
+-u : reuse random number in DEBUG build program.  
 tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
 The simplest solution is to reset the random number to 0.5 after use.
 
-    $ Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N sorted |
+    $ Debug/Sort -N $N -R 10000 -1r 1 -D 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
--r 1 : depth is 1.
 
 There is no worst case because -u option is not used.
 However, if the first random number is 0.5,
