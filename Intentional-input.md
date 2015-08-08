@@ -230,7 +230,7 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
 The simplest solution is to reset the random number to 0.5 after use.
 
-    $ Debug/Sort -N $N -R 10000 -rD 1 -V 1 sorted |
+    $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
 
@@ -241,7 +241,7 @@ it is possible to generate a data for the worst case.
     $ src/hole_middle.pl 12 | xargs echo
     02 08 04 11 06 00 01 03 05 07 09 10
     $ N=10000; src/hole_middle.pl $N |
-    > Debug/Sort -N $N -aC r -D 1 -L 1 -V 1 -R $N | # Repeat test N times.
+    > Debug/Sort -N $N -rD 1 -V 1 -R $N |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     370057 370057 372031 373673 375755 379863 49995000
 [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
