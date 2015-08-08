@@ -45,8 +45,8 @@ Each conventional quicksort algorithm is implemented in a respective functions.
 
     $ src/random.awk 15 | xargs echo  # Sample of random data
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -fhD 1
-    arguments : -N 100000 -fhD 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -fhV 1
+    arguments : -N 100000 -fhV 1
     qsort(3)      usec = 55834 call = 0     compare = 1536216 copy = 0
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
     qsort_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
