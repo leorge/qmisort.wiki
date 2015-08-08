@@ -8,16 +8,16 @@ This is represented to *O*(*n*^2) in
     $ src/sorted.awk 12 | xargs echo   # output sample
     00 01 02 03 04 05 06 07 08 09 10 11
     $ for N in 1000 2000 3000; do src/sorted.awk $N |
-    > Debug/Sort -N $N -fhD 1; done
-    arguments : -N 1000 -fhD 1
+    > Debug/Sort -N $N -fhV 1; done
+    arguments : -N 1000 -fhV 1
     qsort(3)      usec = 262   call = 0    compare = 4932    copy = 0
     qsort_first() usec = 7730  call = 999  compare = 501498  copy = 0
     qsort_hole()  usec = 7697  call = 999  compare = 499500  copy = 1998
-    arguments : -N 2000 -fhD 1
+    arguments : -N 2000 -fhV 1
     qsort(3)      usec = 248   call = 0    compare = 10864   copy = 0
     qsort_first() usec = 43514 call = 1999 compare = 2002998 copy = 0
     qsort_hole()  usec = 37155 call = 1999 compare = 1999000 copy = 3998
-    arguments : -N 3000 -fhD 1
+    arguments : -N 3000 -fhV 1
     qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
     qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
     qsort_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
@@ -29,8 +29,8 @@ Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1.  -->
 Choice of another element as a pivot solve the issue.
 For example, middle, median-of-3, random etc.  
 
-    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fdch1D 1
-    arguments : -N 3000 -fdch1D 1
+    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fdchrV 1
+    arguments : -N 3000 -fdchrV 1
     qsort(3)       usec = 470   call = 0    compare = 16828   copy = 0
     qsort_first()  usec = 73166 call = 2999 compare = 4504498 copy = 0
     qsort_middle() usec = 659   call = 1976 compare = 31916   copy = 11856
@@ -51,8 +51,8 @@ However, qsort_middle() has a weak point.
 generates a killer data for it.  
 (1, 5001, 3, 7501, 5, ..., 4997, 7499, 4999, 9375, 0, 2, 4, 6, ... , 9994, 9996, 9998)  
 
-    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -d1D 1
-    arguments : -N 10000 -d1D 1
+    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -drV 1
+    arguments : -N 10000 -drV 1
     qsort(3)       usec = 3523   call = 0    compare = 95808    copy = 0
     qsort_middle() usec = 822688 call = 9999 compare = 50014998 copy = 29997
     qsort_random() usec = 3287   call = 6577 compare = 138535   copy = 49709
@@ -62,8 +62,8 @@ qsort_med3() has also a weak point.
 generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
 
-    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -c1D 1
-    arguments : -N 10000 -c1D 1
+    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -crV 1
+    arguments : -N 10000 -crV 1
     qsort(3)       usec = 2317   call = 0    compare = 64621    copy = 0
     qsort_med3()   usec = 362372 call = 5001 compare = 25024987 copy = 30009
     qsort_random() usec = 3584   call = 7226 compare = 129781   copy = 26451
@@ -176,8 +176,8 @@ is worse than random data for most of Quicksort algorithm.
 
     $ src/valley.awk 16 | xargs echo
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fdcha1D 1
-    arguments : -N 10000 -fdch1D 1
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fdcharV 1
+    arguments : -N 10000 -fdchrV 1
     qsort(3)       usec = 1828  call = 0    compare = 71807   copy = 0
     qsort_first()  usec = 7175  call = 6720 compare = 380894  copy = 93984
     qsort_middle() usec = 30031 call = 5696 compare = 1973602 copy = 79428
@@ -191,8 +191,8 @@ Especially, qsort_middle() is the slowest.
 Comparisons of qsort_first(), qsort_middle(), qsort_med3() and qsort_hole()
 for valley data are much more than that for random data below.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fdch1D 1
-    arguments : -N 10000 -fdch1D 1
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fdchrV 1
+    arguments : -N 10000 -fdchrV 1
     qsort(3)       usec = 10792 call = 0    compare = 120451 copy = 0
     qsort_first()  usec = 4388  call = 6466 compare = 160602 copy = 93906
     qsort_middle() usec = 3232  call = 6350 compare = 157338 copy = 113343
@@ -213,9 +213,9 @@ This is not a rare case.
 The following test reuses a random number and repeats N times with sorted data.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
-    $ Debug/Sort -N $N -R 10000 -1ur 1 -D 1 sorted > depth1
+    $ Debug/Sort -N $N -R 10000 -ruD 1 -V 1 sorted > depth1
     $ head -5 depth1
-    arguments : -N 10000 -R 10000 -1ur 1 -D 1 sorted
+    arguments : -N 10000 -R 10000 -ruD 1 -V 1 sorted
     qsort(3)       usec = 1558 call = 0    compare = 64608  copy = 0
     qsort_random() usec = 3437 call = 7426 compare = 221247 copy = 24851
     qsort_random() usec = 2236 call = 6032 compare = 116425 copy = 24128
@@ -230,7 +230,7 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
 The simplest solution is to reset the random number to 0.5 after use.
 
-    $ Debug/Sort -N $N -R 10000 -1r 1 -D 1 sorted |
+    $ Debug/Sort -N $N -R 10000 -rD 1 -V 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
 
@@ -241,7 +241,7 @@ it is possible to generate a data for the worst case.
     $ src/hole_middle.pl 12 | xargs echo
     02 08 04 11 06 00 01 03 05 07 09 10
     $ N=10000; src/hole_middle.pl $N |
-    > Debug/Sort -N $N -aV r -r 1 -L 1 -D 1 -R $N | # Repeat test N times.
+    > Debug/Sort -N $N -aC r -D 1 -L 1 -V 1 -R $N | # Repeat test N times.
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     370057 370057 372031 373673 375755 379863 49995000
 [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
@@ -255,7 +255,7 @@ the probability becomes almost 0.
 When the depth is 3, probability is about (1/N)^3.
 
     $ N=10000; src/hole_middle.pl $N |
-    > Debug/Sort -N $N -aV r -r 3 -L 1 -D 1 -R `echo 2*$N | bc` | # 2N times
+    > Debug/Sort -N $N -aC r -D 3 -L 1 -V 1 -R `echo 2*$N | bc` | # 2N times
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     525113 530868 536831 537312 544055 572877 2588253
 Default option is -r 3.
@@ -264,7 +264,7 @@ This is secure enough.
 Choice of pivot from median of random elements is more secure.
 
     $ N=10000; src/hole_middle.pl $N |
-    > Debug/Sort -N $N -aV 3 -r 3 -L 1 -D 1 -R $N |
+    > Debug/Sort -N $N -aC 3 -D 3 -L 1 -V 1 -R $N |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     154905 155036 155172 155217 155354 156003 158010
 -V 3 : median of random 3 elements.
