@@ -228,37 +228,54 @@ tail : unix command to output the last part of files
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
-The simplest solution is to reset the random number to 0.5 after use.
+The simplest solution is to reset the random number to 0.5.
 
     $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
-
-There is no worst case because -u option is not used.
-However, if the first random number is 0.5,
-it is possible to generate a data for the worst case.
+There is no worst case because **-u** option is not used.  
+However, depth 1 is not enough.
+For example, [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
+generates killer data if a pivot is the middle element in hole scheme.
 
     $ src/hole_middle.pl 12 | xargs echo
-    02 08 04 11 06 00 01 03 05 07 09 10
-    $ N=10000; src/hole_middle.pl $N |
-    > Debug/Sort -N $N -rD 1 -V 1 -R $N |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    370057 370057 372031 373673 375755 379863 49995000
-[hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
-perl script to generate a killer data if a pivot is the middle element for a quicksort with hole.
+    00 02 04 06 08 10 11 03 07 01 09 05
+    $ N=1000; src/hole_middle.pl $N | Debug/Sort -N $N -rD 0 -V 1
+    arguments : -N 1000 -rD 0 -V 1
+    qsort(3)       usec = 888  call = 0   compare = 6684   copy = 0
+    qsort_random() usec = 8060 call = 999 compare = 499500 copy = 2997
+-D 0 : don't use random number to choose a pivot.  
+The following test tries various depth.
 
-<!-- Killer data is fragile. Sorted data is tough. -->
-Probability of the worst case is 1/N.
-Really, the worst case is once in N times of test above.
-If the depth is more than 1,
-the probability becomes almost 0.
-When the depth is 3, probability is about (1/N)^3.
+    $ for D in `seq 1 7`; do N=1000; src/hole_middle.pl $N |
+    > Debug/Sort -N $N -rD $D -V 1 -R $N | awk 'NR>2{print $10}' |
+    > sort -n | tail -7 | xargs echo; done
+    436428 436428 441543 455321 465484 465484 482231
+    225752 260653 265004 275674 289469 293458 309844
+    50953 62546 84137 112022 142984 203151 228201
+    12688 12750 12868 13146 18713 89670 154687
+    12588 12722 12736 12759 12762 13282 13577
+    12219 12264 12314 12448 12449 12464 13060
+    12522 12556 12657 12665 12694 12702 12834
+Depth 5 is enough.
 
-    $ N=10000; src/hole_middle.pl $N |
-    > Debug/Sort -N $N -aC r -D 3 -L 1 -V 1 -R `echo 2*$N | bc` | # 2N times
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    525113 530868 536831 537312 544055 572877 2588253
-Default option is -r 3.
+In the case of valley data.
+    $ for D in `seq 1 7`; do N=1000; src/valley.awk $N |
+    > Debug/Sort -N $N -rD $D -V 1 -R $N | awk 'NR>2{print $10}' |
+    > sort -n | tail -7 | xargs echo; done
+    80774 80774 81512 83203 83203 84092 84092
+    121582 126172 126280 126336 126695 126842 128649
+    92000 92285 97207 99526 110207 115831 116135
+    44891 47189 47285 48345 52557 58647 66506
+    31415 31590 32484 37946 40465 42498 50125
+    28138 29362 30622 35510 47041 52716 58673
+    23020 23288 24178 24245 24890 25353 30898
+Depth 5 is enough.
+Therefore, default value of -D option is 5.
+
+
+
+
 This is secure enough.
 
 Choice of pivot from median of random elements is more secure.
