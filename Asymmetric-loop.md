@@ -50,15 +50,15 @@ then the following recursive Quicksort() do nothing.
 
     $ src/nnnn.awk 9 | xargs echo
     9 9 9 9 9 9 9 9 9
-    $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -h1D 1
-    arguments : -N 10000 -h1D 1
+    $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -hrD 1
+    arguments : -N 10000 -hrD 1
     qsort(3)       usec = 2273   call = 0    compare = 64608    copy = 0
     qsort_hole()   usec = 741995 call = 9999 compare = 49995000 copy = 19998
     qsort_random() usec = 197    call = 1    compare = 9999     copy = 4
 [nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
 awk script to output the same data.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
-quicksort with hole called by **-1** option, pivot is a random element.  
+quicksort with hole called by **-r** option, pivot is a random element.  
 
 qsort_hole() has simple symmetric loop,
 and qsort_random() has asymmetric loop as above.
@@ -89,12 +89,12 @@ Therefore, calls for zigzag data is at least 3.
 
     $  src/n1n1.awk 12 | xargs echo    # sample of zigzag data
     12 01 12 01 12 01 12 01 12 01 12 01
-    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -h1r $N -D 1
-    arguments : -N 10000 -h1r 10000 -D 1
+    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -hrg $N -D 1
+    arguments : -N 10000 -hrg 10000 -D 1
     qsort(3)       usec = 4643   call = 0    compare = 96164    copy = 0
     qsort_hole()   usec = 557411 call = 7500 compare = 37502499 copy = 17500
     qsort_random() usec = 836    call = 6    compare = 49975    copy = 5020
--r : depth of Recursion to generate random to choose a pivot in ChoosePivot().  
+-g : depth of recursion to Generate a random number to choose a pivot.  
 
 rand() function is more expensive than a single floating point number operation.
 Therefore, -r option limits calls of rand() by depth of recursion.
@@ -104,7 +104,7 @@ For example, -r 3 option generates random number 7 times because 1+2+4=7.
 The following text exhibits calls for zigzag data.
 
     $ # pick up the calls in the 7th field.
-    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -1r $N -D 1 -R 20 |
+    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -rg $N -D 1 -R 20 |
     > awk '/random/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
 -R 20 : Repeat the test 20 times
@@ -117,8 +117,8 @@ All of qsort_random() is efficient.
 
     $ src/n111.awk 12 | xargs echo
     12 01 01 01 01 01 01 01 01 01 01 01
-    $ N=10000; src/n111.awk $N | Debug/Sort -N $N -h1D 1
-    arguments : -N 10000 -h1D 1
+    $ N=10000; src/n111.awk $N | Debug/Sort -N $N -hgD 1
+    arguments : -N 10000 -hgD 1
     qsort(3)       usec = 3739   call = 0    compare = 74594    copy = 0
     qsort_hole()   usec = 776245 call = 9999 compare = 49995000 copy = 19999
     qsort_random() usec = 152    call = 1    compare = 9999     copy = 4
@@ -165,8 +165,8 @@ seq : linux command to print a sequence of numbers.
 Repeated 100 data 100 times and shuffled :    
 
     $ for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done;
-    > done | shuf | tee data | Debug/Sort -N 10000 -h1r 100 -D 1
-    arguments : -N 10000 -h1r 100 -D 1
+    > done | shuf | tee data | Debug/Sort -N 10000 -hrg 100 -D 1
+    arguments : -N 10000 -hrg 100 -D 1
     qsort(3)       usec = 4247 call = 0    compare = 120290 copy = 0
     qsort_hole()   usec = 8785 call = 8826 compare = 510301 copy = 47138
     qsort_random() usec = 2477 call = 257  compare = 106782 copy = 32695
