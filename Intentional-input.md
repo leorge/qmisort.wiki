@@ -210,8 +210,7 @@ For example,
 if p<=0.01 or p>=0.09 and N<100 then the first or last element is chosen as a pivot.
 This is not a rare case.
 
-The following test reuses a random number by **-u** option,
-an repeats N times by **-R** option for with sorted data.
+The following test reuses a random number and repeats N times with sorted data.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
     $ Debug/Sort -N $N -R 10000 -1ur 1 -D 1 sorted > depth1
@@ -224,8 +223,6 @@ an repeats N times by **-R** option for with sorted data.
     $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     23088630 25933802 26965166 28006838 34988760 39988512 49995000
--R $N : repeat test N times.  
--r 1 : depth is 1 then random number is generated once.
 -u : reuse random number in DEBUG build program.  
 tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
