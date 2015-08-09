@@ -86,5 +86,5 @@ it shares cache memory and indirect sorting might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
+[Prev] : [Random pivot](https://github.com/leorge/qmisort/wiki/Random-pivot)  
 [Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
