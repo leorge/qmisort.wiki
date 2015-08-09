@@ -71,6 +71,35 @@ Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).
 Note that if pivot is median of **2m-1**(m=1,2,..) elements,
 comparisons is about **(N^2)/2m** in the worst case.  
 
+Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
+is worse than random data for most of Quicksort algorithm.  
+
+    $ src/valley.awk 16 | xargs echo
+    15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fdcharV 1
+    arguments : -N 10000 -fdchrV 1
+    qsort(3)       usec = 1828  call = 0    compare = 71807   copy = 0
+    qsort_first()  usec = 7175  call = 6720 compare = 380894  copy = 93984
+    qsort_middle() usec = 30031 call = 5696 compare = 1973602 copy = 79428
+    qsort_med3()   usec = 6740  call = 6511 compare = 343974  copy = 107412
+    qsort_hole()   usec = 8348  call = 6649 compare = 403154  copy = 67196
+    qsort_random() usec = 51247 call = 6033 compare = 2990314 copy = 59067
+[valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
+awk script to generate a valley data.  
+
+Especially, qsort_middle() is the slowest.  
+Comparisons of qsort_first(), qsort_middle(), qsort_med3() and qsort_hole()
+for valley data are much more than that for random data below.
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fdchrV 1
+    arguments : -N 10000 -fdchrV 1
+    qsort(3)       usec = 10792 call = 0    compare = 120451 copy = 0
+    qsort_first()  usec = 4388  call = 6466 compare = 160602 copy = 93906
+    qsort_middle() usec = 3232  call = 6350 compare = 157338 copy = 113343
+    qsort_med3()   usec = 3668  call = 6342 compare = 153781 copy = 112047
+    qsort_hole()   usec = 4058  call = 6937 compare = 168804 copy = 63851
+    qsort_random() usec = 4223  call = 6322 compare = 174834 copy = 72013
+
 If the elements are at the fixed positions,
 it may be possible to make a killer data for the
 [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
@@ -170,36 +199,6 @@ Behavior of pivot choice can be observed by
     60 61 62 63
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
 and change algorithm to insertion sort if N <=8.  -->
-
-Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
-is worse than random data for most of Quicksort algorithm.  
-
-    $ src/valley.awk 16 | xargs echo
-    15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fdcharV 1
-    arguments : -N 10000 -fdchrV 1
-    qsort(3)       usec = 1828  call = 0    compare = 71807   copy = 0
-    qsort_first()  usec = 7175  call = 6720 compare = 380894  copy = 93984
-    qsort_middle() usec = 30031 call = 5696 compare = 1973602 copy = 79428
-    qsort_med3()   usec = 6740  call = 6511 compare = 343974  copy = 107412
-    qsort_hole()   usec = 8348  call = 6649 compare = 403154  copy = 67196
-    qsort_random() usec = 51247 call = 6033 compare = 2990314 copy = 59067
-[valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
-awk script to generate a valley data.  
-
-Especially, qsort_middle() is the slowest.  
-Comparisons of qsort_first(), qsort_middle(), qsort_med3() and qsort_hole()
-for valley data are much more than that for random data below.
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fdchrV 1
-    arguments : -N 10000 -fdchrV 1
-    qsort(3)       usec = 10792 call = 0    compare = 120451 copy = 0
-    qsort_first()  usec = 4388  call = 6466 compare = 160602 copy = 93906
-    qsort_middle() usec = 3232  call = 6350 compare = 157338 copy = 113343
-    qsort_med3()   usec = 3668  call = 6342 compare = 153781 copy = 112047
-    qsort_hole()   usec = 4058  call = 6937 compare = 168804 copy = 63851
-    qsort_random() usec = 4223  call = 6322 compare = 174834 copy = 72013
-
 **A pivot should be chosen at random position**.  
 When a single element is chosen as a pivot,
 reuse of the random number is not secure.
