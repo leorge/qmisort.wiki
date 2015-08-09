@@ -126,5 +126,5 @@ The ratio between worst and best cases is 133073/15640=8.5 in the depth 2.
 Therefore, a pivot should be median of several elements.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
+[Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
 [Next] : [Indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)  
