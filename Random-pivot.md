@@ -1,4 +1,4 @@
-When a single element is chosen as a pivot,
+When a ranom element is chosen as a pivot,
 reuse of the random number is not secure.
 Because when a random number is **p** in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
@@ -98,8 +98,32 @@ However, choice of pivot from median of random 3 elements solves it.
 -3 : median of random 3 elements.
 The first element is in the first block; size is N/3.
 Distances between elements are also N/3.  
-Depth 2 is the worst,
-however it is not important because
+Random pivot (depth>0) seems worse than fixed pivot (depth=0).
+However, the result above is the worst case.
+The following test exhibits the best case.
+
+    $ for D in `seq 0 3`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
+    > awk 'NR>2{print $10}' | sort -n | head -7 | xargs echo; done
+    9232 9232 9232 9232 9232 9232 9232
+    9071 9071 9071 9076 9076 9076 9076
+    9049 9070 9070 9083 9084 9088 9088
+    9003 9023 9037 9047 9054 9057 9059
+The important point is the difference between the worst case and the best case.
+In this case the ratio is less than 2.  
+The following test exhibits the best case of a single random pivot.
+
+    $ for D in `seq 0 7`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
+    > awk 'NR>2{print $10}' | sort -n | head -7 | xargs echo; done
+    40149 40149 40149 40149 40149 40149 40149
+    20060 20077 20077 20114 20114 20114 20176
+    15640 15848 16254 16493 16588 16697 16956
+    12679 13410 13721 13762 14021 14075 14124
+    12078 12079 12555 12563 12563 12579 12628
+    11247 11433 11480 11527 11597 11611 11708
+    10589 10666 10774 10867 10870 10947 10959
+    9996 10165 10289 10307 10332 10363 10374
+The ratio between worst and best cases is 133073/15640=8.5 in the depth 2.  
+Therefore, a pivot should be median of several elements.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
