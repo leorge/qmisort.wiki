@@ -136,9 +136,6 @@ Behavior of pivot choice can be observed by
     pivot 56 is at 59 in (57,..,58,......,59,..,53,49,54,56) N = 60
     pivot 52 is at 55 in (53,..,54,......,55,..,49,45,00,52) N = 56
     pivot 48 is at 51 in (49,..,50,......,51,..,45,37,46,48) N = 52
-          :
-          :
-<!--
     pivot 44 is at 47 in (45,..,46,......,47,..,41,37,01,44) N = 48
     pivot 40 is at 43 in (41,..,42,......,43,..,39,37,02,40) N = 44
     pivot 38 is at 39 in (39,..,18,..,38) N = 40
@@ -169,115 +166,10 @@ Behavior of pivot choice can be observed by
     40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59
     60 61 62 63
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
-and change algorithm to insertion sort if N <=8.  -->
+and change algorithm to insertion sort if N <=8.
 
-**A pivot should be chosen at random position**.  
-When a single element is chosen as a pivot,
-reuse of the random number is not secure.
-Because when a random number is **p** in [0.0, 1.0),
-the first element is chosen if N is less than 1/p when p\<0.5,
-the last element is chosen if N is less than 1/(1-p) when p>0.5 in sorted data.
-For example,
-if p<=0.01 or p>=0.09 and N<100 then the first or last element is chosen as a pivot.
-This is not a rare case.
-
-The following test reuses a random number and repeats N times with sorted data.
-
-    $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
-    $ Debug/Sort -N $N -R $N -ruD 1 -V 1 sorted > depth1
-    $ head -5 depth1
-    arguments : -N 10000 -R 10000 -ruD 1 -V 1 sorted
-    qsort(3)       usec = 1558 call = 0    compare = 64608  copy = 0
-    qsort_random() usec = 3437 call = 7426 compare = 221247 copy = 24851
-    qsort_random() usec = 2236 call = 6032 compare = 116425 copy = 24128
-    qsort_random() usec = 3472 call = 7063 compare = 162432 copy = 24125
-    $ # Get max. comparisons
-    $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
-    23088630 25933802 26965166 28006838 34988760 39988512 49995000
--u : reuse random number in DEBUG build program.  
-tail : unix command to output the last part of files  
-depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
-
-49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
-The simplest solution is to reset the random number to 0.5.
-
-    $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    123604 123604 123617 123617 123617 123617 123617
-There is no worst case because **-u** option is not used.  
-However, depth 1 by **-D 1** option is not enough.
-For example, [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
-generates killer data if a pivot is the middle element in hole scheme.  
-
-    $ src/hole_middle.pl 12 | xargs echo
-    00 02 04 06 08 10 11 03 07 01 09 05
-    $ N=1000; src/hole_middle.pl $N > middle  # generate a data
-    $ for D in `seq 0 7`; do Debug/Sort -N $N -R $N -rD $D -V 1 middle |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
-    499500 499500 499500 499500 499500 499500 499500
-    465484 465484 465484 465484 482231 499500 499500
-    302421 313564 315447 334787 337802 375930 407407
-    111417 130156 151915 156321 158254 170149 187880
-    12647 12991 13167 14803 21082 46328 57805
-    12583 12608 12666 12671 12865 13014 13888
-    12507 12641 12651 12653 12967 13088 13391
-    12323 12327 12501 12605 12670 12674 12959
-The first output line is depth zero,
-thus a random number is not used to choose a pivot,
-then the largest element at the middle is chosen in every time.  
-
-Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than random data.  
-
-    $ src/valley.awk 16 | xargs echo
-    15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=1000; src/valley.awk $N | Debug/Sort -N $N -hrD 1 -V 1
-    arguments : -N 1000 -hrD 1 -V 1
-    qsort(3)       usec = 831  call = 0   compare = 5487  copy = 0
-    qsort_hole()   usec = 642  call = 659 compare = 22099 copy = 5084
-    qsort_random() usec = 1280 call = 580 compare = 83203 copy = 4302
-    $ # random data to compare
-    $ src/random.awk $N | Debug/Sort -N $N -hrV 1
-    arguments : -N 1000 -hrV 1
-    qsort(3)       usec = 585 call = 0   compare = 8715  copy = 0
-    qsort_hole()   usec = 356 call = 698 compare = 10062 copy = 5037
-    qsort_random() usec = 352 call = 629 compare = 10322 copy = 5658
-[valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
-awk script to generate a valley data.  
-
-The following case is valley data.
-    $ N=1000; src/valley.awk $N > valley  # generate a data
-    $ for D in `seq 0 10`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
-    40149 40149 40149 40149 40149 40149 40149
-    80248 80248 80653 80774 81512 83203 84092
-    117278 118231 118303 122101 122373 123165 133073
-    80713 83210 83519 87379 88916 91952 101936
-    46901 48304 50133 51529 51938 55629 60686
-    32597 33251 37409 37469 38508 39155 56074
-    26650 26954 27187 27888 30155 33024 36772
-    21980 22350 22693 24544 25160 25413 26555
-    18233 19032 19037 19763 20237 23310 24379
-    16600 16631 16741 17036 17450 17709 17859
-    14391 14403 14608 14888 15148 15696 16231
-I guess that the depth 9 is enough.
-Then random number is generated up to 511 times: 1+2+4+..+256=511.
-
-Choice of pivot from median of random elements is more secure and more efficient.
-
-    $ for D in `seq 0 7`; do Debug/Sort -N $N -3D $D -V 1 -R $N data |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
-    9232 9232 9232 9232 9232 9232 9232
-    9561 9561 9570 9570 9624 9625 9625
-    9982 10011 10042 10043 10170 10183 10270
-    9822 9865 9918 9983 10050 10150 10504
-    9871 9882 9920 9939 9950 10011 10134
-    9879 9879 9881 9975 10011 10229 10298
-    9903 9909 9911 9933 9964 10011 10169
-    9886 9898 9932 9970 9997 10034 10058
--3 : median of random 3 elements.
-The first element is in the first block; size is N/3.
-Distances between elements are also N/3.  
+A pivot should be chosen at random position.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
-[Next] : [Indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)  
+[Next] : [Random pivot](https://github.com/leorge/qmisort/wiki/Random-pivot)  
