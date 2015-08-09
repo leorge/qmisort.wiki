@@ -74,6 +74,16 @@ comparisons is about **(N^2)/2m** in the worst case.
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
 is worse than random data for most of Quicksort algorithm.  
 
+    $ # random data
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fdchrV 1
+    arguments : -N 10000 -fdchrV 1
+    qsort(3)       usec = 10792 call = 0    compare = 120451 copy = 0
+    qsort_first()  usec = 4388  call = 6466 compare = 160602 copy = 93906
+    qsort_middle() usec = 3232  call = 6350 compare = 157338 copy = 113343
+    qsort_med3()   usec = 3668  call = 6342 compare = 153781 copy = 112047
+    qsort_hole()   usec = 4058  call = 6937 compare = 168804 copy = 63851
+    qsort_random() usec = 4223  call = 6322 compare = 174834 copy = 72013
+    $ # valley data
     $ src/valley.awk 16 | xargs echo
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
     $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fdcharV 1
@@ -88,17 +98,6 @@ is worse than random data for most of Quicksort algorithm.
 awk script to generate a valley data.  
 
 Especially, qsort_middle() is the slowest.  
-Comparisons of qsort_first(), qsort_middle(), qsort_med3() and qsort_hole()
-for valley data are much more than that for random data below.
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fdchrV 1
-    arguments : -N 10000 -fdchrV 1
-    qsort(3)       usec = 10792 call = 0    compare = 120451 copy = 0
-    qsort_first()  usec = 4388  call = 6466 compare = 160602 copy = 93906
-    qsort_middle() usec = 3232  call = 6350 compare = 157338 copy = 113343
-    qsort_med3()   usec = 3668  call = 6342 compare = 153781 copy = 112047
-    qsort_hole()   usec = 4058  call = 6937 compare = 168804 copy = 63851
-    qsort_random() usec = 4223  call = 6322 compare = 174834 copy = 72013
 
 If the elements are at the fixed positions,
 it may be possible to make a killer data for the
