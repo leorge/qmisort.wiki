@@ -71,34 +71,6 @@ Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).
 Note that if pivot is median of **2m-1**(m=1,2,..) elements,
 comparisons is about **(N^2)/2m** in the worst case.  
 
-Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
-is worse than random data for most of Quicksort algorithm.  
-
-    $ # random data
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -fdchrV 1
-    arguments : -N 10000 -fdchrV 1
-    qsort(3)       usec = 10792 call = 0    compare = 120451 copy = 0
-    qsort_first()  usec = 4388  call = 6466 compare = 160602 copy = 93906
-    qsort_middle() usec = 3232  call = 6350 compare = 157338 copy = 113343
-    qsort_med3()   usec = 3668  call = 6342 compare = 153781 copy = 112047
-    qsort_hole()   usec = 4058  call = 6937 compare = 168804 copy = 63851
-    qsort_random() usec = 4223  call = 6322 compare = 174834 copy = 72013
-    $ # valley data
-    $ src/valley.awk 16 | xargs echo
-    15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fdcharV 1
-    arguments : -N 10000 -fdchrV 1
-    qsort(3)       usec = 1828  call = 0    compare = 71807   copy = 0
-    qsort_first()  usec = 7175  call = 6720 compare = 380894  copy = 93984
-    qsort_middle() usec = 30031 call = 5696 compare = 1973602 copy = 79428
-    qsort_med3()   usec = 6740  call = 6511 compare = 343974  copy = 107412
-    qsort_hole()   usec = 8348  call = 6649 compare = 403154  copy = 67196
-    qsort_random() usec = 51247 call = 6033 compare = 2990314 copy = 59067
-[valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
-awk script to generate a valley data.  
-
-Especially, qsort_middle() is the slowest.  
-
 If the elements are at the fixed positions,
 it may be possible to make a killer data for the
 [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
@@ -198,6 +170,7 @@ Behavior of pivot choice can be observed by
     60 61 62 63
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
 and change algorithm to insertion sort if N <=8.  -->
+
 **A pivot should be chosen at random position**.  
 When a single element is chosen as a pivot,
 reuse of the random number is not secure.
@@ -238,8 +211,8 @@ generates killer data if a pivot is the middle element in hole scheme.
 
     $ src/hole_middle.pl 12 | xargs echo
     00 02 04 06 08 10 11 03 07 01 09 05
-    $ N=1000; src/hole_middle.pl $N > data  # generate a data
-    $ for D in `seq 0 7`; do Debug/Sort -N $N -rD $D -V 1 -R $N data |
+    $ N=1000; src/hole_middle.pl $N > middle  # generate a data
+    $ for D in `seq 0 7`; do Debug/Sort -N $N -R $N -rD $D -V 1 middle |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     499500 499500 499500 499500 499500 499500 499500
     465484 465484 465484 465484 482231 499500 499500
@@ -249,24 +222,45 @@ generates killer data if a pivot is the middle element in hole scheme.
     12583 12608 12666 12671 12865 13014 13888
     12507 12641 12651 12653 12967 13088 13391
     12323 12327 12501 12605 12670 12674 12959
-Depth of the first output line is zero.
-In this case, a random number is not used to choose a pivot,
-thus the largest element at the middle is chosen in every time.
+The first output line is depth zero,
+thus a random number is not used to choose a pivot,
+then the largest element at the middle is chosen in every time.  
+
+Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than random data.  
+
+    $ src/valley.awk 16 | xargs echo
+    15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
+    $ N=1000; src/valley.awk $N | Debug/Sort -N $N -hrD 1 -V 1
+    arguments : -N 1000 -hrD 1 -V 1
+    qsort(3)       usec = 831  call = 0   compare = 5487  copy = 0
+    qsort_hole()   usec = 642  call = 659 compare = 22099 copy = 5084
+    qsort_random() usec = 1280 call = 580 compare = 83203 copy = 4302
+    $ # random data to compare
+    $ src/random.awk $N | Debug/Sort -N $N -hrV 1
+    arguments : -N 1000 -hrV 1
+    qsort(3)       usec = 585 call = 0   compare = 8715  copy = 0
+    qsort_hole()   usec = 356 call = 698 compare = 10062 copy = 5037
+    qsort_random() usec = 352 call = 629 compare = 10322 copy = 5658
+[valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
+awk script to generate a valley data.  
 
 The following case is valley data.
-
-    $ N=1000; src/valley.awk $N > data  # generate a data
-    $ for D in `seq 0 7`; do Debug/Sort -N $N -rD $D -V 1 -R $N data |
+    $ N=1000; src/valley.awk $N > valley  # generate a data
+    $ for D in `seq 0 10`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     40149 40149 40149 40149 40149 40149 40149
-    80653 80653 80653 80774 83203 84092 84092
-    117388 119709 119788 121057 121064 126856 129437
-    81563 81994 83027 83167 89024 98954 99545
-    51346 52480 52571 53032 55339 65062 68044
-    36710 37027 38819 39147 39807 53018 73494
-    26551 26584 27249 27429 33745 38311 39923
-    22881 22897 23002 23352 24170 24957 25488
-I guess that the depth 5 is enough.  
+    80248 80248 80653 80774 81512 83203 84092
+    117278 118231 118303 122101 122373 123165 133073
+    80713 83210 83519 87379 88916 91952 101936
+    46901 48304 50133 51529 51938 55629 60686
+    32597 33251 37409 37469 38508 39155 56074
+    26650 26954 27187 27888 30155 33024 36772
+    21980 22350 22693 24544 25160 25413 26555
+    18233 19032 19037 19763 20237 23310 24379
+    16600 16631 16741 17036 17450 17709 17859
+    14391 14403 14608 14888 15148 15696 16231
+I guess that the depth 9 is enough.
+Then random number is generated up to 511 times: 1+2+4+..+256=511.
 
 Choice of pivot from median of random elements is more secure and more efficient.
 
