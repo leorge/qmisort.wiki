@@ -265,7 +265,7 @@ Then random number is generated up to 511 times: 1+2+4+..+256=511.
 Choice of pivot from median of random elements is more secure and more efficient.
 
     $ for D in `seq 0 7`; do Debug/Sort -N $N -3D $D -V 1 -R $N data |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done | code
+    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     9232 9232 9232 9232 9232 9232 9232
     9561 9561 9570 9570 9624 9625 9625
     9982 10011 10042 10043 10170 10183 10270
