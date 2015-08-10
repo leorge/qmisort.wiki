@@ -1,3 +1,14 @@
+Shuffling input data before sorting is the most expensive
+because it generates a random number N-1 times to pick up an element.
+Usually, choice of pivot is less than N-1 times as below.
+
+    $ N=1000; src/random.awk $N | Debug/Sort -N $N -rD $N -V 1
+    arguments : -N 1000 -rD 1000 -V 1
+    qsort(3)       usec = 417 call = 0   compare = 8695  copy = 0
+    qsort_random() usec = 309 call = 637 compare = 10808 copy = 5731
+qsort_random() generates a random number in every recursive call by -D $N option.
+In this case, random numbers were generated 637 times.
+
 When a ranom element is chosen as a pivot,
 reuse of the random number is not secure.
 Because when a random number is **p** in [0.0, 1.0),
