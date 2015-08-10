@@ -137,9 +137,9 @@ The ratio between worst and best cases is 133073/15640=8.5 in the depth 2.
 Therefore, median of several random elements is better than single random element in choice of pivot.  
 
 The following chart exhibits performance of quicksort.
+X axis is log2(N).
 Y axis is normalized **elapsed time / nlog(n)**
-where value of qsort_hole() at N=2^20 is 1.
-X axis is log2(N).  
+where value of qsort_hole() at N=2^20 is 1.  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
 qsort_hole(), is the fastest because of simpleness, but unguarded.
