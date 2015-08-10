@@ -24,13 +24,13 @@ The following test reuses a random number and repeats N times with sorted data.
     $ Debug/Sort -N $N -R $N -ruD 1 -V 1 sorted > depth1
     $ head -5 depth1
     arguments : -N 10000 -R 10000 -ruD 1 -V 1 sorted
-    qsort(3)       usec = 1558 call = 0    compare = 64608  copy = 0
-    qsort_random() usec = 3437 call = 7426 compare = 221247 copy = 24851
-    qsort_random() usec = 2236 call = 6032 compare = 116425 copy = 24128
-    qsort_random() usec = 3472 call = 7063 compare = 162432 copy = 24125
+    qsort(3)       usec = 1524 call = 0    compare = 64608  copy = 0
+    qsort_random() usec = 2961 call = 5978 compare = 115645 copy = 23912
+    qsort_random() usec = 1157 call = 6833 compare = 146649 copy = 27332
+    qsort_random() usec = 3381 call = 7062 compare = 169128 copy = 28248
     $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
-    23088630 25933802 26965166 28006838 34988760 39988512 49995000
+    20398911 20531443 21082578 23116890 29974418 34743762 49995000
 -u : reuse random number in DEBUG build program.  
 tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
