@@ -99,7 +99,7 @@ Therefore, calls for zigzag data is at least 3.
 rand() function is more expensive than a single floating point number operation.
 Therefore, -r option limits calls of rand() by depth of recursion.
 For example, -r 3 option generates random number 7 times because 1+2+4=7.
--D $N generates random number in every ChoosePivot().  
+-D $N generates random number in every choice of pivot.
 
 The following text exhibits calls for zigzag data.
 
