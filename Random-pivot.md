@@ -130,6 +130,7 @@ Y axis is normalized **elapsed time / nlog(n)**
 where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.
 X axis is log2(N).  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
 qsort_hole(), is the fastest because of simpleness, but unguarded.
 qsort_random3() is the second fastest, and secure.
 ***
