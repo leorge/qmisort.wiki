@@ -123,7 +123,15 @@ The following test exhibits the best case of a single random pivot.
     10589 10666 10774 10867 10870 10947 10959
     9996 10165 10289 10307 10332 10363 10374
 The ratio between worst and best cases is 133073/15640=8.5 in the depth 2.  
-Therefore, a pivot should be median of several elements.
+Therefore, median of several random elements is better than single random element in choice of pivot.  
+
+The following chart exhibits performance of quicksort.
+Y axis is normalized **elapsed time / nlog(n)**
+where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.
+X axis is log2(N).  
+![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
+qsort_hole(), is the fastest because of simpleness, but unguarded.
+qsort_random3() is the second fastest, and secure.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
