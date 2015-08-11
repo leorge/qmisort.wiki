@@ -15,7 +15,7 @@ Because when a random number is **p** in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
 the last element is chosen if N is less than 1/(1-p) when p>0.5 in sorted data.
 For example,
-if p<=0.01 or p>=0.09 and N<100 then the first or last element is chosen as a pivot.
+if p<0.01 or p>=0.09 and N<100 then the first or last element is chosen as a pivot.
 This is not a rare case.
 
 The following test reuses a random number and repeats N times with sorted data.
