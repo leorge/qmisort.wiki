@@ -28,6 +28,9 @@ because it is easy to update files by the following command.
 1. [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
 1. [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
 1. [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
+1. [Random pivot](https://github.com/leorge/qmisort/wiki/Random-pivot)
+Rewriting below
+
 1. [Indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)  
 1. [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
 1. [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
