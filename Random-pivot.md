@@ -144,7 +144,7 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).
 qsort_hole(), is the fastest because of simpleness, but unguarded.
 qsort_random3() is the second fastest, and secure.  
 qsort() is GNU library,
-qsort_first(), qsort_middle(), qsort_med3() is conventional quicksort with swaps,
+qsort_first(), qsort_middle(), qsort_med3() are conventional quicksort with swaps,
 and others are with hole.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
