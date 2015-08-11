@@ -1,5 +1,5 @@
 #!/bin/sh
-sed -i -e '1,/^@/!d' $0     # Get rid of data part
+sed -i -e '1,/^@/!d' $0     # Delete data part
 #
 # Compare simplest conventional Quicksort and new Quicksort.
 #
