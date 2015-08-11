@@ -15,7 +15,7 @@ Because when a random number is **p** in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
 the last element is chosen if N is less than 1/(1-p) when p>0.5 in sorted data.
 For example,
-if p<=0.01 or p>=0.09 and N<100 then the first or last element is chosen as a pivot.
+if p\<0.01 or p>=0.09 and N\<100 then the first or last element is chosen as a pivot.
 This is not a rare case.
 
 The following test reuses a random number and repeats N times with sorted data.
@@ -44,7 +44,7 @@ The simplest solution is to reset the random number to 0.5.
 There is no worst case because **-u** option is not used.  
 However, depth 1 by **-D 1** option is not enough.
 For example, [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
-generates killer data if a pivot is the middle element in hole scheme.  
+generates killer data if a pivot is the middle element.  
 
     $ src/hole_middle.pl 12 | xargs echo
     00 02 04 06 08 10 11 03 07 01 09 05
@@ -60,14 +60,14 @@ generates killer data if a pivot is the middle element in hole scheme.
     12507 12641 12651 12653 12967 13088 13391
     12323 12327 12501 12605 12670 12674 12959
 The first output line is depth zero,
-thus a random number is not used to choose a pivot,
+thus a random number is not generated,
 then the largest element at the middle is chosen in every time.  
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than random data.  
 
     $ src/valley.awk 16 | xargs echo
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=1000; src/valley.awk $N | Debug/Sort -N $N -hrD 1 -V 1
+    $ N=1000; src/valley.awk $N | tee valley | Debug/Sort -N $N -hrD 1 -V 1
     arguments : -N 1000 -hrD 1 -V 1
     qsort(3)       usec = 831  call = 0   compare = 5487  copy = 0
     qsort_hole()   usec = 642  call = 659 compare = 22099 copy = 5084
@@ -81,7 +81,6 @@ Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than 
 [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
 
-    $ N=1000; src/valley.awk $N > valley  # generate a data
     $ for D in `seq 0 10`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     40149 40149 40149 40149 40149 40149 40149
@@ -119,7 +118,7 @@ The following test exhibits the best case.
     9071 9071 9071 9076 9076 9076 9076
     9049 9070 9070 9083 9084 9088 9088
     9003 9023 9037 9047 9054 9057 9059
-The important point is the difference between the worst case and the best case.
+Difference between the worst case and the best case is important.
 In this case the ratio is less than 2.  
 The following test exhibits the best case of a single random pivot.
 
@@ -133,17 +132,20 @@ The following test exhibits the best case of a single random pivot.
     11247 11433 11480 11527 11597 11611 11708
     10589 10666 10774 10867 10870 10947 10959
     9996 10165 10289 10307 10332 10363 10374
-The ratio between worst and best cases is 133073/15640=8.5 in the depth 2.  
+The ratio of the worst case to the best case is 133073/15640=8.5 in the depth 2.  
 Therefore, median of several random elements is better than single random element in choice of pivot.  
 
 The following chart exhibits performance of quicksort.
 X axis is log2(N).
-Y axis is normalized **elapsed time / nlog(n)**
+Y axis is normalized **elapsed time / Nlog(N)**
 where value of qsort_hole() at N=2^20 is 1.  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
 qsort_hole(), is the fastest because of simpleness, but unguarded.
-qsort_random3() is the second fastest, and secure.
+qsort_random3() is the second fastest, and secure.  
+qsort() is GNU library,
+qsort_first(), qsort_middle(), qsort_med3() are conventional quicksort with swaps,
+and others are with hole.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
