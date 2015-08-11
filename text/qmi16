@@ -1,6 +1,6 @@
 $ #
 $ #  Compare insertion sort in QMI sort.
-$ #  QMI sort is abbr. of hybrid sorting of Quick sort, Merge sort and Insertion sort.
+$ #  QMI sort is abbr. of hybrid sorting of Quicksort, Merge sort and Insertion sort.
 $ #
 $ #  First 10 data are QM sort, and others are QMI sort with -A m option.
 $ #  Second 10 data use linear search and insertion with -A l option.

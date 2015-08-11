@@ -4,8 +4,8 @@ $ #
 $ #     qsort        : qsort(3) in GNU library
 $ #     merge_sort   : merge sort (-m option)
 $ #     merge_index  : index sorting of merge sort (-M option)
-$ #     qsort_hole   : prototype of hole scheme quick sort (-h option)
-$ #     hybrid_array : hybrid sorting of quick sort and index sorting of merge sort (-a option)
+$ #     qsort_hole   : prototype of hole scheme quicksort (-h option)
+$ #     hybrid_array : hybrid sorting of quicksort and index sorting of merge sort (-a option)
 $ #
 $ #     src/evaluate : shell script to evaluate with release build Sort(1)
 $ #     -V 3         : pivot is median of random 3 elements for hybrid_array
