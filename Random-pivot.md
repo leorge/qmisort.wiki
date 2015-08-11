@@ -44,7 +44,7 @@ The simplest solution is to reset the random number to 0.5.
 There is no worst case because **-u** option is not used.  
 However, depth 1 by **-D 1** option is not enough.
 For example, [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
-generates killer data if a pivot is the middle element in hole scheme.  
+generates killer data if a pivot is the middle element.  
 
     $ src/hole_middle.pl 12 | xargs echo
     00 02 04 06 08 10 11 03 07 01 09 05
