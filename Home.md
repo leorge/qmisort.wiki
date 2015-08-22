@@ -1,9 +1,9 @@
 [**Rewriting now**]  
 Welcome to the qmisort wiki!  
 
-I have created this
+This
 [project](https://github.com/leorge/qmisort)
-to improve
+is a laboratory to improve
 [Quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C.  
 Download this project first.  
@@ -17,7 +17,7 @@ or
 If you have not installed **git** or **subversion**,
 click **<>** button on the right tab in this page,
 and click **Download ZIP** button.
-However, I recommend to install git,
+But, I recommend to install git,
 because it is easy to update files by the following command.  
 
     $ git pull
