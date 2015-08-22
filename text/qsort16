@@ -5,7 +5,7 @@ sed -i -e '1,/^@/!d' $0     # delete data part
 #
 OUT=tmp.`basename $0`
 for i in `seq 1 10`; do echo "$i"
-    src/evaluate.sh 4 26 -fdchr3D 3
+    src/evaluate.sh 4 26 -fdwhr3
 done | tee $OUT
 expand -t `src/col.awk $OUT` $OUT | tee -a $0
 exit
