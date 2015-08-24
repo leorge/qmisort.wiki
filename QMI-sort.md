@@ -1,9 +1,10 @@
 [**Rewriting now**]  
 It is said that
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
-is relatively efficient for small array,
-and often is used as a part of hybrid sorting.  
-
+is relatively efficient for small data set,
+and often it is used as a part of hybrid sorting.  
+Verification is necessary
+because time complexity of insertion sort is *O*(*n*^2) in average-case.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -P mqibLhHBCup -V 1
     arguments : -N 24 -P mqibLhHBCup -V 1
