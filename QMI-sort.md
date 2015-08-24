@@ -20,8 +20,8 @@ and often is used as a part of hybrid sorting.
     step_sort(*)     usec = 40  call = 36  compare = 1440 copy = 66
 
     $ src/psort.sh `seq 4 24`
-![psort24](https://github.com/leorge/qmisort/wiki/images/psort24.png)  
-[data](https://github.com/leorge/qmisort/wiki/text/psort24)  
+![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
+[data](https://github.com/leorge/qmisort/wiki/text/psort)  
 
     $ l=6; N=`echo $l*1024 | bc`; src/random.awk $N |
     > Debug/Sort -N $N -P M -l $l -y i -V 2 |
