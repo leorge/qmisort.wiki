@@ -4,20 +4,21 @@ It is said that
 is relatively efficient for small array,
 and often is used as a part of hybrid sorting.  
 
-    $ N=64; src/random.awk $N | Debug/Sort -N $N -P mqibLhHBCup -V 1
-    arguments : -N 64 -P mqibLhHBCup -V 1
-    qsort(3)         usec = 53  call = 0   compare = 299  copy = 0
-    merge_pointer(*) usec = 77  call = 63  compare = 299  copy = 66
-    qsort_phole(*)   usec = 66  call = 44  compare = 370  copy = 67
-    insert_sort(*)   usec = 90  call = 63  compare = 1087 copy = 66
-    insert_binary(*) usec = 53  call = 63  compare = 266  copy = 67
-    shellsort(*)     usec = 66  call = 245 compare = 514  copy = 67
-    heap_sort(*)     usec = 75  call = 127 compare = 589  copy = 68
-    heap2_sort(*)    usec = 57  call = 96  compare = 583  copy = 66
-    bubble_sort(*)   usec = 196 call = 53  compare = 1895 copy = 66
-    comb_sort(*)     usec = 72  call = 25  compare = 1085 copy = 67
-    stepup_sort(*)   usec = 57  call = 48  compare = 1896 copy = 66
-    step_sort(*)     usec = 40  call = 36  compare = 1440 copy = 66
+
+    $ N=24; src/random.awk $N | Debug/Sort -N $N -P mqibLhHBCup -V 1
+    arguments : -N 24 -P mqibLhHBCup -V 1
+    qsort(3)         usec = 8  call = 0  compare = 83  copy = 0
+    merge_pointer(*) usec = 21 call = 23 compare = 83  copy = 27
+    qsort_phole(*)   usec = 10 call = 16 compare = 95  copy = 26
+    insert_sort(*)   usec = 10 call = 23 compare = 177 copy = 27
+    insert_binary(*) usec = 9  call = 23 compare = 72  copy = 25
+    shellsort(*)     usec = 10 call = 85 compare = 131 copy = 25
+    heap_sort(*)     usec = 10 call = 47 compare = 147 copy = 25
+    heap2_sort(*)    usec = 9  call = 36 compare = 147 copy = 24
+    bubble_sort(*)   usec = 10 call = 19 compare = 246 copy = 27
+    comb_sort(*)     usec = 12 call = 17 compare = 257 copy = 25
+    stepup_sort(*)   usec = 13 call = 21 compare = 269 copy = 26
+    step_sort(*)     usec = 11 call = 16 compare = 221 copy = 27
 
     $ src/psort.sh `seq 4 24`
 ![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
