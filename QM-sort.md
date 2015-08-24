@@ -140,7 +140,7 @@ I think that hybrid sorting with merge sort is better than entire quicksort,
 because
 merge sort is not so degraded by worst input data,
 comparisons of merge sort is less than quicksort in random data,
-demerit of merge sort is not defect if N is small.
+demerit of merge sort is not a critical defect if N is small.
 Demerit of quicksort is not appeared while N is large.
 Quicksort and merge sort is complementary to each other.
 **QM sort**, title of this page, is an abbr. of **Q**uicksort and **M**erge sort.
