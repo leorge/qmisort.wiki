@@ -30,8 +30,9 @@ b : insertion sort with binary search.
 L : [shell sort](https://en.wikipedia.org/wiki/Shell_sort).
 Gap list of is
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
-h : build-down-[heap sort](https://en.wikipedia.org/wiki/Heapsort).  
-H : build-up-heap sort.  
+h : [heap sort](https://en.wikipedia.org/wiki/Heapsort)
+that builds up a heap tree from the second element.  
+H : heap sort that builds up a heap tree from the farthest node from root.  
 B : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort).  
 C : Comb sort  
 u : variation of bubble sort,
