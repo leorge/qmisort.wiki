@@ -43,8 +43,8 @@ p: Bi-directional stepup_sort like
 [cocktail sort](https://en.wikipedia.org/wiki/Cocktail_sort).  
 
 Comparisons are classified in 3 groups.
-Merge sort, quick sort and binary insertion sort is the Least Group.
-Bubble sort and variations are the Largest Group.  
+Merge sort, quick sort and binary insertion sort is the Least Comparisons Group.
+Bubble sort and variations are the Largest Comparisons Group.  
 However, this is one-shot data.
 The following chart exhibits comparisons in various N.
 Every point is average of 10 random data.
