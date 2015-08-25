@@ -2,9 +2,11 @@
 It is said that
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 is relatively efficient for small data set,
-and often it is used as a part of hybrid sorting.  
+and used as a part of
+[hybrid algorithm](https://en.wikipedia.org/wiki/Hybrid_algorithm).
 Verification is necessary
 because time complexity of insertion sort is *O*(*n*^2) in average-case.
+At first, compare comparisons to other algorithms.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -P mqibLhHBCup -V 1
     arguments : -N 24 -P mqibLhHBCup -V 1
@@ -20,6 +22,30 @@ because time complexity of insertion sort is *O*(*n*^2) in average-case.
     comb_sort(*)     usec = 12 call = 17 compare = 257 copy = 25
     stepup_sort(*)   usec = 13 call = 21 compare = 269 copy = 26
     step_sort(*)     usec = 11 call = 16 compare = 221 copy = 27
+-P : Indirect sorting. Thus, copies are near to N.  
+m : merge sort.  
+q : quicksort.  
+i : insertion sort with linear search.  
+b : insertion sort with binary search.  
+L : [shell sort](https://en.wikipedia.org/wiki/Shell_sort).
+Gap list of is
+[fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
+h : build-down-[heap sort](https://en.wikipedia.org/wiki/Heapsort).  
+H : build-up-heap sort.  
+B : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort).  
+C : Comb sort  
+u : variation of bubble sort,
+may be already published in another name,
+that swap 2 elements when a larger element is found
+or at the end of array.  
+p: Bi-directional stepup_sort like 
+[cocktail sort](https://en.wikipedia.org/wiki/Cocktail_sort).  
+
+Comparisons are classified in 3 groups.
+Merge sort, quick sort and binary insertion sort is the Least Group.
+Bubble sort and variations are the Largest Group.  
+However, this is one-shot data.
+The following chart exhibits comparisons of 10 random data in various N.
 
     $ src/psort.sh `seq 4 24`
 ![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
