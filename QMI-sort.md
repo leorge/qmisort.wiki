@@ -6,7 +6,7 @@ and used as a part of
 [hybrid algorithm](https://en.wikipedia.org/wiki/Hybrid_algorithm).
 Verification is necessary
 because time complexity of insertion sort is *O*(*n*^2) in average-case.
-At first, compare comparisons to other algorithms.
+At first, compare comparisons in varous algorithms.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -P mqibLhHBCup -V 1
     arguments : -N 24 -P mqibLhHBCup -V 1
@@ -36,7 +36,7 @@ B : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort).
 C : Comb sort  
 u : variation of bubble sort,
 may be already published in another name,
-that swap 2 elements when a larger element is found
+that swaps 2 elements when a larger element is found
 or at the end of array.  
 p: Bi-directional stepup_sort like 
 [cocktail sort](https://en.wikipedia.org/wiki/Cocktail_sort).  
@@ -45,9 +45,9 @@ Comparisons are classified in 3 groups.
 Merge sort, quick sort and binary insertion sort is the Least Group.
 Bubble sort and variations are the Largest Group.  
 However, this is one-shot data.
-The following chart exhibits comparisons of 10 random data in various N.
+The following chart exhibits comparisons in various N.
+Every point is average of 10 random data.
 
-    $ src/psort.sh `seq 4 24`
 ![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
 [data](https://github.com/leorge/qmisort/wiki/text/psort)  
 
