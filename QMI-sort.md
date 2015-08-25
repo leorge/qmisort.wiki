@@ -36,9 +36,12 @@ H : heap sort that builds up a heap tree from the farthest node from root.
 B : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort).  
 C : Comb sort  
 u : stepup_sort is a variation of bubble sort,
-may be already published in another name,
-that swaps 2 elements when a larger element is found
-or at the end of array.  
+may be already published in another name.
+Loop structure is same to bubble sort.
+When a larger element is found,
+key element and a element before the found element are exchanged,
+then a key is stepped up to the found element.
+Unstable.  
 p: Bi-directional stepup_sort like 
 [cocktail sort](https://en.wikipedia.org/wiki/Cocktail_sort).  
 
