@@ -35,7 +35,7 @@ that builds up a heap tree from the second element.
 H : heap sort that builds up a heap tree from the farthest node from root.  
 B : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort).  
 C : Comb sort  
-u : variation of bubble sort,
+u : stepup_sort is a variation of bubble sort,
 may be already published in another name,
 that swaps 2 elements when a larger element is found
 or at the end of array.  
