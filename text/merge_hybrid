@@ -3,14 +3,9 @@ sed -i -e '1,/^@/!d' $0     # Delete data part
 #
 # Compare simplest conventional Quicksort and new Quicksort.
 #
-if [ $# -eq 0 ]; then
-    echo $0 numbers
-    exit
-fi
-
 OUT=tmp.`basename $0`
 for i in `seq 1 10`; do
-    for l in $*; do echo "$i:$l" | tee -a $0
+    for l in `seq 4 24`; do echo "$i:$l" | tee -a $0
         N=`echo $l*1024 | bc`
         src/random.awk $N > data
         for y in m q i b L h H B C p; do
