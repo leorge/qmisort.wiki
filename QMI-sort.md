@@ -22,28 +22,29 @@ At first, compare comparisons in varous algorithms.
     comb_sort(*)     usec = 12 call = 17 compare = 257 copy = 25
     stepup_sort(*)   usec = 13 call = 21 compare = 269 copy = 26
     step_sort(*)     usec = 11 call = 16 compare = 221 copy = 27
--P : Indirect sorting. Thus, copies are near to N. Parameters are below.  
-m : merge sort.  
-q : quicksort.  
-i : insertion sort with linear search.  
-b : insertion sort with binary search.  
-L : [shell sort](https://en.wikipedia.org/wiki/Shell_sort).
+-P : Indirect sort. Thus, copies are near to N.  
+merge_pointer : merge sort called by -P m.  
+quick_phole : quicksort called by -P q.  
+insert_sort : insertion sort with linear search called by -P i.  
+insert_binary : insertion sort with binary search called by -P i.  
+shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by -P L.  
 Gap list of is
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
-h : [heap sort](https://en.wikipedia.org/wiki/Heapsort)
-that builds up a heap tree from the second element.  
-H : heap sort that builds up a heap tree from the farthest node from root.  
-B : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort).  
-C : Comb sort  
-u : stepup_sort is a variation of bubble sort,
-may be already published in another name.
+heap_sort : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by -P h.  
+heap tree is built up from the second element.  
+heap2_sort : heap sort called by -P H.  
+heap tree is built up from the farthest node from root.  
+bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by -P B.  
+comb_sort : Comb sort called by -P C.  
+stepup_sort : variation of bubble sort called by -P u.
 Loop structure is same to bubble sort.
 When a larger element is found,
 key element and a element before the found element are exchanged,
-then a key is stepped up to the found element.
-Unstable.  
-p: Bi-directional stepup_sort like 
-[cocktail sort](https://en.wikipedia.org/wiki/Cocktail_sort).  
+then a key value is stepped up to the found element.
+Unstable, and may be already published in another name.  
+step_sort: Bi-directional stepup_sort like 
+[cocktail sort](https://en.wikipedia.org/wiki/Cocktail_sort).
+Called by -P p.  
 
 Comparisons are classified in 3 groups.
 Merge sort, quick sort and binary insertion sort is the Least Comparisons Group.
