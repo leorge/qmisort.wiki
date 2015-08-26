@@ -36,7 +36,7 @@ heap is built up from the second element.
 heap2_sort : heap sort called by -P H.
 heap is built up from the farthest node from root.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by -P B.  
-comb_sort : Comb sort called by -P C.  
+comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by -P C.  
 stepup_sort : variation of bubble sort called by -P u.
 Loop structure is same to bubble sort.
 When a larger element is found,
