@@ -1,16 +1,11 @@
 #!/bin/sh
 sed -i -e '1,/^@/!d' $0     # Delete data part
 #
-# Compare simplest conventional Quicksort and new Quicksort.
+# Comparisons of pointer sort
 #
-if [ $# -eq 0 ]; then
-    echo $0 numbers
-    exit;
-fi
-
 OUT=tmp.`basename $0`
 for i in `seq 1 10`; do echo "$i"
-    src/psort.sh $*
+    src/psort.sh `seq 4 24`
 done | tee $OUT
 expand -t `src/col.awk $OUT` $OUT | tee -a $0
 exit
