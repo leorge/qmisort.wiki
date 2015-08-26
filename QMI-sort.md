@@ -56,7 +56,9 @@ Every point is average of 10 random data.
 
 ![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
 Raw data is [here](https://github.com/leorge/qmisort/wiki/text/psort).  
-It is difficult to measure the individual processing time exactly.
+
+The following chart exhibits performance of indirect hybrid merge sort with various pointer sorts,
+because it is difficult to measure the individual processing time exactly.
 
     $ l=6; N=`echo $l*1024 | bc`; src/random.awk $N |
     > Debug/Sort -N $N -P M -l $l -y i -V 2 |
