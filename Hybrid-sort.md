@@ -143,7 +143,7 @@ comparisons of merge sort is less than quicksort in random data,
 demerit of merge sort is not a critical defect if N is small.
 Demerit of quicksort is not appeared while N is large.
 Quicksort and merge sort is complementary to each other.
-**QM sort**, title of this page, is an abbr. of **Q**uicksort and **M**erge sort.
+**QM sort** is an abbr. of **Q**uicksort and **M**erge sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
     arguments : -N 100000 -mhaV 3 -L 1000 -A m -D 1

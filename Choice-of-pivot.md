@@ -95,5 +95,5 @@ In this projcet, I decided the default boundary to 2^13=8192 elements.
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
+[Prev] : [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)  
 [Next] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  

@@ -9,7 +9,7 @@ the issue of [repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeate
 simply.
 [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
 from **random** 3 elements in the array prevents from the worst cases.
-[Hybrid sort](https://github.com/leorge/qmisort/wiki/QM-sort)
+[Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
 with indirect sort of merge sort is fast.  
 However, entire
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)

@@ -87,4 +87,4 @@ it shares cache memory and indirect sort might rise at another point by
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Random pivot](https://github.com/leorge/qmisort/wiki/Random-pivot)  
-[Next] : [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)  
+[Next] : [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)  
