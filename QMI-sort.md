@@ -22,7 +22,8 @@ At first, compare comparisons in varous algorithms.
     comb_sort(*)     usec = 12 call = 17 compare = 257 copy = 25
     stepup_sort(*)   usec = 13 call = 21 compare = 269 copy = 26
     step_sort(*)     usec = 11 call = 16 compare = 221 copy = 27
--P : Indirect sort. Thus, copies are near to N.  
+-P : Indirect sort. Thus, copies are near to N.
+usec is loops corresponds to recursive call.  
 merge_pointer : merge sort called by -P m.  
 quick_phole : quicksort called by -P q.  
 insert_sort : insertion sort with linear search called by -P i.  
