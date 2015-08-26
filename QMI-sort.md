@@ -27,8 +27,8 @@ usec is loops corresponds to recursive calls.
 merge_pointer : merge sort called by -P m.  
 quick_phole : quicksort called by -P q.  
 insert_sort : insertion sort with linear search called by -P i.  
-insert_binary : insertion sort with binary search called by -P i.  
-shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by -P L.  
+insert_binary : insertion sort with binary search called by -P b.  
+shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by -P L.
 Gap list of is
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
 heap_sort : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by -P h.  
