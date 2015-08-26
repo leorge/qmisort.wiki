@@ -33,7 +33,7 @@ Gap list of is
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
 heap_sort : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by -P h.  
 heap tree is built up from the second element.  
-heap2_sort : heap sort called by -P H.  
+heap2_sort : heap sort called by -P H.
 heap tree is built up from the farthest node from root.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by -P B.  
 comb_sort : Comb sort called by -P C.  
