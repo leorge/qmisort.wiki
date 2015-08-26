@@ -149,4 +149,4 @@ and others are with hole.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
-[Next] : [Indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)  
+[Next] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  

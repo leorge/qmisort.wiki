@@ -31,7 +31,7 @@ then comparisons of merge sort is the largest.
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 Perl script to generate data for the worst case.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Array sorting of merge sort.  
+Array sort of merge sort.  
 
 <!-- All of calls are 1+2+4+8+...+2^15=2^16-1=65535.  -->
 <!--
@@ -157,7 +157,7 @@ Quicksort and merge sort is complementary to each other.
 Copies of merge_sort() and hybrid_array() are larger than qsort_hole(),
 and they are slow at a glance.
 Therefore,
-[indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)
+[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 of merge sort is better.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMhaV 3 -L 1000 -A M -D 1
@@ -168,8 +168,8 @@ of merge sort is better.
     qsort_hole()   usec = 48252 call = 69490  compare = 1979555 copy = 804721
     hybrid_array() usec = 50191 call = 100000 compare = 1656360 copy = 447271
 [merge_index()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Indirect sorting of merge sort.  
--A M : change algorithm to indirect sorting of merge sort.  
+Indirect merge sort.  
+-A M : change algorithm to indirect merge sort.  
 
 Copies of merge_index() is decreased nearly to N.
 Comparisons and copies of array_sort() are intermediate between Quicksort and merge_index().  
@@ -220,5 +220,5 @@ valley pattern : wrong input data for most algorithms
     hybrid_array() usec = 2484  call = 10000 compare = 97177   copy = 30636
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)  
+[Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)

@@ -43,7 +43,7 @@ hybrid_array() converge to merge_index()
 because -N $N -L $N option skips quicksort.
 At the left end,
 hybrid_array() is almost quicksort.  
-merge_index() is indirect sorting of merge sort, and is the fastest.
+merge_index() is indirect merge sort, and is the fastest.
 qsort_hole() is faster than hybrid_array() because of simpleness.  
 ![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
 qsort_hole() is faster than merge_index(),

@@ -2,19 +2,19 @@ Any sorting algorithms can be a stable sort.
 There are 2 types of array passed to a sorting function in C language.
 One is continuous elements, another is an array of pointers.  
 The former is easy.
-Insert one step between pointer sorting and reordering in the
-[indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting).
+Insert one step between pointer sort and reordering in the
+[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort).
 
 1. Make an index
-1. Sort index (pointer sorting)
+1. Sort index (pointer sort)
 1. **Sort equal elements by address**
 1. Reorder array elements
 1. Discard the index
 
 3rd step make any algorithm to be stable.
-Indirect sorting requires an *O*(*n*) index as a work space.
+Indirect sort requires an *O*(*n*) index as a work space.
 
-The latter requires an array of the following struct like the indirect sorting.
+The latter requires an array of the following struct like the indirect sort.
 
     struct {
         size_t  index;          // 0..N-1
@@ -22,7 +22,7 @@ The latter requires an array of the following struct like the indirect sorting.
     }
 
 1. Make an array of struct
-1. Sort the array (array sorting)
+1. Sort the array (array sort)
 1. **Sort equal elements by index**
 1. Restore pointers
 1. Discard the array of struct

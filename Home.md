@@ -32,7 +32,7 @@ because it is easy to update files by the following command.
 
 Rewriting below
 
-1. [Indirect sorting](https://github.com/leorge/qmisort/wiki/Indirect-sorting)  
+1. [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
 1. [QM sort](https://github.com/leorge/qmisort/wiki/QM-sort)
 1. [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
 1. [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
