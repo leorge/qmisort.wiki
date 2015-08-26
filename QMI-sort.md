@@ -47,21 +47,22 @@ step_sort: Bi-directional stepup_sort like
 Called by -P p.  
 
 Comparisons are classified in 3 groups.
-Merge sort, quick sort and binary insertion sort is the Least Comparisons Group.
+Merge sort, quick sort and binary insertion sort are the Least Comparisons Group.
 Bubble sort and variations are the Largest Comparisons Group.  
 However, this is one-shot data.
 The following chart exhibits comparisons in various N.
 Every point is average of 10 random data.
 
 ![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
-[data](https://github.com/leorge/qmisort/wiki/text/psort)  
+Raw data is [here](https://github.com/leorge/qmisort/wiki/text/psort).  
+It is difficult to measure the individual processing time exactly.
 
     $ l=6; N=`echo $l*1024 | bc`; src/random.awk $N |
     > Debug/Sort -N $N -P M -l $l -y i -V 2 |
     > grep 'start.*insert' | wc
        1024   14336   88064
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
-[data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid)  
+Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid)  
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
 [data](https://github.com/leorge/qmisort/wiki/text/qmi16)  
 ***
