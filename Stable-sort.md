@@ -1,4 +1,4 @@
-This page is additional experiment.  
+This page is an additional experiment.  
 
 Any sorting algorithms can be a stable sort.
 There are 2 types of array passed to a sorting function in C language.
