@@ -78,7 +78,7 @@ For example, *k*=6 and 2^n=1024 in the following command.
     insert_sort() start in ../src/insert_sort.c nmemb = 6 : 1229 1730 0984 5918 3245 4927
     insert_sort() start in ../src/insert_sort.c nmemb = 6 : 4000 3356 3654 3450 4635 5722
 tmp$$ is 1024 lines, therefore insert_sort() is called 1024 times.
-All of N for insert_sort() is 6.
+N for insert_sort() is 6.
 
 Y axis in the following chart is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of merge is 1 at small boundary n=20.  
