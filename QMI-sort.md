@@ -94,7 +94,7 @@ And linear insertion sort is the best performance,
 especially N<=13.  
 
 The performance of merge is almost entire merge sort.
-Therefore, hybrid sort of merge sort and linear insertion sort is the better if N is not small,
+Therefore, hybrid sort of merge sort and linear insertion sort is better if N is not small,
 and hybrid sort of quicksort and merge sort and linear insertion sort is the best.
 I named this **QMI sort** and determined that small boundary is 13,
 because if merge sort divide partition,
