@@ -57,6 +57,10 @@ Every point is average of 10 random data.
 ![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
 Raw data is [here](https://github.com/leorge/qmisort/wiki/text/psort).  
 
+Step sort is better than com sort.
+Linear insertion sort is on the same level with 2 heap sorts.
+Binary insertion sort is the best.
+
 The following chart exhibits performance of indirect hybrid merge sort with various pointer sorts,
 because it is difficult to measure the individual processing time exactly.
 
