@@ -6,7 +6,10 @@ and used as a part of
 [hybrid algorithm](https://en.wikipedia.org/wiki/Hybrid_algorithm).
 Verification is necessary
 because time complexity of insertion sort is *O*(*n*^2) in average-case.
-At first, compare comparisons in varous algorithms.
+At first, compare behavior of various algorithms.
+In this project,
+merge sort in QM sort is indirect sort,
+thus sorting functions for small data set are compared as pointer sort.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -P mqibLhHBCup -V 1
     arguments : -N 24 -P mqibLhHBCup -V 1
@@ -23,7 +26,7 @@ At first, compare comparisons in varous algorithms.
     stepup_sort(*)   usec = 13 call = 21 compare = 269 copy = 26
     step_sort(*)     usec = 11 call = 16 compare = 221 copy = 27
 -P : Indirect sort. Thus, copies are near to N.
-usec is loops corresponds to recursive calls.  
+call is loops corresponds to recursive calls.  
 merge_pointer : merge sort called by -P m.  
 quick_phole : quicksort called by -P q.  
 insert_sort : insertion sort with linear search called by -P i.  
