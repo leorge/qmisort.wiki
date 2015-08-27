@@ -1,3 +1,5 @@
+This page is additional experiment.  
+
 Any sorting algorithms can be a stable sort.
 There are 2 types of array passed to a sorting function in C language.
 One is continuous elements, another is an array of pointers.  
