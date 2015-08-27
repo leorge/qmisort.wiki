@@ -105,7 +105,8 @@ The following chart exhibits performance of QMI sort.
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
 qsort : qsort(3) of GNU library. merge sort.  
 qsort_hole : prototype of quicksort using a hole.  
-qsort_random3 : secure qsort_hole.  
+qsort_random3 : secure qsort_hole.
+pivot is median of random 3 elements.  
 hybrid_array : QMI sort.  
 [data](https://github.com/leorge/qmisort/wiki/text/qmi16)  
 
