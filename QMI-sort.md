@@ -88,9 +88,10 @@ Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_
 Shell sort and 2 heap sorts are in the worst performance group.
 Binary insertion sort and bubble sorts are in the middle perfomance group.
 And linear insertion sort is the best performance,
-especially N<=13.
+especially N<=13.  
 Note that, elapsed time includes processing time of merge sort,
 and excludes indexing time and reordering time by cyclic permutation. 
+
 
 I determined to use linear insertion sort and small boundary is 13,
 because if merge sort divide partition,
