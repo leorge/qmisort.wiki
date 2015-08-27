@@ -100,7 +100,9 @@ I named this **QMI sort** and determined that small boundary is 13,
 because if merge sort divide partition,
 least N of insertion sort is 7.
 
-The following chart exhibits performance of QMI sort.  
+The following chart exhibits performance of QMI sort.
+Y axis is normalized **elapsed time / *n*log(*n*)**
+where elapsed time of qsort_hole() at N=2^20=1M is 1.
 
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
 qsort : qsort(3) of GNU library. merge sort.  
