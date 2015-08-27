@@ -1,4 +1,4 @@
-Shuffling input data before sorting is the most expensive
+Shuffling input data before sort is the most expensive
 because it generates a random number N-1 times to pick up an element.
 Usually, choice of pivot is less than N-1 times as below.
 

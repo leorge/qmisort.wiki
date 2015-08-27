@@ -136,7 +136,7 @@ Left index is log2(N).
     12      1       1       1                   
     13                          1       
 
-I think that hybrid sorting with merge sort is better than entire quicksort,
+I think that hybrid sort with merge sort is better than entire quicksort,
 because
 merge sort is not so degraded by worst input data,
 comparisons of merge sort is less than quicksort in random data,
