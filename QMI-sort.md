@@ -61,7 +61,7 @@ Raw data is [here](https://github.com/leorge/qmisort/wiki/text/psort).
 
 Step sort is better than com sort.
 Linear insertion sort is on the same level with 2 heap sorts.
-Binary insertion sort is the best algorithm.
+Binary insertion sort is the best.
 
 The following chart exhibits performance of indirect hybrid merge sort with various pointer sorting algorithms,
 because it is difficult to sum up short processing times exactly.
@@ -95,7 +95,7 @@ especially N<=13.
 
 The performance of merge is almost entire merge sort.
 Therefore, hybrid sort of merge sort and linear insertion sort is better if N is not small,
-and hybrid sort of quicksort and merge sort and linear insertion sort is the best.
+and hybrid sort of quicksort and merge sort and linear insertion sort is the best algorithm.
 I named this **QMI sort** and determined that small boundary is 13,
 because if merge sort divide partition,
 least N of insertion sort is 7.
