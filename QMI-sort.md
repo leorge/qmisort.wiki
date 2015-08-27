@@ -65,7 +65,7 @@ The following chart exhibits performance of indirect hybrid merge sort with vari
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
 where *k* is small boundary to change pointer sort,
-merge sort divides elements to *k* and calls pointer sorts 2^n times.
+merge sort divides array to *k* elements and calls pointer sorts 2^n times.
 For example, *k*=6 and 2^n=1024 in the following command. 
 
     $ k=6; N=`echo $k*1024 | bc`; src/random.awk $N |
@@ -73,7 +73,9 @@ For example, *k*=6 and 2^n=1024 in the following command.
     > grep 'start.*insert' | tee tmp$$ | wc; head -1 tmp$$
        1024   14336   88064
     insert_sort() start in ../src/insert_sort.c nmemb = 6 : 4486 2761 4388 1938 3642 2936
-
+X axis in the follwoing chart is small
+Y axis in the following chart is normalized ***elapsed time* / *n*log(*n*)**,
+where elapsed time of merge at N=20 is 1.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid)  
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
