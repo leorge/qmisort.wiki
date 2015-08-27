@@ -61,13 +61,19 @@ Step sort is better than com sort.
 Linear insertion sort is on the same level with 2 heap sorts.
 Binary insertion sort is the best.
 
-The following chart exhibits performance of indirect hybrid merge sort with various pointer sorts,
-because it is difficult to measure the individual processing time exactly.
+The following chart exhibits performance of indirect hybrid merge sort with various pointer sorting algorithms,
+because it is difficult to sum up short processing times exactly.
+If N=*k*\*2^n,
+where *k* is small boundary to change pointer sort,
+merge sort divides elements to *k* and calls pointer sorts 2^n times.
+For example, *k*=6 and 2^n=1024 in the following command. 
 
-    $ l=6; N=`echo $l*1024 | bc`; src/random.awk $N |
-    > Debug/Sort -N $N -P M -l $l -y i -V 2 |
-    > grep 'start.*insert' | wc
+    $ k=6; N=`echo $k*1024 | bc`; src/random.awk $N |
+    > Debug/Sort -N $N -P M -l $k -y i -V 2 |
+    > grep 'start.*insert' | tee tmp$$ | wc; head -1 tmp$$
        1024   14336   88064
+    insert_sort() start in ../src/insert_sort.c nmemb = 6 : 4486 2761 4388 1938 3642 2936
+
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid)  
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
