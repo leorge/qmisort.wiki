@@ -73,11 +73,23 @@ For example, *k*=6 and 2^n=1024 in the following command.
     > grep 'start.*insert' | tee tmp$$ | wc; head -1 tmp$$
        1024   14336   88064
     insert_sort() start in ../src/insert_sort.c nmemb = 6 : 4486 2761 4388 1938 3642 2936
-X axis in the follwoing chart is small
 Y axis in the following chart is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of merge at N=20 is 1.  
+where elapsed time of merge is 1 at small boundary n=20.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid)  
+
+Shell sort and 2 heap sorts are in the worst performance group.
+Binary insertion sort and bubble sorts are middle perfomance group.
+And linear insertion sort is the best performance,
+especially N<=13.
+Note that, elapsed time includes processing time of merge sort.
+And if combined sorting functions are array sort,
+then the result is different from above.  
+
+I determined to use linear insertion sort and small boundary is 13,
+because if merge sort divide partition,
+least N of insertion sort is 7.
+
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
 [data](https://github.com/leorge/qmisort/wiki/text/qmi16)  
 ***
