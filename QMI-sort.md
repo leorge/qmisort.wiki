@@ -78,24 +78,29 @@ For example, *k*=6 and 2^n=1024 in the following command.
     insert_sort() start in ../src/insert_sort.c nmemb = 6 : 1229 1730 0984 5918 3245 4927
     insert_sort() start in ../src/insert_sort.c nmemb = 6 : 4000 3356 3654 3450 4635 5722
 tmp$$ is 1024 lines, therefore insert_sort() is called 1024 times.
-N for insert_sort() is 6.
+N for insert_sort() are 6.
 
 Y axis in the following chart is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of merge is 1 at small boundary is 20.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
-Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid)  
+Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
+Elapsed time includes processing time of merge sort,
+and excludes indexing time and reordering time by cyclic permutation.  
 
+The performance does not depend on the comparisons.
 Shell sort and 2 heap sorts are in the worst performance group.
 Binary insertion sort and bubble sorts are in the middle perfomance group.
 And linear insertion sort is the best performance,
 especially N<=13.  
-Note that, elapsed time includes processing time of merge sort,
-and excludes indexing time and reordering time by cyclic permutation. 
 
-
-I determined to use linear insertion sort and small boundary is 13,
+The performance of merge is almost entire merge sort.
+Therefore, hybrid sort of merge sort and linear insertion sort is the better if N is not small,
+and hybrid sort of quicksort and merge sort and linear insertion sort is the best.
+I named this **QMI sort** and determined that small boundary is 13,
 because if merge sort divide partition,
 least N of insertion sort is 7.
+
+The following chart exhibits performance of QMI sort as hybrid_array.  
 
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
 [data](https://github.com/leorge/qmisort/wiki/text/qmi16)  
