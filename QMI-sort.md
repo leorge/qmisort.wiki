@@ -39,13 +39,13 @@ bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by -P C.  
 stepup_sort : variation of bubble sort called by -P u.
 Loop structure is same to bubble sort.
+Swaps are reduced.
 When a larger element is found,
 key element and a element before the found element are exchanged,
 then a key value is stepped up to the found element.
-Unstable, and may be already published in another name.  
-step_sort: Bi-directional stepup_sort like 
-[cocktail sort](https://en.wikipedia.org/wiki/Cocktail_sort).
-Called by -P p.  
+Unstable.
+May be already published in another name.  
+step_sort: Bi-directional stepup_sort Called by -P p.  
 
 Comparisons are classified in 3 groups.
 Merge sort, quick sort and binary insertion sort are the Least Comparisons Group.
