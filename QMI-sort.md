@@ -100,10 +100,19 @@ I named this **QMI sort** and determined that small boundary is 13,
 because if merge sort divide partition,
 least N of insertion sort is 7.
 
-The following chart exhibits performance of QMI sort as hybrid_array.  
+The following chart exhibits performance of QMI sort.  
 
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
+qsort : qsort(3) of GNU library. merge sort.  
+qsort_hole : prototype of quicksort using a hole.  
+qsort_random3 : secure qsort_hole.  
+hybrid_array : QMI sort.  
 [data](https://github.com/leorge/qmisort/wiki/text/qmi16)  
+
+Parallelization is the next step,
+however specification of C language excludes it,
+and it depends on library or operating system or hardware.
+Thus, here is the goal of this project.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
