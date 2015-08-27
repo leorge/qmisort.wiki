@@ -81,7 +81,7 @@ tmp$$ is 1024 lines, therefore insert_sort() is called 1024 times.
 N for insert_sort() is 6.
 
 Y axis in the following chart is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of merge is 1 at small boundary n=20.  
+where elapsed time of merge is 1 at small boundary is 20.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid)  
 
