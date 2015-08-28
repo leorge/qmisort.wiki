@@ -113,7 +113,7 @@ qsort_hybrid : QMI sort.
 merge_phybrid : Indirect hybrid merge sort.  
 [Command and result](https://github.com/leorge/qmisort/wiki/text/qmi).  
 
-QMI sort is the fastest.
+QMI sort is the fastest in practical element size.
 
 Parallelization is the next step,
 however C language doesn't support it,
