@@ -1,14 +1,14 @@
 [Indirect sort](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -axV 3 -L 1 -D 1
-    arguments : -N 100000 -axV 3 -L 1 -D 1
-    qsort(3)       usec = 51934 call = 0     compare = 1536285 copy = 0
-    hybrid_array() usec = 56870 call = 57478 compare = 1871024 copy = 887146
-    hybrid_index() usec = 65566 call = 57436 compare = 1891533 copy = 100009
-hybrid_index() is an indirect quicksort.
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -qI q -A 3 -C 3 -L 1 -V 1
+    arguments : -N 100000 -qI q -A 3 -C 3 -L 1 -V 1
+    qsort(3)         usec = 54633 call = 0     compare = 1536369 copy = 0
+    qsort_hybrid()   usec = 58557 call = 57225 compare = 1847091 copy = 888925
+    qsort_pointer(*) usec = 66042 call = 69752 compare = 1998020 copy = 100007
+qsort_pointer() is an indirect quicksort.
 Pivot is median of random 3 elements by -V 3 option.
-Both hybrid_array() and hybrid_index() are entire quicksort by -L 1 option.
+Both qsort_hybrid() and qsort_pointer() are entire quicksort by -L 1 option.
 <!-- 100007 copies is nearly to N (=100000).-->
 
 [Index](https://en.wikipedia.org/wiki/Index#Computer_science)
