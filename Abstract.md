@@ -2,7 +2,7 @@ Swapping method is redundant.
 I improved
 [quicksort](https://en.wikipedia.org/wiki/Quicksort) to use a
 [hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps),
-then copies are reduced in about 2/3.  
+then copies decreased in about 2/3.  
 [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
 and excluding continuous elements from partitioning solves
 the issue of [repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
