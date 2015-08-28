@@ -118,7 +118,7 @@ QMI sort is the fastest in practical element size.
 Parallelization is the next step,
 however C language doesn't support it,
 and it depends on library or lower level.
-<!-- Thus, here is the goal of this project.  -->
+Thus, here is the goal of this project.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
