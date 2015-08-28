@@ -160,8 +160,8 @@ Therefore,
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 of merge sort is better.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMhqC 3 -L 1000 -A M -V 1
-    arguments : -N 100000 -mMhqC 3 -L 1000 -A M -V 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhqC 3 -I m -L 1000 -A M -V 1
+    arguments : -N 100000 -mhqC 3 -I m -L 1000 -A M -V 1
     qsort(3)       usec = 58828 call = 0      compare = 1536125 copy = 0
     merge_sort()   usec = 57563 call = 99999  compare = 1536125 copy = 1636124
     merge_index()  usec = 55125 call = 99999  compare = 1536125 copy = 100005
