@@ -1,7 +1,7 @@
 There are 2 issues in QM sort:
 How many elements to choose for a pivot,
 and when should algorithm be changed to merge sort.  
-hybrid_array() has 4 options to choose a pivot.
+qsort_hybrid() has 4 options to choose a pivot.
 **-V r** option chooses a single random element.
 **-V 3** option chooses a median of random 3 elements;
 the first element is chosen in the first N/3 elements at random,
@@ -30,7 +30,7 @@ log2(n) is modified to odd number as above.
 When n=2M, median of 21 elements is not too large.
 When n=31, median of 3 elements is not too small.
 
-The following charts exhibit performance of hybrid_array()
+The following charts exhibit performance of qsort_hybrid()
 to decide a cut off number to change algorithm.
 X axis is log2(**B**oundary).
 Names of data series (random, median3, various, log2) mean how to choose a pivot.
@@ -39,15 +39,15 @@ where average of qsort_hole() is 1.0.
 
 ![Lopt12_16](https://github.com/leorge/qmisort/wiki/images/Lopt12_16.png)  
 At the right end,
-hybrid_array() converge to merge_index()
+qsort_hybrid() converge to merge_index()
 because -N $N -L $N option skips quicksort.
 At the left end,
-hybrid_array() is almost quicksort.  
+qsort_hybrid() is almost quicksort.  
 merge_index() is indirect merge sort, and is the fastest.
-qsort_hole() is faster than hybrid_array() because of simpleness.  
+qsort_hole() is faster than qsort_hybrid() because of simpleness.  
 ![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
 qsort_hole() is faster than merge_index(),
-then bottom of hybrid_array() is the fastest.
+then bottom of qsort_hybrid() is the fastest.
 ![Lopt18_16](https://github.com/leorge/qmisort/wiki/images/Lopt18_16.png)  
 merge_index() is very slow because amount of array exceeds cache memory.
 ![Lopt21_16](https://github.com/leorge/qmisort/wiki/images/Lopt21_16.png)  
