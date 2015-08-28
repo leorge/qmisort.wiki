@@ -62,8 +62,8 @@ qsort_med3() has also a weak point.
 generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
 
-    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -crV 1
-    arguments : -N 10000 -crV 1
+    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -wrV 1
+    arguments : -N 10000 -wrV 1
     qsort(3)       usec = 2317   call = 0    compare = 64621    copy = 0
     qsort_med3()   usec = 362372 call = 5001 compare = 25024987 copy = 30009
     qsort_random() usec = 3584   call = 7226 compare = 129781   copy = 26451
