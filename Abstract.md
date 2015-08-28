@@ -5,8 +5,7 @@ I have improved
 then copies decreased in about 2/3.  
 [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
 and excluding continuous elements from partitioning solves
-the [issue of repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
-simply.  
+the [issue of repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements).  
 Median of random 3 elements
 [chosen as a pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
 prevents from the worst cases,
