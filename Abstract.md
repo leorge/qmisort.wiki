@@ -17,7 +17,7 @@ with indirect merge sort is a bit faster than the simplest quicksort.
 [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort),
 a hybrid sort of quicksort, indirect merge sort and linear insertion sort,
 is the fastest.  
-[Stable Quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort) is slow.  
+[Stable quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort) is slow.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Next] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
