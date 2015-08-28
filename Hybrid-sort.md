@@ -10,21 +10,21 @@ then comparisons of merge sort is the largest.
     $ src/merge.pl 8 | xargs echo
     7 3 5 1 6 2 4 0
     $ N=`echo 2^16 | bc`
-    $ src/merge.pl $N | Debug/Sort -N $N -mD 1    # intentional worst data
-    arguments : -N 65536 -mD 1
+    $ src/merge.pl $N | Debug/Sort -N $N -mV 1    # intentional worst data
+    arguments : -N 65536 -mV 1
     qsort(3)     usec = 19596 call = 0     compare = 983041 copy = 0
     merge_sort() usec = 25013 call = 65535 compare = 983041 copy = 1048576
-    $ src/random.awk $N | Debug/Sort -N $N -mD 1  # random data
-    arguments : -N 65536 -mD 1
+    $ src/random.awk $N | Debug/Sort -N $N -mV 1  # random data
+    arguments : -N 65536 -mV 1
     qsort(3)     usec = 36381 call = 0     compare = 965556 copy = 0
     merge_sort() usec = 37699 call = 65535 compare = 965556 copy = 1031091
 <!--
-    $ seq -w 0 99999| Debug/Sort -N $N -mD 1      # best case: sorted data
-    arguments : -N 65536 -mD 1
+    $ seq -w 0 99999| Debug/Sort -N $N -mV 1      # best case: sorted data
+    arguments : -N 65536 -mV 1
     qsort(3)     usec = 18430 call = 0     compare = 524288 copy = 0
     merge_sort() usec = 15696 call = 65535 compare = 524288 copy = 589823
-    $ src/nnnn.awk $N | Debug/Sort -N $N -mD 1    # another best case: same data
-    arguments : -N 65536 -mD 1
+    $ src/nnnn.awk $N | Debug/Sort -N $N -mV 1    # another best case: same data
+    arguments : -N 65536 -mV 1
     qsort(3)     usec = 16167 call = 0     compare = 524288 copy = 0
     merge_sort() usec = 21420 call = 65535 compare = 524288 copy = 589823
 -->
@@ -69,8 +69,8 @@ For random data,
 comparisons of merge_sort() is less than quicksort.
 This is another **advantage**.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhaV r -r $N -L 1 -D 1
-    arguments : -N 100000 -d3mhaV r -r 100000 -L 1 -D 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhqV r -r $N -L 1 -V 1
+    arguments : -N 100000 -d3mhqV r -r 100000 -L 1 -V 1
     qsort(3)       usec = 60409 call = 0     compare = 1536190 copy = 0
     merge_sort()   usec = 60687 call = 99999 compare = 1536190 copy = 1636189
     qsort_middle() usec = 59434 call = 63567 compare = 2002769 copy = 1364979
@@ -117,7 +117,7 @@ Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
 Left index is log2(N).  
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -3D 2 |
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -3V 2 |
     > src/rate.awk | expand -t 4
     qsort_med3()
         0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
@@ -145,8 +145,8 @@ Demerit of quicksort is not appeared while N is large.
 Quicksort and merge sort is complementary to each other.
 **QM sort** is an abbr. of **Q**uicksort and **M**erge sort.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhaV 3 -L 1000 -A m -D 1
-    arguments : -N 100000 -mhaV 3 -L 1000 -A m -D 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhqC 3 -L 1000 -A m -V 1
+    arguments : -N 100000 -mhqC 3 -L 1000 -A m -V 1
     qsort(3)       usec = 57464 call = 0      compare = 1536327 copy = 0
     merge_sort()   usec = 62239 call = 99999  compare = 1536327 copy = 1636326
     qsort_hole()   usec = 51410 call = 69519  compare = 2109098 copy = 796155
@@ -160,8 +160,8 @@ Therefore,
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 of merge sort is better.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMhaV 3 -L 1000 -A M -D 1
-    arguments : -N 100000 -mMhaV 3 -L 1000 -A M -D 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mMhqC 3 -L 1000 -A M -V 1
+    arguments : -N 100000 -mMhqC 3 -L 1000 -A M -V 1
     qsort(3)       usec = 58828 call = 0      compare = 1536125 copy = 0
     merge_sort()   usec = 57563 call = 99999  compare = 1536125 copy = 1636124
     merge_index()  usec = 55125 call = 99999  compare = 1536125 copy = 100005
@@ -186,8 +186,8 @@ hybrid_array() is tolerant of
 [intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input) data.  
 sorted data :
 
-    $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -fhaV 3 -L 1000 -A M -D 1
-    arguments : -N 10000 -fhaV 3 -L 1000 -A M -D 1
+    $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -fhqC 3 -L 1000 -A M -V 1
+    arguments : -N 10000 -fhqC 3 -L 1000 -A M -V 1
     qsort(3)       usec = 2001   call = 0     compare = 64608    copy = 0
     qsort_first()  usec = 752962 call = 9999  compare = 50014998 copy = 0
     qsort_hole()   usec = 681275 call = 9999  compare = 49995000 copy = 19998
@@ -195,23 +195,23 @@ sorted data :
 same data :
 
     $ for i in `seq 1 $N`; do echo 9999; done |
-    > Debug/Sort -N $N -haV 3 -L 1000 -A M -D 1
-    arguments : -N 10000 -haV 3 -L 1000 -A M -D 1
+    > Debug/Sort -N $N -hqC 3 -L 1000 -A M -V 1
+    arguments : -N 10000 -hqC 3 -L 1000 -A M -V 1
     qsort(3)       usec = 1644   call = 0    compare = 64608    copy = 0
     qsort_hole()   usec = 684384 call = 9999 compare = 49995000 copy = 19998
     hybrid_array() usec = 167    call = 1    compare = 10002    copy = 4
 median-of-3 killer :
 
-    $  N=10000; src/median3.awk $N | Debug/Sort -N $N -3haV 3 -L 1000 -A M -D 1
-    arguments : -N 10000 -3haV 3 -L 1000 -A M -D 1
+    $  N=10000; src/median3.awk $N | Debug/Sort -N $N -3hqC 3 -L 1000 -A M -V 1
+    arguments : -N 10000 -3hqC 3 -L 1000 -A M -V 1
     qsort(3)       usec = 2454   call = 0     compare = 64621    copy = 0
     qsort_med3()   usec = 361727 call = 5001  compare = 25024987 copy = 30009
     qsort_hole()   usec = 678003 call = 9999  compare = 49995000 copy = 29997
     hybrid_array() usec = 1468   call = 10000 compare = 84209    copy = 10053
 valley pattern : wrong input data for most algorithms
 
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3haV 3 -L 1000 -A M -D 1
-    arguments : -N 10000 -fd3haV 3 -L 1000 -A M -D 1
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hqC 3 -L 1000 -A M -V 1
+    arguments : -N 10000 -fd3hqC 3 -L 1000 -A M -V 1
     qsort(3)       usec = 2351  call = 0     compare = 71807   copy = 0
     qsort_first()  usec = 7900  call = 6720  compare = 380894  copy = 93984
     qsort_middle() usec = 31675 call = 5696  compare = 1973602 copy = 79428
