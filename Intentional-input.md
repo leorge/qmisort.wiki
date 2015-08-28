@@ -29,8 +29,8 @@ Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1.  -->
 Choice of another element as a pivot solve the issue.
 For example, middle, median-of-3, random etc.  
 
-    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fdchrV 1
-    arguments : -N 3000 -fdchrV 1
+    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fdwhrV 1
+    arguments : -N 3000 -fdwhrV 1
     qsort(3)       usec = 470   call = 0    compare = 16828   copy = 0
     qsort_first()  usec = 73166 call = 2999 compare = 4504498 copy = 0
     qsort_middle() usec = 659   call = 1976 compare = 31916   copy = 11856
