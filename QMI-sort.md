@@ -108,8 +108,11 @@ qsort : qsort(3) of GNU library. merge sort.
 qsort_hole : prototype of quicksort using a hole.  
 qsort_random3 : secure qsort_hole.
 pivot is median of random 3 elements.  
-hybrid_array : QMI sort.  
-[data](https://github.com/leorge/qmisort/wiki/text/qmi16)  
+qsort_hybrid : QMI sort.  
+merge_phybrid : Indirect hybrid merge sort.
+[Command and result](https://github.com/leorge/qmisort/wiki/text/qmi16).  
+
+QMI sort is the fastest.
 
 Parallelization is the next step,
 however C language doesn't support it,
