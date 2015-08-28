@@ -69,6 +69,7 @@ style written by
 [qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
 Implemented pseudo code above,
 called by **-h** option.  
+Tabs are converted to spaces in this project.  
 
 Calls and comparisons of qsort_hole() are not so different to qsort_first().
 However, copies of qsort_hole() is about **2/3** of qsort_first().  
