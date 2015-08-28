@@ -13,7 +13,7 @@ however a bit slow.
 [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 is slower than array sort if amount of data exceed size of cache memory,
 However, [hybrid quicksort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
-with indirect merge sort is a bit faster than simplest quicksort.
+with indirect merge sort is a bit faster than the simplest quicksort.
 [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
 is hybrid sort of quicksort, indirect merge sort and linear insertion sort,
 is the fastest.  
