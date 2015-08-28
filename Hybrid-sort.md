@@ -71,12 +71,13 @@ This is another **advantage**.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhqV r -D $N -L 1 -V 1
     arguments : -N 100000 -d3mhqV r -D 100000 -L 1 -V 1
-    qsort(3)       usec = 60409 call = 0     compare = 1536190 copy = 0
-    merge_sort()   usec = 60687 call = 99999 compare = 1536190 copy = 1636189
-    qsort_middle() usec = 59434 call = 63567 compare = 2002769 copy = 1364979
-    qsort_med3()   usec = 57303 call = 63502 compare = 1833230 copy = 1375038
-    qsort_hole()   usec = 51493 call = 69547 compare = 1974461 copy = 808510
-    hybrid_array() usec = 50735 call = 62684 compare = 1938061 copy = 878995
+    arguments : -N 100000 -d3mhqV r -D 100000 -L 1 -V 1
+    qsort(3)        usec = 59348 call = 0     compare = 1536379 copy = 0
+    merge_sort()    usec = 64153 call = 99999 compare = 1536379 copy = 1636378
+    qsort_middle()  usec = 63807 call = 63664 compare = 2159681 copy = 1335186
+    qsort_hole()    usec = 51378 call = 69316 compare = 2046667 copy = 803190
+    qsort_random3() usec = 55268 call = 62694 compare = 1773499 copy = 896896
+    qsort_hybrid()  usec = 60634 call = 57371 compare = 1885380 copy = 886413
 However, the merge sort have 2 **disadvantages** to quicksort.  
 Space complexity of quicksort is *O*(log(*n*)),
 and space complexity of merge sort is *O*(*n*).  
@@ -147,14 +148,15 @@ Quicksort and merge sort is complementary to each other.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhqC 3 -L 1000 -A m -V 1
     arguments : -N 100000 -mhqC 3 -L 1000 -A m -V 1
-    qsort(3)       usec = 57464 call = 0      compare = 1536327 copy = 0
-    merge_sort()   usec = 62239 call = 99999  compare = 1536327 copy = 1636326
-    qsort_hole()   usec = 51410 call = 69519  compare = 2109098 copy = 796155
-    hybrid_array() usec = 56296 call = 100000 compare = 1685793 copy = 1255331
+    arguments : -N 100000 -mhqC 3 -L 1000 -A m -V 1
+    qsort(3)       usec = 55592 call = 0      compare = 1536741 copy = 0
+    merge_sort()   usec = 62771 call = 99999  compare = 1536741 copy = 1636740
+    qsort_hole()   usec = 54197 call = 69484  compare = 2075331 copy = 796605
+    qsort_hybrid() usec = 59964 call = 100000 compare = 1698794 copy = 1250179
 -L 1000 : quicksort while N>1000.  
 -A m : change algorithm to merge sort.  
 
-Copies of merge_sort() and hybrid_array() are larger than qsort_hole(),
+Copies of merge_sort() and qsort_hybrid() are larger than qsort_hole(),
 and they are slow at a glance.
 Therefore,
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
@@ -162,11 +164,12 @@ of merge sort is better.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhqC 3 -I m -L 1000 -A M -V 1
     arguments : -N 100000 -mhqC 3 -I m -L 1000 -A M -V 1
-    qsort(3)       usec = 58828 call = 0      compare = 1536125 copy = 0
-    merge_sort()   usec = 57563 call = 99999  compare = 1536125 copy = 1636124
-    merge_index()  usec = 55125 call = 99999  compare = 1536125 copy = 100005
-    qsort_hole()   usec = 48252 call = 69490  compare = 1979555 copy = 804721
-    hybrid_array() usec = 50191 call = 100000 compare = 1656360 copy = 447271
+    arguments : -N 100000 -mhqC 3 -I m -L 1000 -A M -V 1
+    qsort(3)         usec = 50548 call = 0      compare = 1536422 copy = 0
+    merge_sort()     usec = 58899 call = 99999  compare = 1536422 copy = 1636421
+    qsort_hole()     usec = 49492 call = 69408  compare = 2048546 copy = 801298
+    qsort_hybrid()   usec = 53215 call = 100000 compare = 1640386 copy = 451263
+    merge_pointer(*) usec = 49216 call = 99999  compare = 1536422 copy = 100011
 [merge_index()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 Indirect merge sort.  
 -A M : change algorithm to indirect merge sort.  
@@ -180,18 +183,20 @@ Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/QMsort.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/QMsort).  
-QM sort (hybrid_array) is the fastest.
+QM sort (qsort_hybrid) is the fastest.
 
-hybrid_array() is tolerant of 
+qsort_hybrid() is tolerant of 
 [intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input) data.  
 sorted data :
 
     $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -fhqC 3 -L 1000 -A M -V 1
     arguments : -N 10000 -fhqC 3 -L 1000 -A M -V 1
-    qsort(3)       usec = 2001   call = 0     compare = 64608    copy = 0
-    qsort_first()  usec = 752962 call = 9999  compare = 50014998 copy = 0
-    qsort_hole()   usec = 681275 call = 9999  compare = 49995000 copy = 19998
-    hybrid_array() usec = 1697   call = 10000 compare = 85387    copy = 56
+    arguments : -N 10000 -fhqC 3 -L 1000 -A M -V 1
+    qsort(3)       usec = 2081   call = 0     compare = 64608    copy = 0
+    qsort_first()  usec = 734084 call = 9999  compare = 50014998 copy = 0
+    qsort_hole()   usec = 654837 call = 9999  compare = 49995000 copy = 19998
+    qsort_hybrid() usec = 1747   call = 10000 compare = 85812    copy = 60
+
 same data :
 
     $ for i in `seq 1 $N`; do echo 9999; done |
@@ -199,7 +204,7 @@ same data :
     arguments : -N 10000 -hqC 3 -L 1000 -A M -V 1
     qsort(3)       usec = 1644   call = 0    compare = 64608    copy = 0
     qsort_hole()   usec = 684384 call = 9999 compare = 49995000 copy = 19998
-    hybrid_array() usec = 167    call = 1    compare = 10002    copy = 4
+    qsort_hybrid() usec = 167    call = 1    compare = 10002    copy = 4
 median-of-3 killer :
 
     $  N=10000; src/median3.awk $N | Debug/Sort -N $N -3hqC 3 -L 1000 -A M -V 1
@@ -207,7 +212,7 @@ median-of-3 killer :
     qsort(3)       usec = 2454   call = 0     compare = 64621    copy = 0
     qsort_med3()   usec = 361727 call = 5001  compare = 25024987 copy = 30009
     qsort_hole()   usec = 678003 call = 9999  compare = 49995000 copy = 29997
-    hybrid_array() usec = 1468   call = 10000 compare = 84209    copy = 10053
+    qsort_hybrid() usec = 1468   call = 10000 compare = 84209    copy = 10053
 valley pattern : wrong input data for most algorithms
 
     $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hqC 3 -L 1000 -A M -V 1
@@ -217,7 +222,7 @@ valley pattern : wrong input data for most algorithms
     qsort_middle() usec = 31675 call = 5696  compare = 1973602 copy = 79428
     qsort_med3()   usec = 7622  call = 6511  compare = 343974  copy = 107412
     qsort_hole()   usec = 6487  call = 6649  compare = 403154  copy = 67196
-    hybrid_array() usec = 2484  call = 10000 compare = 97177   copy = 30636
+    qsort_hybrid() usec = 2484  call = 10000 compare = 97177   copy = 30636
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
