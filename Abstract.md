@@ -1,5 +1,5 @@
 Swapping method is redundant.
-I improved
+I have improved
 [quicksort](https://en.wikipedia.org/wiki/Quicksort) to use a
 [hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps),
 then copies decreased in about 2/3.  
