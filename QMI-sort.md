@@ -104,13 +104,14 @@ Y axis is normalized **elapsed time / *n*log(*n*)**
 where elapsed time of qsort_hole() at N=2^20=1M is 1.
 
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
+![QMI256](https://github.com/leorge/qmisort/wiki/images/qmi256.png)  
 qsort : qsort(3) of GNU library. merge sort.  
 qsort_hole : prototype of quicksort using a hole.  
 qsort_random3 : secure qsort_hole.
 pivot is median of random 3 elements.  
 qsort_hybrid : QMI sort.  
-merge_phybrid : Indirect hybrid merge sort.
-[Command and result](https://github.com/leorge/qmisort/wiki/text/qmi16).  
+merge_phybrid : Indirect hybrid merge sort.  
+[Command and result](https://github.com/leorge/qmisort/wiki/text/qmi).  
 
 QMI sort is the fastest.
 
