@@ -10,43 +10,43 @@ In this project,
 merge sort in QM sort is indirect sort,
 thus sorting functions for small data set are compared as pointer sort.
 
-    $ N=24; src/random.awk $N | Debug/Sort -N $N -P mqibLhHBCup -V 1
-    arguments : -N 24 -P mqibLhHBCup -V 1
-    qsort(3)         usec = 8  call = 0  compare = 83  copy = 0
-    merge_pointer(*) usec = 21 call = 23 compare = 83  copy = 27
-    qsort_phole(*)   usec = 10 call = 16 compare = 95  copy = 26
-    insert_sort(*)   usec = 10 call = 23 compare = 177 copy = 27
-    insert_binary(*) usec = 9  call = 23 compare = 72  copy = 25
-    shellsort(*)     usec = 10 call = 85 compare = 131 copy = 25
-    heap_sort(*)     usec = 10 call = 47 compare = 147 copy = 25
-    heap2_sort(*)    usec = 9  call = 36 compare = 147 copy = 24
-    bubble_sort(*)   usec = 10 call = 19 compare = 246 copy = 27
-    comb_sort(*)     usec = 12 call = 17 compare = 257 copy = 25
-    stepup_sort(*)   usec = 13 call = 21 compare = 269 copy = 26
-    step_sort(*)     usec = 11 call = 16 compare = 221 copy = 27
--P : Indirect sort. Thus, copies are near to N.
+    $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqibLhHBCup -V 1
+    arguments : -N 24 -I mqibLhHBCup -V 1
+    qsort(3)         usec = 11  call = 0   compare = 82  copy = 0
+    merge_pointer(*) usec = 114 call = 23  compare = 82  copy = 24
+    qsort_pointer(*) usec = 17  call = 15  compare = 79  copy = 25
+    insert_sort(*)   usec = 15  call = 23  compare = 178 copy = 24
+    insert_binary(*) usec = 13  call = 23  compare = 71  copy = 24
+    shellsort(*)     usec = 12  call = 101 compare = 128 copy = 24
+    heap_sort(*)     usec = 14  call = 47  compare = 145 copy = 23
+    heap2_sort(*)    usec = 12  call = 36  compare = 141 copy = 23
+    bubble_sort(*)   usec = 29  call = 23  compare = 276 copy = 24
+    comb_sort(*)     usec = 15  call = 15  compare = 236 copy = 23
+    stepup_sort(*)   usec = 16  call = 21  compare = 259 copy = 23
+    step_sort(*)     usec = 14  call = 16  compare = 218 copy = 23
+-I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
-merge_pointer : merge sort called by -P m.  
-quick_phole : quicksort called by -P q.  
-insert_sort : insertion sort with linear search called by -P i.  
-insert_binary : insertion sort with binary search called by -P b.  
-shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by -P L.
+merge_pointer : merge sort called by -I m.  
+quick_phole : quicksort called by -I q.  
+insert_sort : insertion sort with linear search called by -I i.  
+insert_binary : insertion sort with binary search called by -I b.  
+shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by -I L.
 Gap list of is
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
-heap_sort : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by -P h.
+heap_sort : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by -I h.
 heap is built up from the second element.  
-heap2_sort : heap sort called by -P H.
+heap2_sort : heap sort called by -I H.
 heap is built up from the farthest node from root.  
-bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by -P B.  
-comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by -P C.  
-stepup_sort : variation of bubble sort called by -P u.
+bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by -I B.  
+comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by -I C.  
+stepup_sort : variation of bubble sort called by -I u.
 Loop structure is same to bubble sort.
 Swaps are reduced;
 key element and a element before the found element are exchanged,
 then a key value is stepped up to the found element.
 Unstable.
 May be already published in another name.  
-step_sort: Bi-directional stepup sort Called by -P p.  
+step_sort: Bi-directional stepup sort Called by -I p.  
 
 Comparisons are classified in 3 groups.
 Merge sort, quick sort and binary insertion sort are the Least Comparisons Group.
@@ -70,7 +70,7 @@ merge sort divides array to *k* elements and calls pointer sorts 2^n times.
 For example, *k*=6 and 2^n=1024 in the following command. 
 
     $ k=6; N=`echo $k*1024 | bc`; src/random.awk $N |
-    > Debug/Sort -N $N -P M -l $k -y i -V 2 |
+    > Debug/Sort -N $N -I M -l $k -y i -V 2 |
     > grep 'start.*insert' | tee tmp$$ | wc; head -3 tmp$$
        1024   14336   88064
     insert_sort() start in ../src/insert_sort.c nmemb = 6 : 4486 2761 4388 1938 3642 2936
