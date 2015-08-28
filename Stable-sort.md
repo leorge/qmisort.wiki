@@ -56,4 +56,4 @@ Therefore, **merge_pointer(\*)** is better.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  
-[Next] :  
+[Next] :  [Measurement](https://github.com/leorge/qmisort/wiki/Measurement)
