@@ -3,5 +3,5 @@
 1. 擬似n乗根のプロジェクトを作る。
 
 $ # get command options
-$ Debug/Sort -? | awk '{print $1}' | grep -e ^- | sed s/-// | sort | uniq | xargs echo
+$ (Debug/Sort -?; Release/Sort -?) | awk '$1~/^-/' | sort | uniq
 
