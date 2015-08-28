@@ -69,8 +69,8 @@ For random data,
 comparisons of merge_sort() is less than quicksort.
 This is another **advantage**.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhqV r -r $N -L 1 -V 1
-    arguments : -N 100000 -d3mhqV r -r 100000 -L 1 -V 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhqV r -D $N -L 1 -V 1
+    arguments : -N 100000 -d3mhqV r -D 100000 -L 1 -V 1
     qsort(3)       usec = 60409 call = 0     compare = 1536190 copy = 0
     merge_sort()   usec = 60687 call = 99999 compare = 1536190 copy = 1636189
     qsort_middle() usec = 59434 call = 63567 compare = 2002769 copy = 1364979
