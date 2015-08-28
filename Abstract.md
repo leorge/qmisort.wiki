@@ -7,8 +7,9 @@ then copies are reduced about 2/3.
 and excluding continuous elements from partitioning solves
 the issue of [repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
 simply.  
-[Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-as median of **random** 3 elements in the array prevents from the worst cases,
+Median of random 3 elements
+[chosen as a pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
+prevents from the worst cases,
 however a bit slow.  
 [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 is slower than array sort if amount of data exceed size of cache memory,
