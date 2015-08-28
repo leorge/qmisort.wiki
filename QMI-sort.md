@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 It is said that
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 is relatively efficient for small data set,
@@ -113,9 +112,9 @@ hybrid_array : QMI sort.
 [data](https://github.com/leorge/qmisort/wiki/text/qmi16)  
 
 Parallelization is the next step,
-however specification of C language excludes it,
-and it depends on library or operating system or hardware.
-Thus, here is the goal of this project.  
+however C language doesn't support it,
+and it depends on library or lower level.
+<!-- Thus, here is the goal of this project.  -->
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
