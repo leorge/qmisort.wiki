@@ -41,7 +41,8 @@ A test program and functions are written in
 [**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
-Each conventional quicksort algorithm is implemented in a respective functions.
+Eclipse generates 2 executable programs; Debug build and Release build.  
+The following list is a sample of terminal operation with the Debug build program. 
 
     $ src/random.awk 15 | xargs echo  # Sample of random data
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
@@ -51,15 +52,15 @@ Each conventional quicksort algorithm is implemented in a respective functions.
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
     qsort_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
 src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
-: awk script to generate random data in src subdirectory.  
+: awk script to generate random data in the src sub-directory.  
 xargs : linux command to build and execute command lines from standard input  
 echo : linux command to display a line of text  
-Debug/Sort : Test program of the debugging build.
-**Sort -?** shows command options.  
+Debug/Sort : Test program of the **Debug build**.
+Sort -? shows command options.  
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-simplest conventional quicksort with swaps called by **-f** option.
+The simplest conventional quicksort with swaps called by **-f** option.
 Pivot is the first element.
 Loop structure is
 [optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
