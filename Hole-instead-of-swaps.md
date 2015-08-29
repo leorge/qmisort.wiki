@@ -1,8 +1,7 @@
 The conventional swap needs 3 copies to exchange 2 elements of array:
-{ } <-- G, G <-- L, L <-- {G}.
-{ } is a temporary area,
-G is an element that is greater than or equal to a pivot,
-and L is less or equal.
+t <-- a, a <-- b, b <-- t.
+a and b are elements,
+and { } is a temporary space.  
 I suggest to use a **hole** instead of swaps.
 Copied element is regarded as a empty hole
 like a positive hole in the electric current.
