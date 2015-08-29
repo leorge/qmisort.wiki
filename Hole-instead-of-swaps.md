@@ -32,7 +32,8 @@ The simplest pseudo code is below.
             lo++
         a[hole] = pivot
         RETURN hole
-An array is divided into less or equal elements in the left partition,
+An array is divided into 3 partitions :
+less or equal elements in the left partition,
 greater or equal elements in the right partition,
 and the pivot between them.  
 
