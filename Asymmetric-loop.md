@@ -58,7 +58,7 @@ then the following recursive Quicksort() do nothing.
     qsort_hole()   usec = 741995 call = 9999 compare = 49995000 copy = 19998
     qsort_random() usec = 197    call = 1    compare = 9999     copy = 4
 [nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
-awk script to output the same data.  
+awk script to generate a same data.  
 [qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
 quicksort with hole called by **-r** option, pivot is a random element.  
 
@@ -68,8 +68,7 @@ Thus, qsort_random() exits loop soon then calls is 1 and comparisons is N-1,
 
 Note that outer loop stops at equal element.
 If the outer loop watches continuous eq elements like inner loop,
-and input data is
-[**zigzag**](https://github.com/leorge/qmisort/blob/master/n1n1.awk)(n, 1, n, 1, ..., n, 1),
+and input data is zigzag(n, 1, n, 1, ..., n, 1),
 time complexity becomes quadratic.
 When a pivot is n, outer loop reaches to the last element and sets eq to hi-1,
 then partition() returns hi-1 and hi.
@@ -86,7 +85,7 @@ When pivot is 1, behavior is same to above.
 However when pivot is n,
 all of 1 and n are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
-Divided sub-partitions are sorted by once call as above.
+Divided sub-partitions are sorted soon as above.
 Therefore, calls for zigzag data is at least 3.
 
     $  src/n1n1.awk 12 | xargs echo    # sample of zigzag data
@@ -96,7 +95,10 @@ Therefore, calls for zigzag data is at least 3.
     qsort(3)       usec = 4643   call = 0    compare = 96164    copy = 0
     qsort_hole()   usec = 557411 call = 7500 compare = 37502499 copy = 17500
     qsort_random() usec = 836    call = 6    compare = 49975    copy = 5020
--D : depth of recursion to Generate a random number to choose a pivot.  
+[n1n1.awk](https://github.com/leorge/qmisort/blob/master/n1n1.awk) :
+Awk script to generate a zigzag data.  
+-D : depth of recursion to Generate a random number to choose a pivot.
+-D $N is too deep to quit randomization.
 
 rand() function is more expensive than a single floating point number operation.
 Therefore, -r option limits calls of rand() by depth of recursion.
