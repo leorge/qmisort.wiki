@@ -37,7 +37,7 @@ The following test reuses a random number and repeats N times for sorted data.
 tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
-49995000 comparisons means that the random numbers less than 1/N (=0.0001) are generated.
+49995000 comparisons means that a random number less than 1/N (=0.0001) is generated.
 The simplest solution is to reset the random number to 0.5.
 
     $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
