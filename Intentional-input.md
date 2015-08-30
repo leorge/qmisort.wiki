@@ -51,6 +51,8 @@ However, qsort_middle() has a weak point.
 generates a killer data for it.  
 (1, 5001, 3, 7501, 5, ..., 4997, 7499, 4999, 9375, 0, 2, 4, 6, ... , 9994, 9996, 9998)  
 
+    $ src/middle.pl 12 | xargs echo
+    01 07 03 11 05 09 00 02 04 06 08 10
     $ N=10000; src/middle.pl $N | Debug/Sort -N $N -drV 1
     arguments : -N 10000 -drV 1
     qsort(3)       usec = 3523   call = 0    compare = 95808    copy = 0
