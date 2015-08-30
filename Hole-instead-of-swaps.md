@@ -114,11 +114,11 @@ processing time may be huge in probability.
 4th field is average of remaining 10 data,
 and 7th field is the standard deviation (Stdev) in percentage:
 Stdev / mean * 100.
-Each test repeats until stdev becomes less than 3%: Stdev / mean < 0.025.  
+Each function repeats until stdev becomes less than 3%: Stdev / mean < 0.025.  
 
 Even if a function doesn't use a random number,
 the processing time is not constant because operating system (OS) treats interrupts.
-while the Release build program is launched on the terminal console in the single user mode of linux,
+While the Release build program is launched on the terminal console in the single user mode of linux,
 it is impossible to disable timer interrupt.
 And there is many interrupts on the window system.
 Therefore, in this project, Release build program runs on the console
