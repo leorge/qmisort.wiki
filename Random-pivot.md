@@ -37,6 +37,8 @@ The following test reuses a random number and repeats N times for sorted data.
 tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
+awk script output comparisons at the 10th filed in the second line and after (NR>2).
+And the following commands output the largest 7 comparisons.
 49995000 comparisons means that a random number less than 1/N (=0.0001) is generated.
 The simplest solution is to reset the random number to 0.5.
 
