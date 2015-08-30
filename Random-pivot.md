@@ -88,6 +88,7 @@ Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than 
     qsort_random() usec = 352 call = 629 compare = 10322 copy = 5658
 [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
+The following test output worst 7 comparisons in the depth 0 up to 10 with valley data.
 
     $ for D in `seq 0 10`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
