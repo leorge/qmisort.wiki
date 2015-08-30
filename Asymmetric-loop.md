@@ -85,7 +85,7 @@ When pivot is 1, behavior is same to above.
 However when pivot is n,
 outer loop stops at the first n,
 inner loop stops at the last 1,
-then all of n and 1 are exchanged
+then all pair of n and 1 are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
 Divided sub-partitions are sorted soon as above.
 Therefore, calls for zigzag data is at least 3.
