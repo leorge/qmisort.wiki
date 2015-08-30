@@ -137,14 +137,14 @@ The best comparisons are less than the depth 0.
 The following chart exhibits performance of quicksort.
 X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog(N)**
-where value of qsort_hole() at N=2^20 is 1.  
+where value of qsort_hole at N=2^20 is 1.  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
-qsort_hole(), is the fastest because of simpleness, but unguarded.
-qsort_random3() is the second fastest, and secure.  
-qsort() is GNU library,
-qsort_first(), qsort_middle(), qsort_med3() are conventional quicksort with swaps,
-and others are with hole.
+qsort is GNU library.
+qsort_first, qsort_middle, qsort_med3 are conventional quicksort with swaps and slower than qsort.
+qsort_hole, qsort_random and qsort_random3 are using a hole and faster than qsort.
+qsort_hole, is the fastest because of simpleness, but unguarded.
+qsort_random3 is the second fastest, and **secure**.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
