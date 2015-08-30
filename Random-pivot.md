@@ -9,11 +9,12 @@ number of times is less than N because calls cannot exceed N-1.
     qsort_random() usec = 309 call = 637 compare = 10808 copy = 5731
 In this case, random numbers were generated 637 times for 1000 data.
 
-When a ranom element is chosen as a pivot,
-reuse of the random number is not secure,
-because when a random number is **p** in [0.0, 1.0);
+When a random element is chosen as a pivot,
+reuse of the random number is not secure.
+In the case of sorted data,
+when a random number is **p** in [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
-the last element is chosen if N is less than 1/(1-p) when p>0.5 in sorted data.
+the last element is chosen if N is less than 1/(1-p) when p>0.5.
 For example,
 if p\<0.01 or p>=0.09 and N\<100 then the first or last element is chosen as a pivot.
 This is not a rare case.
