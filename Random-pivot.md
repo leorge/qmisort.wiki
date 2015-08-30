@@ -69,7 +69,7 @@ thus a random number is not generated,
 then the worst pivot is chosen every time.
 The second line is depth 1,
 then the worst case is rare.
-5th line or later is deep enough.
+5th line or after is deep enough.
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than random data.  
 
