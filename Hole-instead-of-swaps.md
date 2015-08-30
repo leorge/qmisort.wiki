@@ -101,11 +101,12 @@ Sample output of the Release Build Program is below.
     qsort(3)      usec = 358 spread = 5     1 % [373] 365 364 362 (376) 362 357 354 354 354 353 352
     qsort_first() usec = 221 spread = 0     0 % [238] (224) 222 222 221 221 221 222 221 221 221 221
 The first field is a function name.
-10th field, surrounded by the square bracket, and following 11 fields are elapsed time of the function.
+10th field, surrounded by the square bracket,
+and the following 11 fields are elapsed time of the function.
 First data in the 10th field is omitted
 because every first execution time is a bit larger.
 Perhaps it takes a short time to store program code into a cache memory,
-therefore the first time of qsort(3) is huge.
+therefore the first elapsed time of qsort(3) is the largest.
 The largest value in the last 11 data is also omitted,
 because it may be sometimes huge.
 If a function uses a random number,
@@ -113,8 +114,16 @@ processing time may be huge in probability.
 4th field is average of remaining 10 data,
 and 7th field is the standard deviation (Stdev) in percentage:
 Stdev / mean * 100.
-Even if the Release build program is launched on the terminal console in the single user mode of linux,
+Each test is repeated until stdev becomes less than 3% (< 0.025).  
+
+Even if a function doesn't use a random number,
+the processing time is not constant because operating system (OS) treats many interrupts.
+If the Release build program is launched on the terminal console in the single user mode of linux,
 it is impossible to disable timer interrupt.
+And there is many interrupts on the window system.
+Therefore, in this project, Release build program runs on the console
+launched by Ctrl+Alt+F1-F6 after GUI logout.
+Press Ctrl+Alt+F7 to return to GUI login screen.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
