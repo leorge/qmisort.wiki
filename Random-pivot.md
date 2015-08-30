@@ -1,6 +1,6 @@
 Shuffling input data before sort is the most expensive
 because it generates a random number N-1 times to pick up an element.
-If qsort_random() generates random numbers in every calls,
+Even if qsort_random() generates random numbers in every calls,
 number of times is less than N-1.
 
     $ N=1000; src/random.awk $N | Debug/Sort -N $N -rD $N -V 1
