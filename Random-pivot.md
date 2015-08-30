@@ -116,7 +116,7 @@ the convergence is fast.
     9827 9836 9848 9886 10019 10070 10470
     9802 9804 9881 9896 9907 10018 10129
 -3 : median of random 3 elements.
-The first element is in the first N/3 elements.
+The first element is chosen at random in the first N/3 elements.
 Distances between elements are also N/3.  
 
 Random pivot (depth>0) seems worse than fixed pivot (depth=0).
