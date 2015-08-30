@@ -42,7 +42,7 @@ A test program and functions are written in
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
 Eclipse generates 2 executable programs; Debug build and Release build.  
-The following list is a sample of terminal operation with the Debug build program. 
+The following list is a sample of terminal console operation with the Debug build program. 
 
     $ src/random.awk 15 | xargs echo  # Sample of random data
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
@@ -52,7 +52,7 @@ The following list is a sample of terminal operation with the Debug build progra
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
     qsort_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
 src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
-: awk script to generate random data in the src sub-directory.  
+: awk script in the src sub-directory to generate random data.  
 xargs : linux command to build and execute command lines from standard input  
 echo : linux command to display a line of text  
 Debug/Sort : Test program of the **Debug build**.
