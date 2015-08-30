@@ -120,7 +120,7 @@ i.e. Stdev / mean < 0.025.
 Even if a function doesn't use a random number,
 the processing time is not constant because operating system (OS) treats hardware interrupts.
 While the Release build program is launched on the terminal console in the single user mode of linux,
-it is impossible to disable timer interrupt.
+timer interrupt is active.
 And there is many interrupts on the window system.
 Therefore, in this project,
 Release build program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout.
