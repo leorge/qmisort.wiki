@@ -99,7 +99,7 @@ Therefore, calls for zigzag data is at least 3.
     qsort_random() usec = 836    call = 6    compare = 49975    copy = 5020
 [n1n1.awk](https://github.com/leorge/qmisort/blob/master/n1n1.awk) :
 Awk script to generate a zigzag data.  
--D : depth of recursion to Generate a random number to choose a pivot.
+-D : depth of recursion to generate a random number to choose a pivot.
 -D $N is too deep to quit randomization.  
 
 A function rand(), to generate a random number,
