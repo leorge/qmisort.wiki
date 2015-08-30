@@ -169,7 +169,7 @@ Shuffled 3 data :
     qsort_random() usec = 702    call = 5    compare = 26724    copy = 7779
 seq : linux command to print a sequence of numbers.
 
-Repeated 100 data 100 times and shuffled :    
+100 data 100 times and shuffled :    
 
     $ for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done;
     > done | shuf | tee data | Debug/Sort -N 10000 -hrD 100 -V 1
