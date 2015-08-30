@@ -20,7 +20,7 @@ if p\<0.01 then the first element is chosen as a pivot,
 and if p>=0.09 then the last.
 This is not a rare case.
 
-The following test reuses a random number and repeats N times with sorted data.
+The following test reuses a random number and repeats N times for sorted data.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
     $ Debug/Sort -N $N -R $N -ruD 1 -V 1 sorted > depth1
