@@ -119,7 +119,8 @@ the convergence is fast as below.
 The first element is chosen at random in the first N/3 elements.
 Distances between elements are also N/3.  
 
-The worst cases above is better than the single random pivot.  
+The worst cases above is better than the single random pivot in every depth.  
+Therefore, median of 3 random elements is better than a single element.  
 
 Random pivot (depth>0) seems worse than fixed pivot (depth=0).
 However, the result above is the worst case.
@@ -131,10 +132,7 @@ The following test exhibits the best case using head command instead of tail com
     9071 9071 9071 9076 9076 9076 9076
     9049 9070 9070 9083 9084 9088 9088
     9003 9023 9037 9047 9054 9057 9059
-The comparisons in the first field is the best case,
-and is less than the depth 0.  
-
-Therefore, median of 3 random elements is better than a single element.  
+The best comparisons are less than the depth 0.  
 
 The following chart exhibits performance of quicksort.
 X axis is log2(N).
