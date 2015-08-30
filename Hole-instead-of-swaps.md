@@ -72,7 +72,7 @@ Implemented pseudo code above,
 called by **-h** option.  
 Tabs are converted to spaces in this project.  
 
-Calls and comparisons of qsort_hole() are not so different to qsort_first().
+Calls and comparisons of qsort_hole() are not so different from qsort_first().
 However, copies of qsort_hole() is about **2/3** of qsort_first().  
 Processing time in microseconds (usec = xxx) is inaccurate in the debugging build program.
 Nevertheless, qsort_hole() appears faster than qsort_first().  
@@ -85,11 +85,12 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 ![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
 qsort_hole() is the fastest.  
 [Data](https://github.com/leorge/qmisort/wiki/text/hole16)
-is the average of 10 results by the following command.  
-  
+is average of 10 random data by the following command.  
+
     $ for i in `seq 1 10`; do echo $i; src/evaluate.sh 4 26 -fh; done
 
-evaluate.sh is a shell script that generates a random data file and
+[evaluate.sh](https://github.com/leorge/qmisort/blob/master/evaluate.sh)
+is a shell script that generates a random data file and
 execute the Release Build Program in various size of element and various N.
 In this case, size is from 2^4 up to 2^4 (=16),
 and N is from 2^12 up to 2^26.  
@@ -99,8 +100,21 @@ Sample output of the Release Build Program is below.
     qsort(3)      usec = 461 spread = 119  26 % [1467] (599) 595 593 590 593 476 354 353 353 352 352
     qsort(3)      usec = 358 spread = 5     1 % [373] 365 364 362 (376) 362 357 354 354 354 353 352
     qsort_first() usec = 221 spread = 0     0 % [238] (224) 222 222 221 221 221 222 221 221 221 221
-[**explain above**]  
-
+The first field is a function name.
+10th field, surrounded by the square bracket, and following 11 fields are elapsed time of the function.
+First data in the 10th field is omitted
+because every first execution time is a bit larger.
+Perhaps it takes a short time to store program code into a cache memory,
+therefore the first time of qsort(3) is huge.
+The largest value in the last 11 data is also omitted,
+because it may be sometimes huge.
+If a function uses a random number,
+processing time may be huge in probability.
+4th field is average of remaining 10 data,
+and 7th field is the standard deviation (Stdev) in percentage:
+Stdev / mean * 100.
+Even if the Release build program is launched on the terminal console in the single user mode of linux,
+it is impossible to disable timer interrupt.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
