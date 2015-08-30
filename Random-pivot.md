@@ -45,8 +45,8 @@ The simplest solution is to reset the random number to 0.5.
     $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
-There is no worst case because **-u** option is omitted.  
-However, depth 1 by **-D 1** option is not enough.
+There is no worst case because **-u** option is omitted.
+However, depth 1 by **-D 1** option is not enough.  
 For example, [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
 generates killer data if a pivot is the middle element.  
 
@@ -65,7 +65,7 @@ generates killer data if a pivot is the middle element.
     12323 12327 12501 12605 12670 12674 12959
 The first output line is depth zero,
 thus a random number is not generated,
-then the worst pivot is chosen in every time.
+then the worst pivot is chosen every time.
 The second line is depth 1,
 then the worst case is rare.
 5th line or later is deep enough.
