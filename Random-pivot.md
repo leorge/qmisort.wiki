@@ -121,7 +121,7 @@ Distances between elements are also N/3.
 
 Random pivot (depth>0) seems worse than fixed pivot (depth=0).
 However, the result above is the worst case.
-The following test exhibits the best case.
+The following test exhibits the best case using head command instead of tail command.
 
     $ for D in `seq 0 3`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
     > awk 'NR>2{print $10}' | sort -n | head -7 | xargs echo; done
