@@ -118,7 +118,7 @@ Each function test repeats until stdev becomes less than 3%,
 i.e. Stdev / mean < 0.025.  
 
 Even if a function doesn't use a random number,
-the processing time is not constant because operating system (OS) treats hardware interrupts.
+the processing time is not constant because operating system (OS) handles hardware interrupts.
 While the Release build program is launched on the terminal console in the single user mode of linux,
 timer interrupt is active.
 And there is many interrupts on the window system.
