@@ -114,15 +114,16 @@ processing time may be huge in probability.
 4th field is average of remaining 10 data,
 and 7th field is the standard deviation (Stdev) in percentage:
 Stdev / mean * 100.
-Each function repeats until stdev becomes less than 3%: Stdev / mean < 0.025.  
+Each function test repeats until stdev becomes less than 3%,
+i.e. Stdev / mean < 0.025.  
 
 Even if a function doesn't use a random number,
-the processing time is not constant because operating system (OS) treats interrupts.
+the processing time is not constant because operating system (OS) treats hardware interrupts.
 While the Release build program is launched on the terminal console in the single user mode of linux,
 it is impossible to disable timer interrupt.
 And there is many interrupts on the window system.
-Therefore, in this project, Release build program runs on the console
-launched by Ctrl+Alt+F1-F6 after GUI logout.
+Therefore, in this project,
+Release build program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout.
 Press Ctrl+Alt+F7 to return to GUI login screen.
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
