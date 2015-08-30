@@ -4,7 +4,9 @@ Repeated **same** data is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divides a partition to 3 partitions;
 less than, equal to, and greater than the pivot
-developed by J. Bentley and D. McIlroy.
+developed by
+[J. Bentley](https://en.wikipedia.org/wiki/Jon_Bentley) and 
+[D. McIlroy](https://en.wikipedia.org/wiki/Douglas_McIlroy).
 However,
 **exclude continuous equal elements** from partitioning
 is enough to prevent from quadratic.  
