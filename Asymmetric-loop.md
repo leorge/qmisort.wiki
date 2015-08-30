@@ -70,20 +70,22 @@ Note that outer loop stops at equal element.
 If the outer loop watches continuous eq elements like inner loop,
 and input data is zigzag(n, 1, n, 1, ..., n, 1),
 time complexity becomes quadratic.
-When a pivot is n, outer loop reaches to the last element and sets eq to hi-1,
+When a pivot is n, outer loop reaches to the second last element and sets eq to hi-1,
 then partition() returns hi-1 and hi.
-Thus, the first recursive call is Quicksort(a, lo, hi-2);
+Thus, the first recursive call is Quicksort(a, lo, hi-2):
 number of element decreases 2.
-When a pivot is 1, outer loop stops at the first element n,
-and inner loop reaches to the first element and sets eq to lo+1,
+When a pivot is 1, outer loop stops at the first element,
+and inner loop reaches to the second element and sets eq to lo+1,
 then partition() returns lo and lo+1.
-Thus, the second recursive call is Quicksort(a, lo+2, hi);
+Thus, the second recursive call is Quicksort(a, lo+2, hi):
 number of element decreases 2.
 This is inefficient.  
 I found **asymmetric loop** to solve this issue as above.
 When pivot is 1, behavior is same to above.
 However when pivot is n,
-all of 1 and n are exchanged
+outer loop stops at the first n,
+inner loop stops at the last 1,
+then all of n and 1 are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
 Divided sub-partitions are sorted soon as above.
 Therefore, calls for zigzag data is at least 3.
@@ -98,7 +100,7 @@ Therefore, calls for zigzag data is at least 3.
 [n1n1.awk](https://github.com/leorge/qmisort/blob/master/n1n1.awk) :
 Awk script to generate a zigzag data.  
 -D : depth of recursion to Generate a random number to choose a pivot.
--D $N is too deep to quit randomization.
+-D $N is too deep to quit randomization.  
 
 rand() function is more expensive than a single floating point number operation.
 Therefore, -r option limits calls of rand() by depth of recursion.
