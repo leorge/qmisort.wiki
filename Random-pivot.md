@@ -103,8 +103,9 @@ The following test output the worst 7 comparisons in the depth 0 up to 10 for va
     18233 19032 19037 19763 20237 23310 24379
     16600 16631 16741 17036 17450 17709 17859
     14391 14403 14608 14888 15148 15696 16231
-Convergence is slow.
-However, choice of pivot from median of random 3 elements solves it.
+The convergence is slow.
+However if a median of random 3 elements is chosen as a pivot,
+the convergence is fast.
 
     $ for D in `seq 0 5`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
@@ -115,8 +116,9 @@ However, choice of pivot from median of random 3 elements solves it.
     9827 9836 9848 9886 10019 10070 10470
     9802 9804 9881 9896 9907 10018 10129
 -3 : median of random 3 elements.
-The first element is in the first block; size is N/3.
+The first element is in the first N/3 elements.
 Distances between elements are also N/3.  
+
 Random pivot (depth>0) seems worse than fixed pivot (depth=0).
 However, the result above is the worst case.
 The following test exhibits the best case.
