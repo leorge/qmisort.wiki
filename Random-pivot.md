@@ -1,4 +1,4 @@
-Shuffling input data before sort is the most expensive
+Shuffling input data before sort is the most expensive in randomization
 because it generates a random number N-1 times to pick up an element.
 Even if qsort_random() generates a random number in every calls,
 calls is less than N because a partition cannot be divided N times.
