@@ -32,6 +32,7 @@ The following test reuses a random number and repeats N times for sorted data.
     $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
+-R $N : Repeat the test N times  
 -u : reuse random number in DEBUG build program.  
 tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
