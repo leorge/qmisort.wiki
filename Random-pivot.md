@@ -63,7 +63,7 @@ generates killer data if a pivot is the middle element.
     12323 12327 12501 12605 12670 12674 12959
 The first output line is depth zero,
 thus a random number is not generated,
-then the worst pivot is chosen in every time.  
+then the worst pivot is chosen in every time.
 The second line is depth 1,
 then the worst case is rare.
 5th line or later is deep enough.
