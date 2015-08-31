@@ -11,7 +11,6 @@ In this case, random numbers were generated 637 times for 1000 data.
 
 When a random element is chosen as a pivot,
 reuse of the random number is not secure.
-In the case of sorted data,
 when a random number is **p** in a range [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
 the last element is chosen if N is less than 1/(1-p) when p>0.5.
