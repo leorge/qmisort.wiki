@@ -102,11 +102,6 @@ Awk script to generate a zigzag data.
 -D : depth of recursion to generate a random number to choose a pivot.
 -D $N is too deep to quit randomization.  
 
-A randomize function is more expensive than a single floating point number operation.
-Therefore, -D option limits randomization by depth of recursion.
-For example, -D 3 option generates a random number 7 times: 1+2+4=7.
-3 is the default value of -D option.
-
 The following text exhibits calls for zigzag data.
 
     $ # pick up the calls in the 7th field.
@@ -123,8 +118,8 @@ All of qsort_random() is efficient.
 
     $ src/n111.awk 12 | xargs echo
     12 01 01 01 01 01 01 01 01 01 01 01
-    $ N=10000; src/n111.awk $N | Debug/Sort -N $N -hrV 1
-    arguments : -N 10000 -hrV 1
+    $ N=10000; src/n111.awk $N | Debug/Sort -N $N -hrD $N -V 1
+    arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 3739   call = 0    compare = 74594    copy = 0
     qsort_hole()   usec = 776245 call = 9999 compare = 49995000 copy = 19999
     qsort_random() usec = 152    call = 1    compare = 9999     copy = 4
@@ -133,8 +128,8 @@ All of qsort_random() is efficient.
 
     $ src/nnn1.awk 12 | xargs echo
     12 12 12 12 12 12 12 12 12 12 12 01
-    $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -hrV 1
-    arguments : -N 10000 -hrV 1
+    $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -hrD $N -V 1
+    arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 4352   call = 0    compare = 64621    copy = 0
     qsort_hole()   usec = 739214 call = 9999 compare = 49995000 copy = 19999
     qsort_random() usec = 265    call = 2    compare = 16700    copy = 10
@@ -143,16 +138,16 @@ All of qsort_random() is efficient.
 
     $ src/nn11.awk 12 | xargs echo
     12 12 12 12 12 12 01 01 01 01 01 01
-    $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -hrV 1
-    arguments : -N 10000 -hrV 1
+    $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -hrD $N -V 1
+    arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 2123   call = 0    compare = 64608    copy = 0
     qsort_hole()   usec = 754262 call = 9999 compare = 49995000 copy = 24998
     qsort_random() usec = 624    call = 4    compare = 29993    copy = 10013
 
 Shuffled half & half data :  
 
-    $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -hrV 1
-    arguments : -N 10000 -hrV 1
+    $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -hrD $N -vV 1
+    arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 2784   call = 0    compare = 94717    copy = 0
     qsort_hole()   usec = 545316 call = 8731 compare = 37356620 copy = 19971
     qsort_random() usec = 1019   call = 5    compare = 39989    copy = 5035
@@ -161,8 +156,8 @@ shuf : linux command to generate random permutations
 Shuffled 3 data :  
 
     $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999;
-    > done | shuf | Debug/Sort -N $N -hrV 1
-    arguments : -N 10000 -hrV 1
+    > done | shuf | Debug/Sort -N $N -hrD $N -V 1
+    arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 3158   call = 0    compare = 104212   copy = 0
     qsort_hole()   usec = 264371 call = 8846 compare = 18057703 copy = 23278
     qsort_random() usec = 702    call = 5    compare = 26724    copy = 7779
