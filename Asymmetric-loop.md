@@ -105,7 +105,7 @@ Awk script to generate a zigzag data.
 A function rand(), to generate a random number,
 is more expensive than a single floating point number operation.
 Therefore, -D option limits calls of rand() by depth of recursion.
-For example, -D 3 option generates 7 times because 1+2+4=7.
+For example, -D 3 option generates 7 times: 1+2+4=7.
 3 is the default value of -D option.
 
 The following text exhibits calls for zigzag data.
