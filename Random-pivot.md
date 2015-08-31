@@ -1,5 +1,7 @@
-Shuffling input data before sort is the most expensive randomization
-because it generates a random number N-1 times to pick up an element.
+A randomize function is more expensive than a floating-point operation.
+Therefore, -D option limits randomization by depth of recursion.
+For example, -D 3 option generates a random number 7 times: 1+2+4=7.
+
 Even if qsort_random() generates a random number in every calls,
 calls is less than N because a partition cannot be divided N times.
 
@@ -9,11 +11,8 @@ calls is less than N because a partition cannot be divided N times.
     qsort_random() usec = 309 call = 637 compare = 10808 copy = 5731
 In this case, random numbers were generated 637 times for 1000 data.
 
-A randomize function is more expensive than a single floating point number operation.
-Therefore, -D option limits randomization by depth of recursion.
-For example, -D 3 option generates a random number 7 times: 1+2+4=7.
-3 is the default value of -D option.
-
+Shuffling input data before sort is the most expensive
+because it generates a random number N-1 times to pick up an element.
 
 
 
@@ -156,3 +155,5 @@ qsort_random3 is the second fastest, and **secure**.
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
 [Next] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
+
+3 is the default value of -D option.
