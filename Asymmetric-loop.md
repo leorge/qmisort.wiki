@@ -146,7 +146,7 @@ All of qsort_random() is efficient.
 
 Shuffled half & half data :  
 
-    $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -hrD $N -vV 1
+    $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -hrD $N -V 1
     arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 2784   call = 0    compare = 94717    copy = 0
     qsort_hole()   usec = 545316 call = 8731 compare = 37356620 copy = 19971
