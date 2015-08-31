@@ -78,6 +78,7 @@ Processing time in microseconds (usec = xxx) is inaccurate in the debugging buil
 Nevertheless, qsort_hole() appears faster than qsort_first().  
 
 The following chart exhibits accurate performance in various N by the **Release Build** Program.
+**N** is the number of elements in a partition in this project.
 X axis is log2(N).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
