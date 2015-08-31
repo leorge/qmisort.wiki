@@ -9,7 +9,7 @@ calls is less than N because a partition cannot be divided N times.
     qsort_random() usec = 309 call = 637 compare = 10808 copy = 5731
 In this case, random numbers were generated 637 times for 1000 data.
 
-If a random element is chosen as a pivot,
+In qsort_random(),
 reuse of the random number is not secure.
 When a random number is **p** in a range [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
