@@ -102,9 +102,8 @@ Awk script to generate a zigzag data.
 -D : depth of recursion to generate a random number to choose a pivot.
 -D $N is too deep to quit randomization.  
 
-A function rand(), to generate a random number,
-is more expensive than a single floating point number operation.
-Therefore, -D option limits calls of rand() by depth of recursion.
+A randomize function is more expensive than a single floating point number operation.
+Therefore, -D option limits randomization by depth of recursion.
 For example, -D 3 option generates 7 times: 1+2+4=7.
 3 is the default value of -D option.
 
