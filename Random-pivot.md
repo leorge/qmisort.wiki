@@ -9,6 +9,14 @@ calls is less than N because a partition cannot be divided N times.
     qsort_random() usec = 309 call = 637 compare = 10808 copy = 5731
 In this case, random numbers were generated 637 times for 1000 data.
 
+A randomize function is more expensive than a single floating point number operation.
+Therefore, -D option limits randomization by depth of recursion.
+For example, -D 3 option generates a random number 7 times: 1+2+4=7.
+3 is the default value of -D option.
+
+
+
+
 In qsort_random(),
 reuse of the random number is not secure.
 When a random number is **p** in a range [0.0, 1.0),
