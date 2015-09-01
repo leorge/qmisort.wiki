@@ -1,5 +1,6 @@
-A randomizing function is more expensive than a floating-point operation.
-Therefore, number of times to generate a random number should be limited.
+rand() function, generate a random number,
+is more expensive than a floating-point operation.
+Therefore, number of times to call rand() should be limited.
 When qsort_random() generates a random number in every calls,
 it is not small.
 
@@ -13,8 +14,8 @@ Calls are about 0.6N.
 Nevertheless, shuffling data before sort is the more expensive
 because shuffling generates a random number N-1 times to pick up an element.  
 
-Randomization can be limited by depth of recursion in this project:
--D 3 option limits random number generation in seven times: 1+2+4=7.
+In this project,
+-D 3 option limits call of rand() in seven times: 1+2+4=7.
 
 In qsort_random(),
 reuse of the random number is not secure.
