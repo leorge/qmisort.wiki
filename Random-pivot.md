@@ -13,8 +13,7 @@ Calls are about 0.6N.
 Nevertheless, shuffling data before sort is the more expensive
 because shuffling generates a random number N-1 times to pick up an element.  
 
-Randomization can be limited by depth of recursion.
-In this project,
+Randomization can be limited by depth of recursion in this project:
 -D 3 option limits random number generation in seven times: 1+2+4=7.
 
 In qsort_random(),
