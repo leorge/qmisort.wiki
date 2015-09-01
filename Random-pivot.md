@@ -15,7 +15,7 @@ Nevertheless, shuffling data before sort is the more expensive
 because shuffling generates a random number N-1 times to pick up an element.  
 
 In this project,
--D 3 option limits call of rand() in seven times: 1+2+4=7.
+-D 3 option limits calls of rand() in seven times: 1+2+4=7.
 
 In qsort_random(),
 reuse of the random number is not secure.
