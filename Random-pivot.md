@@ -8,7 +8,7 @@ calls is less than N because a partition cannot be divided N times.
     qsort_random() usec = 309 call = 637 compare = 10808 copy = 5731
 In this case, random numbers were generated 637 times for 1000 data.
 Therefore, shuffling data before sort is the more expensive,
-because it generates a random number N-1 times to pick up an element.  
+because shuffling generates a random number N-1 times to pick up an element.  
 
 Randomization can be limited by depth of recursion.
 In this project,
