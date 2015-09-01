@@ -1,8 +1,8 @@
 rand() function, generate a random number,
 is more expensive than a floating-point operation.
-Therefore, number of times to call rand() should be limited.
-When qsort_random() generates a random number in every calls,
-it is not small.
+Therefore, calls of rand() should be limited.
+When qsort_random() calls rand() in every calls,
+calls is not small.
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
     > Debug/Sort -N $N -rD $N -V 1; done | grep random
