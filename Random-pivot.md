@@ -11,22 +11,15 @@ number of times to call is not small.
     qsort_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
     qsort_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
 Calls are about 0.6N.
-Nevertheless, shuffling data before sort is the more expensive
+However, shuffling data before sort is the more expensive
 because shuffling generates a random number N-1 times to pick up an element.  
 
 In this project,
 -D 3 option limits calls rand() in seven times: 1+2+4=7.
 
-In qsort_random(),
-reuse of the random number is not secure.
-When a random number is **p** in a range [0.0, 1.0),
-the first element is chosen if N is less than 1/p when p\<0.5,
-the last element is chosen if N is less than 1/(1-p) when p>0.5.
-For example when N\<100,
-if p\<0.01 then the first element is chosen as a pivot,
-and if p>=0.09 then the last.
-
-The following test reuses a random number and repeats N times for sorted data.
+While a single element is chosen as a pivot,
+reuse of the random number is not secure for sorted data.
+The following command repeats the test of reuse N times.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
     $ Debug/Sort -N $N -R $N -ruD 1 -V 1 sorted > depth1
@@ -44,9 +37,24 @@ The following test reuses a random number and repeats N times for sorted data.
 tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
-awk script output comparisons at the 10th filed in the second line and after (NR>2).
+awk script output comparisons at the 10th filed ($10) in the third line and after (NR>2).
 And the following commands output the largest 7 comparisons.
-49995000 comparisons means that a random number less than 1/N (=0.0001) is generated.
+49995000 comparisons means that a random number less than 1/N (=0.0001) is generated.  
+The depth doesn't solve it.
+
+    $ for D in `seq 1 7`; do
+    > Debug/Sort -N $N -R $N -ruD $D -V 1 sorted | awk 'NR>2{print $10}' |
+    > sort -n | tail -1; done | xargs echo
+    49995000 29809626 22821130 10796913 17806145 8415278 5382376
+
+
+When a random number is **p** in a range [0.0, 1.0),
+the first element is chosen if N is less than 1/p when p\<0.5,
+the last element is chosen if N is less than 1/(1-p) when p>0.5.
+For example when N\<100,
+if p\<0.01 then the first element is chosen as a pivot,
+and if p>=0.09 then the last.
+
 The simplest solution is to reset the random number to 0.5.
 
     $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
