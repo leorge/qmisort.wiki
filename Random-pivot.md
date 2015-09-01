@@ -11,7 +11,8 @@ Therefore, shuffling data before sort is the more expensive,
 because it generates a random number N-1 times to pick up an element.  
 
 Randomization can be limited by depth of recursion.
-In this project, -D 3 option generates a random number 7 times: 1+2+4=7.
+In this project,
+-3 D option limits random number generation in seven times: 1+2+4=7.
 
 In qsort_random(),
 reuse of the random number is not secure.
