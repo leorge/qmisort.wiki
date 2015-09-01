@@ -1,8 +1,5 @@
 A randomize function is more expensive than a floating-point operation.
-Therefore, -D option limits randomization by depth of recursion.
-For example, -D 3 option generates a random number 7 times: 1+2+4=7.
-
-Even if qsort_random() generates a random number in every calls,
+Nevertheless qsort_random() generates a random number in every calls,
 calls is less than N because a partition cannot be divided N times.
 
     $ N=1000; src/random.awk $N | Debug/Sort -N $N -rD $N -V 1
@@ -10,11 +7,10 @@ calls is less than N because a partition cannot be divided N times.
     qsort(3)       usec = 417 call = 0   compare = 8695  copy = 0
     qsort_random() usec = 309 call = 637 compare = 10808 copy = 5731
 In this case, random numbers were generated 637 times for 1000 data.
-
-Shuffling input data before sort is the most expensive
+Therefore, shuffling data before sort is the more expensive,
 because it generates a random number N-1 times to pick up an element.
-
-
+Randomization can be limited by depth of recursion.
+In this project, -D 3 option generates a random number 7 times: 1+2+4=7.
 
 In qsort_random(),
 reuse of the random number is not secure.
