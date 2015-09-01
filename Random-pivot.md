@@ -1,14 +1,16 @@
 A randomizing function is more expensive than a floating-point operation.
 Therefore, number of times to generate a random number should be limited.
 When qsort_random() generates a random number in every calls,
-calls is less than N because a partition cannot be divided N times.
+it is not small.
 
-    $ N=1000; src/random.awk $N | Debug/Sort -N $N -rD $N -V 1
-    arguments : -N 1000 -rD 1000 -V 1
-    qsort(3)       usec = 417 call = 0   compare = 8695  copy = 0
-    qsort_random() usec = 309 call = 637 compare = 10808 copy = 5731
-In this case, random numbers were generated 637 times for 1000 data.
-Shuffling data before sort is the more expensive,
+    $ for N in 100 1000 10000 100000; do src/random.awk $N | 
+    > Debug/Sort -N $N -rD $N -V 1; done | grep random
+    qsort_random() usec = 37    call = 65    compare = 642     copy = 411
+    qsort_random() usec = 364   call = 629   compare = 10578   copy = 5665
+    qsort_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
+    qsort_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
+Calls are about 0.6N.
+Nevertheless, Shuffling data before sort is the more expensive
 because shuffling generates a random number N-1 times to pick up an element.  
 
 Randomization can be limited by depth of recursion.
