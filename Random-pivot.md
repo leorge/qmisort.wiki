@@ -110,7 +110,7 @@ Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than 
     qsort_random() usec = 352 call = 629 compare = 10322 copy = 5658
 [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
-The following test output the worst 7 comparisons in the depth 0 up to 10 for valley data.
+The following test displays the worst 7 comparisons in the depth 0 up to 10 for valley data.
 
     $ for D in `seq 0 10`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
@@ -127,7 +127,7 @@ The following test output the worst 7 comparisons in the depth 0 up to 10 for va
     14391 14403 14608 14888 15148 15696 16231
 The convergence is slow.
 However if a median of random 3 elements is chosen as a pivot,
-the convergence is fast as below.
+the convergence is fast.
 
     $ for D in `seq 0 5`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
@@ -139,7 +139,7 @@ the convergence is fast as below.
     9802 9804 9881 9896 9907 10018 10129
 -3 : median of random 3 elements.
 The first element is chosen at random in the first N/3 elements.
-Distances between elements are also N/3.  
+Distances between the elements are also N/3.  
 
 The worst cases above is better than the single random pivot in every depth.  
 Therefore, median of 3 random elements is better than a single element.  
