@@ -18,7 +18,7 @@ In this project,
 
 While a single element is chosen as a pivot,
 reuse of the random number is not secure for sorted data.
-The following command repeats the test of reuse N times.
+The following commands repeats the test of reuse N times and output the largest 7 comparisons.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
     $ Debug/Sort -N $N -R $N -ruD 1 -V 1 sorted > depth1
