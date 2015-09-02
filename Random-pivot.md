@@ -1,8 +1,7 @@
 rand() function, generate a random number,
-is more expensive than a floating-point operation.
-Therefore, calls of rand() should be limited.
-When qsort_random() calls rand() in every calls,
-number of times to call is not small.
+is more expensive than a floating-point operation,
+therefore calls of rand() should be limited.
+When qsort_random() calls rand() in every calls it is not small.
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
     > Debug/Sort -N $N -rD $N -V 1; done | grep random
@@ -11,7 +10,7 @@ number of times to call is not small.
     qsort_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
     qsort_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
 Calls are about 0.6N.
-However, shuffling data before sort is the more expensive
+Neverthless, shuffling data before sort is the more expensive
 because shuffling generates a random number N-1 times to pick up an element.  
 
 In this project,
