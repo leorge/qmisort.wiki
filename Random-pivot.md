@@ -35,10 +35,10 @@ The following commands repeats the test of reuse N times and output the largest 
 -u : reuse random number in DEBUG build program.  
 tail : unix command to output the last part of files  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
-
 awk script output comparisons at the 10th filed ($10) in the third line and after (NR>2).
-And the following commands output the largest 7 comparisons.
-49995000 comparisons means that a random number less than 1/N (=0.0001) is generated.  
+And the following commands output the largest 7 comparisons.  
+
+**49995000** comparisons means that a random number less than 1/N (=0.0001) is generated.  
 When a random number is **p** in a range [0.0, 1.0),
 the first element is chosen if N is less than 1/p when p\<0.5,
 the last element is chosen if N is less than 1/(1-p) when p>0.5.
