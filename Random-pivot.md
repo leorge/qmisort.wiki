@@ -47,7 +47,7 @@ The median and the 95 percentile are below.
     661339
 95 percentile is not rare, and 661339 is more than 5 times of the median.
 The reason is that the sorted data is not shuffled by partitioning,
-when N becomes small and a random number **p**, in a range [0.0, 1.0),
+and when N becomes small and a random number **p**, in a range [0.0, 1.0),
 is too small or too large,
 time comparisons becomes quadratic.
 When p\<0.5 and N is less than 1/p then first element is chosen,
