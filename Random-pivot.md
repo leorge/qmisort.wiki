@@ -17,7 +17,7 @@ In this project,
 -D 3 option limits calls rand() in seven times: 1+2+4=7.
 
 While a single element is chosen as a pivot,
-reuse of the random number is not secure for sorted data.
+**reuse** of the random number is not secure for sorted data.
 The following commands repeats the test of reuse N times and output the largest 7 comparisons.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
@@ -38,7 +38,7 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 awk script output comparisons at the 10th filed ($10) in the third line and after (NR>2).
 And the following commands output the largest 7 comparisons.  
 
-**49995000** comparisons means that
+49995000 comparisons means that
 a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused.  
 The median and the 95 percentile are below.
 
@@ -67,8 +67,8 @@ The simplest solution is to reset the random number to 0.5.
     $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
-There is no worst case because **-u** option is omitted.
-However, depth 1 by **-D 1** option is not enough.  
+There is no worst case because **-u** option is omitted.  
+Nevertheless, depth 1 by -D 1 option is not enough.  
 The following test output the worst 7 comparisons in the depth 0 up to 7 with
 [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
 that generates killer data if a pivot is the middle element.  
