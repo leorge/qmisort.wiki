@@ -38,13 +38,23 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 awk script output comparisons at the 10th filed ($10) in the third line and after (NR>2).
 And the following commands output the largest 7 comparisons.  
 
-**49995000** comparisons means that a random number less than 1/N (=0.0001) is generated.  
-When a random number is **p** in a range [0.0, 1.0),
-the first element is chosen if N is less than 1/p when p\<0.5,
+**49995000** comparisons means that
+a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused.
+The median and 95 percentile is below.
+
+    $ awk 'NR>2{print $10}' depth1 | sort -n | awk 'NR==5000 || NR==9500'
+    141755
+    661339
+95 percentile is not rare and 661339 is not small; more than 5 times of the median.
+The reason is that the sorted data is not shuffled by division,
+thus if a random number **p** in a range [0.0, 1.0) is too small or too large and N is enough small,
+time comparisons of small partitions becomes quadratic.
+The first element is chosen if N is less than 1/p when p\<0.5,
 the last element is chosen if N is less than 1/(1-p) when p>0.5.
 For example when N\<100,
 if p\<0.01 then the first element is chosen as a pivot,
 and if p>=0.09 then the last.
+Thus, even if the first 
 
 The depth doesn't solve it.
 
