@@ -50,8 +50,8 @@ The reason is that the sorted data is not shuffled by partitioning,
 and when N becomes small and a random number **p**, in a range [0.0, 1.0),
 is too small or too large,
 time comparisons becomes quadratic.
-When p\<0.5 and N is less than 1/p then first element is chosen,
-and when p>0.5 and N is less than 1/(1-p) then last element is chosen.
+When p\<0.5 and N is less than 1/p then the first element is chosen,
+and when p>0.5 and N is less than 1/(1-p) then the last element is chosen.
 For example, if p\<0.01 and N\<100 the first element is chosen as a pivot.
 
 The depth doesn't solve it.  
