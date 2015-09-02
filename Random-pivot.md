@@ -54,7 +54,8 @@ When p\<0.5 the first element is chosen if N is less than 1/p,
 and when p>0.5 the last element is chosen if N is less than 1/(1-p).
 For example, if p\<0.01 and N\<100 the first element is chosen as a pivot.
 
-The depth doesn't solve it.
+The depth doesn't solve it.  
+The following test displays the largest comparisons in every depth 1 up to 7.
 
     $ for D in `seq 1 7`; do
     > Debug/Sort -N $N -R $N -ruD $D -V 1 sorted | awk 'NR>2{print $10}' |
