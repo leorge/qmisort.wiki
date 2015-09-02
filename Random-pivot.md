@@ -55,13 +55,12 @@ and when p>0.5 and N is less than 1/(1-p) then the last element is chosen.
 For example, if p\<0.01 and N\<100 the first element is chosen as a pivot.
 
 The depth doesn't solve it.  
-The following test displays the largest comparisons in every depth 1 up to 7.
+The following test displays the largest comparisons in every depth.
 
     $ for D in `seq 1 7`; do
-    > Debug/Sort -N $N -R $N -ruD $D -V 1 sorted | awk 'NR>2{print $10}' |
-    > sort -n | tail -1; done | xargs echo
+    > Debug/Sort -N $N -R $N -ruD $D -V 1 sorted | 
+    > awk 'NR>2{print $10}' |sort -n | tail -1; done | xargs echo
     49995000 29809626 22821130 10796913 17806145 8415278 5382376
-It doesn't rapidly converged.  
 The simplest solution is to reset the random number to 0.5.
 
     $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
