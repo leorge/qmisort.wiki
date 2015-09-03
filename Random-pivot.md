@@ -1,7 +1,7 @@
 rand() function, generates a random number,
 is more expensive than a floating-point operation,
 therefore rand() should be limited to use.
-It is not small times When rand() is called in every partitioning.
+It is not small times when rand() is called in every partitioning.
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
     > Debug/Sort -N $N -rD $N -V 1; done | grep random
@@ -40,15 +40,16 @@ And the following commands output the largest 7 comparisons.
 
 49995000 comparisons means that
 a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused.  
-The median and the 95 percentile are below.
+The least, median and 95 percentile are below.
 
-    $ awk 'NR>2{print $10}' depth1 | sort -n | awk 'NR==5000 || NR==9500'
-    141755
-    661339
+    $ awk 'NR>2{print $10}' depth1 | sort -n |
+    > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
+    113631 141755 661339
+The media is not so different from the least.
 95 percentile is not rare, and 661339 is more than 5 times of the median.
 The reason is that the sorted data is not shuffled by partitioning,
-and when N becomes small and a random number **p**, in a range [0.0, 1.0),
-is too small or too large,
+and a random number **p** is in a range [0.0, 1.0),
+and N becomes small and
 time comparisons becomes quadratic.
 When p\<0.5 and N is less than 1/p then the first element is chosen,
 and when p>0.5 and N is less than 1/(1-p) then the last element is chosen.
