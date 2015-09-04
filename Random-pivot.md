@@ -47,8 +47,7 @@ The least, median and 95 percentile are below.
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
     113631 141755 661339
-95 percentile is not a rare case,
-and 661339, more than 5 times of the median, is large.
+661339 at the 95 percentile is large.
 The reason is that the sorted data is not shuffled by partitioning.
 When N becomes small after several partitioning,
 only the first/last element is divided subsequently.
