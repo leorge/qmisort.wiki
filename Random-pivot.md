@@ -149,7 +149,7 @@ Distances between the elements are also N/3.
 The worst cases above is better than the single random pivot in every depth.  
 Therefore, median of 3 random elements is better than a single element.  
 
-Random pivot (depth>0) seems worse than fixed pivot (depth=0).
+Random pivot (depth>0) appears worse than fixed pivot (depth=0).
 However, the result above is the worst case.
 The following test exhibits the best case using head command instead of tail command.
 
