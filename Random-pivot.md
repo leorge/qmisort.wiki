@@ -1,7 +1,7 @@
 rand() function, generates a random number,
 is more expensive than a floating-point operation,
 therefore rand() should be limited to use.
-It is not small times when rand() is called in every partitioning.
+It is expensive when rand() is called in every partitioning.
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
     > Debug/Sort -N $N -rD $N -V 1; done | grep random
