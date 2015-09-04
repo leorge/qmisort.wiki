@@ -54,7 +54,7 @@ only the first/last element is divided subsequently.
 When a random number **p** is in a range [0.0, 1.0);
 p\<0.5 and N is less than 1/p then the first element is chosen,
 p>0.5 and N is less than 1/(1-p) then the last element is chosen.
-For example, if p\<0.01 and N\<100 the first element is chosen as a pivot.
+For example, if p\==0.01 and N\<100 the first element is chosen as a pivot.
 
 The depth doesn't solve it.  
 The following test displays the largest comparisons in every depth.
