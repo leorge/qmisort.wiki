@@ -130,6 +130,7 @@ The following test displays the worst 7 comparisons in the depth 0 up to 10 for 
     16600 16631 16741 17036 17450 17709 17859
     14391 14403 14608 14888 15148 15696 16231
 The convergence is slow.
+
 However if a median of random 3 elements is chosen as a pivot,
 the convergence is fast.
 
