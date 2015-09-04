@@ -1,5 +1,5 @@
 rand() function, generates a random number,
-is more expensive than a floating-point operation,
+[is more expensive than a floating-point operation](https://github.com/leorge/CmpFunc/wiki),
 therefore rand() should be limited to use.
 It is expensive when rand() is called in every partitioning.
 
