@@ -39,20 +39,22 @@ awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.  
 
 49995000 comparisons means that
-a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused.  
+a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused.
+Thus, only the first or last element is divided from the partition.
+
 The least, median and 95 percentile are below.
 
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
     113631 141755 661339
-The media is not so different from the least.
-95 percentile is not rare, and 661339 is more than 5 times of the median.
-The reason is that the sorted data is not shuffled by partitioning,
-and a random number **p** is in a range [0.0, 1.0),
-and N becomes small and
-time comparisons becomes quadratic.
-When p\<0.5 and N is less than 1/p then the first element is chosen,
-and when p>0.5 and N is less than 1/(1-p) then the last element is chosen.
+95 percentile is not rare case,
+and 661339, more than 5 times of the median, is large.
+The reason is that the sorted data is not shuffled by partitioning.
+When N becomes small after several partitioning,
+only the first/last element is divided subsequently.
+When a random number **p** is in a range [0.0, 1.0);
+p\<0.5 and N is less than 1/p then the first element is chosen,
+p>0.5 and N is less than 1/(1-p) then the last element is chosen.
 For example, if p\<0.01 and N\<100 the first element is chosen as a pivot.
 
 The depth doesn't solve it.  
