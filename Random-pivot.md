@@ -54,7 +54,21 @@ only the first/last element is chosen as a pivot subsequently.
 When a random number **p** is in a range [0.0, 1.0);
 p\<0.5 and N is less than 1/p then the first element is chosen,
 p>0.5 and N is less than 1/(1-p) then the last element is chosen.
-For example, if p is 0.01 then the first element is chosen when N\<100.
+For example, if p is 0.01 then the first element is chosen when N\<100.  
+When N=2^14, the usual distribution of N is below.
+
+    $ N=`echo 2^14 | bc`; echo $N
+    16384
+    $ src/random.awk $N | Debug/Sort -N $N -D $N -ruV 2 | src/nmemb.awk
+    log2(16384)=14 1    2    3    4   5   6   7   8  9  10 11 12 13 14 sum
+    qsort_random() 3926 2820 1651 938 526 226 136 59 35 17 6  1  4  1  10346
+The value of nmemb.awk is calls of log2(N).  
+The calls of N>=2^7=128 is 259 times as below.
+
+    $ echo 136+59+35+17+6+1+4+1 | bc
+    259
+
+
 
 The depth doesn't solve it.  
 The following test displays the largest comparisons in every depth.
