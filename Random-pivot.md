@@ -129,7 +129,7 @@ The following test displays the worst 7 comparisons in every depth for the valle
     18233 19032 19037 19763 20237 23310 24379
     16600 16631 16741 17036 17450 17709 17859
     14391 14403 14608 14888 15148 15696 16231
-The convergence is slow.
+The convergence is slower than for the killer data of the median element above.
 
 However if a median of random 3 elements is chosen as a pivot,
 the convergence is fast.
