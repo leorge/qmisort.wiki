@@ -33,9 +33,9 @@ The following commands repeats the test of reuse N times and output the largest 
 -R $N : Repeat the test N times  
 -u : reuse random number in DEBUG build program.  
 tail : unix command to output the last part of files  
-depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.  
+depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 49995000 comparisons means that
 a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused.
