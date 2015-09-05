@@ -96,7 +96,7 @@ The second line is depth 1,
 then the worst case is rare.
 5th line or after is deep enough, thus -D 5 option solves it.
 
-Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than random data.  
+Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also wrong data.  
 
     $ src/valley.awk 16 | xargs echo
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
@@ -104,16 +104,17 @@ Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than 
     arguments : -N 1000 -hrD 1 -V 1
     qsort(3)       usec = 831  call = 0   compare = 5487  copy = 0
     qsort_hole()   usec = 642  call = 659 compare = 22099 copy = 5084
-    qsort_random() usec = 1280 call = 580 compare = 83203 copy = 4302
+    qsort_random() usec = 1278 call = 614 compare = 66128 copy = 4631
     $ # random data to compare
-    $ src/random.awk $N | Debug/Sort -N $N -hrV 1
-    arguments : -N 1000 -hrV 1
-    qsort(3)       usec = 585 call = 0   compare = 8715  copy = 0
-    qsort_hole()   usec = 356 call = 698 compare = 10062 copy = 5037
-    qsort_random() usec = 352 call = 629 compare = 10322 copy = 5658
+    $ src/random.awk $N | Debug/Sort -N $N -hrD 1 -V 1
+    arguments : -N 1000 -hrD 1 -V 1
+    qsort(3)       usec = 1063 call = 0   compare = 8686  copy = 0
+    qsort_hole()   usec = 270  call = 696 compare = 11320 copy = 4941
+    qsort_random() usec = 301  call = 633 compare = 10542 copy = 5714
 [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
-The following test displays the worst 7 comparisons in the depth 0 up to 10 for valley data.
+
+The following test displays the worst 7 comparisons in every depth for the valley data.
 
     $ for D in `seq 0 10`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
