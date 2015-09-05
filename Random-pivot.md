@@ -61,7 +61,7 @@ The following test displays the largest comparisons in every depth.
 
     $ for D in `seq 1 7`; do
     > Debug/Sort -N $N -R $N -ruD $D -V 1 sorted | 
-    > awk 'NR>2{print $10}' |sort -n | tail -1; done | xargs echo
+    > awk 'NR>2{print $10}' | sort -n | tail -1; done | xargs echo
     49995000 29809626 22821130 10796913 17806145 8415278 5382376
 The simplest solution is to reset the random number to 0.5.
 
