@@ -167,7 +167,7 @@ The following test uses -3 option for the killer data of the median pivot.
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     10261 10284 10340 10417 10427 10526 10628
 Comparisons of depth 3 is better than the depth 7 of single random element.
-Therefore, the **depth 3** (-D 3) is enough.
+Therefore, the depth 3 (**-D 3**) is enough.
 
 The following chart exhibits performance of quicksort.
 X axis is log2(N).
@@ -184,5 +184,3 @@ qsort_random3 is the second fastest, and **secure**.
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
 [Next] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
-
-3 is the default value of -D option.
