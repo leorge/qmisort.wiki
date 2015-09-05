@@ -160,14 +160,14 @@ The following test exhibits the best case using head command instead of tail com
     9049 9070 9070 9083 9084 9088 9088
     9003 9023 9037 9047 9054 9057 9059
 The best comparisons of random pivot (depth>0) are less than the depth 0.  
-Therefore, the depth 3 is enough for the -D option.
 
-The following test is for the killer data of the median pivot again with -3 option.  
+The following test uses -3 option for the killer data of the median pivot.  
 
     $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -3D 3 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     10261 10284 10340 10417 10427 10526 10628
-Depth 3 of median of random 3 elements is better than the depth 7 of single random element.
+Comparisons of depth 3 is better than the depth 7 of single random element.
+Therefore, the **depth 3** (-D 3) is enough.
 
 The following chart exhibits performance of quicksort.
 X axis is log2(N).
