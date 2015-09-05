@@ -72,8 +72,8 @@ The largest comparison 123617 is less than the median above.
 
 However, depth 1 by -D 1 option is not enough.
 If the first random number is 0.5 within 1/N,
-the behavior is same to the choice of the middle element entirely.
-The following test displays the worst 7 comparisons in every depth for the
+the behavior is same to the choice of the middle element.
+The following test displays the largest 7 comparisons in every depth for the
 [killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl).
 
     $ src/hole_middle.pl 12 | xargs echo
@@ -94,7 +94,7 @@ thus a random number is not generated,
 then the worst pivot is chosen every time.
 The second line is depth 1,
 then the worst case is rare.
-5th line or after is deep enough.
+5th line or after is deep enough, thus -D 5 option solves it.
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also worse than random data.  
 
