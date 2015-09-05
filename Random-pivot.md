@@ -39,24 +39,24 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 
 49995000 comparisons means that
 a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused.
-Thus, only the first or last element is divided from the partition.
+Thus, only the first or last element is chosen as a pivot and divided from the partition.
 
-The least, median and 95 percentile are below.
+The least, median and 95 percentile of comparisons are below.
 
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
     113631 141755 661339
-661339 at 95 percentile is large.
+661339 at 95 percentile is about 5 times of median, and is large.
 The reason is that the sorted data is not shuffled by partitioning.
 Thus N becomes small enough after several partitioning,
 only the first/last element is chosen as a pivot subsequently,
-and comparisons of the partition is N(N-1)/2.
+and comparisons of the partition becomes N(N-1)/2.
 When a random number **p** is in a range [0.0, 1.0);
-p\<0.5 and N is less than 1/p then the first element is chosen,
-p>0.5 and N is less than 1/(1-p) then the last element is chosen.
+N is less than 1/p then the first element is chosen while p\<0.5,
+N is less than 1/(1-p) then the last element is chosen while p>0.5.
 For example, if p is 0.01 then the first element is chosen when N\<=100.
 
-The depth doesn't solve it.  
+The depth of recursion doesn't solve it.  
 The following test displays the largest comparisons in every depth.
 
     $ for D in `seq 1 7`; do
