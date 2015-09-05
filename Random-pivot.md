@@ -135,7 +135,11 @@ The convergence is slower than for the killer data of the median element above.
 However if a median of random 3 elements is chosen as a pivot,
 the convergence is fast.
 
-    $ N=1000; src/valley.awk $N > valley
+    $ N=1000; src/random.awk $N | Debug/Sort -N $N -3V 1
+    arguments : -N 1000 -3V 1
+    qsort(3)        usec = 625   call = 0   compare = 8688  copy = 0
+    qsort_random3() usec = 345   call = 627 compare = 10773 copy = 5683
+    $ src/valley.awk $N > valley
     $ for D in `seq 0 5`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     9232 9232 9232 9232 9232 9232 9232
@@ -144,7 +148,8 @@ the convergence is fast.
     9854 9863 9915 9976 10013 10128 10193
     9827 9836 9848 9886 10019 10070 10470
     9802 9804 9881 9896 9907 10018 10129
--3 : median of random 3 elements.
+qsort_random3 : quicksort with hole called by -3 option.
+Pivot is median of random 3 elements.
 The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
 
