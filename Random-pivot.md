@@ -100,7 +100,7 @@ Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also wrong data.
 
     $ src/valley.awk 16 | xargs echo
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=1000; src/valley.awk $N | tee valley | Debug/Sort -N $N -hrD 1 -V 1
+    $ N=1000; src/valley.awk $N | Debug/Sort -N $N -hrD 1 -V 1
     arguments : -N 1000 -hrD 1 -V 1
     qsort(3)       usec = 831  call = 0   compare = 5487  copy = 0
     qsort_hole()   usec = 642  call = 659 compare = 22099 copy = 5084
@@ -116,6 +116,7 @@ awk script to generate a valley data.
 
 The following test displays the worst 7 comparisons in every depth for the valley data.
 
+    $ N=1000; src/valley.awk $N > valley
     $ for D in `seq 0 10`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     40149 40149 40149 40149 40149 40149 40149
@@ -134,6 +135,7 @@ The convergence is slower than for the killer data of the median element above.
 However if a median of random 3 elements is chosen as a pivot,
 the convergence is fast.
 
+    $ N=1000; src/valley.awk $N > valley
     $ for D in `seq 0 5`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     9232 9232 9232 9232 9232 9232 9232
@@ -153,6 +155,7 @@ Random pivot (depth>0) appears worse than fixed pivot (depth=0).
 However, the result above is the worst case.
 The following test exhibits the best case using head command instead of tail command.
 
+    $ N=1000; src/valley.awk $N > valley
     $ for D in `seq 0 3`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
     > awk 'NR>2{print $10}' | sort -n | head -7 | xargs echo; done
     9232 9232 9232 9232 9232 9232 9232
