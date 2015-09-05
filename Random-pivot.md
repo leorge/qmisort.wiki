@@ -15,7 +15,7 @@ because shuffling generates a random number N-1 times to pick up an element.
 -D option limits calls of rand() in this project.
 Default value is 3, then calls is limited in seven times: 1+2+4=7.
 
-While a single element is chosen as a pivot,
+While a single random element is chosen as a pivot,
 **reuse** of the random number is not secure for sorted data.
 The following commands repeats the test of reuse N times and output the largest 7 comparisons.
 
