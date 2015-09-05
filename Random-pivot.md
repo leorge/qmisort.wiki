@@ -162,7 +162,7 @@ The following test exhibits the best case using head command instead of tail com
 The best comparisons of random pivot (depth>0) are less than the depth 0.  
 Therefore, the depth 3 is enough for the -D option.
 
-The following test is for the killer data of the median pivot.  
+The following test is for the killer data of the median pivot again with -3 option.  
 
     $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -3D 3 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
