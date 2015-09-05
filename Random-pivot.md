@@ -63,12 +63,12 @@ The following test displays the largest comparisons in every depth.
     > Debug/Sort -N $N -R $N -ruD $D -V 1 sorted | 
     > awk 'NR>2{print $10}' | sort -n | tail -1; done | xargs echo
     49995000 29809626 22821130 10796913 17806145 8415278 5382376
-The simplest solution is to reset the random number to 0.5.
+The simplest solution is to reset the random number to 0.5 by omitting -u option.
 
     $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
-If -u option is omitted, the worst data is less than the median above.  
+The largest comparison 123617 is less than the median above.  
 
 Nevertheless, depth 1 by -D 1 option is not enough.  
 The following test displays the worst 7 comparisons in every depth
