@@ -1,7 +1,6 @@
 rand() function, generates a random number,
 [is more expensive than a floating-point operation](https://github.com/leorge/CmpFunc/wiki),
-therefore rand() should be limited to use.  
-It is expensive when rand() is called in every partitioning.
+It is expensive to choose a random pivot with rand() function in every partitioning.
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
     > Debug/Sort -N $N -rD $N -V 1; done | grep random
@@ -9,7 +8,8 @@ It is expensive when rand() is called in every partitioning.
     qsort_random() usec = 364   call = 629   compare = 10578   copy = 5665
     qsort_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
     qsort_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
-Calls are about 0.6N here.
+Calls are about 0.6N here,
+therefore rand() should be limited to use.  
 Nevertheless, shuffling data before sort is the more expensive
 because shuffling generates a random number N-1 times to pick up an element.
 
