@@ -76,7 +76,7 @@ The largest comparison 123617 is less than the median above.
 
 However, depth 1 by -D 1 option is not enough.
 If the first random number is 0.5 within 1/N,
-the behavior is same to the choice of the middle element.
+the behavior of quicksort is same to the choice of the middle element.
 The following test displays the largest 7 comparisons in every depth for the
 [killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl).
 
