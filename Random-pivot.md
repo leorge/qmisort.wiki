@@ -51,7 +51,7 @@ The least, median and 95 percentile of comparisons are below.
 The reason why is that the sorted data is not shuffled by partitioning,
 when N becomes small enough after several division,
 only the first/last element is chosen as a pivot subsequently,
-then the comparisons of the sub-partitions becomes N(N-1)/2.  
+then the comparisons of the sub-partitions becomes quadratic.
 When a random number **p** is in a range [0.0, 1.0);
 N is less than 1/p then the first element is chosen while p\<0.5,
 N is less than 1/(1-p) then the last element is chosen while p>0.5.
