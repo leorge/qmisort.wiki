@@ -192,7 +192,7 @@ The following test investigates qsort_random3() for various data sequences.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
     > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk median3.awk swap3.pl \
-    > middle.pl hole_middle.pl valley.awk; do src/$s $N | 
+    > middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
     > Debug/Sort -N $N -3D 3 -V 1 | tail -1 | 
     > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
     random.awk     usec = 49417 call = 62638 compare = 1810019 copy = 892100
@@ -210,7 +210,9 @@ The following test investigates qsort_random3() for various data sequences.
     middle.pl      usec = 41698 call = 66608 compare = 1700698 copy = 657231
     hole_middle.pl usec = 48428 call = 66081 compare = 1614165 copy = 600726
     valley.awk     usec = 55881 call = 63976 compare = 1665732 copy = 949937
-All of comparisons are less than that of random data.  
+    merge.pl       usec = 50090 call = 66601 compare = 1820601 copy = 900847
+Comparisons for repeated data are less than that of random data,
+and comparisons for intentional data are not so different from random data.
 
 Key points of qsort_random3() are below.  
 
