@@ -174,6 +174,8 @@ seq : linux command to print a sequence of numbers.
     $ Debug/Sort -N 10000 -rV 1 -R 15 data |
     > awk '/random/ {print $7}' | xargs echo  # pickup calls
     253 252 251 250 239 260 248 230 245 246 224 258 234 233 250
+tee : linux command to read from standard input and write to standard output and files
+
 Calls in 3-way Quicksort would be 99.
 However, about 250 calls in qsort_random() is small enough.  
 ***
