@@ -188,7 +188,7 @@ qsort_first, qsort_middle, qsort_med3 are conventional quicksort with swaps and 
 qsort_hole, qsort_random and qsort_random3 are using a hole and faster than qsort.
 qsort_hole, is the fastest because of simpleness, but unguarded.
 qsort_random3 is the second fastest, and **secure**.  
-The following test evaluates qsort_random3() for various data sequences.
+The following test investigates qsort_random3() for various data sequences.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
     > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk median3.awk swap3.pl \
@@ -212,12 +212,17 @@ The following test evaluates qsort_random3() for various data sequences.
     valley.awk     usec = 55881 call = 63976 compare = 1665732 copy = 949937
 All of comparisons are less than that of random data.  
 
-Improvements of entire quicksort are below.
+Key points of qsort_random3() are below.  
+
 1. Use a hole instead of swaps to reduce copies.
-1. Asymmetric loop and exclude continuous equal elements for repeated data.
-1. Pivot is median of random 3 elements to prevent from intentional data.
-1. Randomization is limited by the depth of recursion. Default is 3.
-1. Reset the random numbers to 0.5 when the recursive calls reached to the limit.  
+1. Asymmetric loop and exclude continuous equal elements from partitioning for repeated data.
+1. A pivot is the middle element if N<9(=3*3).
+1. Else a pivot is the median of random 3 elements to prevent from *O*(*n*^2) by intentional data.
+1. Calls of rand() is limited by the depth of recursion. Default is 3.
+1. Reset the random numbers to 0.5 when the recursive calls reached to the limit.
+
+Here is the goal of the entire quicksort.
+The next step is the hybrid sort.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
