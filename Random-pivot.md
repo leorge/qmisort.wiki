@@ -222,7 +222,7 @@ Key points of qsort_random3() are below.
 1. Reset the random numbers to 0.5 when the recursive calls reached to the limit.
 
 Here is the goal of the entire quicksort.
-Next step is the hybrid sort.
+Next step is the hybrid sorting algorithm.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
