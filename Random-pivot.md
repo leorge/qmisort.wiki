@@ -61,7 +61,7 @@ The depth of recursion doesn't solve it.
 The following test displays the largest comparisons in every depth.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
-    $ for D in `seq 1 7`; do
+    $ for D in `seq 1 7`; do  # depth 1 up to 7
     > Debug/Sort -N $N -R $N -ruD $D -V 1 sorted | 
     > awk 'NR>2{print $10}' | sort -n | tail -1; done | xargs echo
     49995000 29809626 22821130 10796913 17806145 8415278 5382376
