@@ -10,7 +10,7 @@ It is expensive to choose a random pivot with rand() function in every partition
     qsort_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
 rand() are called about 0.6N, therefore rand() should be limited.
 Nevertheless, shuffling data before sort is the more expensive
-because shuffling generates a random number N-1 times to pick up an element.
+because a shuffling generates random numbers N-1 times to pick up an element.
 -D option limits calls of rand() in this project.
 Default value is 3, then calls is limited in seven times: 1+2+4=7.
 
@@ -18,10 +18,11 @@ While a single random element is chosen as a pivot,
 **reuse** of the random number is not secure for sorted data.
 The following commands repeats the test of reuse N times and output the largest 7 comparisons.
 
-    $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
-    $ Debug/Sort -N $N -R $N -ruD 1 -V 1 sorted > depth1
-    $ head -5 depth1
-    arguments : -N 10000 -R 10000 -ruD 1 -V 1 sorted
+    $ N=12; src/sorted.awk $N | xargs echo    # example of output
+    00 01 02 03 04 05 06 07 08 09 10 11
+    $ N=10000; src/sorted.awk $N |
+    > Debug/Sort -N $N -R $N -ruD 1 -V 1 | tee depth1 | head -5
+    arguments : -N 10000 -R 10000 -ruD 1 -V 1
     qsort(3)       usec = 1524 call = 0    compare = 64608  copy = 0
     qsort_random() usec = 2961 call = 5978 compare = 115645 copy = 23912
     qsort_random() usec = 1157 call = 6833 compare = 146649 copy = 27332
@@ -58,13 +59,15 @@ For example, if p is 0.01 then the first element is chosen when N\<=100.
 The depth of recursion doesn't solve it.  
 The following test displays the largest comparisons in every depth.
 
+    $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
     $ for D in `seq 1 7`; do
     > Debug/Sort -N $N -R $N -ruD $D -V 1 sorted | 
     > awk 'NR>2{print $10}' | sort -n | tail -1; done | xargs echo
     49995000 29809626 22821130 10796913 17806145 8415278 5382376
 The simplest solution is to reset the random number to 0.5 by omitting -u option.
 
-    $ Debug/Sort -N $N -R $N -rD 1 -V 1 sorted |
+    $ N=10000; src/sorted.awk $N |
+    > Debug/Sort -N $N -R $N -rD 1 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
 The largest comparison 123617 is less than the median above.  
