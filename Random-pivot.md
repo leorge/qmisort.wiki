@@ -72,7 +72,7 @@ The simplest solution is to reset the random number to 0.5.
     123604 123604 123617 123617 123617 123617 123617
 -u option is omitted.
 
-The largest comparison 123617 is less than the median above.  
+The largest comparison 123617 is less than the median 141755 above.  
 
 However, depth 1 by -D 1 option is not enough.
 If the first random number is 0.5 within 1/N,
