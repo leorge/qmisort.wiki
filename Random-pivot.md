@@ -158,8 +158,7 @@ Pivot is the median of random 3 elements.
 The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
 
-The worst cases above is better than the single random pivot in every depth.  
-Therefore, median of 3 random elements is better than a single random element.  
+The worst cases above is better than that of the single random pivot above.  
 
 Random pivot (depth>0) appears worse than fixed pivot (depth=0).
 However, the result above is the worst case.
