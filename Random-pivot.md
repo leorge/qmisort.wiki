@@ -8,8 +8,7 @@ It is expensive to choose a random pivot with rand() function in every partition
     qsort_random() usec = 364   call = 629   compare = 10578   copy = 5665
     qsort_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
     qsort_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
-Calls are about 0.6N here,
-therefore rand() should be limited to use.
+rand() are called about 0.6N, therefore rand() should be limited.
 Nevertheless, shuffling data before sort is the more expensive
 because shuffling generates a random number N-1 times to pick up an element.
 -D option limits calls of rand() in this project.
