@@ -188,6 +188,36 @@ qsort_first, qsort_middle, qsort_med3 are conventional quicksort with swaps and 
 qsort_hole, qsort_random and qsort_random3 are using a hole and faster than qsort.
 qsort_hole, is the fastest because of simpleness, but unguarded.
 qsort_random3 is the second fastest, and **secure**.  
+The following test evaluates qsort_random3() for various data sequences.
+
+    $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
+    > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk median3.awk swap3.pl \
+    > middle.pl hole_middle.pl valley.awk; do src/$s $N | 
+    > Debug/Sort -N $N -3D 3 -V 1 | tail -1 | 
+    > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
+    random.awk     usec = 49417 call = 62638 compare = 1810019 copy = 892100
+    nnnn.awk       usec = 1273  call = 1     compare = 100002  copy = 4
+    n111.awk       usec = 1253  call = 1     compare = 100002  copy = 4
+    n11n.awk       usec = 10168 call = 55    compare = 704280  copy = 220
+    n1n1.awk       usec = 12495 call = 9     compare = 799962  copy = 50034
+    n1nn.awk       usec = 3045  call = 2     compare = 200002  copy = 9
+    nn11.awk       usec = 4023  call = 3     compare = 200005  copy = 100009
+    nn1n.awk       usec = 1494  call = 2     compare = 100003  copy = 10
+    nnn1.awk       usec = 2967  call = 2     compare = 196377  copy = 10
+    sorted.awk     usec = 32378 call = 58876 compare = 1508264 copy = 217751
+    median3.awk    usec = 31406 call = 69954 compare = 1539105 copy = 260625
+    swap3.pl       usec = 34206 call = 66494 compare = 1679074 copy = 584461
+    middle.pl      usec = 41698 call = 66608 compare = 1700698 copy = 657231
+    hole_middle.pl usec = 48428 call = 66081 compare = 1614165 copy = 600726
+    valley.awk     usec = 55881 call = 63976 compare = 1665732 copy = 949937
+All of comparisons are less than that of random data.  
+
+Improvements of entire quicksort are below.
+1. Use a hole instead of swaps to reduce copies.
+1. Asymmetric loop and exclude continuous equal elements for repeated data.
+1. Pivot is median of random 3 elements to prevent from intentional data.
+1. Randomization is limited by the depth of recursion. Default is 3.
+1. Reset the random numbers to 0.5 when the recursive calls reached to the limit.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
