@@ -48,10 +48,10 @@ The least, median and 95 percentile of comparisons are below.
     > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
     113631 141755 661339
 661339 at 95 percentile is about 5 times of median, and is large.
-The reason is that the sorted data is not shuffled by partitioning,
-thus N becomes small enough after several partitioning,
-then only the first/last element is chosen as a pivot subsequently,
-and comparisons of the partition becomes N(N-1)/2.
+The reason why is that the sorted data is not shuffled by partitioning,
+when N becomes small enough after several division,
+only the first/last element is chosen as a pivot subsequently,
+then the comparisons of the sub-partitions becomes N(N-1)/2.
 When a random number **p** is in a range [0.0, 1.0);
 N is less than 1/p then the first element is chosen while p\<0.5,
 N is less than 1/(1-p) then the last element is chosen while p>0.5.
