@@ -137,7 +137,7 @@ The following test displays the worst 7 comparisons in every depth for the valle
     14391 14403 14608 14888 15148 15696 16231
 The convergence is slower than for the killer data of the median element above.
 
-However if a median of random 3 elements is chosen as a pivot,
+However if the median of random 3 elements is chosen as a pivot,
 the convergence is fast.
 
     $ N=1000; src/random.awk $N | Debug/Sort -N $N -3V 1
