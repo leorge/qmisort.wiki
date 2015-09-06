@@ -221,7 +221,7 @@ Key points of qsort_random3() are below.
 1. Calls of rand() is limited by the depth of recursion. Default is 3.
 1. Reset the random numbers to 0.5 when the recursive calls reached to the limit.
 
-Here is the goal of the entire quicksort.
+Here is the goal of entire quicksort.
 Next step is the hybrid sorting algorithm.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
