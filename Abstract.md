@@ -9,8 +9,8 @@ the [issue of repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeate
 Median of
 [random](https://github.com/leorge/qmisort/wiki/Random-pivot) 3 elements
 [chosen as a pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-prevents from the
-[worst cases](https://github.com/leorge/qmisort/wiki/Intentional-input),
+avoid
+[intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input),
 however a bit slow.  
 [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 is slower than array sort if amount of data exceed size of cache memory,
