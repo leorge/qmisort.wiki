@@ -10,7 +10,7 @@ It is expensive to choose a random pivot in every partitioning.
     qsort_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
 rand() are called about 0.6N,
 therefore calls should be limited.
-Nevertheless, shuffling data before sort is the more expensive
+Nevertheless, shuffling data before sort is more expensive
 because a shuffling generates random numbers N-1 times to pick up an element.
 -D option limits calls of rand() in this project.
 Default value is 3, then calls is limited in seven times: 1+2+4=7.
@@ -19,7 +19,7 @@ While a single random element is chosen as a pivot,
 **reuse** of the random number is not secure for sorted data.
 The following commands repeats the test of reuse N times and output the largest 7 comparisons.
 
-    $ N=12; src/sorted.awk $N | xargs echo    # example of output
+    $ src/sorted.awk 12 | xargs echo    # example
     00 01 02 03 04 05 06 07 08 09 10 11
     $ N=10000; src/sorted.awk $N |
     > Debug/Sort -N $N -R $N -ruD 1 -V 1 | tee depth1 | head -5
@@ -40,7 +40,7 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 
 49995000 comparisons means that
 a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused.
-Thus, only the first or last element is chosen as a pivot and divided from the partition.
+Thus, only the first or last element is chosen as a pivot and divided in any partition.
 
 The least, median and 95 percentile of comparisons are below.
 
@@ -49,7 +49,7 @@ The least, median and 95 percentile of comparisons are below.
     113631 141755 661339
 661339 at 95 percentile is about 5 times of median, and is large.
 The reason why is that the sorted data is not shuffled by partitioning,
-when N becomes small enough after several division,
+when N becomes small enough after several divisions,
 only the first/last element is chosen as a pivot subsequently,
 then the comparisons of the sub-partitions becomes quadratic.
 When a random number **p** is in a range [0.0, 1.0);
@@ -57,7 +57,7 @@ N is less than 1/p then the first element is chosen while p\<0.5,
 N is less than 1/(1-p) then the last element is chosen while p>0.5.
 For example, if p is 0.01 then the first element is chosen when N\<=100.
 
-The depth of recursion doesn't solve it.  
+The depth of recursion doesn't solve it as below.
 The following test displays the largest comparisons in every depth.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
@@ -76,12 +76,12 @@ The largest comparison 123617 is less than the median 141755 above.
 
 However, depth 1 by -D 1 option is not enough.
 If the first random number is 0.5 within 1/N,
-the behavior of partitioning is same to the choice of the middle element.
+the behavior of partitioning is same to the choice of the middle element entirely.
 The following test displays the largest 7 comparisons in every depth for the
 [killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
 for the middle element.
 
-    $ src/hole_middle.pl 12 | xargs echo
+    $ src/hole_middle.pl 12 | xargs echo   # example
     00 02 04 06 08 10 11 03 07 01 09 05
     $ N=1000; src/hole_middle.pl $N > middle  # generate a data
     $ for D in `seq 0 7`; do Debug/Sort -N $N -R $N -rD $D -V 1 middle |
@@ -103,7 +103,7 @@ then the worst case is rare.
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also wrong.  
 
-    $ src/valley.awk 16 | xargs echo
+    $ src/valley.awk 16 | xargs echo   # example
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
     $ N=1000; src/valley.awk $N | Debug/Sort -N $N -hrD 1 -V 1
     arguments : -N 1000 -hrD 1 -V 1
@@ -119,7 +119,8 @@ Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also wrong.
 [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
 
-The following test displays the worst 7 comparisons in every depth for the valley data.
+Comparisons for a valley data is 6 times of comparisons for a random data.  
+The following test displays the worst 7 comparisons in every depth for a valley data.
 
     $ N=1000; src/valley.awk $N > valley
     $ for D in `seq 0 10`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
@@ -135,8 +136,8 @@ The following test displays the worst 7 comparisons in every depth for the valle
     18233 19032 19037 19763 20237 23310 24379
     16600 16631 16741 17036 17450 17709 17859
     14391 14403 14608 14888 15148 15696 16231
-The convergence is slower than for the killer data of the median element above.
-
+The convergence is slower than for the killer data for the median element above.
+-D option does not guarantee convergence of comparisons.
 However if the median of random 3 elements is chosen as a pivot,
 the convergence is fast.
 
@@ -158,10 +159,10 @@ Pivot is the median of random 3 elements.
 The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
 
-The worst cases above is better than that of the single random pivot above.  
+Comparisons of qsort_random3() in the worst cases above is less than that of qsort_random().  
 
 Random pivot (depth>0) appears worse than fixed pivot (depth=0).
-However, the result above is the worst case.
+However, the result above is in the worst case.
 The following test exhibits the best case using head command instead of tail command.
 
     $ N=1000; src/valley.awk $N > valley
@@ -173,12 +174,12 @@ The following test exhibits the best case using head command instead of tail com
     9003 9023 9037 9047 9054 9057 9059
 The best comparisons of random pivot (depth>0) are less than the depth 0.  
 
-The following test uses -3 option for the killer data of the median pivot.  
+The following test is for the killer data of the median pivot.  
 
     $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -3D 3 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     10261 10284 10340 10417 10427 10526 10628
-Comparisons of depth 3 is better than the depth 7 of single random element.
+Comparisons of depth 3 of qsort_random3() is better than the depth 7 of qsort_random().
 Therefore, the depth 3 (**-D 3**) is enough.
 
 The following chart exhibits performance of quicksort.
@@ -220,12 +221,12 @@ and comparisons for intentional data are not so different from random data.
 
 Key points of qsort_random3() are below.  
 
-1. Use a hole instead of swaps to reduce copies.
-1. Asymmetric loop and exclude continuous equal elements from partitioning for repeated data.
+1. Use of a hole instead of swaps to reduce copies.
+1. Asymmetric loop and excluding continuous equal elements from partitioning for repeated data.
 1. A pivot is the middle element if N<9(=3*3).
 1. Else a pivot is the median of random 3 elements to prevent from *O*(*n*^2) for intentional data.
 1. Calls of rand() is limited by the depth of recursion. Default is 3.
-1. Reset the random numbers to 0.5 when the recursive calls reached to the limit.
+1. Reset the random numbers to 0.5 after the recursive calls reached to the limit.
 
 Here is the goal of entire quicksort.
 Next step is the hybrid sorting algorithm.
