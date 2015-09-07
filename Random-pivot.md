@@ -79,7 +79,7 @@ If the first random number is 0.5 within 1/N,
 the behavior of partitioning is same to the choice of the middle element.
 The following test displays the largest 7 comparisons in every depth for the
 [killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
-for middle element.
+for the middle element.
 
     $ src/hole_middle.pl 12 | xargs echo
     00 02 04 06 08 10 11 03 07 01 09 05
