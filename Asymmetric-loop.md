@@ -55,16 +55,16 @@ then the following recursive Quicksort() do nothing.
     $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -hrV 1
     arguments : -N 10000 -hrV 1
     qsort(3)       usec = 2273   call = 0    compare = 64608    copy = 0
-    qsort_hole()   usec = 741995 call = 9999 compare = 49995000 copy = 19998
-    qsort_random() usec = 197    call = 1    compare = 9999     copy = 4
+    quick_hole()   usec = 741995 call = 9999 compare = 49995000 copy = 19998
+    quick_random() usec = 197    call = 1    compare = 9999     copy = 4
 [nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
 awk script to generate a same data.  
-[qsort_random()](https://github.com/leorge/qmisort/blob/master/qsort_random.c) :
+[quick_random()](https://github.com/leorge/qmisort/blob/master/quick_random.c) :
 quicksort with hole called by **-r** option, pivot is a random element.  
 
-qsort_hole() has simple symmetric loop,
-and qsort_random() has asymmetric loop as above.
-Thus, qsort_random() exits loop soon then calls is 1 and comparisons is N-1,
+quick_hole() has simple symmetric loop,
+and quick_random() has asymmetric loop as above.
+Thus, quick_random() exits loop soon then calls is 1 and comparisons is N-1,
 
 Note that outer loop stops at equal element.
 If the outer loop watches continuous eq elements like inner loop,
@@ -95,8 +95,8 @@ Therefore, calls for zigzag data is at least 3.
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -hrD $N -V 1
     arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 4643   call = 0    compare = 96164    copy = 0
-    qsort_hole()   usec = 557411 call = 7500 compare = 37502499 copy = 17500
-    qsort_random() usec = 836    call = 6    compare = 49975    copy = 5020
+    quick_hole()   usec = 557411 call = 7500 compare = 37502499 copy = 17500
+    quick_random() usec = 836    call = 6    compare = 49975    copy = 5020
 [n1n1.awk](https://github.com/leorge/qmisort/blob/master/n1n1.awk) :
 Awk script to generate a zigzag data.  
 -D : depth of recursion to generate a random number to choose a pivot.
@@ -111,7 +111,7 @@ The following text exhibits calls for zigzag data.
 -R 20 : Repeat the test 20 times
 
 The followings are several samples of repeated data.
-All of qsort_random() is efficient.  
+All of quick_random() is efficient.  
 
 [First is large](https://github.com/leorge/qmisort/blob/master/n111.awk)
 (n, 1, 1, ...., 1)
@@ -121,8 +121,8 @@ All of qsort_random() is efficient.
     $ N=10000; src/n111.awk $N | Debug/Sort -N $N -hrD $N -V 1
     arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 3739   call = 0    compare = 74594    copy = 0
-    qsort_hole()   usec = 776245 call = 9999 compare = 49995000 copy = 19999
-    qsort_random() usec = 152    call = 1    compare = 9999     copy = 4
+    quick_hole()   usec = 776245 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 152    call = 1    compare = 9999     copy = 4
 [Last is small](https://github.com/leorge/qmisort/blob/master/nnn1.awk)
 (n,..., n, n, 1)
 
@@ -131,8 +131,8 @@ All of qsort_random() is efficient.
     $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -hrD $N -V 1
     arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 4352   call = 0    compare = 64621    copy = 0
-    qsort_hole()   usec = 739214 call = 9999 compare = 49995000 copy = 19999
-    qsort_random() usec = 265    call = 2    compare = 16700    copy = 10
+    quick_hole()   usec = 739214 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 265    call = 2    compare = 16700    copy = 10
 [Half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk)
 (n,.., n, 1,.., 1) :  
 
@@ -141,16 +141,16 @@ All of qsort_random() is efficient.
     $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -hrD $N -V 1
     arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 2123   call = 0    compare = 64608    copy = 0
-    qsort_hole()   usec = 754262 call = 9999 compare = 49995000 copy = 24998
-    qsort_random() usec = 624    call = 4    compare = 29993    copy = 10013
+    quick_hole()   usec = 754262 call = 9999 compare = 49995000 copy = 24998
+    quick_random() usec = 624    call = 4    compare = 29993    copy = 10013
 
 Shuffled half & half data :  
 
     $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -hrD $N -V 1
     arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 2784   call = 0    compare = 94717    copy = 0
-    qsort_hole()   usec = 545316 call = 8731 compare = 37356620 copy = 19971
-    qsort_random() usec = 1019   call = 5    compare = 39989    copy = 5035
+    quick_hole()   usec = 545316 call = 8731 compare = 37356620 copy = 19971
+    quick_random() usec = 1019   call = 5    compare = 39989    copy = 5035
 shuf : linux command to generate random permutations  
 
 Shuffled 3 data :  
@@ -159,8 +159,8 @@ Shuffled 3 data :
     > done | shuf | Debug/Sort -N $N -hrD $N -V 1
     arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 3158   call = 0    compare = 104212   copy = 0
-    qsort_hole()   usec = 264371 call = 8846 compare = 18057703 copy = 23278
-    qsort_random() usec = 702    call = 5    compare = 26724    copy = 7779
+    quick_hole()   usec = 264371 call = 8846 compare = 18057703 copy = 23278
+    quick_random() usec = 702    call = 5    compare = 26724    copy = 7779
 seq : linux command to print a sequence of numbers.
 
 100 data 100 times and shuffled :    
@@ -169,15 +169,15 @@ seq : linux command to print a sequence of numbers.
     > done | shuf | tee data | Debug/Sort -N 10000 -hrD 100 -V 1
     arguments : -N 10000 -hrD 100 -V 1
     qsort(3)       usec = 4247 call = 0    compare = 120290 copy = 0
-    qsort_hole()   usec = 8785 call = 8826 compare = 510301 copy = 47138
-    qsort_random() usec = 2477 call = 257  compare = 106782 copy = 32695
+    quick_hole()   usec = 8785 call = 8826 compare = 510301 copy = 47138
+    quick_random() usec = 2477 call = 257  compare = 106782 copy = 32695
     $ Debug/Sort -N 10000 -rV 1 -R 15 data |
     > awk '/random/ {print $7}' | xargs echo  # pickup calls
     253 252 251 250 239 260 248 230 245 246 224 258 234 233 250
 tee : linux command to read from standard input and write to standard output and files
 
 Calls in 3-way Quicksort would be 99.
-However, about 250 calls in qsort_random() is small enough.  
+However, about 250 calls in quick_random() is small enough.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
