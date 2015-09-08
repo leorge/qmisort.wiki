@@ -97,7 +97,7 @@ is a shell script that generates a random data file and
 execute the Release Build Program in various size of element and various N.
 In this case, size is from 2^4 up to 2^4 (=16),
 and N is from 2^12 up to 2^26.  
-Sample output of the Release Build Program is below.  
+A sample output of the Release Build Program is below.  
 
     $ N=1000; src/random.awk $N | Release/Sort -N $N -f
     qsort(3)      usec = 461 spread = 119  26 % [1467] (599) 595 593 590 593 476 354 353 353 352 352
@@ -115,10 +115,19 @@ because it may be sometimes huge.
 If a function uses a random number,
 processing time may be huge in probability.
 4th field is average of remaining 10 data,
-and 7th field is the standard deviation (Stdev) in percentage:
+and 7th field is the sample based standard deviation (Stdev) in percentage:
 Stdev / mean * 100.
+
+    Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))
 Each function test repeats until stdev becomes less than 3%,
 i.e. Stdev / mean < 0.025.  
+For example, the first line of qsort(3) is calculated as below.
+
+    $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
+    mean = 461	esd = 119	 26 %
+[esd.awk](https://github.com/leorge/qmisort/blob/master/esd.awk)
+: calculate Stdev.
+esd is a spread.
 
 Even if a function doesn't use a random number,
 the processing time is not constant because operating system (OS) handles hardware interrupts.
