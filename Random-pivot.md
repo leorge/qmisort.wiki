@@ -4,10 +4,10 @@ It is expensive to choose a random pivot in every partitioning.
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
     > Debug/Sort -N $N -rD $N -V 1; done | grep random
-    qsort_random() usec = 37    call = 65    compare = 642     copy = 411
-    qsort_random() usec = 364   call = 629   compare = 10578   copy = 5665
-    qsort_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
-    qsort_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
+    quick_random() usec = 37    call = 65    compare = 642     copy = 411
+    quick_random() usec = 364   call = 629   compare = 10578   copy = 5665
+    quick_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
+    quick_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
 rand() are called about 0.6N,
 therefore calls should be limited.
 Nevertheless, shuffling data before sort is more expensive
@@ -25,9 +25,9 @@ The following commands repeats the test of reuse N times and output the largest 
     > Debug/Sort -N $N -R $N -ruD 1 -V 1 | tee depth1 | head -5
     arguments : -N 10000 -R 10000 -ruD 1 -V 1
     qsort(3)       usec = 1524 call = 0    compare = 64608  copy = 0
-    qsort_random() usec = 2961 call = 5978 compare = 115645 copy = 23912
-    qsort_random() usec = 1157 call = 6833 compare = 146649 copy = 27332
-    qsort_random() usec = 3381 call = 7062 compare = 169128 copy = 28248
+    quick_random() usec = 2961 call = 5978 compare = 115645 copy = 23912
+    quick_random() usec = 1157 call = 6833 compare = 146649 copy = 27332
+    quick_random() usec = 3381 call = 7062 compare = 169128 copy = 28248
     $ # Get max. comparisons
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
@@ -108,14 +108,14 @@ Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also wrong.
     $ N=1000; src/valley.awk $N | Debug/Sort -N $N -hrD 1 -V 1
     arguments : -N 1000 -hrD 1 -V 1
     qsort(3)       usec = 831  call = 0   compare = 5487  copy = 0
-    qsort_hole()   usec = 642  call = 659 compare = 22099 copy = 5084
-    qsort_random() usec = 1278 call = 614 compare = 66128 copy = 4631
+    quick_hole()   usec = 642  call = 659 compare = 22099 copy = 5084
+    quick_random() usec = 1278 call = 614 compare = 66128 copy = 4631
     $ # random data to compare
     $ src/random.awk $N | Debug/Sort -N $N -hrD 1 -V 1
     arguments : -N 1000 -hrD 1 -V 1
     qsort(3)       usec = 1063 call = 0   compare = 8686  copy = 0
-    qsort_hole()   usec = 270  call = 696 compare = 11320 copy = 4941
-    qsort_random() usec = 301  call = 633 compare = 10542 copy = 5714
+    quick_hole()   usec = 270  call = 696 compare = 11320 copy = 4941
+    quick_random() usec = 301  call = 633 compare = 10542 copy = 5714
 [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
 
@@ -144,7 +144,7 @@ the convergence is fast.
     $ N=1000; src/random.awk $N | Debug/Sort -N $N -3V 1
     arguments : -N 1000 -3V 1
     qsort(3)        usec = 625   call = 0   compare = 8688  copy = 0
-    qsort_random3() usec = 345   call = 627 compare = 10773 copy = 5683
+    quick_random3() usec = 345   call = 627 compare = 10773 copy = 5683
     $ src/valley.awk $N > valley
     $ for D in `seq 0 5`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
@@ -154,12 +154,12 @@ the convergence is fast.
     9854 9863 9915 9976 10013 10128 10193
     9827 9836 9848 9886 10019 10070 10470
     9802 9804 9881 9896 9907 10018 10129
-qsort_random3 : quicksort with hole called by -3 option.
+quick_random3 : quicksort with hole called by -3 option.
 Pivot is the median of random 3 elements.
 The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
 
-Comparisons of qsort_random3() in the worst cases above is less than that of qsort_random().  
+Comparisons of quick_random3() in the worst cases above is less than that of quick_random().  
 
 Random pivot (depth>0) appears worse than fixed pivot (depth=0).
 However, the result above is in the worst case.
@@ -179,21 +179,21 @@ The following test is for the killer data of the median pivot.
     $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -3D 3 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     10261 10284 10340 10417 10427 10526 10628
-Comparisons of depth 3 of qsort_random3() is better than the depth 7 of qsort_random().
+Comparisons of depth 3 of quick_random3() is better than the depth 7 of quick_random().
 Therefore, the depth 3 (**-D 3**) is enough.
 
 The following chart exhibits performance of quicksort.
 X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog(N)**
-where value of qsort_hole at N=2^20 is 1.  
+where value of quick_hole at N=2^20 is 1.  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
 qsort is GNU library.
 qsort_first, qsort_middle, qsort_med3 are conventional quicksort with swaps and slower than qsort.
-qsort_hole, qsort_random and qsort_random3 are using a hole and faster than qsort.
-qsort_hole, is the fastest because of simpleness, but unguarded.
-qsort_random3 is the second fastest, and **secure**.  
-The following test investigates qsort_random3() for various data sequences.
+quick_hole, quick_random and quick_random3 are using a hole and faster than qsort.
+quick_hole, is the fastest because of simpleness, but unguarded.
+quick_random3 is the second fastest, and **secure**.  
+The following test investigates quick_random3() for various data sequences.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
     > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk median3.awk swap3.pl \
@@ -219,7 +219,7 @@ The following test investigates qsort_random3() for various data sequences.
 Comparisons for repeated data are less than that of random data,
 and comparisons for intentional data are not so different from random data.
 
-Key points of qsort_random3() are below.  
+Key points of quick_random3() are below.  
 
 1. Use of a hole instead of swaps to reduce copies.
 1. Asymmetric loop and excluding continuous equal elements from partitioning for repeated data.

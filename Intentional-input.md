@@ -1,4 +1,4 @@
-Time complexity of both qsort_first() and qsort_hole() are quadratic for sorted data.
+Time complexity of both qsort_first() and quick_hole() are quadratic for sorted data.
 Because every partition is divided into a last/first element and others.
 Thus number of elements decreases by one such as n-1, n-2, n-3....
 Thus, amount of comparisons is about (N^2)/2 times.
@@ -12,18 +12,18 @@ This is represented to *O*(*n*^2) in
     arguments : -N 1000 -fhV 1
     qsort(3)      usec = 262   call = 0    compare = 4932    copy = 0
     qsort_first() usec = 7730  call = 999  compare = 501498  copy = 0
-    qsort_hole()  usec = 7697  call = 999  compare = 499500  copy = 1998
+    quick_hole()  usec = 7697  call = 999  compare = 499500  copy = 1998
     arguments : -N 2000 -fhV 1
     qsort(3)      usec = 248   call = 0    compare = 10864   copy = 0
     qsort_first() usec = 43514 call = 1999 compare = 2002998 copy = 0
-    qsort_hole()  usec = 37155 call = 1999 compare = 1999000 copy = 3998
+    quick_hole()  usec = 37155 call = 1999 compare = 1999000 copy = 3998
     arguments : -N 3000 -fhV 1
     qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
     qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
-    qsort_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
+    quick_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
 [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
 print a sequence of numbers (0..$N-1).  
-<!-- Comparisons of qsort_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
+<!-- Comparisons of quick_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
 Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1.  -->
 
 Choice of another element as a pivot solve the issue.
@@ -35,8 +35,8 @@ For example, middle, median-of-3, random etc.
     qsort_first()  usec = 73166 call = 2999 compare = 4504498 copy = 0
     qsort_middle() usec = 659   call = 1976 compare = 31916   copy = 11856
     qsort_med3()   usec = 749   call = 1976 compare = 33449   copy = 11856
-    qsort_hole()   usec = 61999 call = 2999 compare = 4498500 copy = 5998
-    qsort_random() usec = 643   call = 1810 compare = 31950   copy = 6619
+    quick_hole()   usec = 61999 call = 2999 compare = 4498500 copy = 5998
+    quick_random() usec = 643   call = 1810 compare = 31950   copy = 6619
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort with swaps called by **-d** option.
 Pivot is the middle element.  
@@ -44,7 +44,7 @@ Pivot is the middle element.
 Conventional Quicksort with swaps called by **-c** option.
 Pivot is median of the first, middle and last elements.  
 
-Comparisons are reduced in qsort_middle(), qsort_med3() and qsort_random().
+Comparisons are reduced in qsort_middle(), qsort_med3() and quick_random().
 
 However, qsort_middle() has a weak point.
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
@@ -57,7 +57,7 @@ generates a killer data for it.
     arguments : -N 10000 -drV 1
     qsort(3)       usec = 3523   call = 0    compare = 95808    copy = 0
     qsort_middle() usec = 822688 call = 9999 compare = 50014998 copy = 29997
-    qsort_random() usec = 3287   call = 6577 compare = 138535   copy = 49709
+    quick_random() usec = 3287   call = 6577 compare = 138535   copy = 49709
 
 qsort_med3() has also a weak point.
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
@@ -70,7 +70,7 @@ generates a killer data for it.
     arguments : -N 10000 -wrV 1
     qsort(3)       usec = 2317   call = 0    compare = 64621    copy = 0
     qsort_med3()   usec = 362372 call = 5001 compare = 25024987 copy = 30009
-    qsort_random() usec = 3584   call = 7226 compare = 129781   copy = 26451
+    quick_random() usec = 3584   call = 7226 compare = 129781   copy = 26451
 Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).  
 Note that if pivot is median of **2m-1**(m=1,2,..) elements,
 comparisons is about **(N^2)/2m** in the worst case.  

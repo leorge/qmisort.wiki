@@ -50,7 +50,7 @@ The following list is a sample of terminal console operation with the Debug buil
     arguments : -N 100000 -fhV 1
     qsort(3)      usec = 55834 call = 0     compare = 1536216 copy = 0
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
-    qsort_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
+    quick_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
 src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script in the src sub-directory to generate a random data.  
 xargs : linux command to build and execute command lines from standard input  
@@ -67,24 +67,24 @@ Loop structure is
 style written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
 [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
-[qsort_hole()](https://github.com/leorge/qmisort/blob/master/qsort_hole.c) :
+[quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
 Implemented pseudo code above,
 called by **-h** option.  
 Tabs are converted to spaces in this project.  
 
-Calls and comparisons of qsort_hole() are not so different from qsort_first().
-However, copies of qsort_hole() is about **2/3** of qsort_first().  
+Calls and comparisons of quick_hole() are not so different from qsort_first().
+However, copies of quick_hole() is about **2/3** of qsort_first().  
 Processing time in microseconds (usec = xxx) is inaccurate in the debugging build program.
-Nevertheless, qsort_hole() appears faster than qsort_first().  
+Nevertheless, quick_hole() appears faster than qsort_first().  
 
 The following chart exhibits accurate performance in various N by the **Release Build** Program.
 **N** is the number of elements in a partition in this project.
 X axis is log2(N).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of qsort_hole() at N=2^20=1M is 1.  
+where elapsed time of quick_hole() at N=2^20=1M is 1.  
 
 ![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
-qsort_hole() is the fastest.  
+quick_hole() is the fastest.  
 [Data](https://github.com/leorge/qmisort/wiki/text/hole16)
 is average of 10 random data by the following command.  
 
