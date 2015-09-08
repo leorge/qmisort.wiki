@@ -118,16 +118,15 @@ processing time may be huge in probability.
 and 7th field is the sample based standard deviation (Stdev) in percentage:
 Stdev / mean * 100.
 
-    Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))
+    Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))    (i=1,2,..,n)
 Each function test repeats until stdev becomes less than 3%,
 i.e. Stdev / mean < 0.025.  
-For example, the first line of qsort(3) is calculated as below.
+For example, an awk script calculates the first line of qsort(3) as below.
 
     $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
     mean = 461	esd = 119	 26 %
 [esd.awk](https://github.com/leorge/qmisort/blob/master/esd.awk)
-: calculate Stdev.
-esd is a spread.
+: calculate **e**stimated **s**tandard **d**eviation.
 
 Even if a function doesn't use a random number,
 the processing time is not constant because operating system (OS) handles hardware interrupts.
@@ -141,3 +140,9 @@ Press Ctrl+Alt+F7 to return to GUI login screen.
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Next] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
+
+Reference :  
+Stephanie Bell.
+["A Beginner’s Guide to Uncertainty of Measurement"]
+(https://www.wmo.int/pages/prog/gcos/documents/gruanmanuals/UK_NPL/mgpg11.pdf).
+Measurement Good Practice Guide No. 11 (Issue 2)
