@@ -3,12 +3,12 @@ sed -i -e '1,/^@/!d' $0     # delete data part
 #
 # Compare quicksort algorithms.
 #
-#   -f : quicksort : pivot is the First element with swaps.
-#   -d : quicksort : pivot is the miDDle element with swaps.
-#   -w : quicksort : pivot is the median of 3 elements with sWaps.
-#   -h : quicksort : prototype with Hole.
-#   -r : quicksort : pivot is a Random element with hole.
-#   -3 : quicksort : pivot is the median of random 3 elements with hole.
+#   -f : quicksort - pivot is the First element with swaps.
+#   -d : quicksort - pivot is the miDDle element with swaps.
+#   -w : quicksort - pivot is the median of 3 elements with sWaps.
+#   -h : quicksort - prototype with Hole.
+#   -r : quicksort - pivot is a Random element with hole.
+#   -3 : quicksort - pivot is the median of random 3 elements with hole.
 #
 OUT=tmp.`basename $0`
 for i in `seq 1 10`; do echo "$i"
