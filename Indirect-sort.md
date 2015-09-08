@@ -1,3 +1,4 @@
+[**Rewriting now**]  
 [Indirect sort](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
@@ -6,7 +7,6 @@ reduce copies to nearly N.
     qsort(3)         usec = 49480 call = 0     compare = 1536331 copy = 0
     quick_random()   usec = 53743 call = 62942 compare = 2023386 copy = 871343
     quick_pointer(*) usec = 62471 call = 62942 compare = 2023386 copy = 100008
-<!-- rewrite below! -->
 qsort_pointer() is an indirect quicksort.
 Pivot is median of random 3 elements by -V 3 option.
 Both qsort_hybrid() and qsort_pointer() are entire quicksort by -L 1 option.
