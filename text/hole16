@@ -3,6 +3,9 @@ sed -i -e '1,/^@/!d' $0     # Delete data part
 #
 # Compare simplest conventional Quicksort and new Quicksort.
 #
+#   -f : quicksort : pivot is the First element with swaps.
+#   -h : quicksort : prototype with Hole.
+#
 OUT=tmp.`basename $0`
 for i in `seq 1 10`; do echo "$i"
     src/evaluate.sh 4 26 -fh
