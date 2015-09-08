@@ -1,11 +1,12 @@
 [Indirect sort](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -qI q -A 3 -C 3 -L 1 -V 1
-    arguments : -N 100000 -qI q -A 3 -C 3 -L 1 -V 1
-    qsort(3)         usec = 54633 call = 0     compare = 1536369 copy = 0
-    qsort_hybrid()   usec = 58557 call = 57225 compare = 1847091 copy = 888925
-    qsort_pointer(*) usec = 66042 call = 69752 compare = 1998020 copy = 100007
+    N=100000; src/random.awk $N | Debug/Sort -N $N -rD 0 -I q -V 1 |
+    arguments : -N 100000 -rD 0 -I q -V 1
+    qsort(3)         usec = 49480 call = 0     compare = 1536331 copy = 0
+    quick_random()   usec = 53743 call = 62942 compare = 2023386 copy = 871343
+    quick_pointer(*) usec = 62471 call = 62942 compare = 2023386 copy = 100008
+<!-- rewrite below! -->
 qsort_pointer() is an indirect quicksort.
 Pivot is median of random 3 elements by -V 3 option.
 Both qsort_hybrid() and qsort_pointer() are entire quicksort by -L 1 option.
