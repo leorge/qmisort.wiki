@@ -71,6 +71,8 @@ style written by
 Implemented pseudo code above,
 called by **-h** option.  
 Tabs are converted to spaces in this project.  
+Name of functions **qsort_xxx** is a conventional quicksort using swaps,
+and **quick_xxx** is new quicksort using a hole in this project.  
 
 Calls and comparisons of quick_hole() are not so different from qsort_first().
 However, copies of quick_hole() is about **2/3** of qsort_first().  
