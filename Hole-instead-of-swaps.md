@@ -136,13 +136,13 @@ And there is many interrupts on the window system.
 Therefore, in this project,
 Release build program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout.
 Press Ctrl+Alt+F7 to return to GUI login screen.
-***
-[up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Next] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
 
 Reference :  
 Stephanie Bell.
 ["A Beginner’s Guide to Uncertainty of Measurement"]
 (https://www.wmo.int/pages/prog/gcos/documents/gruanmanuals/UK_NPL/mgpg11.pdf).
-Measurement Good Practice Guide No. 11 (Issue 2)
+Measurement Good Practice Guide No. 11 (Issue 2)  
+***
+[up] : [Home](https://github.com/leorge/qmisort/wiki)  
+[Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
+[Next] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
