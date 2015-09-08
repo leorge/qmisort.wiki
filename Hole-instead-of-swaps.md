@@ -70,8 +70,8 @@ style written by
 [quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
 Implemented pseudo code above,
 called by **-h** option.  
-Tabs are converted to spaces in this project.  
 In this project,
+tabs are converted to spaces,
 name of functions **qsort_xxx** is a conventional quicksort using swaps,
 and **quick_xxx** is new quicksort using a hole.  
 
@@ -134,7 +134,7 @@ the processing time is not constant because operating system (OS) handles hardwa
 While the Release build program is launched on the terminal console in the single user mode of linux,
 timer interrupt is active.
 And there is many interrupts on the window system.
-Therefore, in this project,
+Therefore in this project,
 Release build program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout.
 Press Ctrl+Alt+F7 to return to GUI login screen.
 
