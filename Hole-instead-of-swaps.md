@@ -6,7 +6,7 @@ I suggest to use a **hole** instead of swaps.
 Copied element is regarded as a empty hole
 like a positive hole in the electric current.
 A greater or smaller element moves to a hole alternately,
-then a hole appears moving.
+then the hole appears moving.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.  
 The simplest pseudo code is below.
