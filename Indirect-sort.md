@@ -1,6 +1,29 @@
 [**Rewriting now**]  
-[Indirect sort](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
-reduce copies to nearly N.  
+Procedure of
+[**indirect sort**](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
+is below.  
+
+1. Make an index.
+1. Sort the index (pointer sort).
+1. Reorder the array by cyclic permutation.
+1. Discard the index.
+
+[Index](https://en.wikipedia.org/wiki/Index#Computer_science)
+is an array of pointers in C language.
+A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
+holds a memory address of a variable,
+base address of an array,
+address of an array element,
+entry point of a function
+and so on.  
+To access A[x],
+memory address is calculated as below.
+
+    base_address_of_array + element_size * offset_x.  
+A pointer holds the result of it.  
+
+
+
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -rD 0 -I q -V 1
     arguments : -N 100000 -rD 0 -I q -V 1
@@ -12,32 +35,13 @@ Quicksort called by **-I q** option.
 Pivot is the median element.  
 
 quick_random() doesn't use rand() function because -D 0 option inhibits it
-and random number is reset to 0.5 in the range [0.0, 1.0).
-Thus, calls and comparisons are the same:
-However, copis of quick_pmiddle() is nearly to N(=100000).  
+and random numbers are entirely reset to 0.5.
+Thus calls and comparisons are the same,
+however copies of quick_pmiddle() is reduced nearly to N(=100000).  
 
-[Index](https://en.wikipedia.org/wiki/Index#Computer_science)
-is an array of pointers in C language.
-A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
-holds a memory address of a variable,
-an array element,
-base address of an array,
-entry point of a function
-and so on.
-Therefore,
-CPU instructions to access with a pointer \*p is shorter than array indexing A[x].
-To access A[x],
-memory address is calculated as below.
-A pointer holds the result of it.  
-
-    base_address_of_array + element_size * offset_x.  
-
-Procedure of indirect sort is below.  
-
-1. Make an index
-1. Sort the index (pointer sort)
-1. Reorder array with **cyclic permutation**
-1. Discard the index
+In this project,
+function **quick_p**xxxx() sorts
+an 
 
 Example of indirect sort is below.  
 
