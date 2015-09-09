@@ -109,7 +109,7 @@ The first field is a function name.
 and the following 11 fields are elapsed time of the function.
 First data in the 10th field is omitted
 because every first processing time is a bit larger.
-Perhaps it takes a short time to store program code into a cache memory and stay,
+Perhaps it takes a short time to load program code into a cache memory,
 therefore the first elapsed time of qsort(3) is the largest.
 The largest value in the last 11 data is also omitted,
 because it may be sometimes huge.
