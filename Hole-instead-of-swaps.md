@@ -77,7 +77,7 @@ and **quick_xxx** is new quicksort using a hole.
 
 Calls and comparisons of quick_hole() are not so different from qsort_first().
 However, copies of quick_hole() is about **2/3** of qsort_first().  
-Processing time in microseconds (usec = xxx) is inaccurate in the debugging build program.
+Processing time in microseconds (usec = xxx) is inaccurate in the Debug build program.
 Nevertheless, quick_hole() appears faster than qsort_first().  
 
 The following chart exhibits accurate performance in various N by the **Release Build** Program.
