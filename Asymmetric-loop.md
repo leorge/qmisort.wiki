@@ -60,7 +60,7 @@ then the following recursive Quicksort() do nothing.
 [nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
 awk script to generate a same data.  
 [quick_random()](https://github.com/leorge/qmisort/blob/master/quick_random.c) :
-quicksort with hole called by **-r** option, pivot is a random element.  
+quicksort using hole called by **-r** option, pivot is a random element.  
 
 quick_hole() has simple symmetric loop,
 and quick_random() has asymmetric loop as above.
