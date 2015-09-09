@@ -95,7 +95,7 @@ is average of 10 random data by the following command.
 
 [evaluate.sh](https://github.com/leorge/qmisort/blob/master/evaluate.sh)
 is a shell script that generates a random data file and
-execute the Release Build Program in various size of element and various N.
+launches the Release Build Program in various size of element and various N.
 In this case, size is from 2^4 up to 2^4 (=16),
 and N is from 2^12 up to 2^26.  
 A sample output of the Release Build Program is below.  
@@ -108,7 +108,7 @@ The first field is a function name.
 10th field, surrounded by the square bracket,
 and the following 11 fields are elapsed time of the function.
 First data in the 10th field is omitted
-because every first execution time is a bit larger.
+because every first processing time is a bit larger.
 Perhaps it takes a short time to store program code into a cache memory and stay,
 therefore the first elapsed time of qsort(3) is the largest.
 The largest value in the last 11 data is also omitted,
