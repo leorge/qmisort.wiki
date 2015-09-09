@@ -31,12 +31,12 @@ For example, middle, median-of-3, random etc.
 
     $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fdwhrV 1
     arguments : -N 3000 -fdwhrV 1
-    qsort(3)       usec = 470   call = 0    compare = 16828   copy = 0
-    qsort_first()  usec = 73166 call = 2999 compare = 4504498 copy = 0
-    qsort_middle() usec = 659   call = 1976 compare = 31916   copy = 11856
-    qsort_med3()   usec = 749   call = 1976 compare = 33449   copy = 11856
-    quick_hole()   usec = 61999 call = 2999 compare = 4498500 copy = 5998
-    quick_random() usec = 643   call = 1810 compare = 31950   copy = 6619
+    qsort(3)       usec = 1390  call = 0    compare = 16828   copy = 0
+    qsort_first()  usec = 69254 call = 2999 compare = 4504498 copy = 0
+    qsort_middle() usec = 651   call = 1976 compare = 31916   copy = 11856
+    qsort_med3()   usec = 617   call = 1976 compare = 32681   copy = 11856
+    quick_hole()   usec = 57965 call = 2999 compare = 4498500 copy = 5998
+    quick_random() usec = 631   call = 1857 compare = 32665   copy = 6713
 [qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort using swaps called by **-d** option.
 Pivot is the middle element.  
