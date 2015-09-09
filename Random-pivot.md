@@ -32,7 +32,7 @@ The following commands repeats the test of reuse N times and output the largest 
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
 -R $N : Repeat the test N times  
--u : reuse random number in DEBUG build program.  
+-u : reuse random number in Debug build program.  
 tail : unix command to output the last part of files  
 awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.  
