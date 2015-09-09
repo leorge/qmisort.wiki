@@ -60,7 +60,7 @@ Sort -? shows command options.
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-The simplest conventional quicksort with swaps called by **-f** option.
+The simplest conventional quicksort using swaps called by **-f** option.
 Pivot is the first element.
 Loop structure is
 [optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
