@@ -2,15 +2,19 @@
 [Indirect sort](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
 reduce copies to nearly N.  
 
-    N=100000; src/random.awk $N | Debug/Sort -N $N -rD 0 -I q -V 1 |
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -rD 0 -I q -V 1
     arguments : -N 100000 -rD 0 -I q -V 1
-    qsort(3)         usec = 49480 call = 0     compare = 1536331 copy = 0
-    quick_random()   usec = 53743 call = 62942 compare = 2023386 copy = 871343
-    quick_pointer(*) usec = 62471 call = 62942 compare = 2023386 copy = 100008
-qsort_pointer() is an indirect quicksort.
-Pivot is median of random 3 elements by -V 3 option.
-Both qsort_hybrid() and qsort_pointer() are entire quicksort by -L 1 option.
-<!-- 100007 copies is nearly to N (=100000).-->
+    qsort(3)         usec = 57585 call = 0     compare = 1536115 copy = 0
+    quick_random()   usec = 57635 call = 62722 compare = 2063362 copy = 869390
+    quick_pmiddle(*) usec = 70717 call = 62722 compare = 2063362 copy = 100007
+[quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
+Quicksort called by **-I q** option.
+Pivot is the median element.  
+
+quick_random() doesn't use rand() function because -D 0 option inhibits it
+and random number is reset to 0.5 in the range [0.0, 1.0).
+Thus, calls and comparisons are the same:
+However, copis of quick_pmiddle() is nearly to N(=100000).  
 
 [Index](https://en.wikipedia.org/wiki/Index#Computer_science)
 is an array of pointers in C language.
