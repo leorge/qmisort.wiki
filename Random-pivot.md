@@ -189,7 +189,7 @@ where value of quick_hole at N=2^20 is 1.
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
 qsort is GNU library.
-qsort_first, qsort_middle, qsort_med3 are conventional quicksort with swaps and slower than qsort.
+qsort_first, qsort_middle, qsort_med3 are conventional quicksort using swaps and slower than qsort.
 quick_hole, quick_random and quick_random3 are using a hole and faster than qsort.
 quick_hole, is the fastest because of simpleness, but unguarded.
 quick_random3 is the second fastest, and **secure**.  
