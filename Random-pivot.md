@@ -154,7 +154,7 @@ the convergence is fast.
     9854 9863 9915 9976 10013 10128 10193
     9827 9836 9848 9886 10019 10070 10470
     9802 9804 9881 9896 9907 10018 10129
-quick_random3 : quicksort with hole called by -3 option.
+quick_random3 : quicksort using a hole called by -3 option.
 Pivot is the median of random 3 elements.
 The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
