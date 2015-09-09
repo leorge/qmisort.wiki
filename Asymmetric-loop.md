@@ -155,7 +155,7 @@ shuf : linux command to generate random permutations
 
 Shuffled 3 data :  
 
-    $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999;
+    $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999
     > done | shuf | Debug/Sort -N $N -hrD $N -V 1
     arguments : -N 10000 -hrD 10000 -V 1
     qsort(3)       usec = 3158   call = 0    compare = 104212   copy = 0
@@ -165,7 +165,7 @@ seq : linux command to print a sequence of numbers.
 
 100 data 100 times and shuffled :    
 
-    $ for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done;
+    $ for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done
     > done | shuf | tee data | Debug/Sort -N 10000 -hrD 100 -V 1
     arguments : -N 10000 -hrD 100 -V 1
     qsort(3)       usec = 4247 call = 0    compare = 120290 copy = 0
