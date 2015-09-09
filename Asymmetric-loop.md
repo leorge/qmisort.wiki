@@ -9,7 +9,7 @@ developed by
 [D. McIlroy](https://en.wikipedia.org/wiki/Douglas_McIlroy).
 However,
 **exclude continuous equal elements** from partitioning
-is enough to prevent from quadratic.  
+is easy enough to prevent from quadratic.  
 The following code is improved pseudo code.
 
     Quicksort(a[], lo, hi)
