@@ -15,10 +15,9 @@ holds a memory address of an array element A[x].
 A[x] is calculated as below.
 
     base_address_of_A + element_size * offset_x.
-A pointer holds the result,
-thus it is easy to access an array element.
-The byte size of the pointer does not depend on the size of the original array element,
+Byte size of the pointer does not depend on the size of the original array element,
 thus the pointer sort is faster than the array sort if the array element is large.  
+
 The following test compares pointer sort and array sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -rD 0 -I q -V 1
@@ -28,35 +27,33 @@ The following test compares pointer sort and array sort.
     quick_pmiddle(*) usec = 70717 call = 62722 compare = 2063362 copy = 100007
 [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
 Pointer sort of quicksort called by **-I q** option.
-Pivot is the median element.  
+Pivot is the middle element.  
+In this project,
+function **quick_p**xxxx() is indirect sort of quicksort.
 
 rand() function is inhibited in quick_random() by -D 0 option,
 then the random numbers are entirely reset to 0.5.
-Therefore, calls and comparisons of quick_random() and quick_pmiddle() are equal.
-However copies of quick_pmiddle() is reduced nearly to N(=100000).  
+Therefore, the number of calls and comparisons of quick_random() and quick_pmiddle() are equal.
+However the number of copies of quick_pmiddle() is reduced nearly to N(=100000) by cyclic permutation.  
 
-In this project,
-function **quick_p**xxxx() sorts
-an 
-
-Example of indirect sort is below.  
+Behavior of indirect sort is below.  
 
     ( a,  c,  d,  b)      Initial array.
     [&a, &c, &d, &b]      Make an index.
     [&a, &b, &c, &d]      Sort the index.
-    ( a,  c,  d,  b)      Pick up 1st index '&a' that points 1st element.
+    ( a,  c,  d,  b)      Pick up the 1st index '&a' that points the 1st element.
                           Do nothing.
-    ( a,  -,  d,  b) {c}  Pick up 2nd index '&b' that point 4th element.
-                          Remove 2nd element 'c' from array to a stock yard.
-    ( a,  b,  d,  -) {c}  Move 4th element 'b' to 2nd position.
-    ( a,  b,  -,  d) {c}  4th index '&d' points 3rd element,
-                          Move 3rd element 'd' to 4th position.
-    ( a,  b,  c,  d)      3rd index '&c' points 2nd element.
+    ( a,  -,  d,  b) {c}  Pick up the 2nd index '&b' that point the 4th element.
+                          Remove the 2nd element 'c' from array to a stock yard.
+    ( a,  b,  d,  -) {c}  Move the 4th element 'b' to the 2nd position.
+    ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd element,
+                          Move the 3rd element 'd' to the 4th position.
+    ( a,  b,  c,  d)      3rd index '&c' points the 2nd element.
                           That is the picked up position.
-                          Thus, restore saved 'b' to 2nd position.
-    ( a,  b,  c,  d)      Pick up 3rd index '&c' that points 3rd element.
+                          Thus, restore saved 'b' to the 2nd position.
+    ( a,  b,  c,  d)      Pick up the 3rd index '&c' that points the 3rd element.
                           Do nothing.
-    ( a,  b,  c,  d)      Pick up 4th index '&d' that points 4th element.
+    ( a,  b,  c,  d)      Pick up the 4th index '&d' that points the 4th element.
                           Do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
