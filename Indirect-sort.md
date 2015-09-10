@@ -15,6 +15,7 @@ The memory address of A[x] is calculated as below.
 
     base_address_of_A + element_size * offset_x.
 Byte size of the pointer does not depend on the size of the original array element,
+and access of a pointer is executed by one CPU instruction,
 thus the pointer sort is faster than the array sort if the array element is large.  
 
 The following test compares pointer sort and array sort.
@@ -29,7 +30,7 @@ Pointer sort of quicksort called by **-I q** option.
 Pivot is the middle element.  
 In this project,
 function **quick_p**xxxx() is a pointer sort of quicksort.
-Test program makes an index and reorders the original array by -I option.
+<!-- Test program makes an index and reorders the original array by -I option.-->
 
 rand() function is inhibited in quick_random() by -D 0 option,
 then the random numbers are entirely reset to 0.5.
