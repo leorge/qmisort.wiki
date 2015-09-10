@@ -14,7 +14,7 @@ holds a memory address of an array element A[x].
 The memory address of A[x] is calculated as below.
 
     base_address_of_A + element_size * offset_x.
-Byte size of the pointer does not depend on the size of the original array element,
+Byte size of a pointer does not depend on the size of the original array element,
 and access of a pointer is executed by one CPU instruction,
 thus the pointer sort is faster than the array sort if the array element is large.  
 
