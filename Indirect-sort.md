@@ -6,7 +6,6 @@ is :
 1. Make an index.
 1. Sort the index (pointer sort).
 1. Reorder the array by cyclic permutation.
-1. Discard the index.
 
 [Index](https://en.wikipedia.org/wiki/Index#Computer_science)
 is an array of pointers.
@@ -29,7 +28,8 @@ The following test compares pointer sort and array sort.
 Pointer sort of quicksort called by **-I q** option.
 Pivot is the middle element.  
 In this project,
-function **quick_p**xxxx() is indirect sort of quicksort.
+function **quick_p**xxxx() is a pointer sort of quicksort.
+Test program makes an index and reorders the original array by -I option.
 
 rand() function is inhibited in quick_random() by -D 0 option,
 then the random numbers are entirely reset to 0.5.
