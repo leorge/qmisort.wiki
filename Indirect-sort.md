@@ -9,20 +9,16 @@ is :
 1. Discard the index.
 
 [Index](https://en.wikipedia.org/wiki/Index#Computer_science)
-is an array of pointers in C language.
+is an array of pointers.
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
 holds a memory address of an array element A[x].
 A[x] is calculated as below.
 
     base_address_of_A + element_size * offset_x.
 A pointer holds the result,
-
-thus pointer sort is faster than array sort.
-because pointer sort moves an pointer by one CPU instruction
-instead of memcpy() in array sort.
-
-
-
+thus it is easy to access an array element.
+The byte size of the pointer does not depend on the size of the original array element,
+thus pointer sort is faster than array sort if array element is large.
 
 
 
