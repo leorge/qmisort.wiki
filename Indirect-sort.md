@@ -34,7 +34,8 @@ function **quick_p**xxxx() is indirect sort of quicksort.
 rand() function is inhibited in quick_random() by -D 0 option,
 then the random numbers are entirely reset to 0.5.
 Therefore, the number of calls and comparisons of quick_random() and quick_pmiddle() are equal.
-However the number of copies of quick_pmiddle() is reduced nearly to N(=100000) by cyclic permutation.  
+However the number of copies of quick_pmiddle() is reduced
+nearly to N(=100000) by the cyclic permutation.  
 
 Behavior of indirect sort is below.  
 
