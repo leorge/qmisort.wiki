@@ -1,7 +1,7 @@
 [**Rewriting now**]  
 Procedure of
 [**indirect sort**](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
-is below.  
+is :
 
 1. Make an index.
 1. Sort the index (pointer sort).
@@ -11,16 +11,17 @@ is below.
 [Index](https://en.wikipedia.org/wiki/Index#Computer_science)
 is an array of pointers in C language.
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
-holds a memory address of a variable,
-base address of an array,
-address of an array element,
-entry point of a function
-and so on.  
-To access A[x],
-memory address is calculated as below.
+holds a memory address of an array element A[x].
+A[x] is calculated as below.
 
-    base_address_of_array + element_size * offset_x.  
-A pointer holds the result of it.  
+    base_address_of_A + element_size * offset_x.
+A pointer holds the result,
+
+thus pointer sort is faster than array sort.
+because pointer sort moves an pointer by one CPU instruction
+instead of memcpy() in array sort.
+
+
 
 
 
