@@ -18,9 +18,8 @@ A[x] is calculated as below.
 A pointer holds the result,
 thus it is easy to access an array element.
 The byte size of the pointer does not depend on the size of the original array element,
-thus pointer sort is faster than array sort if array element is large.
-
-
+thus the pointer sort is faster than the array sort if the array element is large.  
+The following test compares pointer sort and array sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -rD 0 -I q -V 1
     arguments : -N 100000 -rD 0 -I q -V 1
@@ -28,13 +27,13 @@ thus pointer sort is faster than array sort if array element is large.
     quick_random()   usec = 57635 call = 62722 compare = 2063362 copy = 869390
     quick_pmiddle(*) usec = 70717 call = 62722 compare = 2063362 copy = 100007
 [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
-Quicksort called by **-I q** option.
+Pointer sort of quicksort called by **-I q** option.
 Pivot is the median element.  
 
-quick_random() doesn't use rand() function because -D 0 option inhibits it
-and random numbers are entirely reset to 0.5.
-Thus calls and comparisons are the same,
-however copies of quick_pmiddle() is reduced nearly to N(=100000).  
+rand() function is inhibited in quick_random() by -D 0 option,
+then the random numbers are entirely reset to 0.5.
+Therefore, calls and comparisons of quick_random() and quick_pmiddle() are equal.
+However copies of quick_pmiddle() is reduced nearly to N(=100000).  
 
 In this project,
 function **quick_p**xxxx() sorts
