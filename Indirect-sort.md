@@ -1,5 +1,5 @@
 [**Rewriting now**]  
-indirect sort is not a sorting algorithm,
+Indirect sort is not a sorting algorithm,
 but a sorting procedure as below.
 
 1. Create an index.
