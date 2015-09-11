@@ -36,7 +36,7 @@ function **quick_p**xxxx() is a pointer sorting quicksort.
 <!-- Test program makes an index and reorders the original array by -I option.-->
 
 rand() function is inhibited in quick_random() by -D 0 option,
-then the random numbers are entirely reset to 0.5.
+then the random numbers are reset to 0.5.
 Therefore the middle element is chosen as a pivot entirely,
 and the number of calls and comparisons are equal to quick_pmiddle().
 However the number of copies in quick_pmiddle() is reduced to nearly N(=100000).  
