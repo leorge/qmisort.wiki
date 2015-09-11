@@ -14,8 +14,7 @@ holds a memory address of an array element A[x].
 The memory address of A[x] is calculated as below.
 
     base_address_of_A + element_size * offset_x.
-A pointer holds the result of calculation,
-thus pointer access is simpler than array indexing.
+Therefore pointer access is simpler than array indexing.
 For example,
 Compare(p, q) is simpler than Compare(&A[i], &A[j]).  
 Byte size of a pointer does not depend on size of the input array element,
@@ -33,14 +32,14 @@ The following test compares pointer sort and array sort.
 Pointer sort of quicksort called by **-I q** option.
 Pivot is the middle element.  
 In this project,
-function **quick_p**xxxx() is a pointer sort of quicksort.
+function **quick_p**xxxx() is a pointer sorting quicksort.
 <!-- Test program makes an index and reorders the original array by -I option.-->
 
 rand() function is inhibited in quick_random() by -D 0 option,
 then the random numbers are entirely reset to 0.5.
-Therefore, the number of calls and comparisons of quick_random() and quick_pmiddle() are equal.
-However the number of copies of quick_pmiddle() is reduced
-nearly to N(=100000) by the cyclic permutation.  
+Therefore the middle element is chosen as a pivot entirely,
+and the number of calls and comparisons of quick_random() and quick_pmiddle() become equal.
+However the number of copies of quick_pmiddle() is reduced nearly to N(=100000).  
 
 Behavior of indirect sort is below.  
 
