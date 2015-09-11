@@ -16,7 +16,8 @@ The memory address of A[x] is calculated as below.
     base_address_of_A + element_size * offset_x.
 Therefore pointer access is simpler than array indexing.
 For example,
-Compare(p, q) is simpler than Compare(&A[i], &A[j]).  
+Compare(p, q) is simpler than Compare(&A[i], &A[j]).
+This is an advantage of C language.  
 Byte size of a pointer does not depend on size of the input array element,
 and cyclic permutation reduces the coping number to about N,
 thus indirect sort is suitable if the array element is large.  
