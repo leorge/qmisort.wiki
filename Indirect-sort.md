@@ -1,11 +1,11 @@
 [**Rewriting now**]  
-Procedure of
-[**indirect sort**](http://en.wikipedia.org/wiki/Sorting_algorithm#Memory_usage_patterns_and_index_sorting)
-is :
+indirect sort is not a sorting algorithm,
+but a sorting procedure as below.
 
-1. Make an index.
+1. Create an index.
 1. Sort the index (pointer sort).
 1. Reorder the array by cyclic permutation.
+1. Discard the index.
 
 [Index](https://en.wikipedia.org/wiki/Index#Computer_science)
 is an array of pointers.
