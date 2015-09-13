@@ -17,9 +17,9 @@ The memory address of A[x] is calculated as below.
 Therefore pointer access is simpler than array indexing.
 For example,
 Compare(p, q) is simpler than Compare(&A[i], &A[j]).
-This is an merit of C language.
+This is a merit of C language.
 Byte size of a pointer does not depend on size of the input array element,
-and cyclic permutation reduces the coping number to about N,
+and cyclic permutation reduces the number of copies to about N,
 thus indirect sort is suitable for the large element array.  
 
 The following test compares pointer sort and array sort.
