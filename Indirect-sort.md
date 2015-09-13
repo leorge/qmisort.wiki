@@ -50,8 +50,8 @@ Behavior of indirect sort is below.
     ( a,  c,  d,  b)      Pick up the 1st element '&a' that points the 1st
                           element of the array, thus do nothing.
     ( a,  -,  d,  b) {c}  Pick up the 2nd index '&b' that points the 4th element.
-                          The 2nd element 'b' is not at the 2nd position.
-                          Thus moves the 2nd element 'c' to a stock yard,
+                          The 2nd element 'b' is not at the 2 position, thus an
+                          element 'c' at the 2nd position is moved to a stock yard,
                           then, the 2nd element becomes a hole '-'.
     ( a,  b,  d,  -) {c}  Move the 4th element 'b' to the 2nd position.
     ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd element,
