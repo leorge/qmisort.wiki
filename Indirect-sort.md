@@ -51,10 +51,9 @@ Behavior of indirect sort is below.
                           element of the array, thus do nothing.
     ( a,  -,  d,  b) {c}  Pick up the 2nd index '&b' that points the 4th
                           element of the array.
-                          The element 'b' is not at the 2 position, thus
-                          an element 'c' at the 2nd position is moved to
-                          a stock yard, then the 2nd element becomes a
-                          hole '-'.
+                          The element 'b' is not at the 2 position, thus an
+                          element 'c' at the 2nd position is moved to a stock
+                          stock yard, then the 2nd element becomes a hole '-'.
     ( a,  b,  d,  -) {c}  Move the 4th element 'b' to the 2nd position.
     ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd element,
                           Move the 3rd element 'd' to the 4th position.
