@@ -44,13 +44,15 @@ However the number of copies in quick_pmiddle() is reduced to nearly N(=100000).
 
 Behavior of indirect sort is below.  
 
-    ( a,  c,  d,  b)      Initial array.
-    [&a, &c, &d, &b]      Make an index.
+    ( a,  c,  d,  b)      Input array enclosed in parentheses.
+    [&a, &c, &d, &b]      Make an index enclosed in square brackets.
     [&a, &b, &c, &d]      Sort the index.
-    ( a,  c,  d,  b)      Pick up the 1st index '&a' that points the 1st element.
-                          Do nothing.
-    ( a,  -,  d,  b) {c}  Pick up the 2nd index '&b' that point the 4th element.
-                          Remove the 2nd element 'c' from array to a stock yard.
+    ( a,  c,  d,  b)      Pick up the 1st element '&a' that points the 1st
+                          element of the array, thus do nothing.
+    ( a,  -,  d,  b) {c}  Pick up the 2nd index '&b' that points the 4th element.
+                          The 2nd element 'b' is not at the 2nd position.
+                          Thus moves the 2nd element 'c' to a stock yard,
+                          then, the 2nd element becomes a hole '-'.
     ( a,  b,  d,  -) {c}  Move the 4th element 'b' to the 2nd position.
     ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd element,
                           Move the 3rd element 'd' to the 4th position.
