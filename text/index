@@ -1,7 +1,17 @@
-$ #
+#!/bin/sh
+sed -i -e '1,/^@/!d' $0     # delete data part
+#
 $ # Compare array sorting and index sorting.
-$ #
-$ for i in `seq 1 10`; do echo $i; src/evaluate.sh 10 20 -haxV 3 -L 1; done
+#
+#   -r   : quicksort - pivot is a Random element with hole.
+#   -D 0 : Depth 0 thus inhibits rand().
+#   -I q : Pointer sorting quicksort - pivot is the middle element with swaps.
+#
+for i in `seq 1 10`; do echo $i
+   src/evaluate.sh 10 20 -rD 0 -I q
+done | tee -a $0
+exit
+@
 1
 size=16      12   13   14    15    16    17     18     19     20
 qsort        727  1582 3247  7383  15706 33374  71668  151530 309847
