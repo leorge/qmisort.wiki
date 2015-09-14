@@ -48,13 +48,12 @@ Behavior of indirect sort is below.
     [&a, &c, &d, &b]      Make an index enclosed in square brackets.
     [&a, &b, &c, &d]      Sort the index.
     ( a,  c,  d,  b)      The 1st destination is the 1st position in the array.
-                          Pick up the 1st index '&a' that points the 1st position
-in the array. thus do nothing.
-    ( a,  -,  d,  b) {c}  The 
-Pick up the 2nd index '&b' that does not points
-                          the 2nd position, thus an element 'c' at the 2nd
-                          position is moved a temporary area, then the 2nd
-                          position becomes a hole '-'.
+                          Pick up the 1st index '&a' that points the 1st
+                          position in the array. thus do nothing.
+    ( a,  -,  d,  b) {c}  The 2nd destination is the 2nd position. Pick up the
+                          2nd index '&b' that does not points the destination.
+                          thus an element 'c' at the 2nd position is saved to {}.
+                          {}, then the 2nd position becomes a hole '-'.
     ( a,  b,  d,  -) {c}  Move the element 'b' from the 4th position to the
                           2nd position, then the 4th position becomes a hole.
     ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position,
