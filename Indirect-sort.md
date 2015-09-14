@@ -50,7 +50,7 @@ Behavior of indirect sort is below.
     ( a,  c,  d,  b)      The 1st destination is the 1st position in the array.
                           Pick up the 1st index '&a' that points the 1st
                           position in the array. thus do nothing.
-    ( a,  -,  d,  b) {c}  The 2nd destination is the 2nd position. Pick up the
+    ( a,  -,  d,  b) {c}  The next destination is the 2nd position. Pick up the
                           2nd index '&b' that does not points the destination.
                           The 2nd element 'c' is moved to a temporary area {},
                           then the 2nd position becomes a hole '-'.
