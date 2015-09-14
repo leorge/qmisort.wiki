@@ -56,11 +56,11 @@ Behavior of indirect sort is below.
                           then the 2nd position becomes a hole '-'.
     ( a,  b,  d,  -) {c}  Fill the hole with the 4th element 'b', then the 4th
                           position becomes a next hole.
-    ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position, thus fill the
-                          hole with the 3rd element 'd', then the 3rd position
-                          becomes a hole.
-    ( a,  b,  c,  d)      3rd index '&c' points the 2nd element; the destination.
-                          Restore saved 'b' to the 2nd position.
+    ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position that is not
+                          the destination, thus fill the hole with the 3rd
+                          element 'd', then the 3rd position becomes a next hole.
+    ( a,  b,  c,  d)      3rd index '&c' points the 2nd position. It is the
+                          destination, thus restore saved 'b' to the hole.
     ( a,  b,  c,  d)      Pick up the 3rd index '&c' that points the 3rd element.
                           Do nothing.
     ( a,  b,  c,  d)      Pick up the 4th index '&d' that points the 4th element.
