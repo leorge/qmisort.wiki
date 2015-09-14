@@ -52,7 +52,7 @@ Behavior of indirect sort is below.
                           position in the array. thus do nothing.
     ( a,  -,  d,  b) {c}  The next destination is the 2nd position. Pick up the
                           2nd index '&b' that does not points the destination.
-                          Thus, move the 2nd element 'c' to a temporary area {},
+                          Thus, move the 2nd element 'c' to a temporary area{},
                           then the 2nd position becomes a hole '-'.
     ( a,  b,  d,  -) {c}  Fill the hole with the 4th element 'b', then the 4th
                           position becomes a next hole.
