@@ -60,12 +60,13 @@ Behavior of indirect sort is below.
     ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position that is not
                           the destination, thus fill the hole with the 3rd
                           element 'd', then the 3rd position becomes a next hole.
-    ( a,  b,  c,  d)      3rd index '&c' points the 2nd position that is the
+    ( a,  b,  c,  d) {-}  3rd index '&c' points the 2nd position that is the
                           destination, thus restore saved 'b' to the hole.
     ( a,  b,  c,  d)      Next destination is the 3rd position. The 3rd index
                           '&c' points the destination, thus do nothing.
     ( a,  b,  c,  d)      Next destination is the 4th position. The 4th index
                           '&d' points the destination, thus do nothing.
+    [ ]                   Discard the index.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
 The following charts exhibits performance in various element size and N
