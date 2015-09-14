@@ -52,7 +52,7 @@ Behavior of indirect sort is below.
                           position in the array. thus do nothing.
     ( a,  -,  d,  b) {c}  The next destination is the 2nd position. Pick up the
                           2nd index '&b' that does not points the destination.
-                          The 2nd element 'c' is moved to a temporary area {},
+                          Thus, move the 2nd element 'c' to a temporary area {},
                           then the 2nd position becomes a hole '-'.
     ( a,  b,  d,  -) {c}  Fill the hole with the 4th element 'b', then the 4th
                           position becomes a next hole.
@@ -61,10 +61,10 @@ Behavior of indirect sort is below.
                           element 'd', then the 3rd position becomes a next hole.
     ( a,  b,  c,  d)      3rd index '&c' points the 2nd position. It is the
                           destination, thus restore saved 'b' to the hole.
-    ( a,  b,  c,  d)      Pick up the 3rd index '&c' that points the 3rd element.
-                          Do nothing.
-    ( a,  b,  c,  d)      Pick up the 4th index '&d' that points the 4th element.
-                          Do nothing.
+    ( a,  b,  c,  d)      The next destination is the 3rd position. The 3rd
+                          index '&c' points the destination. Thus, do nothing.
+    ( a,  b,  c,  d)      The next destination is the 4th position. The 4th
+                          index '&d' points the destination. Thus, do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
 The following charts exhibits performance in various element size and N
