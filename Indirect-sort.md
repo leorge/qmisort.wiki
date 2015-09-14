@@ -47,19 +47,19 @@ Behavior of indirect sort is below.
     ( a,  c,  d,  b)      Input array enclosed in parentheses.
     [&a, &c, &d, &b]      Make an index enclosed in square brackets.
     [&a, &b, &c, &d]      Sort the index.
-    ( a,  c,  d,  b)      Pick up the 1st index '&a' that points the 1st
-                          position in the array, thus do nothing.
-    ( a,  -,  d,  b) {c}  Pick up the 2nd index '&b' that points the 4th
-                          position. The element 'b' is not at the 2nd 
-                          position, thus an element 'c' at the 2nd position
-                          is moved a stock stock yard, then the 2nd position
-                          becomes a hole '-'.
-    ( a,  b,  d,  -) {c}  Move the element 'b' at the 4th position to the 2nd
-                          position, then the 4th position becomes a hole '-'.
+    ( a,  c,  d,  b)      The first destination is the 1st position in the
+index. Pick up the 1st index '&a' that points the 1st
+                          position in the array. thus do nothing.
+    ( a,  -,  d,  b) {c}  Pick up the 2nd index '&b' that does not points
+                          the 2nd position, thus an element 'c' at the 2nd
+                          position is moved a temporary area, then the 2nd
+                          position becomes a hole '-'.
+    ( a,  b,  d,  -) {c}  Move the element 'b' from the 4th position to the
+                          2nd position, then the 4th position becomes a hole.
     ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position,
                           Move the 3rd element 'd' to the 4th position.
     ( a,  b,  c,  d)      3rd index '&c' points the 2nd element.
-                          That is the picked up position.
+                          That is the first picked up position.
                           Thus, restore saved 'b' to the 2nd position.
     ( a,  b,  c,  d)      Pick up the 3rd index '&c' that points the 3rd element.
                           Do nothing.
