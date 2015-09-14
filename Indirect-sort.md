@@ -47,10 +47,11 @@ Behavior of indirect sort is below.
     ( a,  c,  d,  b)      Input array enclosed in parentheses.
     [&a, &c, &d, &b]      Make an index enclosed in square brackets.
     [&a, &b, &c, &d]      Sort the index.
-    ( a,  c,  d,  b)      The first destination is the 1st position in the
-index. Pick up the 1st index '&a' that points the 1st
-                          position in the array. thus do nothing.
-    ( a,  -,  d,  b) {c}  Pick up the 2nd index '&b' that does not points
+    ( a,  c,  d,  b)      The 1st destination is the 1st position in the
+                          array. Pick up the 1st index '&a' that points the
+                          1st position in the array. thus do nothing.
+    ( a,  -,  d,  b) {c}  The 
+Pick up the 2nd index '&b' that does not points
                           the 2nd position, thus an element 'c' at the 2nd
                           position is moved a temporary area, then the 2nd
                           position becomes a hole '-'.
