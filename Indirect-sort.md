@@ -73,13 +73,13 @@ The following charts exhibits performance in various element size and N
 to compare array sort and indirect sort.
 Y axis is normalized **elapsed time / *n*log(*n*)** 
 where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.  
-![index16](https://github.com/leorge/qmisort/wiki/images/index16.png)  
-![index64](https://github.com/leorge/qmisort/wiki/images/index64.png)  
-![index256](https://github.com/leorge/qmisort/wiki/images/index256.png)    
-![index1024](https://github.com/leorge/qmisort/wiki/images/index1024.png)    
-Raw data : [here](https://github.com/leorge/qmisort/wiki/text/index).  
+![indirect16](https://github.com/leorge/qmisort/wiki/images/indirect16.png)  
+![indirect64](https://github.com/leorge/qmisort/wiki/images/indirect64.png)  
+![indirect256](https://github.com/leorge/qmisort/wiki/images/indirect256.png)    
+![indirect1024](https://github.com/leorge/qmisort/wiki/images/indirect1024.png)    
+Raw data : [here](https://github.com/leorge/qmisort/wiki/text/indirect).  
 
-Indirect sorts are faster than array sort when the size of element is greater than 256 bytes.
+Indirect sorts are faster than array sort when the size of element is larger than 256 bytes.
 This is a merit of indirect sort.
 However,
 Indirect sort rises
