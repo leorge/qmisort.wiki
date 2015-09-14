@@ -52,15 +52,15 @@ Behavior of indirect sort is below.
                           position in the array. thus do nothing.
     ( a,  -,  d,  b) {c}  The 2nd destination is the 2nd position. Pick up the
                           2nd index '&b' that does not points the destination.
-                          thus the 2nd element 'c' is moved to a temporay area {},
+                          The 2nd element 'c' is moved to a temporary area {},
                           then the 2nd position becomes a hole '-'.
-    ( a,  b,  d,  -) {c}  Move the element 'b' from the 4th position to the
-                          2nd position, then the 4th position becomes a hole.
-    ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position,
-                          Move the 3rd element 'd' to the 4th position.
-    ( a,  b,  c,  d)      3rd index '&c' points the 2nd element.
-                          That is the first picked up position.
-                          Thus, restore saved 'b' to the 2nd position.
+    ( a,  b,  d,  -) {c}  Fill the hole with the 4th element 'b', then the 4th
+                          position becomes a next hole.
+    ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position, thus fill the
+                          hole with the 3rd element 'd', then the 3rd position
+                          becomes a hole.
+    ( a,  b,  c,  d)      3rd index '&c' points the 2nd element; the destination.
+                          Restore saved 'b' to the 2nd position.
     ( a,  b,  c,  d)      Pick up the 3rd index '&c' that points the 3rd element.
                           Do nothing.
     ( a,  b,  c,  d)      Pick up the 4th index '&d' that points the 4th element.
