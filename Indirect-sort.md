@@ -49,7 +49,7 @@ Behavior of indirect sort is below.
     [&a, &b, &c, &d]      Sort the index.
     ( a,  c,  d,  b)      The 1st destination is the 1st position in the array.
                           Pick up the 1st index '&a' that points the 1st
-                          position. thus do nothing.
+                          position, thus do nothing.
     ( a,  -,  d,  b) {c}  The next destination is the 2nd position. Pick up the
                           2nd index '&b' that does not points the destination,
                           thus move the 2nd element 'c' to a temporary area {},
