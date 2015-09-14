@@ -63,9 +63,9 @@ Behavior of indirect sort is below.
     ( a,  b,  c,  d)      3rd index '&c' points the 2nd position that is the
                           destination, thus restore saved 'b' to the hole.
     ( a,  b,  c,  d)      The next destination is the 3rd position. The 3rd
-                          index '&c' points the destination, thus, do nothing.
+                          index '&c' points the destination, thus do nothing.
     ( a,  b,  c,  d)      The next destination is the 4th position. The 4th
-                          index '&d' points the destination, thus, do nothing.
+                          index '&d' points the destination, thus do nothing.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
 The following charts exhibits performance in various element size and N
