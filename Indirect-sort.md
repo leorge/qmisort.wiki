@@ -45,7 +45,7 @@ However the number of copies in quick_pmiddle() is reduced to nearly N(=100000).
 Behavior of indirect sort is below.  
 
     ( a,  c,  d,  b)      Input array enclosed in parentheses.
-    [&a, &c, &d, &b]      Make an index enclosed in square brackets.
+    [&a, &c, &d, &b]      Create an index enclosed in square brackets.
     [&a, &b, &c, &d]      Sort the index.
     ( a,  c,  d,  b)      The 1st destination is the 1st position in the array.
                           Pick up the 1st index '&a' that points the 1st
