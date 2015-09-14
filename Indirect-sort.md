@@ -58,7 +58,7 @@ Behavior of indirect sort is below.
                           position becomes a next hole.
     ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position that is not
                           the destination, thus fill the hole with the 3rd
-                          element 'd', then the 3rd position becomes a next hole.
+                          element 'd', then the 3rd position becomes a next hole
     ( a,  b,  c,  d)      3rd index '&c' points the 2nd position. It is the
                           destination, thus restore saved 'b' to the hole.
     ( a,  b,  c,  d)      The next destination is the 3rd position. The 3rd
