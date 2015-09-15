@@ -1,3 +1,4 @@
+[**Rewriting now**]  
 [Merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 divides a list to two sub-lists,
 sorts them recursively and merges them back to the list.
