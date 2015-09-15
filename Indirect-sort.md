@@ -14,11 +14,12 @@ holds a memory address of an array element A[x].
 The memory address of A[x] is calculated as below.
 
     base_address_of_A + element_size * offset_x.
-Therefore pointer access is simpler than array indexing.
+A pointer holds the result of calculation,
+thus pointer access is simpler than array indexing.
 For example,
 Compare(p, q) is simpler than Compare(&A[i], &A[j]).
 This is a merit of C language.
-Byte size of a pointer does not depend on size of the input array element,
+Byte size of a pointer does not depend on size of the array element,
 and cyclic permutation reduces the number of copies to about N,
 thus indirect sort is suitable for the large element array.  
 
@@ -33,11 +34,11 @@ The following test compares pointer sort and array sort.
 Pointer sorting quicksort called by **-I q** option.
 Pivot is the middle element.  
 In this project,
-function **quick_p**xxxx() is a pointer sorting quicksort.
+function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
 <!-- Test program makes an index and reorders the original array by -I option.-->
 
 rand() function is inhibited in quick_random() by -D 0 option,
-then the random numbers are reset to 0.5.
+then any random numbers are reset to 0.5.
 Therefore the middle element is chosen as a pivot entirely,
 and the number of calls and comparisons are equal to quick_pmiddle().
 However the number of copies in quick_pmiddle() is reduced to nearly N(=100000).  
@@ -47,12 +48,14 @@ Behavior of indirect sort is below.
     ( a,  c,  d,  b)      Input array enclosed in parentheses.
     [&a, &c, &d, &b]      Create an index enclosed in square brackets.
     [&a, &b, &c, &d]      Sort the index.
+                          &a points the 1st element, &b points the 4th element.
+                          &c points the 2nd element, &d points the 3rd element.
     ( a,  c,  d,  b)      The 1st destination is the 1st position in the array.
                           Pick up the 1st index '&a' that points the 1st
-                          position, thus do nothing.
+                          position, that is the destination, thus do nothing.
     ( a,  -,  d,  b) {c}  Next destination is the 2nd position. Pick up the
                           2nd index '&b' that does not points the destination,
-                          thus move the 2nd element 'c' to a temporary area {},
+                          thus save the 2nd element 'c' to a temporary area {},
                           then the 2nd position becomes a hole '-'.
     ( a,  b,  d,  -) {c}  Picked up index '&b' points the 4th position, thus
                           fill the hole with the 4th element 'b', then the 4th
