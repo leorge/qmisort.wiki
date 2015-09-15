@@ -196,8 +196,8 @@ quick_random3 is the second fastest, and **secure**.
 The following test investigates quick_random3() for various data sequences.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
-    > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk median3.awk swap3.pl \
-    > middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
+    > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
+    > swap3.pl middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
     > Debug/Sort -N $N -3D 3 -V 1 | tail -1 | 
     > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
     random.awk     usec = 49417 call = 62638 compare = 1810019 copy = 892100
@@ -210,6 +210,7 @@ The following test investigates quick_random3() for various data sequences.
     nn1n.awk       usec = 1494  call = 2     compare = 100003  copy = 10
     nnn1.awk       usec = 2967  call = 2     compare = 196377  copy = 10
     sorted.awk     usec = 32378 call = 58876 compare = 1508264 copy = 217751
+    reverse.awk    usec = 34347	call = 63697 compare = 1520441 copy = 338248
     median3.awk    usec = 31406 call = 69954 compare = 1539105 copy = 260625
     swap3.pl       usec = 34206 call = 66494 compare = 1679074 copy = 584461
     middle.pl      usec = 41698 call = 66608 compare = 1700698 copy = 657231
