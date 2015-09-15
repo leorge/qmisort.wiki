@@ -101,7 +101,7 @@ The second line is depth 1,
 then the worst case is rare.
 5th line or after is deep enough, thus -D 5 option solves it.
 
-Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also wrong.  
+Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) also is wrong.  
 
     $ src/valley.awk 16 | xargs echo   # example
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
