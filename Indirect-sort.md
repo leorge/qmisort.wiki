@@ -82,7 +82,8 @@ where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.
 ![indirect1024](https://github.com/leorge/qmisort/wiki/images/indirect1024.png)    
 Raw data : [here](https://github.com/leorge/qmisort/wiki/text/indirect).  
 
-Indirect sorts are faster than array sort when the size of element is larger than 256 bytes.
+When a size of element is larger than 256 bytes,
+an indirect sort quick_pmiddle is faster than an array sort quick_random.
 This is a merit of indirect sort.
 However,
 Indirect sort rises
@@ -90,7 +91,7 @@ when **N > 2^18** in **16** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
 This is a demerit of indirect sort.
 Size of cache memory cause this behavior.
-My PC has 9MiB and sizeof(void \*) is 8;
+My PC has 9MiB cache and sizeof(void \*) is 8;
 log2(9\*1024\*1024/(**16**+8))=**18.58**,
 and log2(9\*1024\*1024/(**64**+8))=**17.00**.
 I guess when all of data can't stay in cache memory,
