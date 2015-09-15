@@ -5,7 +5,7 @@ qsort_hybrid() has 4 options to choose a pivot.
 **-V r** option chooses a single random element.
 **-V 3** option chooses a median of random 3 elements;
 the first element is chosen in the first N/3 elements at random,
-and distances between element are also N/3.
+and distances between element also are N/3.
 Three pointers p1, p2, p3 hold pointer to them,
 and compared as below.
 
