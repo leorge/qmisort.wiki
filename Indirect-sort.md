@@ -98,7 +98,7 @@ I guess when all of data can't stay in cache memory,
 memory stall comes up and performance falls.
 Array sort is flat while element size is small,
 because partition is shrunk enough for cache memory after several divisions.
-**Space locality** is a merit of array sort of quicksort.  
+**Space locality** is a merit of array sorting quicksort.  
 If an external benchmark tool is used to measure performances,
 it shares cache memory and indirect sort might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).
