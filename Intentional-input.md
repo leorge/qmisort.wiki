@@ -68,7 +68,7 @@ generates a killer data for it.
     qsort_middle() usec = 822688 call = 9999 compare = 50014998 copy = 29997
     quick_random() usec = 3287   call = 6577 compare = 138535   copy = 49709
 
-qsort_med3() has also a weak point.
+qsort_med3() also has a weak point.
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
 generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
