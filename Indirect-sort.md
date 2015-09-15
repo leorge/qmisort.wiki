@@ -84,7 +84,7 @@ Raw data : [here](https://github.com/leorge/qmisort/wiki/text/indirect).
 
 When a size of element is larger than 256 bytes,
 quick_pmiddle is faster than quick_random:
-This is a advantage of indirect sort.
+This is an advantage of indirect sort.
 However,
 Indirect sort rises
 when **N > 2^18** in **16** bytes/element,
@@ -92,8 +92,8 @@ and when **N > 2^17** in **64** bytes/element.
 This is a disadvantage of indirect sort.
 Size of cache memory cause this behavior.
 My PC has 9MiB cache and size of a pointer is 8 bytes;
-log2(9\*1024\*1024/(**16**+8))=**18.58** in 16 bytes/element,
-and log2(9\*1024\*1024/(**64**+8))=**17.00** in 64 bytes/element.
+log2(9\*1024\*1024/(16+8))=**18.58** in 16 bytes/element,
+and log2(9\*1024\*1024/(64+8))=**17.00** in 64 bytes/element.
 I guess when all of data can't stay in cache memory,
 memory stall comes up and performance falls.
 Array sort is flat while element size is small,
