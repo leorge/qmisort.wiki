@@ -1,11 +1,12 @@
-Time complexity of both qsort_first() and quick_hole() are quadratic for sorted data.
+Time complexity of both qsort_first() and quick_hole() are quadratic
+for sorted data or sorted data in reverse order;
+represented as *O*(*n*^2) in
+[big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 Because every partition is divided into a last/first element and others.
 Thus number of elements decreases by one such as n-1, n-2, n-3....
 Thus, amount of comparisons is about (N^2)/2 times.
-This is represented to *O*(*n*^2) in
-[big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
-    $ src/sorted.awk 12 | xargs echo   # output sample
+    $ src/sorted.awk 12 | xargs echo   # output sample of sorted data
     00 01 02 03 04 05 06 07 08 09 10 11
     $ for N in 1000 2000 3000; do src/sorted.awk $N |
     > Debug/Sort -N $N -fhV 1; done
@@ -21,12 +22,20 @@ This is represented to *O*(*n*^2) in
     qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
     qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
     quick_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
+    $ src/reverse.awk 12 | xargs echo  # Sorted data in reverse order
+    11 10 09 08 07 06 05 04 03 02 01 00
+    $ N=3000; src/reverse.awk $N | Debug/Sort -N $N -fhV 1
+    arguments : -N 3000 -fhV 1
+    qsort(3)      usec = 1052  call = 0    compare = 18076   copy = 0
+    qsort_first() usec = 70917 call = 2999 compare = 4502998 copy = 4500
+    quick_hole()  usec = 61432 call = 2999 compare = 4498500 copy = 7498
 [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
 print a sequence of numbers (0..$N-1).  
-<!-- Comparisons of quick_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
-Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1.  -->
 
-Choice of another element as a pivot solve the issue.
+The number of comparisons of quick_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
+<!-- Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1. -->
+
+Choice of another element as a pivot solves the issue.
 For example, middle, median-of-3, random etc.  
 
     $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fdwhrV 1
