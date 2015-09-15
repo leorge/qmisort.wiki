@@ -32,7 +32,7 @@ Thus, amount of comparisons is about (N^2)/2 times.
 [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
 print a sequence of numbers (0..$N-1).  
 
-The number of comparisons of quick_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
+The number of comparisons in quick_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
 <!-- Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1. -->
 
 Choice of another element as a pivot solves the issue.
