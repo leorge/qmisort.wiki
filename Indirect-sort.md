@@ -102,7 +102,7 @@ If an external benchmark tool is used to measure performances,
 it shares cache memory and indirect sort might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).  
 
-Reference :
+Reference :  
 [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth).
 The Art of Computer Programming,
 Volume 3: Sorting and Searching,
