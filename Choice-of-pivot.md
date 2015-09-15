@@ -15,7 +15,7 @@ and compared as below.
 **-V v** option chooses a median of k (default is 5) elements with index table.
 k is modified by `(k-1) OR 1` to be odd number.
 The first element is chosen in the first N/k elements at random,
-and distances between element are also N/k.
+and distances between element also are N/k.
 The index table holds k pointers,
 and partial array is sorted in the side that includes middle element.  
 
