@@ -64,7 +64,7 @@ This is another **advantage**.
     quick_random3() usec = 53774 call = 62718 compare = 1735337 copy = 901048
 The number of comparisons in merge sort is the least.  
 
-However, merge sort have 2 **disadvantages** to quicksort.  
+However, merge sort has 2 **disadvantages** to quicksort.  
 Space complexity of quicksort is *O*(log(*n*)),
 and that of merge sort is *O*(*n*).  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
@@ -90,7 +90,7 @@ that copies an source array and use them alternately.
     A : (0, 1, 2, 3)        Discard B
 The copy of source array requires a large memory if N is large.  
 
-Copies in merge_sort() is much more than quicksort.
+The number of copies in merge_sort() is much more than quicksort.
 In Quicksort, probability of copies after comparisons is about 0.5.
 In merge_sort(), copies are comparisons + calls; 1536218 + 99999 = 1636217.
 This is another **disadvantage**.
