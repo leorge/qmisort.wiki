@@ -32,16 +32,16 @@ The number of comparisons for random data is less than it.
     qsort(3)     usec = 375   call = 0    compare = 8932 copy = 0
     merge_sort() usec = 362   call = 1023 compare = 8932 copy = 9955
     $ # The number of comparisons is at the 10th field.
-    $ N=1024; for i in `seq 1 10`; do src/random.awk $N |
+    $ for i in `seq 1 10`; do src/random.awk $N |
     > Debug/Sort -N $N -mV 1 | tail -1; sleep 1; done |
     > awk '{print $10}' | xargs echo
     8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
     $ src/esd.awk 8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
     mean = 8949 esd = 17   0 %
-The numbers of copies and calls are reduced from the worst case.
 Any comparisons are less than 9217.
-Comparisons and copies in a random case is not so different from the worst case.
-In the case above, comparisons is only 2% increased: 983041/965558=1.018.
+The numbers of copies and calls are reduced from the worst case,
+but not so different.
+In the case above, comparisons is only 3% increased: 9217/8949=1.03.
 This is a **merit** of merge sort.
 In the worst case,
 [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
