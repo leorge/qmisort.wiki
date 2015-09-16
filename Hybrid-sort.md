@@ -44,7 +44,7 @@ The number of comparisons for random data is less than the worst case.
 The numbers of copies and calls are decreased from the worst case,
 but not so different.
 In the number of comparisons,
-The worst case is only 3% increased from random case: 9217/8949=1.03.
+the worst case is only 3% increased from random case: 9217/8949=1.03.
 Thus, we need not worry about the worst case.
 This is a **merit** of merge sort.  
 
