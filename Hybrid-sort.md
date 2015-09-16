@@ -26,9 +26,9 @@ The number of remained single element is equal to the number of calls B is 1023.
 They are appended to a merged array without comparison,
 therefore the number of comparisons is A-B = 10240-1023 = 9217.
 The number of calls is N-1 because a recursive call is
-equal to insert a gap between 2 elements.
+equal to inserting a gap between 2 elements.
 
-The number of comparisons for random data is less than it.
+The number of comparisons for random data is less than the worst case.
 
     $ N=1024; src/random.awk $N | Debug/Sort -N $N -mV 1
     arguments : -N 1024 -mV 1
