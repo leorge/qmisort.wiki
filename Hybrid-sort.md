@@ -40,40 +40,6 @@ The number of comparisons for random data is less than it.
     mean = 8949 esd = 17   0 %
 The numbers of copies and calls are reduced from the worst case.
 Any comparisons are less than 9217.
-
-<!--
-    $ seq -w 0 99999| Debug/Sort -N $N -mV 1      # best case: sorted data
-    arguments : -N 65536 -mV 1
-    qsort(3)     usec = 18430 call = 0     compare = 524288 copy = 0
-    merge_sort() usec = 15696 call = 65535 compare = 524288 copy = 589823
-    $ src/nnnn.awk $N | Debug/Sort -N $N -mV 1    # another best case: same data
-    arguments : -N 65536 -mV 1
-    qsort(3)     usec = 16167 call = 0     compare = 524288 copy = 0
-    merge_sort() usec = 21420 call = 65535 compare = 524288 copy = 589823
--->
-<!-- All of calls are 1+2+4+8+...+2^15=2^16-1=65535.  -->
-<!--
-In the best case,
-all of elements in a list is not larger than another list.
-When a list becomes empty,
-the another list is entirely remained and appended to the merge list without comparison.
-Thus, about N/2 elements are compared in every recursion depth.
-Depth of recursion is log2(N).
-Therefore comparisons is about **N\*log2(N)/2**.
-When N=2^16=65536, comparisons is 65536\*16/2=524288.
-See above.  
-The remained element is appended to the merge list without comparison.
-Thus, the number of merged lists is the number of remained elements.
-At the depth d(=0,...,log2(N) -1),
-There are about 2^d lists.
-Therefore comparisons is about N\*log2(N)-(1+2+4+8+..+2^(log2(N)-1))
-= N\*log2(N)-(N-1)
-~ **N\*log2(N)-N**.
-**-N** is the factor of remained elements.
-When N=2^16=65536, comparisons is 65536\*16-65535=983041.  
-The factor can't be ignored,
-therefore comparisons of worst case is less than 2 times of the best case.  
--->
 Comparisons and copies in a random case is not so different from the worst case.
 In the case above, comparisons is only 2% increased: 983041/965558=1.018.
 This is a **merit** of merge sort.
