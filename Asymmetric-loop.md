@@ -69,7 +69,8 @@ Thus, quick_random() exits loop soon then calls is 1 and comparisons is N-1,
 Note that outer loop stops at equal element.
 If the outer loop watches continuous eq elements like inner loop,
 and input data is zigzag(n, 1, n, 1, ..., n, 1),
-time complexity becomes quadratic.
+[time complexity](https://en.wikipedia.org/wiki/Time_complexity)
+becomes quadratic.
 When a pivot is n, outer loop reaches to the second last element and sets eq to hi-1,
 then partition() returns hi-1 and hi.
 Thus, the first recursive call is Quicksort(a, lo, hi-2):
