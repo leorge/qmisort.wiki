@@ -5,7 +5,7 @@ sorts them recursively and merges them back to the array.
 In the merging,
 when a sub-array empties,
 another sub-array is appended to the array without comparison.
-Therefore, if a single element is remained,
+Therefore, if a single element is remained in every merging,
 the number of comparisons becomes maximum.
 
     $ src/merge.pl 8 | xargs echo
