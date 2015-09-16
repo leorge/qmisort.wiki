@@ -26,6 +26,7 @@ The number of remained single element is equal to the number of calls:
 1+2+4+8+...+2^9 = 2^10-1 = 1023. --(2)  
 They are appended to a merged array without comparison,
 therefore the number of comparisons is (1)-(2): 10240-1023=9217.  
+
 The number of comparisons for random data is less than it.
 
     $ N=1024; src/random.awk $N | Debug/Sort -N $N -mV 1
