@@ -1,24 +1,38 @@
 [**Rewriting now**]  
 [Merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-divides a list to two sub-lists,
-sorts them recursively and merges them back to the list.
+divides an array to two half sub-array,
+sorts them recursively and merges them back to the array.
 In the merging,
-when a sub-list empties,
-another sub-list is appended to the list without comparison.
-Therefore, if only **one** element is held,
-then comparisons of merge sort is the largest.
+when a sub-array empties,
+remaining sub-array is appended to the array without comparison.
+Therefore, if a single element is remained,
+the number of comparisons becomes maximum.
 
     $ src/merge.pl 8 | xargs echo
     7 3 5 1 6 2 4 0
-    $ N=`echo 2^16 | bc`
-    $ src/merge.pl $N | Debug/Sort -N $N -mV 1    # intentional worst data
-    arguments : -N 65536 -mV 1
-    qsort(3)     usec = 19596 call = 0     compare = 983041 copy = 0
-    merge_sort() usec = 25013 call = 65535 compare = 983041 copy = 1048576
-    $ src/random.awk $N | Debug/Sort -N $N -mV 1  # random data
-    arguments : -N 65536 -mV 1
-    qsort(3)     usec = 36381 call = 0     compare = 965556 copy = 0
-    merge_sort() usec = 37699 call = 65535 compare = 965556 copy = 1031091
+    $ N=`echo 2^10 | bc`; src/merge.pl $N | Debug/Sort -N $N -mV 1
+    arguments : -N 1024 -mV 1
+    qsort(3)     usec = 470   call = 0    compare = 9217 copy = 0
+    merge_sort() usec = 272   call = 1023 compare = 9217 copy = 10240
+The depth of recursion is 10 and N=2^10=1024,
+thus the number of copies is 1024*10=10240.
+The number of calls is 1+2+4+8+...+2^9=2^10-1=1024-1=1023.
+A remained single element is copied without comparison,
+thus the number of it is equal to the number of calls 1024.
+Therefore the number of comparisons is 10240-1023=9217.  
+The number of comparisons for random data is less than it.
+
+    $ N=1024; src/random.awk $N | Debug/Sort -N $N -mV 1
+    arguments : -N 1024 -mV 1
+    qsort(3)     usec = 375   call = 0    compare = 8932 copy = 0
+    merge_sort() usec = 362   call = 1023 compare = 8932 copy = 9955
+    $ # The number of comparisons is at the 10th field.
+    $ N=1024; for i in `seq 1 10`; do src/random.awk $N |
+    > Debug/Sort -N $N -mV 1 | tail -1; sleep 1; done |
+    > awk '{print $10}' | xargs echo
+    8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
+Any comparisons are less than 9217.
+
 <!--
     $ seq -w 0 99999| Debug/Sort -N $N -mV 1      # best case: sorted data
     arguments : -N 65536 -mV 1
