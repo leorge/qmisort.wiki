@@ -4,7 +4,7 @@ divides an array to two half sub-array,
 sorts them recursively and merges them back to the array.
 In the merging,
 when a sub-array empties,
-remaining sub-array is appended to the array without comparison.
+another sub-array is appended to the array without comparison.
 Therefore, if a single element is remained,
 the number of comparisons becomes maximum.
 
