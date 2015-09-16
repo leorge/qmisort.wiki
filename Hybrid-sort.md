@@ -30,10 +30,10 @@ equal to inserting a gap between 2 elements.
 
 The number of comparisons for random data is less than the worst case.
 
-    $ N=1024; src/random.awk $N | Debug/Sort -N $N -mV 1
-    arguments : -N 1024 -mV 1
-    qsort(3)     usec = 375   call = 0    compare = 8932 copy = 0
-    merge_sort() usec = 362   call = 1023 compare = 8932 copy = 9955
+    $ N=1024; for s in merge.pl random.awk; do src/$s $N |
+    > Debug/Sort -N $N -m -V 1 | tail - 1; done
+    merge_sort() usec = 274 call = 1023 compare = 9217 copy = 10240
+    merge_sort() usec = 338 call = 1023 compare = 8912 copy = 9935
     $ # The number of comparisons is at the 10th field.
     $ for i in `seq 1 10`; do src/random.awk $N |
     > Debug/Sort -N $N -mV 1 | tail -1; sleep 1; done |
