@@ -98,8 +98,8 @@ This is another **disadvantage** of merge sort.
 <!-- Therefore, quicksort is faster than merge sort. -->
 
 In quicksort, efficiency is decreased when N is small.
-This is another **disadvantage** of quicksort.  
-The following table is the rate of division in partitioning by median-of-3.  
+This is another **disadvantage** of quicksort.
+The following table is the rate of division in partitioning by median-of-3.
 Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
 Left index is log2(N).  
