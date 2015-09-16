@@ -47,14 +47,13 @@ This is a **merit** of merge sort.
 
 [Time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 of quicksort is *O*(*n*^2).
-This is an **disadvantage** of quicksort to merge sort.
+This is a **disadvantage** of quicksort to merge sort.
 
 For random data,
 comparisons of merge_sort() is less than quicksort.
 This is another **advantage**.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhqV r -D $N -L 1 -V 1
-    arguments : -N 100000 -d3mhqV r -D 100000 -L 1 -V 1
     arguments : -N 100000 -d3mhqV r -D 100000 -L 1 -V 1
     qsort(3)        usec = 59348 call = 0     compare = 1536379 copy = 0
     merge_sort()    usec = 64153 call = 99999 compare = 1536379 copy = 1636378
