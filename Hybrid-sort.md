@@ -62,7 +62,7 @@ This is another **advantage**.
     quick_hole()    usec = 50263 call = 69552 compare = 2033086 copy = 807634
     quick_random()  usec = 51538 call = 62729 compare = 2020805 copy = 875408
     quick_random3() usec = 53774 call = 62718 compare = 1735337 copy = 901048
-The number of comparisons of merge sort is the least.  
+The number of comparisons in merge sort is the least.  
 
 However, merge sort have 2 **disadvantages** to quicksort.  
 Space complexity of quicksort is *O*(log(*n*)),
@@ -88,7 +88,7 @@ that copies an source array and use them alternately.
     B : (1, 3), (0, 2)      Merge B to A
 
     A : (0, 1, 2, 3)        Discard B
-Copy of the source array requires a large memory if N is large.  
+The copy of source array requires a large memory if N is large.  
 
 Copies in merge_sort() is much more than quicksort.
 In Quicksort, probability of copies after comparisons is about 0.5.
