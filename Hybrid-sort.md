@@ -22,7 +22,7 @@ Array sort of merge sort.
 
 The depth of recursion is 10 and N=2^10=1024,
 thus the number of copies is 1024*10=10240.
-The number of calls is 1+2+4+8+...+2^9=2^10-1=1024-1=1023.
+The number of calls is 1+2+4+8+...+2^9=2^10-1=1023.
 A remained single element is copied without comparison,
 thus the number of it is equal to the number of calls 1023.
 Therefore the number of comparisons is 10240-1023=9217.  
