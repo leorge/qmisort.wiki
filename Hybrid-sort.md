@@ -1,10 +1,11 @@
 [**Rewriting now**]  
 [Merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-divides an array to two half sub-array,
-sorts them recursively and merges them back to the array.
+divides an array to two half sub-array recursively until a sub-array contains 1 element.
+then merges back divided two sub-array choosing smaller element of them repeatedly.
+As a result, a merged array is sorted.
 In merging,
 when a sub-array empties,
-another sub-array is appended to the array without comparison.
+another sub-array is appended to the merged array without comparison.
 Therefore, if a single element is remained in every merging,
 the number of comparisons becomes maximum.
 
