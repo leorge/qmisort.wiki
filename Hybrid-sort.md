@@ -62,11 +62,11 @@ This is another **advantage**.
     quick_hole()    usec = 50263 call = 69552 compare = 2033086 copy = 807634
     quick_random()  usec = 51538 call = 62729 compare = 2020805 copy = 875408
     quick_random3() usec = 53774 call = 62718 compare = 1735337 copy = 901048
-The number of comparisons of merge_sort is the least.  
+The number of comparisons of merge sort is the least.  
 
-However, the merge sort have 2 **disadvantages** to quicksort.  
+However, merge sort have 2 **disadvantages** to quicksort.  
 Space complexity of quicksort is *O*(log(*n*)),
-and space complexity of merge sort is *O*(*n*).  
+and that of merge sort is *O*(*n*).  
 [MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
 is an optimized merge sort written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
