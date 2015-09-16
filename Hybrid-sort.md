@@ -14,6 +14,11 @@ the number of comparisons becomes maximum.
     arguments : -N 1024 -mV 1
     qsort(3)     usec = 470   call = 0    compare = 9217 copy = 0
     merge_sort() usec = 272   call = 1023 compare = 9217 copy = 10240
+[merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
+Perl script to generate data for the worst case.  
+[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+Array sort of merge sort.  
+
 The depth of recursion is 10 and N=2^10=1024,
 thus the number of copies is 1024*10=10240.
 The number of calls is 1+2+4+8+...+2^9=2^10-1=1024-1=1023.
@@ -31,6 +36,7 @@ The number of comparisons for random data is less than it.
     > Debug/Sort -N $N -mV 1 | tail -1; sleep 1; done |
     > awk '{print $10}' | xargs echo
     8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
+The numbers of copies and calls are reduced from the worst case.
 Any comparisons are less than 9217.
 
 <!--
@@ -43,11 +49,6 @@ Any comparisons are less than 9217.
     qsort(3)     usec = 16167 call = 0     compare = 524288 copy = 0
     merge_sort() usec = 21420 call = 65535 compare = 524288 copy = 589823
 -->
-[merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
-Perl script to generate data for the worst case.  
-[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Array sort of merge sort.  
-
 <!-- All of calls are 1+2+4+8+...+2^15=2^16-1=65535.  -->
 <!--
 In the best case,
