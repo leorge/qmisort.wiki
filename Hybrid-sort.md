@@ -46,20 +46,24 @@ Thus, we need not worry about the worst case.
 This is a **merit** of merge sort.  
 
 Time complexity of quicksort is *O*(*n*^2).
-This is a **disadvantage** of quicksort to merge sort.
+This is a **advantage** of merge sort to quicksort.
 
 For random data,
 comparisons of merge_sort() is less than quicksort.
 This is another **advantage**.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -d3mhqV r -D $N -L 1 -V 1
-    arguments : -N 100000 -d3mhqV r -D 100000 -L 1 -V 1
-    qsort(3)        usec = 59348 call = 0     compare = 1536379 copy = 0
-    merge_sort()    usec = 64153 call = 99999 compare = 1536379 copy = 1636378
-    qsort_middle()  usec = 63807 call = 63664 compare = 2159681 copy = 1335186
-    qsort_hole()    usec = 51378 call = 69316 compare = 2046667 copy = 803190
-    qsort_random3() usec = 55268 call = 62694 compare = 1773499 copy = 896896
-    qsort_hybrid()  usec = 60634 call = 57371 compare = 1885380 copy = 886413
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mfdwhr3 -D 3 -L 1 -V 1
+    arguments : -N 100000 -mfdwhr3 -D 3 -L 1 -V 1
+    qsort(3)        usec = 57291 call = 0     compare = 1536044 copy = 0
+    merge_sort()    usec = 55582 call = 99999 compare = 1536044 copy = 1636043
+    qsort_first()   usec = 58569 call = 64423 compare = 2152886 copy = 1163913
+    qsort_middle()  usec = 62619 call = 63542 compare = 2233297 copy = 1334391
+    qsort_med3()    usec = 57754 call = 63577 compare = 1836508 copy = 1375719
+    quick_hole()    usec = 50263 call = 69552 compare = 2033086 copy = 807634
+    quick_random()  usec = 51538 call = 62729 compare = 2020805 copy = 875408
+    quick_random3() usec = 53774 call = 62718 compare = 1735337 copy = 901048
+The number of comparisons of merge_sort is the least.  
+
 However, the merge sort have 2 **disadvantages** to quicksort.  
 Space complexity of quicksort is *O*(log(*n*)),
 and space complexity of merge sort is *O*(*n*).  
