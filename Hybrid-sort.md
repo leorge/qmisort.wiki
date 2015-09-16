@@ -38,16 +38,16 @@ The number of comparisons for random data is less than it.
     8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
     $ src/esd.awk 8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
     mean = 8949 esd = 17   0 %
-Any comparisons are less than 9217.
-The numbers of copies and calls are reduced from the worst case,
+The numbers of copies and calls are decreased from the worst case,
 but not so different.
-In the case above, comparisons is only 3% increased: 9217/8949=1.03.
-This is a **merit** of merge sort.
-In the worst case,
-[time complexity](https://en.wikipedia.org/wiki/Time_complexity)
-of merge sort is *O*(*n*log(*n*)),
-and quicksort is *O*(*n*^2).
-This is an **advantage** of merge sort to quicksort.
+In the number of comparisons,
+The worst case is only 3% increased from random case: 9217/8949=1.03.
+Thus, we need not worry about the worst case.
+This is a **merit** of merge sort.  
+
+[Time complexity](https://en.wikipedia.org/wiki/Time_complexity)
+of quicksort is *O*(*n*^2).
+This is an **disadvantage** of quicksort to merge sort.
 
 For random data,
 comparisons of merge_sort() is less than quicksort.
