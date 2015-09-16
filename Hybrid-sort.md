@@ -36,6 +36,8 @@ The number of comparisons for random data is less than it.
     > Debug/Sort -N $N -mV 1 | tail -1; sleep 1; done |
     > awk '{print $10}' | xargs echo
     8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
+    $ src/esd.awk 8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
+    mean = 8949 esd = 17   0 %
 The numbers of copies and calls are reduced from the worst case.
 Any comparisons are less than 9217.
 
