@@ -25,7 +25,8 @@ thus the number of copies A is 1024*10=10240.
 The number of remained single element is equal to the number of calls B is 1023.
 They are appended to a merged array without comparison,
 therefore the number of comparisons is A-B = 10240-1023 = 9217.
-The number of calls is N-1 because a recursive call is equal to an insertion between 2 elements.
+The number of calls is N-1 because a recursive call is
+equal to an insertion of gap between 2 elements.
 
 The number of comparisons for random data is less than it.
 
