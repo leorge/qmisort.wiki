@@ -97,8 +97,7 @@ In merge_sort(), copies are comparisons + calls.
 This is another **disadvantage** of merge sort.
 <!-- Therefore, quicksort is faster than merge sort. -->
 
-If a pivot is chosen from several elements in quicksort,
-efficiency is decreased when N is small.
+In quicksort, efficiency is decreased when N is small.
 This is another **disadvantage** of quicksort.  
 The following table is the rate of division in partitioning by median-of-3.  
 Rate is `left/(left+right)` in number of elements.
