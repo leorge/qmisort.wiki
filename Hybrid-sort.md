@@ -93,9 +93,9 @@ The copy of source array requires a large memory if N is large.
 
 The number of copies in merge_sort() is much more than quicksort.
 In Quicksort, probability of copies after comparisons is about 0.5.
-In merge_sort(), copies are comparisons + calls; 1536218 + 99999 = 1636217.
-This is another **disadvantage**.
-<!-- Therefore, quicksort is faster than merge sort.(described later) -->
+In merge_sort(), copies are comparisons + calls.
+This is another **disadvantage** of merge sort.
+<!-- Therefore, quicksort is faster than merge sort. -->
 
 If a pivot is chosen from several elements in quicksort,
 efficiency is decreased when N is small.
