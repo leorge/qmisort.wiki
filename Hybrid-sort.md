@@ -18,7 +18,7 @@ the number of comparisons becomes maximum.
 [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 Perl script to generate data for the worst case.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Array sort of merge sort.  
+Array sort of merge sort called by -m option.  
 
 The depth of recursion is 10 and N=2^10=1024,
 thus the number of copies A is 1024*10=10240.
@@ -133,36 +133,18 @@ demerit of merge sort is not a critical defect if N is small.
 Demerit of quicksort is not appeared while N is large.
 Quicksort and merge sort is complementary to each other.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhqC 3 -L 1000 -A m -V 1
-    arguments : -N 100000 -mhqC 3 -L 1000 -A m -V 1
-    arguments : -N 100000 -mhqC 3 -L 1000 -A m -V 1
-    qsort(3)       usec = 55592 call = 0      compare = 1536741 copy = 0
-    merge_sort()   usec = 62771 call = 99999  compare = 1536741 copy = 1636740
-    qsort_hole()   usec = 54197 call = 69484  compare = 2075331 copy = 796605
-    qsort_hybrid() usec = 59964 call = 100000 compare = 1698794 copy = 1250179
--L 1000 : quicksort while N>1000.  
--A m : change algorithm to merge sort.  
-
-Copies of merge_sort() and qsort_hybrid() are larger than qsort_hole(),
-and they are slow at a glance.
-Therefore,
-[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
-of merge sort is better.  
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mhqC 3 -I m -L 1000 -A M -V 1
-    arguments : -N 100000 -mhqC 3 -I m -L 1000 -A M -V 1
-    arguments : -N 100000 -mhqC 3 -I m -L 1000 -A M -V 1
-    qsort(3)         usec = 50548 call = 0      compare = 1536422 copy = 0
-    merge_sort()     usec = 58899 call = 99999  compare = 1536422 copy = 1636421
-    qsort_hole()     usec = 49492 call = 69408  compare = 2048546 copy = 801298
-    qsort_hybrid()   usec = 53215 call = 100000 compare = 1640386 copy = 451263
-    merge_pointer(*) usec = 49216 call = 99999  compare = 1536422 copy = 100011
-[merge_index()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Indirect merge sort.  
--A M : change algorithm to indirect merge sort.  
-
-Copies of merge_index() is decreased nearly to N.
-Comparisons and copies of array_sort() are intermediate between Quicksort and merge_index().  
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N  -mI m -h3qA M -V 1
+    arguments : -N 100000 -mI m -h3qA M -V 1
+    qsort(3)         usec = 57585 call = 0      compare = 1535896 copy = 0
+    merge_sort()     usec = 62588 call = 99999  compare = 1535896 copy = 1635895
+    quick_hole()     usec = 48520 call = 69553  compare = 2060754 copy = 804917
+    quick_random3()  usec = 62674 call = 57183  compare = 1846463 copy = 890039
+    quick_hybrid()   usec = 50199 call = 100000 compare = 1582797 copy = 299629
+    merge_pointer(*) usec = 50741 call = 99999  compare = 1535896 copy = 100009
+[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) :
+hybrid quicksort called by -q option.  
+-A M : change algorithm to entire indirect merge sort.  
+merge_pointer : Indirect merge sort called by -I m option.  
 
 The following chart exhibits performance in various N.
 X axis is log2(n).
