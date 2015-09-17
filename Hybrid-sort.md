@@ -92,14 +92,14 @@ that copies an source array and use them alternately.
     A : (0, 1, 2, 3)        Discard B
 The copy of source array requires a large memory if N is large.  
 
-The number of copies in merge_sort() is much more than quicksort.
+The number of copies in merge_sort() is much more than in quicksort.
 In Quicksort, probability of copies after comparisons is about 0.5.
 In merge_sort(), copies are comparisons + calls.
 This is another **disadvantage** of merge sort.
 <!-- Therefore, quicksort is faster than merge sort. -->
 
-In quicksort, efficiency is decreased when N is small.
-This is another **disadvantage** of quicksort.
+However, in quicksort, efficiency is decreased when N is small.
+This is another **demerit** of quicksort.
 The following table is the rate of division in partitioning by median-of-3.
 Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
