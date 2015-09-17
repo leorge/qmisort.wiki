@@ -48,7 +48,8 @@ the worst case is only 3% increased from random case: 9217/8949=1.03.
 Thus, we need not worry about the worst case.
 This is a **merit** of merge sort.
 The worst time complexity of quicksort is *O*(*n*^2).
-This is a **advantage** of merge sort to quicksort.
+This is a **advantage** of merge sort to quicksort.  
+
 For random data,
 comparisons of merge_sort() is less than quicksort.
 This is another **advantage**.  
