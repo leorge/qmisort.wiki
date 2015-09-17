@@ -154,44 +154,31 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/QMsort).  
 QM sort (qsort_hybrid) is the fastest.
 
-qsort_hybrid() is tolerant of 
-[intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input) data.  
-sorted data :
+quick_hybrid is secure as quick_random3.
 
-    $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -fhqC 3 -L 1000 -A M -V 1
-    arguments : -N 10000 -fhqC 3 -L 1000 -A M -V 1
-    arguments : -N 10000 -fhqC 3 -L 1000 -A M -V 1
-    qsort(3)       usec = 2081   call = 0     compare = 64608    copy = 0
-    qsort_first()  usec = 734084 call = 9999  compare = 50014998 copy = 0
-    qsort_hole()   usec = 654837 call = 9999  compare = 49995000 copy = 19998
-    qsort_hybrid() usec = 1747   call = 10000 compare = 85812    copy = 60
-
-same data :
-
-    $ for i in `seq 1 $N`; do echo 9999; done |
-    > Debug/Sort -N $N -hqC 3 -L 1000 -A M -V 1
-    arguments : -N 10000 -hqC 3 -L 1000 -A M -V 1
-    qsort(3)       usec = 1644   call = 0    compare = 64608    copy = 0
-    qsort_hole()   usec = 684384 call = 9999 compare = 49995000 copy = 19998
-    qsort_hybrid() usec = 167    call = 1    compare = 10002    copy = 4
-median-of-3 killer :
-
-    $  N=10000; src/median3.awk $N | Debug/Sort -N $N -3hqC 3 -L 1000 -A M -V 1
-    arguments : -N 10000 -3hqC 3 -L 1000 -A M -V 1
-    qsort(3)       usec = 2454   call = 0     compare = 64621    copy = 0
-    qsort_med3()   usec = 361727 call = 5001  compare = 25024987 copy = 30009
-    qsort_hole()   usec = 678003 call = 9999  compare = 49995000 copy = 29997
-    qsort_hybrid() usec = 1468   call = 10000 compare = 84209    copy = 10053
-valley pattern : wrong input data for most algorithms
-
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hqC 3 -L 1000 -A M -V 1
-    arguments : -N 10000 -fd3hqC 3 -L 1000 -A M -V 1
-    qsort(3)       usec = 2351  call = 0     compare = 71807   copy = 0
-    qsort_first()  usec = 7900  call = 6720  compare = 380894  copy = 93984
-    qsort_middle() usec = 31675 call = 5696  compare = 1973602 copy = 79428
-    qsort_med3()   usec = 7622  call = 6511  compare = 343974  copy = 107412
-    qsort_hole()   usec = 6487  call = 6649  compare = 403154  copy = 67196
-    qsort_hybrid() usec = 2484  call = 10000 compare = 97177   copy = 30636
+    $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
+    > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
+    > swap3.pl middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
+    > Debug/Sort -N $N -qA M -V 1 | tail -1 | 
+    > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
+    random.awk     usec = 56520 call = 100000 compare = 1602822 copy = 300400
+    nnnn.awk       usec = 1534  call = 1      compare = 100002  copy = 4
+    n111.awk       usec = 1268  call = 1      compare = 100002  copy = 4
+    n11n.awk       usec = 9200  call = 7709   compare = 613560  copy = 7751
+    n1n1.awk       usec = 4542  call = 4      compare = 300003  copy = 50014
+    n1nn.awk       usec = 2672  call = 2      compare = 200002  copy = 9
+    nn11.awk       usec = 3582  call = 3      compare = 200005  copy = 100009
+    nn1n.awk       usec = 1344  call = 3      compare = 100003  copy = 6
+    nnn1.awk       usec = 2361  call = 2      compare = 178142  copy = 10
+    sorted.awk     usec = 22246 call = 100000 compare = 1024143 copy = 64
+    reverse.awk    usec = 25487 call = 100000 compare = 1033754 copy = 150060
+    median3.awk    usec = 25428 call = 100000 compare = 1018583 copy = 100061
+    swap3.pl       usec = 25389 call = 100000 compare = 1246666 copy = 254133
+    middle.pl      usec = 33727 call = 100000 compare = 1229774 copy = 247593
+    hole_middle.pl usec = 33771 call = 100000 compare = 1322853 copy = 247468
+    valley.awk     usec = 32534 call = 100000 compare = 1155648 copy = 306128
+    merge.pl       usec = 56165 call = 100000 compare = 1560561 copy = 313006
+There is no problem.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
