@@ -96,10 +96,11 @@ The number of copies in merge_sort() is much more than in quicksort.
 In Quicksort, probability of copies after comparisons is about 0.5.
 In merge_sort(), copies are comparisons + calls.
 This is another **disadvantage** of merge sort.
-Therefore, merge sort should be
-[**indirect sort**](https://github.com/leorge/qmisort/wiki/Indirect-sort).
+Therefore, I think that
+[**indirect sort**](https://github.com/leorge/qmisort/wiki/Indirect-sort)
+is suitable for merge sort.
 
-However, in quicksort, efficiency is decreased when N is small.
+In quicksort, efficiency is decreased when N is small.
 This is another **demerit** of quicksort.
 The following table is the rate of division in partitioning by median-of-3.
 Rate is `left/(left+right)` in number of elements.
