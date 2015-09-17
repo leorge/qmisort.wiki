@@ -97,6 +97,8 @@ In Quicksort, probability of copies after comparisons is about 0.5.
 In merge_sort(), copies are comparisons + calls.
 This is another **disadvantage** of merge sort.
 <!-- Therefore, quicksort is faster than merge sort. -->
+Therefore, merge sort should be
+[**indirect sort**](https://github.com/leorge/qmisort/wiki/Indirect-sort).
 
 However, in quicksort, efficiency is decreased when N is small.
 This is another **demerit** of quicksort.
