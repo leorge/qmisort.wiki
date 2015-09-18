@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 [Merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 divides an array to two half sub-array recursively until a sub-array contains 1 element.
 then merges back divided two sub-array choosing smaller element of them repeatedly.
@@ -150,9 +149,9 @@ The following chart exhibits performance in various N.
 X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
-![QMsort](https://github.com/leorge/qmisort/wiki/images/QMsort.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/QMsort).  
-QM sort (qsort_hybrid) is the fastest.
+![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort16.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
+quick_hybrid is the fastest.
 
 quick_hybrid is secure as quick_random3.
 
