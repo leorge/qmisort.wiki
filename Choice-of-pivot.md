@@ -1,8 +1,8 @@
 [**Rewriting now**]  
-There are 2 problems to be examined in hybrid sort:
+2 problems are left to be examined in hybrid sort:
 How many elements to choose for a pivot,
-and when should algorithm be changed to merge sort.  
-qsort_hybrid() has 4 options to choose a pivot.
+and when should quicksort be changed to merge sort.  
+quick_hybrid() has 4 options to choose a pivot.
 **-V r** option chooses a single random element.
 **-V 3** option chooses a median of random 3 elements;
 the first element is chosen in the first N/3 elements at random,
