@@ -3,8 +3,8 @@
 How many elements to be chosen for a pivot,
 and when should quicksort be changed to merge sort.  
 quick_hybrid() has 4 options to choose a pivot.
-**-V r** option chooses a single random element.
-**-V 3** option chooses a median of random 3 elements;
+**-C r** option chooses a single random element.
+**-C 3** option chooses a median of random 3 elements;
 the first element is chosen in the first N/3 elements at random,
 and distances between element also are N/3.
 Three pointers p1, p2, p3 hold pointer to them,
@@ -13,7 +13,7 @@ and compared as below.
     pivot = (comp(p1, p3) < 0 ?
             (comp(p2, p1) < 0 ? p1: (comp(p2, p3) < 0 ? p2 : p3)) :
             (comp(p2, p3) < 0 ? p3: (comp(p2, p1) < 0 ? p2 : p1)));
-**-V v** option chooses a median of k (default is 5) elements with index table.
+**-C v** option chooses a median of k (default is 5) elements with index table.
 k is modified by `(k-1) OR 1` to be odd number.
 The first element is chosen in the first N/k elements at random,
 and distances between element also are N/k.
@@ -25,7 +25,7 @@ and partial array is sorted in the side that includes middle element.
      a, b (d, e, c)   sort a partial array (d, e, c). pivot is c.
           (c, e, d)   sorted.
            c,(e, d)   c is the pointer to a pivot
-**-V l** option chooses a median of about log2(n) elements like -V v option;
+**-C l** option chooses a median of about log2(n) elements like -V v option;
 n is a number of elements in a partition.
 log2(n) is modified to odd number as above.
 When n=2M, median of 21 elements is not too large.
