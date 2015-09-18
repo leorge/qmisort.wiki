@@ -22,11 +22,11 @@ and partial array is sorted in the side that includes middle element.
 
     (c, b, d, a, e)     sort pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
-    (c, b, a, -, e) {d} move e to the last, move a to the 3rd.
+    (c, b, a, -, e) {d} move e (>d) to the last, move a (<d) to the 3rd.
     (c, b, a, d, e)     restore d then sorted.
     (c, b, a)           sort a partial array before d. next pivot is b.
     (c, a, -)       {b} save b, move a to the 2nd, hole is the 3rd.
-    (a, -, c)       {b} move c to the 3rd, move a to the first.
+    (a, -, c)       {b} move c (>b) to the 3rd, move a (<b) to the first.
     (a, b, c)           restore b then sorted.
           (c)           sort a partial array (c) after b. done.
 **-C l** option chooses a median of about log2(n) elements like -V v option;
