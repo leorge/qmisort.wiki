@@ -177,7 +177,8 @@ quick_hybrid is secure as quick_random3.
     hole_middle.pl usec = 33771 call = 100000 compare = 1322853 copy = 247468
     valley.awk     usec = 32534 call = 100000 compare = 1155648 copy = 306128
     merge.pl       usec = 56165 call = 100000 compare = 1560561 copy = 313006
-There is no problem.  
+The number or comparisons for random data is maximum,
+thus there is no problem.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
