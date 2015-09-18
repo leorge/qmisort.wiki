@@ -1,3 +1,4 @@
+[**Rewriting now**]  
 There are 2 issues in QM sort:
 How many elements to choose for a pivot,
 and when should algorithm be changed to merge sort.  
