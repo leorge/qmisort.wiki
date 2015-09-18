@@ -1,5 +1,5 @@
 [**Rewriting now**]  
-2 problems are left to be examined in hybrid sort:
+2 problems to be examined are left in hybrid sort:
 How many elements to choose for a pivot,
 and when should quicksort be changed to merge sort.  
 quick_hybrid() has 4 options to choose a pivot.
