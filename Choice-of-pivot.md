@@ -20,9 +20,9 @@ and distances between element also are N/k.
 The index table holds k pointers,
 and partial array is sorted in the side that includes middle element.  
 
-    (c, e, d, a, b)   sort pointers. pivot is the last pointer b.
+    (c, e, d, a, b)   sort pointers. pivot is the middle pointer d.
     (a, b, d, e, c)   sorted.
-     a, b (d, e, c)   sort a partial array (d, e, c). pivot is c.
+     a, b (d, e, c)   sort a partial array (d, e, c). pivot is e.
           (c, e, d)   sorted.
            c,(e, d)   c is the pointer to a pivot
 **-C l** option chooses a median of about log2(n) elements like -V v option;
