@@ -1,5 +1,5 @@
 [**Rewriting now**]  
-There are 2 issues in QM sort:
+There are 2 problems to be examined in hybrid sort:
 How many elements to choose for a pivot,
 and when should algorithm be changed to merge sort.  
 qsort_hybrid() has 4 options to choose a pivot.
