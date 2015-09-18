@@ -1,5 +1,5 @@
 $ #
-$ #  Evaluate acculate processing time in micro seconds.
+$ #  Evaluate accurate processing time in micro seconds.
 $ #
 $ #     qsort        : qsort(3) in GNU library
 $ #     merge_sort   : merge sort (-m option)

@@ -1,7 +1,7 @@
 #!/bin/sh
 sed -i -e '1,/^@/!d' $0     # delete data part
 #
-#  Evaluate acculate processing time in micro seconds.
+#  Evaluate accurate processing time in micro seconds.
 #
 #     -m    : merge_sort    - entire merge sort
 #     -I m  : merge_pointer - indirect merge sort
