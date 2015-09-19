@@ -3,13 +3,14 @@ in input data is an issue of quicksort.
 Repeated **same** data is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divides a partition to 3 partitions;
-less than, equal to, and greater than the pivot
+less than, equal to, and greater than the pivot;
 developed by
 [J. Bentley](https://en.wikipedia.org/wiki/Jon_Bentley) and 
 [D. McIlroy](https://en.wikipedia.org/wiki/Douglas_McIlroy).
 However,
-**exclude continuous equal elements** from partitioning
-is easy enough to prevent from quadratic.  
+the **exclusion of continuous equal elements** from partitioning
+is easy enough to prevent from quadratic of
+[time complexity](https://en.wikipedia.org/wiki/Time_complexity).  
 The following code is improved pseudo code.
 
     Quicksort(a[], lo, hi)
@@ -42,13 +43,14 @@ The following code is improved pseudo code.
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
 This pseudo code divide an array to 3 partitions;
-less, equal, and greater **or equal** elements.  
+less, equal, and greater **or equal** elements.
 For the same data, outer loop stops at the first element,
 then a hole becomes lo.
 In inner loop, eq stays at the initial hi,
-and hi reaches to the hole.
+and hi reaches to lo.
 Thus, Partition() returns lo and initial hi,
-then the following recursive Quicksort() do nothing.
+then the following recursive Quicksort() returns by the IF statement.  
+For example:
 
     $ src/nnnn.awk 9 | xargs echo
     9 9 9 9 9 9 9 9 9
@@ -64,29 +66,31 @@ quicksort using a hole called by **-r** option, pivot is a random element.
 
 quick_hole() has simple symmetric loop,
 and quick_random() has asymmetric loop as above.
-Thus, quick_random() exits loop soon then calls is 1 and comparisons is N-1,
+Thus, quick_random() exits loop soon
+then the number of calls and comparisons are N-1,
 
-Note that outer loop stops at equal element.
-If the outer loop watches continuous eq elements like inner loop,
+Note that the outer loop stops at an equal element.
+If the outer loop watches continuous eq elements like the inner loop,
 and input data is zigzag(n, 1, n, 1, ..., n, 1),
-[time complexity](https://en.wikipedia.org/wiki/Time_complexity)
-becomes quadratic.
-When a pivot is n, outer loop reaches to the second last element and sets eq to hi-1,
+time complexity becomes quadratic.
+When a pivot is n,
+the outer loop reaches to the second last element and sets eq to hi-1,
 then partition() returns hi-1 and hi.
 Thus, the first recursive call is Quicksort(a, lo, hi-2):
 number of element decreases 2.
-When a pivot is 1, outer loop stops at the first element,
-and inner loop reaches to the second element and sets eq to lo+1,
+When a pivot is 1,
+the outer loop stops at the first element,
+and the inner loop reaches to the second element and sets eq to lo+1,
 then partition() returns lo and lo+1.
 Thus, the second recursive call is Quicksort(a, lo+2, hi):
 number of element decreases 2.
 This is inefficient.  
-I found **asymmetric loop** to solve this issue as above.
-When pivot is 1, behavior is same to above.
-However when pivot is n,
+I found **asymmetric loop** to solve this issue.
+When a pivot is 1, behavior is same to above.
+However when a pivot is n,
 outer loop stops at the first n,
 inner loop stops at the last 1,
-then all pair of n and 1 are exchanged
+then all pairs of n and 1 are exchanged
 and the partition is divided to (1,1,...,1) and (n,n,...,n).
 Divided sub-partitions are sorted soon as above.
 Therefore, calls for zigzag data is at least 3.
@@ -103,7 +107,7 @@ Awk script to generate a zigzag data.
 -D : depth of recursion to generate a random number to choose a pivot.
 -D $N is too deep to quit randomization.  
 
-The following text exhibits calls for zigzag data.
+The following text exhibits the number of calls for zigzag data.
 
     $ # pick up the calls in the 7th field.
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -rD $N -V 1 -R 20 |
@@ -177,7 +181,7 @@ seq : linux command to print a sequence of numbers.
     253 252 251 250 239 260 248 230 245 246 224 258 234 233 250
 tee : linux command to read from standard input and write to standard output and files
 
-Calls in 3-way Quicksort would be 99.
+The number of calls in 3-way Quicksort would be 99.
 However, about 250 calls in quick_random() is small enough.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
