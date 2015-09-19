@@ -38,8 +38,8 @@ The number of comparisons in quick_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.
 Choice of another element as a pivot solves the issue.
 For example, middle, median-of-3, random etc.  
 
-    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fdwhrV 1
-    arguments : -N 3000 -fdwhrV 1
+    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fd3hrV 1
+    arguments : -N 3000 -fd3hrV 1
     qsort(3)       usec = 1390  call = 0    compare = 16828   copy = 0
     qsort_first()  usec = 69254 call = 2999 compare = 4504498 copy = 0
     qsort_middle() usec = 651   call = 1976 compare = 31916   copy = 11856
@@ -75,8 +75,8 @@ generates a killer data for it.
 
     $ src/median3.awk 12 | xargs echo
     01 02 03 04 05 06 07 08 09 10 11 00
-    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -wrV 1
-    arguments : -N 10000 -wrV 1
+    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3rV 1
+    arguments : -N 10000 -3rV 1
     qsort(3)       usec = 2317   call = 0    compare = 64621    copy = 0
     qsort_med3()   usec = 362372 call = 5001 compare = 25024987 copy = 30009
     quick_random() usec = 3584   call = 7226 compare = 129781   copy = 26451
