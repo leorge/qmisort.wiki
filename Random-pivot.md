@@ -9,11 +9,11 @@ It is expensive to choose a random pivot in every partitioning.
     quick_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
     quick_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
 rand() are called about 0.6N,
-therefore calls should be limited.
+therefore calls of rand() should be limited.
 Nevertheless, shuffling data before sort is more expensive
 because a shuffling generates random numbers N-1 times to pick up an element.
--D option limits calls of rand() in this project.
-Default value is 3, then calls is limited in seven times: 1+2+4=7.
+-D option limits calls of rand() by the depth of recursion.
+Default depth is 3, then calls is limited in seven times: 1+2+4=7.
 
 While a single random element is chosen as a pivot,
 **reuse** of the random number is not secure for sorted data.
