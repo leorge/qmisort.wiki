@@ -173,17 +173,23 @@ The following test exhibits the best case using head command instead of tail com
     9010 9027 9044 9045 9059 9059 9063
 The least comparisons of random pivot (depth>0) are less than that without random.  
 
-The following test is depth **7** by single random element.  
+The following test is for valley data with random 3 elements.  
 
-    $ N=1000; src/hole_middle.pl $N | Debug/Sort -N $N -R $N -rD 7 -V 1 |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    12578 12640 12834 12956 13141 13540 14276
-    $ src/valley.awk $N | Debug/Sort -N $N -R $N -rD 7 -V 1 |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    20928 21064 21478 23489 23997 28757 38058
-The following test is depth **3** by random 3 element.  
+    $ N=`wc valley | awk '{print $1}'`; echo $N
+    1000
+    $ for D in `seq 0 5`; do Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 valley |
+    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
+    9232 9232 9232 9232 9232 9232 9232
+    9561 9561 9570 9624 9625 9625 9625
+    9981 10030 10062 10065 10074 10088 10153
+    9794 9825 9890 9913 9973 9993 10781
+    9902 9962 9974 9981 10037 10068 10078
+    9943 9968 10003 10042 10077 10280 10330
+
 
     $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
+
+
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     10210 10216 10244 10248 10298 10384 10462
     $ src/valley.awk $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
