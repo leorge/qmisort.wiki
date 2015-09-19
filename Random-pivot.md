@@ -185,7 +185,7 @@ The following test is for valley data with random 3 elements.
     9794 9825 9890 9913 9973 9993 10781
     9902 9962 9974 9981 10037 10068 10078
     9943 9968 10003 10042 10077 10280 10330
-
+All of the worst data are less then with a single random element above.
 
     $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
 
