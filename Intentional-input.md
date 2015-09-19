@@ -31,6 +31,8 @@ Thus, amount of comparisons is about (N^2)/2 times.
     quick_hole()  usec = 61432 call = 2999 compare = 4498500 copy = 7498
 [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
 print a sequence of numbers (0..$N-1).  
+[reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
+print a sequence of numbers in reverse order($N-1..0).  
 
 The number of comparisons in quick_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
 <!-- Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1. -->
@@ -46,14 +48,14 @@ For example, middle, median-of-3, random etc.
     qsort_med3()   usec = 617   call = 1976 compare = 32681   copy = 11856
     quick_hole()   usec = 57965 call = 2999 compare = 4498500 copy = 5998
     quick_random() usec = 631   call = 1857 compare = 32665   copy = 6713
-[qsort_middle](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
+[qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort using swaps called by **-d** option.
 Pivot is the middle element.  
-[qsort_med3](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
-Conventional Quicksort using swaps called by **-c** option.
+[qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
+Conventional Quicksort using swaps called by **-3** option.
 Pivot is median of the first, middle and last elements.  
 
-Comparisons are reduced in qsort_middle(), qsort_med3() and quick_random().
+The number of comparisons are reduced in qsort_middle(), qsort_med3() and quick_random().
 
 However, qsort_middle() has a weak point.
 [middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
@@ -68,7 +70,7 @@ generates a killer data for it.
     qsort_middle() usec = 822688 call = 9999 compare = 50014998 copy = 29997
     quick_random() usec = 3287   call = 6577 compare = 138535   copy = 49709
 
-qsort_med3() also has a weak point.
+Also qsort_med3() has a weak point.
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
 generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
@@ -80,9 +82,9 @@ generates a killer data for it.
     qsort(3)       usec = 2317   call = 0    compare = 64621    copy = 0
     qsort_med3()   usec = 362372 call = 5001 compare = 25024987 copy = 30009
     quick_random() usec = 3584   call = 7226 compare = 129781   copy = 26451
-Comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).  
+The number of comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).  
 Note that if pivot is median of **2m-1**(m=1,2,..) elements,
-comparisons is about **(N^2)/2m** in the worst case.  
+the number of comparisons is about **(N^2)/2m** in the worst case.  
 
 If a pivot is chosen from several elements in **fixed positions**,
 it may be possible to make a killer data for the
@@ -110,11 +112,11 @@ Positions of 9 elements are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.
 is a perl script that generates a killer data for QuickX.java.
 Largest 4 elements n-3, n-2, n-1, n-4 are stored at lo, lo+eps, hi-eps, hi in an array.
 Other elements are less than n-4.
-Thus, QuickX chooses n-3 as m1, n-4 as m3, and m2 is less than n-4,
+Thus, QuickX chooses n-3 for m1, n-4 for m3, and m2 is less than n-4,
 then m3(=n-4) is chosen as a pivot.
 As a result,
 an array is divided to 3 greater elements(n-1, n-2, n-3) and a pivot(n-4) and others.
-Therefore, time complexity is *O*(*n*^2).  
+Then time complexity is *O*(*n*^2).  
 
     $ for N in 10000 20000 30000 40000; do
     > ./KillQuickX.pl $N | java -cp :. QuickX 2> tmp$$; done |
