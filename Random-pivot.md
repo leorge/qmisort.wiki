@@ -28,7 +28,7 @@ The following commands repeats the test of reuse N times and output the largest 
     quick_random() usec = 2961 call = 5978 compare = 115645 copy = 23912
     quick_random() usec = 1157 call = 6833 compare = 146649 copy = 27332
     quick_random() usec = 3381 call = 7062 compare = 169128 copy = 28248
-    $ # Get max. comparisons
+    $ # Get max. comparisons in the 10th field
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
 -R $N : Repeat the test N times  
@@ -47,11 +47,11 @@ The least, median and 95 percentile of comparisons are below.
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
     113631 141755 661339
-661339 at 95 percentile is about 5 times of median, and is large.
+661339 at 95 percentile is about 5 times of median.
 The reason why is that the sorted data is not shuffled by partitioning,
 when N becomes small enough after several divisions,
 only the first/last element is chosen as a pivot subsequently,
-then the comparisons of the sub-partitions becomes quadratic.
+then the number of comparisons of the sub-partitions becomes quadratic.
 When a random number **p** is in a range [0.0, 1.0);
 N is less than 1/p then the first element is chosen while p\<0.5,
 N is less than 1/(1-p) then the last element is chosen while p>0.5.
@@ -96,7 +96,7 @@ for the middle element.
     12323 12327 12501 12605 12670 12674 12959
 The first output line is depth zero,
 thus a random number is not generated,
-then the worst pivot is chosen every time.
+then the worst pivot is chosen entirely.
 The second line is depth 1,
 then the worst case is rare.
 5th line or after is deep enough, thus -D 5 option solves it.
@@ -136,17 +136,17 @@ The following test displays the worst 7 comparisons in every depth for a valley 
     18233 19032 19037 19763 20237 23310 24379
     16600 16631 16741 17036 17450 17709 17859
     14391 14403 14608 14888 15148 15696 16231
-The convergence is slower than for the killer data for the median element above.
+The convergence is slower than for the killer data of the median element above.
 -D option does not guarantee convergence of comparisons.
 However if the median of random 3 elements is chosen as a pivot,
 the convergence is fast.
 
-    $ N=1000; src/random.awk $N | Debug/Sort -N $N -3V 1
-    arguments : -N 1000 -3V 1
-    qsort(3)        usec = 625   call = 0   compare = 8688  copy = 0
-    quick_random3() usec = 345   call = 627 compare = 10773 copy = 5683
+    $ N=1000; src/random.awk $N | Debug/Sort -N $N -rC 3 -V 1
+    arguments : -N 1000 -rC 3 -V 1
+    qsort(3)       usec = 625   call = 0   compare = 8688  copy = 0
+    quick_random() usec = 345   call = 627 compare = 10773 copy = 5683
     $ src/valley.awk $N > valley
-    $ for D in `seq 0 5`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
+    $ for D in `seq 0 5`; do Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     9232 9232 9232 9232 9232 9232 9232
     9624 9624 9624 9625 9625 9625 9625
@@ -154,32 +154,38 @@ the convergence is fast.
     9854 9863 9915 9976 10013 10128 10193
     9827 9836 9848 9886 10019 10070 10470
     9802 9804 9881 9896 9907 10018 10129
-quick_random3 : quicksort using a hole called by -3 option.
-Pivot is the median of random 3 elements.
+-C 3 : Chose a median of random 3 elements as a pivot.
 The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
 
-Comparisons of quick_random3() in the worst cases above is less than that of quick_random().  
+The number of comparisons by median of random 3 elements is less than that by single random element.  
 
 Random pivot (depth>0) appears worse than fixed pivot (depth=0).
 However, the result above is in the worst case.
 The following test exhibits the best case using head command instead of tail command.
 
     $ N=1000; src/valley.awk $N > valley
-    $ for D in `seq 0 3`; do Debug/Sort -N $N -3D $D -V 1 -R $N valley |
+    $ for D in `seq 0 3`; do Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 valley |
     > awk 'NR>2{print $10}' | sort -n | head -7 | xargs echo; done
     9232 9232 9232 9232 9232 9232 9232
-    9071 9071 9071 9076 9076 9076 9076
-    9049 9070 9070 9083 9084 9088 9088
-    9003 9023 9037 9047 9054 9057 9059
-The best comparisons of random pivot (depth>0) are less than the depth 0.  
+    9071 9071 9071 9071 9076 9076 9076
+    9041 9057 9059 9060 9068 9082 9082
+    9010 9027 9044 9045 9059 9059 9063
+The least comparisons of random pivot (depth>0) are less than the depth 0.  
 
-The following test is for the killer data of the median pivot.  
+The following test is depth 3.  
 
-    $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -3D 3 -V 1 |
+    $ src/random.awk $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    10261 10284 10340 10417 10427 10526 10628
-Comparisons of depth 3 of quick_random3() is better than the depth 7 of quick_random().
+    11042 11109 11113 11191 11340 11423 11439
+    $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
+    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
+    10182 10187 10187 10313 10323 10330 10439
+    $ src/valley.awk $N     | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
+    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
+    9944 9969 9970 9978 10088 10191 10244
+The largest number of comparisons by -rC 3 -D 3 option
+is less than 12855 by -r -D 7 option.
 Therefore, the depth 3 (**-D 3**) is enough.
 
 The following chart exhibits performance of quicksort.
