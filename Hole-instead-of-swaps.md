@@ -62,7 +62,7 @@ Calls and copies are uncountable.
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
 The simplest conventional quicksort using swaps called by **-f** option.
 Pivot is the first element.
-Loop structure is
+The loop structure is
 [optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
 style written by
 [Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
@@ -73,10 +73,10 @@ called by **-h** option.
 In this project,
 tabs are converted to spaces,
 name of functions **qsort_xxx** is a conventional quicksort using swaps,
-and **quick_xxx** is new quicksort using a hole.  
+and **quick_xxx** is a new quicksort using a hole.  
 
-Calls and comparisons of quick_hole() are not so different from qsort_first().
-However, copies of quick_hole() is about **2/3** of qsort_first().  
+The number of calls and comparisons in quick_hole() are not so different from those in qsort_first().
+However, the number of copies in quick_hole() is about **2/3** in qsort_first().  
 Processing time in microseconds (usec = xxx) is inaccurate in the Debug build program.
 Nevertheless, quick_hole() appears faster than qsort_first().  
 
@@ -84,7 +84,7 @@ The following chart exhibits accurate performance in various N by the **Release 
 **N** is the number of elements in a partition in this project.
 X axis is log2(N).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of quick_hole() at N=2^20=1M is 1.  
+where the elapsed time of quick_hole() at N=2^20=1M is 1.  
 
 ![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
 quick_hole() is the fastest.  
@@ -105,24 +105,24 @@ A sample output of the Release Build Program is below.
     qsort(3)      usec = 358 spread = 5     1 % [373] 365 364 362 (376) 362 357 354 354 354 353 352
     qsort_first() usec = 221 spread = 0     0 % [238] (224) 222 222 221 221 221 222 221 221 221 221
 The first field is a function name.
-10th field, surrounded by the square bracket,
+The 10th field, enclosed by the square bracket,
 and the following 11 fields are elapsed time of the function.
 First data in the 10th field is omitted
 because every first processing time is a bit larger.
-Perhaps it takes a short time to load program code into a cache memory,
+Perhaps it takes a short time to load a program code into a cache memory,
 therefore the first elapsed time of qsort(3) is the largest.
-The largest value in the last 11 data also is omitted,
+The largest value enclosed in parentheses in the last 11 data also is omitted,
 because it may be sometimes huge.
 If a function uses a random number,
 processing time may be huge in probability.
 4th field is average of remaining 10 data,
-and 7th field is the sample based standard deviation (Stdev) in percentage:
+and the 7th field is a sample based standard deviation (Stdev) in percentage:
 Stdev / mean * 100.
 
     Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))    (i=1,2,..,n)
-Each function test repeats until stdev becomes less than 3%,
-i.e. Stdev / mean < 0.025.  
-For example, an awk script calculates the first line of qsort(3) as below.
+Each function test repeats until stdev becomes less than 3%: Stdev / mean < 0.025.  
+Stdev can be examined by an awk script esd.awk.
+For example, that calculates the first line of qsort(3) as below.
 
     $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
     mean = 461	esd = 119	 26 %
