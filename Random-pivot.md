@@ -171,21 +171,26 @@ The following test exhibits the best case using head command instead of tail com
     9071 9071 9071 9071 9076 9076 9076
     9041 9057 9059 9060 9068 9082 9082
     9010 9027 9044 9045 9059 9059 9063
-The least comparisons of random pivot (depth>0) are less than the depth 0.  
+The least comparisons of random pivot (depth>0) are less than that without random.  
 
-The following test is depth 3.  
+The following test is depth **7** by single random element.  
 
-    $ src/random.awk $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
+    $ N=1000; src/hole_middle.pl $N | Debug/Sort -N $N -R $N -rD 7 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    11042 11109 11113 11191 11340 11423 11439
+    12578 12640 12834 12956 13141 13540 14276
+    $ src/valley.awk $N | Debug/Sort -N $N -R $N -rD 7 -V 1 |
+    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
+    20928 21064 21478 23489 23997 28757 38058
+The following test is depth **3** by random 3 element.  
+
     $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    10182 10187 10187 10313 10323 10330 10439
-    $ src/valley.awk $N     | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
+    10210 10216 10244 10248 10298 10384 10462
+    $ src/valley.awk $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    9944 9969 9970 9978 10088 10191 10244
-The largest number of comparisons by -rC 3 -D 3 option
-is less than 12855 by -r -D 7 option.
+    9984 9998 10009 10094 10111 10327 10478
+
+
 Therefore, the depth 3 (**-D 3**) is enough.
 
 The following chart exhibits performance of quicksort.
