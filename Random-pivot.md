@@ -1,4 +1,4 @@
-rand() function, generates a random number,
+rand() function that generates a random number
 [is more expensive than a floating-point operation](https://github.com/leorge/CmpFunc/wiki),
 It is expensive to choose a random pivot in every partitioning.
 
@@ -48,6 +48,7 @@ The least, median and 95 percentile of comparisons are below.
     > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
     113631 141755 661339
 661339 at 95 percentile is about 5 times of median.
+This is not a bit.
 The reason why is that the sorted data is not shuffled by partitioning,
 when N becomes small enough after several divisions,
 only the first/last element is chosen as a pivot subsequently,
@@ -77,11 +78,11 @@ The largest comparison 123617 is less than the median 141755 above.
 However, depth 1 by -D 1 option is not enough.
 If the first random number is 0.5 within 1/N,
 the behavior of partitioning is same to the choice of the middle element entirely.
-The following test displays the largest 7 comparisons in every depth for the
+The following test displays the largest 7 comparisons in depth 0 to 7 for the
 [killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
 for the middle element.
 
-    $ src/hole_middle.pl 12 | xargs echo   # example
+    $ src/hole_middle.pl 12 | xargs echo   # sample of output
     00 02 04 06 08 10 11 03 07 01 09 05
     $ N=1000; src/hole_middle.pl $N > middle  # generate a data
     $ for D in `seq 0 7`; do Debug/Sort -N $N -R $N -rD $D -V 1 middle |
@@ -101,7 +102,7 @@ The second line is depth 1,
 then the worst case is rare.
 5th line or after is deep enough, thus -D 5 option solves it.
 
-Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) also is wrong.  
+Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also wrong data.  
 
     $ src/valley.awk 16 | xargs echo   # example
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
@@ -158,11 +159,11 @@ the convergence is fast.
 The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
 
-The number of comparisons by median of random 3 elements is less than that by single random element.  
-
+The number of comparisons is reduced.
 Random pivot (depth>0) appears worse than fixed pivot (depth=0).
 However, the result above is in the worst case.
-The following test exhibits the best case using head command instead of tail command.
+On the contrary,
+the following test exhibits the best case using head command instead of tail command.
 
     $ N=1000; src/valley.awk $N > valley
     $ for D in `seq 0 3`; do Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 valley |
@@ -173,18 +174,6 @@ The following test exhibits the best case using head command instead of tail com
     9010 9027 9044 9045 9059 9059 9063
 The least comparisons of random pivot (depth>0) are less than that without random.  
 
-The following test is for valley data with random 3 elements.  
-
-    $ N=`wc valley | awk '{print $1}'`; echo $N
-    1000
-    $ for D in `seq 0 5`; do Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 valley |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
-    9232 9232 9232 9232 9232 9232 9232
-    9561 9561 9570 9624 9625 9625 9625
-    9981 10030 10062 10065 10074 10088 10153
-    9794 9825 9890 9913 9973 9993 10781
-    9902 9962 9974 9981 10037 10068 10078
-    9943 9968 10003 10042 10077 10280 10330
 All of the worst data are less then with a single random element above.
 
     $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
