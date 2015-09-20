@@ -165,16 +165,6 @@ However, the result above is in the worst case.
 On the contrary,
 the following test exhibits the best case using head command instead of tail command.
 
-    $ N=1000; src/valley.awk $N > valley
-    $ for D in `seq 0 3`; do Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 valley |
-    > awk 'NR>2{print $10}' | sort -n | head -7 | xargs echo; done
-    9232 9232 9232 9232 9232 9232 9232
-    9071 9071 9071 9071 9076 9076 9076
-    9041 9057 9059 9060 9068 9082 9082
-    9010 9027 9044 9045 9059 9059 9063
-The least comparisons of random pivot (depth>0) are less than that without random.  
-
-All of the worst data are less then with a single random element above.
 
     $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
 
