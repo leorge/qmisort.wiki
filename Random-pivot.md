@@ -140,13 +140,8 @@ The following test displays the worst 7 comparisons in every depth for a valley 
 The convergence is slower than for the killer data of the median element above.
 -D option does not guarantee convergence of comparisons.
 However if the median of random 3 elements is chosen as a pivot,
-the convergence is fast.
+the convergence is fast as below.
 
-    $ N=1000; src/random.awk $N | Debug/Sort -N $N -rC 3 -V 1
-    arguments : -N 1000 -rC 3 -V 1
-    qsort(3)       usec = 625   call = 0   compare = 8688  copy = 0
-    quick_random() usec = 345   call = 627 compare = 10773 copy = 5683
-    $ src/valley.awk $N > valley
     $ for D in `seq 0 5`; do Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 valley |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     9232 9232 9232 9232 9232 9232 9232
@@ -160,23 +155,36 @@ The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
 
 The number of comparisons is reduced.
-Random pivot (depth>0) appears worse than fixed pivot (depth=0).
-However, the result above is in the worst case.
-On the contrary,
-the following test exhibits the best case using head command instead of tail command.
+Random pivot (depth>0) appears worse than fixed pivot (depth=0),
+however the result above is in the worst case.
 
+The following test exhibits the convergence for other data patterns.
 
-    $ src/hole_middle.pl $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
-
-
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    10210 10216 10244 10248 10298 10384 10462
-    $ src/valley.awk $N | Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    9984 9998 10009 10094 10111 10327 10478
-
-
-Therefore, the depth 3 (**-D 3**) is enough.
+    $ for s in sorted.awk random.awk hole_middle.awk; do echo $s
+    >     src/$s $N > data
+    >     for D in `seq 0 4`; do
+    >         Debug/Sort -N $N -R $N -rC 3 -D 3 -V 1 data |
+    >         awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
+    > done; done
+    sorted.awk
+    8681 8681 8682 8684 8690 8694 8698
+    8681 8682 8682 8683 8692 8707 8708
+    8685 8693 8694 8698 8698 8703 8712
+    8681 8682 8683 8683 8687 8696 8730
+    8676 8676 8681 8683 8683 8686 8706
+    random.awk
+    11127 11157 11166 11206 11316 11430 11491
+    11090 11134 11166 11246 11280 11389 11606
+    11008 11044 11044 11139 11150 11165 11362
+    11224 11287 11287 11304 11349 11534 11560
+    11117 11155 11246 11281 11423 11529 11929
+    hole_middle.pl
+    10216 10236 10283 10381 10384 10423 10676
+    10246 10246 10256 10424 10425 10437 10548
+    10265 10317 10319 10440 10508 10639 10663
+    10180 10191 10289 10335 10344 10391 10470
+    10161 10168 10308 10321 10354 10384 10459
+The depth 3 (**-D 3**) is enough.
 
 The following chart exhibits performance of quicksort.
 X axis is log2(N).
