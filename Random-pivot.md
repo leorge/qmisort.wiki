@@ -59,7 +59,7 @@ N is less than 1/(1-p) then the last element is chosen while p>0.5.
 For example, if p is 0.01 then the first element is chosen when N\<=100.
 
 The depth of recursion doesn't solve it as below.
-The following test displays the largest comparisons in every depth.
+The following test exhibits the largest comparisons in every depth.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
     $ for D in `seq 1 7`; do  # depth 1 up to 7
@@ -184,7 +184,12 @@ The following test exhibits the convergence for other data patterns.
     10259 10293 10298 10349 10356 10410 10437
     10186 10192 10211 10235 10316 10321 10348
     10221 10223 10267 10337 10362 10512 10765
-The depth 3 (**-D 3**) is enough.
+Depth 1 by -D 1 option is not enough as above.
+If the initial random number is 0.5,
+random 3 elements are picked up at positions N/6, 3N/6, 5N/6,
+thus a killer data can be made.
+The depth 2 may be enough,
+however i recommend the depth to 3.
 
 The following chart exhibits performance of quicksort.
 X axis is log2(N).
