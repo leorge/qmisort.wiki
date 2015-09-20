@@ -189,7 +189,7 @@ If the initial random number is 0.5,
 random 3 elements are picked up at positions N/6, 3N/6, 5N/6,
 thus a killer data can be made.
 The depth 2 may be enough,
-however i recommend the depth to 3.
+however i recommend the depth to 3 for safe.
 
 The following chart exhibits performance of quicksort.
 X axis is log2(N).
