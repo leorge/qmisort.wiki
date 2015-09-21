@@ -186,7 +186,7 @@ The following test exhibits the convergence for other data patterns.
     10186 10192 10211 10235 10316 10321 10348
     10221 10223 10267 10337 10362 10512 10765
 Depth 1 by -D 1 option is not enough as above.
-If the initial random number is 0.5,
+If the random number is around 0.5,
 random 3 elements are picked up at positions N/6, 3N/6, 5N/6,
 thus a killer data can be made.
 The depth 2 may be enough,
