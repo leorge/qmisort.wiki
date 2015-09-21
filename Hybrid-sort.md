@@ -182,4 +182,4 @@ thus there is no problem.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
-[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
+[Next] : [Large Boundary](https://github.com/leorge/qmisort/wiki/Large-Boundary)  

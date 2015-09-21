@@ -243,4 +243,4 @@ Thus, here is the goal of entire quicksort.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
-[Next] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
+[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)

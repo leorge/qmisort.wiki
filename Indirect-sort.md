@@ -110,5 +110,5 @@ Second Edition,
 Exercise 5.2-10.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Random pivot](https://github.com/leorge/qmisort/wiki/Random-pivot)  
+[Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
 [Next] : [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)  

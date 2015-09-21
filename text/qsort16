@@ -5,14 +5,15 @@ sed -i -e '1,/^@/!d' $0     # delete data part
 #
 #   -f : quicksort - pivot is the First element with swaps.
 #   -d : quicksort - pivot is the miDDle element with swaps.
-#   -w : quicksort - pivot is the median of 3 elements with sWaps.
+#   -3 : quicksort - pivot is the median of 3 elements with sWaps.
 #   -h : quicksort - prototype with Hole.
-#   -r : quicksort - pivot is a Random element with hole.
-#   -3 : quicksort - pivot is the median of random 3 elements with hole.
+#   -r : quicksort - pivot is a Random element[s] with hole.
+#   -C 3 : pivot is the median of random 3 elements with hole.
+#   -D 3 : Depth of recursion is 3 to generate a random number.
 #
 OUT=tmp.`basename $0`
 for i in `seq 1 10`; do echo "$i"
-    src/evaluate.sh 4 26 -fd3hr
+    src/evaluate.sh 4 26 -fd3hrC 3 -D 3
 done | tee $OUT
 expand -t `src/col.awk $OUT` $OUT | tee -a $0
 exit

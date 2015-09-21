@@ -123,5 +123,5 @@ and it depends on library or lower level.
 Thus, here is the goal of this project.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
+[Prev] : [Large Boundary](https://github.com/leorge/qmisort/wiki/Large-Boundary)  
 [Next] : [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)  
