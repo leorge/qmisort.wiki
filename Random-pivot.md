@@ -14,6 +14,7 @@ Nevertheless, shuffling data before sort is more expensive
 because a shuffling generates random numbers N-1 times to pick up an element.
 -D option limits calls of rand() by the depth of recursion.
 Default depth is 3, then calls is limited in seven times: 1+2+4=7.
+This is **not expensive**.
 
 While a single random element is chosen as a pivot,
 **reuse** of the random number is not secure for sorted data.
