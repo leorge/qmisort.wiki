@@ -35,6 +35,18 @@ log2(n) is modified to odd number as above.
 When n=2M, median of 21 elements is not too large.
 When n=31, median of 3 elements is not too small.
 
+
+Key points of quick_random3() are below.  
+
+1. Use of a hole instead of swaps to reduce copies.
+1. Asymmetric loop and excluding continuous equal elements from partitioning for repeated data.
+1. A pivot is the middle element if N<9(=3*3).
+1. Else a pivot is the median of random 3 elements to prevent from *O*(*n*^2) for intentional data.
+1. Calls of rand() is limited by the depth of recursion. Default is 3.
+1. Reset the random numbers to 0.5 after the recursive calls reached to the limit.
+
+Next step is the hybrid sort.
+Thus, here is the goal of entire quicksort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Random pivot](https://github.com/leorge/qmisort/wiki/Random-pivot)  
