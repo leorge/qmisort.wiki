@@ -227,19 +227,7 @@ The following test investigates quick_random3() for various data sequences.
     valley.awk     usec = 55881 call = 63976 compare = 1665732 copy = 949937
     merge.pl       usec = 50090 call = 66601 compare = 1820601 copy = 900847
 Comparisons for repeated data are less than that of random data,
-and comparisons for intentional data are not so different from random data.
-
-Key points of quick_random3() are below.  
-
-1. Use of a hole instead of swaps to reduce copies.
-1. Asymmetric loop and excluding continuous equal elements from partitioning for repeated data.
-1. A pivot is the middle element if N<9(=3*3).
-1. Else a pivot is the median of random 3 elements to prevent from *O*(*n*^2) for intentional data.
-1. Calls of rand() is limited by the depth of recursion. Default is 3.
-1. Reset the random numbers to 0.5 after the recursive calls reached to the limit.
-
-Next step is the hybrid sort.
-Thus, here is the goal of entire quicksort.
+and comparisons for intentional data are not so different from random data.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input)  
