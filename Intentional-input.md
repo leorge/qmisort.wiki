@@ -89,6 +89,7 @@ the number of comparisons is about **(N^2)/2m** in the worst case.
 If a pivot is chosen from several elements in **fixed positions**,
 it may be possible to make a killer data for the
 [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
+
 For example,
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
 is an optimized version of Quicksort
@@ -181,7 +182,21 @@ Behavior of pivot choice can be observed by
     40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59
     60 61 62 63
 QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
-and change algorithm to insertion sort if N <=8.
+and change algorithm to insertion sort if N <=8.  
+
+Another example,
+[dual-pivot quicksort](http://iaroslavski.narod.ru/quicksort/DualPivotQuicksort.pdf)
+chooses 2 pivots in 5 elements at 3N/14, 5N/14, 7N/14, 9N/14, 11N/14 in the array.
+
+    $ for N in 10000 20000 30000 40000; do
+    > KillDualPivot.pl $N | java TestSort; done 2>&1 | uniq
+    Sort int[10003] = 0.08 sec.
+    Sort int[20003] = 0.176 sec.
+    Sort int[30003] = 0.257 sec.
+    Exception in thread "main" java.lang.StackOverflowError
+	    at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
+KillDualPivot.pl is a perl script that generates a killer data
+for java.util.Arrays.sort() of primitives in Java 7. 
 
 A pivot should be chosen at random position.  
 ***
