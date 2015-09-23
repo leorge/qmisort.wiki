@@ -195,7 +195,7 @@ chooses 2 pivots in 5 elements at 3N/14, 5N/14, 7N/14, 9N/14, 11N/14 in the arra
     Sort int[30003] = 0.257 sec.
     Exception in thread "main" java.lang.StackOverflowError
 	    at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
-KillDualPivot.pl is a perl script that generates a killer data
+KillDualPivot.pl is a perl script which generates a killer data
 for java.util.Arrays.sort() of primitives in Java 7. 
 
 A pivot should be chosen at random position.  
