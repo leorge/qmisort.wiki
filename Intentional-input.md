@@ -186,7 +186,7 @@ and change algorithm to insertion sort if N <=8.
 
 Another example,
 [dual-pivot quicksort](http://iaroslavski.narod.ru/quicksort/DualPivotQuicksort.pdf)
-chooses 2 pivots in 5 elements at 3N/14, 5N/14, 7N/14, 9N/14, 11N/14 in the array.
+chooses 2 pivots in 5 elements at 3N/14, 5N/14, 7N/14, 9N/14, 11N/14 in an array.
 
     $ for N in 10000 20000 30000 40000; do
     > KillDualPivot.pl $N | java TestSort; done 2>&1 | uniq
