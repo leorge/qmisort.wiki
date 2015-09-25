@@ -12,8 +12,8 @@ and they are compared as below.
     pivot = (comp(p1, p3) < 0 ?
             (comp(p2, p1) < 0 ? p1: (comp(p2, p3) < 0 ? p2 : p3)) :
             (comp(p2, p3) < 0 ? p3: (comp(p2, p1) < 0 ? p2 : p1)));
-The following table is the rate of division in partitioning.
-Rate is `left/(left+right)` in number of elements.
+The following table exhibits rates of division in partitioning.
+The Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
 Left index is log2(N).  
 
@@ -58,23 +58,34 @@ log2(n) is modified to odd number as above.
 When n=2M, median of 21 elements is not too large.
 When n=31, median of 3 elements is not too small.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -V 2 | src/rate.awk | expand -t 5 | code
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -V 2 |
+    > src/rate.awk | expand -t 5
     quick_random()
          0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
-    00   1341                                              380
-    01   590            161       286       189            280
-    02   358  31   93   133  83   142  93   48   173  21   120
-    03   28   59   60   113  110  118  100  70   64   39   
-    04   11   27   40   54   71   58   77   59   39   18   1
-    05   3    12   23   26   42   31   28   26   32   12   2
-    06        5    11   15   12   22   22   25   16   13   2
-    07        3    7    6    8    14   8    8    9    4    1
-    08        2    2    4    5    4    7    2    2    1    1
-    09        1    2    2    3    5    2    2    1         
-    10                            3    1    1         1    
-    11                            1         2    2         
-    12             1                                       
-    13        1                   1                        
+    00   1360                                              352
+    01   584            143       304       148            270
+    02   329  18   86   144  84   138  85   62   202  33   143
+    03   24   51   69   127  108  120  103  64   69   44   
+    04   11   26   37   55   72   68   67   55   46   11   
+    05   1    6    22   29   43   46   30   38   21   4    
+    06        3    9    16   26   21   18   15   15   3    
+    07             3    6    17   12   12   7    1    2    
+    08             1    4    12   3    3    6    1         
+    09                  2    1    4    4    4              
+    10             1    1         1    3         1    1    
+    11                  1              2    1              
+    12                  1    1                             
+    13                            1                          
+
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -V 2 | src/nmemb.awk
+    log2(10000)=13 1    2    3   4   5   6   7  8  9  10 11 12 13 sum
+    quick_random() 2463 1861 917 509 240 126 61 30 19 5  3  2  1  6237
+
+![Copt16](https://github.com/leorge/qmisort/wiki/images/Copt16.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
+![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
 
 Key points of quick_random3() are below.  
 
