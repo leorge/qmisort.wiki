@@ -192,7 +192,7 @@ thus a killer data can be made.
 The depth 2 may be enough,
 however I recommend the depth to 3 for safe.
 
-The following test investigates quick_random3() for various data sequences.
+The following test examines quick_random() for various data sequences.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
     > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
