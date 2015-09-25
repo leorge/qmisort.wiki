@@ -84,8 +84,18 @@ When n=31, median of 3 elements is not too small.
 
 ![Copt16](https://github.com/leorge/qmisort/wiki/images/Copt16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
+
+The following chart exhibits performance of quicksort.
+X axis is log2(N).
+Y axis is normalized **elapsed time / Nlog(N)**
+where value of quick_hole at N=2^20 is 1.  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
+qsort is GNU library.
+qsort_first, qsort_middle, qsort_med3 are conventional quicksort using swaps and slower than qsort.
+quick_hole, quick_random and quick_random3 are using a hole and faster than qsort.
+quick_hole, is the fastest because of simpleness, but unguarded.
+quick_random3 is the second fastest, and **secure**.  
 
 Key points of quick_random3() are below.  
 
