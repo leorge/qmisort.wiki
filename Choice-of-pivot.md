@@ -17,8 +17,8 @@ The Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
 Left index is log2(N).  
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -V 2
-    > | src/rate.awk | expand -t 5
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -V 2 |
+    > src/rate.awk | expand -t 5
     quick_random()
          0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
     00   1341                                              380
@@ -35,6 +35,8 @@ Left index is log2(N).
     11                            1         2    2         
     12             1                                       
     13        1                   1                        
+> rate.awk : awk script to make a table above from debugging information level 2.  
+> expand : linux command to convert tabs to spaces.
 
 **-C v** option chooses a median of k (default is 5) elements with index table.
 k is modified by `(k-1) OR 1` to be odd number.
