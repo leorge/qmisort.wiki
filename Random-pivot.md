@@ -190,20 +190,7 @@ If the random number is around 0.5,
 random 3 elements are picked up at positions N/6, 3N/6, 5N/6,
 thus a killer data can be made.
 The depth 2 may be enough,
-however i recommend the depth to 3 for safe.
-
-The following chart exhibits performance of quicksort.
-X axis is log2(N).
-Y axis is normalized **elapsed time / Nlog(N)**
-where value of quick_hole at N=2^20 is 1.  
-![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
-qsort is GNU library.
-qsort_first, qsort_middle, qsort_med3 are conventional quicksort using swaps and slower than qsort.
-quick_hole, quick_random and quick_random3 are using a hole and faster than qsort.
-quick_hole, is the fastest because of simpleness, but unguarded.
-quick_random3 is the second fastest, and **secure**.  
-The following test investigates quick_random3() for various data sequences.
+however I recommend the depth to 3 for safe.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
     > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
