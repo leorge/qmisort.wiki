@@ -17,7 +17,7 @@ The threshold can be defined by **-l** option,
 and the default value is 8.
 
 The following table exhibits rates of division in partitioning.
-The Rate is `left/(left+right)` in number of elements.
+The Rate is `left/(left+right)` in the number of elements.
 Range of 0.5 is [0.45, 0.55).
 Left index is log2(N).  
 
