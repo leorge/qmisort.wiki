@@ -1,10 +1,10 @@
 There is a problem to be examined in choice of pivot:
-How many elements to choose median for a pivot.
+How many elements to choose the median for a pivot.
 quick_random() has 5 options to choose a pivot.
-**-C r** option chooses a single random element.
-**-C 3** option chooses a median of 3 random elements;
+**-C r** option chooses a single element.
+**-C 3** option chooses a median of 3 elements;
 the first element is chosen in the first N/3 elements at random,
-and also distances between elements are N/3.
+and distances between elements are N/3.
 Three pointers p1, p2, p3 hold pointer to them,
 and they are compared as below.
 
@@ -39,13 +39,14 @@ Left index is log2(N).
     11                            1         2    2         
     12             1                                       
     13        1                   1                        
-> rate.awk : awk script to make a table above from debugging information level 2.  
+> rate.awk : awk script to make a table above from the debugging information level 2.  
 expand : linux command to convert tabs to spaces.
 
 The distribution is gathered to the center.
-However, the table above appears inefficient.
+However, it appears inefficient.
 Therefore, the test program can choose among more elements for a pivot.
-**-C v** option chooses a median of k (default is 5) elements with index table.
+**-C v** option chooses a median of k elements with index table.
+The default value of k is 5.
 k is modified by `(k-1) OR 1` to be odd number.
 The first element is chosen in the first N/k elements at random,
 and distances between element are also N/k.
@@ -56,8 +57,9 @@ and partial array is sorted in the side that includes the middle element.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
     (c, b, a, -, e) {d} move e (>d) to the last, move a (<d) to the 3rd.
     (c, b, a, d, e)     restore d then sorted.
-    (c, b, a)           sort a partial array before d. next pivot is b.
-    (c, a, -)       {b} save b, move a to the 2nd, hole is the 3rd.
+    (c, b, a)           sort a partial array including the 3rd element.
+                        pivot is the 2nd pointer b.
+    (c, a, -)       {b} save b, move a to the 2nd, hole is the last.
     (a, -, c)       {b} move c (>b) to the 3rd, move a (<b) to the first.
     (a, b, c)           restore b then sorted.
           (c)           sort a partial array (c) after b. done.
