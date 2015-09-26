@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 There is a problem to be examined in choice of pivot:
 How many elements to choose median for a pivot.
 quick_random() has 5 options to choose a pivot.
@@ -89,7 +88,7 @@ When n=31, median of 3 elements is not too small.
 The distribution becomes sharp.
 However, the operation with index table is expensive,
 thus a hybrid choice is better.
-**-h** option chooses the median of 3 elements if N<32 (=2^5),
+**-C h** option chooses the median of 3 elements if N<32 (=2^5),
 and the median of log2(N) elements if N>=32.
 
 The following test exhibits the distribution of N in the partitions by an awk script nmemb.awk.
@@ -101,10 +100,16 @@ The middle element is chosen 4324 (2463+1861) times,
 the median of 3 random elements is chosen 1426 (917+509) times,
 and the median of random log2(N) elements is chosen 487 (240+126+61+30+19+5+3+2+1) times.
 
+The following chart exhibits the difference of performance by -C options.
+X axis is log2(N).
+Y axis is normalized **elapsed time / Nlog(N)**
+where value of quick_hole at N=2^20 is 1.  
 ![Copt16](https://github.com/leorge/qmisort/wiki/images/Copt16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
+The median of 3 random elements is the best.
+The median of log2(N) random elements is not effective so as to have expected it.
 
-The following chart exhibits performance of quicksort.
+The following chart exhibits the performance of quicksort.
 X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog(N)**
 where value of quick_hole at N=2^20 is 1.  
@@ -112,11 +117,11 @@ where value of quick_hole at N=2^20 is 1.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
 qsort is GNU library.
 qsort_first, qsort_middle, qsort_med3 are conventional quicksort using swaps and slower than qsort.
-quick_hole, quick_random and quick_random3 are using a hole and faster than qsort.
+quick_hole and quick_random are using a hole and faster than qsort.
 quick_hole, is the fastest because of simpleness, but unguarded.
-quick_random3 is the second fastest, and **secure**.  
+quick_random is the second fastest, and **secure**.  
 
-Key points of quick_random3() are below.  
+Key points of quick_random() are below.  
 
 1. Use of a hole instead of swaps to reduce copies.
 1. Asymmetric loop and excluding continuous equal elements from partitioning for repeated data.
