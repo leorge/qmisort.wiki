@@ -125,9 +125,10 @@ Key points of the new quicksort are below.
 
 1. Use of a hole instead of swaps to reduce copies.
 1. Asymmetric loop and excluding continuous equal elements from partitioning for repeated data.
-1. A pivot is the middle element if N<9(=3*3).
-1. Else a pivot is the median of random 3 elements to prevent from *O*(*n*^2) for intentional data.
-1. Calls of rand() is limited by the depth of recursion. Default is 3.
+1. If N>=9(=3\*3) a pivot is the median of random 3 elements
+to prevent from quadratic time complexity for intentional data.
+1. A pivot is the middle element if N<9.
+1. Randomization is limited by the depth of recursion. Default is 3.
 1. Reset the random numbers to 0.5 after the recursive calls reached to the limit.
 
 Next step is the hybrid sort.
