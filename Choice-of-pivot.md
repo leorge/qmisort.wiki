@@ -59,13 +59,12 @@ and partial array is sorted in the side that includes the middle element.
     (c, b, a, d, e)     restore d then sorted.
     (c, b, a)           sort a partial array including the 3rd element.
                         pivot is the 2nd pointer b.
-    (c, a, -)       {b} save b, move a to the 2nd, hole is the last.
+    (c, a, -)       {b} save b, move a to the 2nd, hole is the 3rd.
     (a, -, c)       {b} move c (>b) to the 3rd, move a (<b) to the first.
     (a, b, c)           restore b then sorted.
           (c)           sort a partial array (c) after b. done.
-**-C l** option chooses a median of about log2(n) elements like -V v option;
-n is a number of elements in a partition.
-log2(n) is modified to odd number as above.
+**-C l** option chooses a median of about log2(n) elements as above;
+log2(n) is also modified to be odd number.
 When n=2M, median of 21 elements is not too large.
 When n=31, median of 3 elements is not too small.
 
@@ -108,10 +107,10 @@ Y axis is normalized **elapsed time / Nlog(N)**
 where value of quick_hole at N=2^20 is 1.  
 ![Copt16](https://github.com/leorge/qmisort/wiki/images/Copt16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
-The median of 3 random elements is the best.
+The median of 3 random elements is the fastest.
 The median of log2(N) random elements is not effective so as to have expected it.
 
-The following chart exhibits the performance of quicksort.
+The following chart exhibits the performance of various type of quicksort.
 X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog(N)**
 where value of quick_hole at N=2^20 is 1.  
@@ -130,7 +129,7 @@ Key points of the new quicksort are below.
 1. If N>=9(=3\*3) a pivot is the median of random 3 elements
 to prevent from quadratic time complexity for intentional data.
 1. A pivot is the middle element if N<9.
-1. Randomization is limited by the depth of recursion. Default is 3.
+1. Randomization is limited by the depth of recursion. Default depth is 3.
 1. Reset the random numbers to 0.5 after the recursive calls reached to the limit.
 
 Next step is the hybrid sort.
