@@ -41,14 +41,17 @@ Left index is log2(N).
     12             1                                       
     13        1                   1                        
 > rate.awk : awk script to make a table above from debugging information level 2.  
-> expand : linux command to convert tabs to spaces.
+expand : linux command to convert tabs to spaces.
 
+The distribution is gathered to the center.
+However, the table above appears inefficient.
+Therefore, the test program can choose among more elements for a pivot.
 **-C v** option chooses a median of k (default is 5) elements with index table.
 k is modified by `(k-1) OR 1` to be odd number.
 The first element is chosen in the first N/k elements at random,
 and distances between element are also N/k.
 The index table holds k pointers,
-and partial array is sorted in the side that includes middle element.  
+and partial array is sorted in the side that includes the middle element.  
 
     (c, b, d, a, e)     sort pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
@@ -83,11 +86,20 @@ When n=31, median of 3 elements is not too small.
     11                  1              2    1              
     12                  1    1                             
     13                            1                          
+The distribution becomes sharp.
+However, the operation with index table is expensive,
+thus a hybrid choice is better.
+**-h** option chooses the median of 3 elements if N<32 (=2^5),
+and the median of log2(N) elements if N>=32.
 
+The following test exhibits the distribution of N in the partitions by an awk script nmemb.awk.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -V 2 | src/nmemb.awk
     log2(10000)=13 1    2    3   4   5   6   7  8  9  10 11 12 13 sum
     quick_random() 2463 1861 917 509 240 126 61 30 19 5  3  2  1  6237
+The middle element is chosen 4324 (2463+1861) times,
+the median of 3 random elements is chosen 1426 (917+509) times,
+and the median of random log2(N) elements is chosen 487 (240+126+61+30+19+5+3+2+1) times.
 
 ![Copt16](https://github.com/leorge/qmisort/wiki/images/Copt16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
