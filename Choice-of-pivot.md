@@ -121,7 +121,7 @@ quick_hole and quick_random are using a hole and faster than qsort.
 quick_hole, is the fastest because of simpleness, but unguarded.
 quick_random is the second fastest, and **secure**.  
 
-Key points of quick_random() are below.  
+Key points of the new quicksort are below.  
 
 1. Use of a hole instead of swaps to reduce copies.
 1. Asymmetric loop and excluding continuous equal elements from partitioning for repeated data.
