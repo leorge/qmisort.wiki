@@ -1,7 +1,7 @@
 [**Rewriting now**]  
 There is a problem to be examined in choice of pivot:
 How many elements to choose median for a pivot.
-quick_random() has 5 options to choose a pivot when N>8.
+quick_random() has 5 options to choose a pivot.
 **-C r** option chooses a single random element.
 **-C 3** option chooses a median of 3 random elements;
 the first element is chosen in the first N/3 elements at random,
@@ -12,6 +12,11 @@ and they are compared as below.
     pivot = (comp(p1, p3) < 0 ?
             (comp(p2, p1) < 0 ? p1: (comp(p2, p3) < 0 ? p2 : p3)) :
             (comp(p2, p3) < 0 ? p3: (comp(p2, p1) < 0 ? p2 : p1)));
+The median of 3 is expensive when N is small,
+thus test program choose a middle element as a pivot.
+The threshold can be defined by **-l** option,
+and the default value is 8.
+
 The following table exhibits rates of division in partitioning.
 The Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
