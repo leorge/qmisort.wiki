@@ -15,7 +15,7 @@ greater or equal elements in the right partition,
 and the pivot between them.  
 
     (c, a, d, b)        input array.
-    (c, a, d, -) {b}    save the last element b as a pivot.
+    (c, a, d, -) {b}    save the last element b as a pivot. - is a hole.
     (-, a, d, c) {b}    move c (>b) to the last.
     (a, -, d, c) {b}    move a (<b) to the first.
     (a, b, d, c)        restore b.
