@@ -63,7 +63,7 @@ The following list is a sample of terminal console operation with the Debug buil
     qsort(3)      usec = 55834 call = 0     compare = 1536216 copy = 0
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
     quick_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
-src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
+> src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
 : awk script in the src sub-directory to generate a random data.  
 xargs : linux command to build and execute command lines from standard input  
 echo : linux command to display a line of text  
@@ -72,12 +72,12 @@ Sort -? shows command options.
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-The simplest conventional quicksort using swaps called by **-f** option.
+The simplest conventional quicksort using swaps called by **-f** option.  
 Pivot is the first element.
 The loop structure is
 [optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
-style written by
-[Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
+style written  
+by [Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
 [Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
 [quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
 Implemented pseudo code above,
