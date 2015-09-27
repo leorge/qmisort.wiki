@@ -81,7 +81,7 @@ where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.
 ![indirect64](https://github.com/leorge/qmisort/wiki/images/indirect64.png)  
 ![indirect256](https://github.com/leorge/qmisort/wiki/images/indirect256.png)    
 ![indirect1024](https://github.com/leorge/qmisort/wiki/images/indirect1024.png)    
-Raw data : [here](https://github.com/leorge/qmisort/wiki/text/indirect).  
+> [Data](https://github.com/leorge/qmisort/wiki/text/indirect).  
 
 When a size of element is larger than 256 bytes,
 quick_pmiddle is faster than quick_random:
