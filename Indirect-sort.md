@@ -1,3 +1,4 @@
+[**Rewriting now***]  
 Indirect sort is not a sorting algorithm,
 but a sorting procedure as below.
 
@@ -29,17 +30,17 @@ The following test compares pointer sort and array sort.
     qsort(3)         usec = 57585 call = 0     compare = 1536115 copy = 0
     quick_random()   usec = 57635 call = 62722 compare = 2063362 copy = 869390
     quick_pmiddle(*) usec = 70717 call = 62722 compare = 2063362 copy = 100007
-[quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
+> [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
 Pointer sorting quicksort called by **-I q** option.
+
 Pivot is the middle element.  
 In this project,
 function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
-<!-- Test program makes an index and reorders the original array by -I option.-->
 
-rand() function is inhibited in quick_random() by -D 0 option,
-then any random numbers are reset to 0.5.
-Therefore the middle element is chosen as a pivot entirely,
-and the number of calls and comparisons are equal to quick_pmiddle().
+-D 0 option inhibits quick_random() to randomize,
+thus any random numbers are reset to 0.5,
+and entirely the middle elements are chosen as a pivot.
+Therefore the number of calls and comparisons are equal each together.
 However the number of copies in quick_pmiddle() is reduced to nearly N(=100000).  
 
 Behavior of indirect sort is below.  
