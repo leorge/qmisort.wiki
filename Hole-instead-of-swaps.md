@@ -9,6 +9,18 @@ A greater or smaller element moves to a hole alternately,
 then the hole appears moving.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.  
+
+    (c, a, d, b)        input array.
+    (c, a, d, -) {b}    save the last element b as a pivot.
+    (-, a, d, c) {b}    move c (>b) to the last.
+    (a, -, d, c) {b}    move a (<b) to the first.
+    (a, b, d, c)        restore b.
+    (a), b, (d, c)      divide.
+    a, b, (d, -) {c}    save c as a pivot.
+    a, b, (-, d) {c}    move d (>c) to the last.
+    a, b, (c, d)        restore c.
+    a, b, c, d          divide (c, d).
+
 The simplest pseudo code is below.
 
     Quicksort(a[], lo, hi)
