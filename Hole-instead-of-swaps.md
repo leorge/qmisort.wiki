@@ -86,7 +86,7 @@ tabs are converted to spaces,
 name of functions **qsort_xxx** is a conventional quicksort using swaps,
 and **quick_xxx** is a new quicksort using a hole.  
 
-The number of calls and comparisons in quick_hole() are not so different from those in qsort_first().
+The number of calls and comparisons in quick_hole() are not so different from qsort_first().
 However, the number of copies in quick_hole() is about **2/3** in qsort_first().  
 Processing time in microseconds (usec = xxx) is inaccurate in the Debug build program.
 Nevertheless, quick_hole() appears faster than qsort_first().  
