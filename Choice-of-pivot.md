@@ -106,7 +106,8 @@ X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog(N)**
 where value of quick_hole at N=2^20 is 1.  
 ![Copt16](https://github.com/leorge/qmisort/wiki/images/Copt16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
+> Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
+
 The median of 3 random elements is the fastest.
 The median of log2(N) random elements is not effective so as to have expected it.
 
@@ -115,7 +116,8 @@ X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog(N)**
 where value of quick_hole at N=2^20 is 1.  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
+> Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
+
 qsort is GNU library.
 qsort_first, qsort_middle, qsort_med3 are conventional quicksort using swaps and slower than qsort.
 quick_hole and quick_random are using a hole and faster than qsort.
