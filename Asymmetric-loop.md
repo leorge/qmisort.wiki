@@ -59,7 +59,7 @@ For example:
     qsort(3)       usec = 2273   call = 0    compare = 64608    copy = 0
     quick_hole()   usec = 741995 call = 9999 compare = 49995000 copy = 19998
     quick_random() usec = 197    call = 1    compare = 9999     copy = 4
-[nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
+> [nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
 awk script to generate a same data.  
 [quick_random()](https://github.com/leorge/qmisort/blob/master/quick_random.c) :
 quicksort using a hole called by **-r** option, pivot is a random element.  
@@ -102,7 +102,7 @@ Therefore, calls for zigzag data is at least 3.
     qsort(3)       usec = 4643   call = 0    compare = 96164    copy = 0
     quick_hole()   usec = 557411 call = 7500 compare = 37502499 copy = 17500
     quick_random() usec = 836    call = 6    compare = 49975    copy = 5020
-[n1n1.awk](https://github.com/leorge/qmisort/blob/master/n1n1.awk) :
+> [n1n1.awk](https://github.com/leorge/qmisort/blob/master/n1n1.awk) :
 Awk script to generate a zigzag data.  
 -D : depth of recursion to generate a random number to choose a pivot.
 -D $N is too deep to quit randomization.  
@@ -156,7 +156,7 @@ Shuffled half & half data :
     qsort(3)       usec = 2784   call = 0    compare = 94717    copy = 0
     quick_hole()   usec = 545316 call = 8731 compare = 37356620 copy = 19971
     quick_random() usec = 1019   call = 5    compare = 39989    copy = 5035
-shuf : linux command to generate random permutations  
+> shuf : linux command to generate random permutations  
 
 Shuffled 3 data :  
 
@@ -166,7 +166,7 @@ Shuffled 3 data :
     qsort(3)       usec = 3158   call = 0    compare = 104212   copy = 0
     quick_hole()   usec = 264371 call = 8846 compare = 18057703 copy = 23278
     quick_random() usec = 702    call = 5    compare = 26724    copy = 7779
-seq : linux command to print a sequence of numbers.
+> seq : linux command to print a sequence of numbers.
 
 100 data 100 times and shuffled :    
 
@@ -179,7 +179,7 @@ seq : linux command to print a sequence of numbers.
     $ Debug/Sort -N 10000 -rV 1 -R 15 data |
     > awk '/random/ {print $7}' | xargs echo  # pickup calls
     253 252 251 250 239 260 248 230 245 246 224 258 234 233 250
-tee : linux command to read from standard input and write to standard output and files
+> tee : linux command to read from standard input and write to standard output and files
 
 The number of calls in 3-way Quicksort would be 99.
 However, about 250 calls in quick_random() is small enough.  
