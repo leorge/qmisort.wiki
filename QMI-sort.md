@@ -110,7 +110,7 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 qsort : qsort(3) of GNU library. merge sort.  
 qsort_hole : prototype of quicksort using a hole.  
 qsort_random3 : secure qsort_hole.
-pivot is median of random 3 elements.  
+pivot is median of 3 random elements.  
 qsort_hybrid : QMI sort.  
 merge_phybrid : Indirect hybrid merge sort.  
 [Command and result](https://github.com/leorge/qmisort/wiki/text/qmi).  
