@@ -138,7 +138,7 @@ For example, that calculates the first line of qsort(3) as below.
 
     $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
     mean = 461	esd = 119	 26 %
-[esd.awk](https://github.com/leorge/qmisort/blob/master/esd.awk)
+> [esd.awk](https://github.com/leorge/qmisort/blob/master/esd.awk)
 : calculate **e**stimated **s**tandard **d**eviation.
 
 Even if a function doesn't use a random number,
