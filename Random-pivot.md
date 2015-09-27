@@ -32,7 +32,7 @@ The following commands repeats the test of reuse N times and output the largest 
     $ # Get max. comparisons in the 10th field
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
--R $N : Repeat the test N times  
+> -R $N : Repeat the test N times  
 -u : reuse random number in Debug build program.  
 tail : unix command to output the last part of files  
 awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
@@ -118,7 +118,7 @@ Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is also wrong data.
     qsort(3)       usec = 1063 call = 0   compare = 8686  copy = 0
     quick_hole()   usec = 270  call = 696 compare = 11320 copy = 4941
     quick_random() usec = 301  call = 633 compare = 10542 copy = 5714
-[valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
+> [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
 
 Comparisons for a valley data is 6 times of comparisons for a random data.  
@@ -151,7 +151,7 @@ the convergence is fast as below.
     9854 9863 9915 9976 10013 10128 10193
     9827 9836 9848 9886 10019 10070 10470
     9802 9804 9881 9896 9907 10018 10129
--C 3 : Chose a median of 3 random elements as a pivot.
+> -C 3 : Chose a median of 3 random elements as a pivot.
 The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
 
