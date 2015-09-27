@@ -100,7 +100,7 @@ where the elapsed time of quick_hole() at N=2^20=1M is 1.
 ![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
 quick_hole() is the fastest.  
 [Data](https://github.com/leorge/qmisort/wiki/text/hole16)
-is average of 10 random data by the following command.  
+is average of 10 random data sampled by the following command.  
 
     $ for i in `seq 1 10`; do echo $i; src/evaluate.sh 4 26 -fh; done
 
