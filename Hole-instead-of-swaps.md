@@ -1,6 +1,6 @@
 The conventional swap needs 3 copies to exchange 2 elements of array;
-t <-- a, a <-- b, b <-- t.
-a and b are elements,
+t <-- a, a <-- b, b <-- t;
+where a and b are elements,
 and t is a temporary space.  
 I suggest to use a **hole** instead of swaps.
 Copied element is regarded as a empty hole
