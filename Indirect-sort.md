@@ -78,8 +78,11 @@ X axis is log2(N).
 Y axis is normalized **elapsed time / *n*log(*n*)** 
 where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.  
 ![indirect16](https://github.com/leorge/qmisort/wiki/images/indirect16.png)  
+![indirect32](https://github.com/leorge/qmisort/wiki/images/indirect32.png)  
 ![indirect64](https://github.com/leorge/qmisort/wiki/images/indirect64.png)  
+![indirect128](https://github.com/leorge/qmisort/wiki/images/indirect128.png)  
 ![indirect256](https://github.com/leorge/qmisort/wiki/images/indirect256.png)    
+![indirect512](https://github.com/leorge/qmisort/wiki/images/indirect512.png)  
 ![indirect1024](https://github.com/leorge/qmisort/wiki/images/indirect1024.png)    
 > [Data](https://github.com/leorge/qmisort/wiki/text/indirect).  
 
@@ -88,20 +91,21 @@ quick_pmiddle is faster than quick_random:
 This is an advantage of indirect sort.
 However,
 Indirect sort rises
-when **N > 2^18** in **16** bytes/element,
+when **N > 2^18** in **16** and **32** bytes/element,
 and when **N > 2^17** in **64** bytes/element.
 This is a disadvantage of indirect sort.
 Size of cache memory cause this behavior.
 My PC has 9MiB cache and size of a pointer is 8 bytes;
 log2(9\*1024\*1024/(16+8))=**18.58** in 16 bytes/element,
+log2(9\*1024\*1024/(32+8))=**17.85** in 32 bytes/element,
 and log2(9\*1024\*1024/(64+8))=**17.00** in 64 bytes/element.
 I guess when all of data can't stay in cache memory,
 memory stall comes up and performance falls.
 Array sort is flat while element size is small,
 because partition is shrunk enough for cache memory after several divisions.
 **Space locality** is a merit of array sorting quicksort.  
-If an external benchmark tool is used to measure performances,
-it shares cache memory and indirect sort might rise at another point by
+If an external benchmark tool works to measure performances,
+it shares cache memory thus indirect sort might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).  
 
 Reference :  
