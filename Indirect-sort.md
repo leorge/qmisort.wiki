@@ -1,4 +1,4 @@
-[**Rewriting now***]  
+[**Rewriting now**]  
 Indirect sort is not a sorting algorithm,
 but a sorting procedure as below.
 
@@ -74,6 +74,7 @@ Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.
 
 The following charts exhibits performance in various element size and N
 to compare array sort and indirect sort.
+X axis is log2(N).
 Y axis is normalized **elapsed time / *n*log(*n*)** 
 where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.  
 ![indirect16](https://github.com/leorge/qmisort/wiki/images/indirect16.png)  
