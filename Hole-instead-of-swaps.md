@@ -14,6 +14,8 @@ less or equal elements in the left partition,
 greater or equal elements in the right partition,
 and the pivot between them.  
 
+Behavior of indirect sort is below.  
+
     (c, a, d, b)        input array.
     (c, a, d, -) {b}    save the last element b as a pivot. - is a hole.
     (-, a, d, c) {b}    move c (>b) to the last.
