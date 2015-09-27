@@ -140,7 +140,7 @@ The following test displays the worst 7 comparisons in every depth for a valley 
     14391 14403 14608 14888 15148 15696 16231
 The convergence is slower than for the killer data of the median element above.
 -D option does not guarantee convergence of comparisons.
-However if the median of random 3 elements is chosen as a pivot,
+However if the median of 3 random elements is chosen as a pivot,
 the convergence is fast as below.
 
     $ for D in `seq 0 5`; do Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 valley |
@@ -151,7 +151,7 @@ the convergence is fast as below.
     9854 9863 9915 9976 10013 10128 10193
     9827 9836 9848 9886 10019 10070 10470
     9802 9804 9881 9896 9907 10018 10129
--C 3 : Chose a median of random 3 elements as a pivot.
+-C 3 : Chose a median of 3 random elements as a pivot.
 The first element is chosen at random in the first N/3 elements.
 Distances between the elements are also N/3.  
 
@@ -187,7 +187,7 @@ The following test exhibits the convergence for other data patterns.
     10221 10223 10267 10337 10362 10512 10765
 Depth 1 by -D 1 option is not enough as above.
 If the random number is around 0.5,
-random 3 elements are picked up at positions N/6, 3N/6, 5N/6,
+3 random elements are picked up at positions N/6, 3N/6, 5N/6,
 thus a killer data can be made.
 The depth 2 may be enough,
 however I recommend the depth to 3 for safe.
