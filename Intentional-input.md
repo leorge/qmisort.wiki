@@ -29,7 +29,7 @@ Thus, amount of comparisons is about (N^2)/2 times.
     qsort(3)      usec = 1052  call = 0    compare = 18076   copy = 0
     qsort_first() usec = 70917 call = 2999 compare = 4502998 copy = 4500
     quick_hole()  usec = 61432 call = 2999 compare = 4498500 copy = 7498
-[sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
+> [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
 print a sequence of numbers (0..$N-1).  
 [reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
 print a sequence of numbers in reverse order($N-1..0).  
@@ -48,7 +48,7 @@ For example, middle, median-of-3, random etc.
     qsort_med3()   usec = 617   call = 1976 compare = 32681   copy = 11856
     quick_hole()   usec = 57965 call = 2999 compare = 4498500 copy = 5998
     quick_random() usec = 631   call = 1857 compare = 32665   copy = 6713
-[qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
+> [qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
 Conventional Quicksort using swaps called by **-d** option.
 Pivot is the middle element.  
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
@@ -135,7 +135,7 @@ Then time complexity is *O*(*n*^2).
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
-head : unix command to output the first part of files
+> head : unix command to output the first part of files
 
 Time complexity is quadratic as exhibited while N < 40000.
 If N is 40000 this program is **crashed!**  
