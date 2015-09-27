@@ -53,7 +53,7 @@ A single random element is slow.
 Thus median of several elements is efficient,
 however the differences are small between median3, various and log2.  
 
-Median of random 3 elements seems the fastest because of simpleness.
+Median of 3 random elements seems the fastest because of simpleness.
 The following chart consists of median3 extracted from above.  
 ![Lopt_median3](https://github.com/leorge/qmisort/wiki/images/Median3_16.png)  
 ![Lopt_median3](https://github.com/leorge/qmisort/wiki/images/Median3_64.png)  
