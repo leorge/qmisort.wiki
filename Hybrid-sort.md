@@ -103,7 +103,7 @@ Because indirect sort reduce the number of copies,
 
 In quicksort, efficiency is decreased when N is small.
 This is an **demerit** of quicksort.
-The following table is the rate of division
+The following table is the rate of division sampled
 [again](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -V 2 |
@@ -132,18 +132,19 @@ demerit of merge sort is not a critical defect if N is small.
 Demerit of quicksort is not appeared while N is large.
 Quicksort and merge sort is complementary to each other.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N  -mI m -h3qA M -V 1
-    arguments : -N 100000 -mI m -h3qA M -V 1
-    qsort(3)         usec = 57585 call = 0      compare = 1535896 copy = 0
-    merge_sort()     usec = 62588 call = 99999  compare = 1535896 copy = 1635895
-    quick_hole()     usec = 48520 call = 69553  compare = 2060754 copy = 804917
-    quick_random3()  usec = 62674 call = 57183  compare = 1846463 copy = 890039
-    quick_hybrid()   usec = 50199 call = 100000 compare = 1582797 copy = 299629
-    merge_pointer(*) usec = 50741 call = 99999  compare = 1535896 copy = 100009
-[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) :
-hybrid quicksort called by -q option.  
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mI m -h3r -C 3 -D 0 -qA M -V 1
+    arguments : -N 100000 -mI m -h3r -C 3 -D 0 -qA M -V 1
+    qsort(3)         usec = 53854 call = 0      compare = 1536355 copy = 0
+    merge_sort()     usec = 57303 call = 99999  compare = 1536355 copy = 1636354
+    qsort_med3()     usec = 59194 call = 63491  compare = 1881338 copy = 1367976
+    quick_hole()     usec = 53558 call = 69528  compare = 1979724 copy = 808281
+    quick_random()   usec = 53371 call = 62311  compare = 1770305 copy = 897706
+    quick_hybrid()   usec = 62188 call = 100000 compare = 1602897 copy = 301083
+    merge_pointer(*) usec = 54865 call = 99999  compare = 1536355 copy = 100007
+> [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) :
+hybrid quicksort called by **-q** option.  
 -A M : change algorithm to entire indirect merge sort.  
-merge_pointer : Indirect merge sort called by -I m option.  
+merge_pointer : Indirect merge sort called by **-I** m option.  
 
 The following chart exhibits performance in various N.
 X axis is log2(n).
