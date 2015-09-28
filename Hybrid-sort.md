@@ -60,10 +60,12 @@ The number of comparisons for random data is less than the worst case.
     merge_sort() usec = 274 call = 1023 compare = 9217 copy = 10240
     merge_sort() usec = 338 call = 1023 compare = 8912 copy = 9935
     $ # The number of comparisons is at the 10th field.
+    $ # The following command get comparisons 10 times.
     $ for i in `seq 1 10`; do src/random.awk $N |
     > Debug/Sort -N $N -mV 1 | tail -1; sleep 1; done |
     > awk '{print $10}' | xargs echo
     8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
+    $ # calculate the average of comparisons
     $ src/esd.awk 8945 8939 8922 8958 8961 8945 8975 8967 8946 8928
     mean = 8949 esd = 17   0 %
 The numbers of copies and calls are decreased from the worst case,
