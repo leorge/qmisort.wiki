@@ -12,33 +12,27 @@ is an optimized merge sort written by
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne),
 that copies an source array and use them alternately.
 
-    A : (e, a, b, d, c)        source array A
+    A : (c, d, b, a)      source array A
 
-    A : (e, a, b, d, c)        copy and divide A to B
-    B : (e, a), (b, d, c)
+    A : (c, d, b, a)      copy and divide A to B
+    B : (c, d), (b, a)
 
-    A : (e), (a), (b, d, c)
-    B : (e, a), (b, d, c)      divide (e, a) in B to A
+    A : (c), (d), (b, a)
+    B : (c, d), (b, a)    divide (c, d) in B to A
 
-    A : (e), (a), (b, d, c)    move (a) in A to B
-    B : (a, e), (b, d, c)      append (e) in A to B
+    A : (c), (d), (b, a)  move (c) in A to B
+    B : (c, d), (b, a)    append (d) in A to B
 
-    A : (a, e), (b), (d, c)
-    B : (a, e), (b, d, c)      Divide (b, d, c) in B to A
+    A : (c, d), (b), (a)
+    B : (c, d), (b, a)    Divide (b, a) in B to A
 
-    A : (a, e), (b), (d, c)    Divide (d, c) in A to B
-    B : (a, e), (b), (d), (c)
+    A : (c, d), (b), (a)  move (b) in B to A
+    B : (c, d), (a, b)    Append (a) in B to A.
 
-    A : (a, e), (b), (c, d)    move (c) in B to A
-    B : (e, a), (b), (d), (c)  Append (d) in B to A.
+    A : (a, b, c, d)      Move (a) in B to A.
+    B : (c, d), (a, b)    Append (b), (c, d) in B to A
 
-    A : (a, e), (b), (c, d)    Move (b) in A to B
-    B : (a, e), (b, c, d)      Append (c, d) in A to B
-
-    A : (a, b, c, d, e)        Move (a) in B to A.
-    B : (a, e), (b, c, d)      Append (b), (c), (d), (e) in B to A
-
-    A : (a, b, c, d, e)        Discard B
+    A : (a, b, c, d, e)   Discard B
 
 
 
