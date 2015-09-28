@@ -133,15 +133,15 @@ Demerit of quicksort is not appeared while N is large.
 Quicksort and merge sort is complementary to each other.
 
     $ N=100000; src/random.awk $N |
-    > Debug/Sort -N $N -m3hr -C 3 -D 0 -qA M -I m -V 1
-    arguments : -N 100000 -m3hr -C 3 -D 0 -qA M -I m -V 1
-    qsort(3)         usec = 53854 call = 0      compare = 1536355 copy = 0
-    merge_sort()     usec = 57303 call = 99999  compare = 1536355 copy = 1636354
-    qsort_med3()     usec = 59194 call = 63491  compare = 1881338 copy = 1367976
-    quick_hole()     usec = 53558 call = 69528  compare = 1979724 copy = 808281
-    quick_random()   usec = 53371 call = 62311  compare = 1770305 copy = 897706
-    quick_hybrid()   usec = 62188 call = 100000 compare = 1602897 copy = 301083
-    merge_pointer(*) usec = 54865 call = 99999  compare = 1536355 copy = 100007
+    > Debug/Sort -N $N -m3hr -C 3 -D 3 -qA M -I m -V 1
+    arguments : -N 100000 -m3hr -C 3 -D 3 -qA M -I m -V 1
+    qsort(3)         usec = 51685 call = 0      compare = 1536529 copy = 0
+    merge_sort()     usec = 57566 call = 99999  compare = 1536529 copy = 1636528
+    qsort_med3()     usec = 58444 call = 63654  compare = 1849300 copy = 1371351
+    quick_hole()     usec = 55757 call = 69461  compare = 2124268 copy = 794893
+    quick_random()   usec = 53334 call = 62408  compare = 1773136 copy = 897497
+    quick_hybrid()   usec = 51535 call = 100000 compare = 1573670 copy = 297703
+    merge_pointer(*) usec = 54190 call = 99999  compare = 1536529 copy = 100008
 > [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) :
 hybrid quicksort called by **-q** option.  
 -A M : change algorithm to entire indirect merge sort.  
