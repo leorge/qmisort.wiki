@@ -87,43 +87,43 @@ However, the number of comparisons in merge sort is less than quicksort for rand
     quick_random() usec = 52419 call = 62401 compare = 1777103 copy = 896035
 The number of comparisons in merge sort is the least.  
 
-However, merge sort has 2 **disadvantages** to quicksort.  
+Merge sort has 2 **disadvantages** to quicksort.  
 Space complexity of quicksort is *O*(log(*n*)).
-However merge sort is *O*(*n*) because the input array is duplicated.
+On the other hand,
+space complexity of merge sort is *O*(*n*) because the input array is duplicated.
 
-The number of copies in merge_sort() is much more than in quicksort.
+The number of copies in merge sort is much more than in quicksort.
 In Quicksort, probability of copies after comparisons is about 0.5.
-In merge_sort(), copies are comparisons + calls.
+In merge sort, copies are comparisons + calls.
 This is another **disadvantage** of merge sort.
 Therefore, I think that
 [**indirect sort**](https://github.com/leorge/qmisort/wiki/Indirect-sort)
-is suitable for merge sort.
+is suitable for merge sort in C language.
+Because indirect sort reduce the number of copies,
 
 In quicksort, efficiency is decreased when N is small.
-This is another **demerit** of quicksort.
-The following table is the rate of division in partitioning by median-of-3.
-Rate is `left/(left+right)` in number of elements.
-Range of 0.5 is [0.45, 0.55).
-Left index is log2(N).  
+This is an **demerit** of quicksort.
+The following table is the rate of division
+[again](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -3V 2 |
-    > src/rate.awk | expand -t 4
-    quick_random3()
-        0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
-    00  1349                                        340
-    01  539         165     303     146         265
-    02  325 27  82  167 91  144 84  74  169 31  128
-    03  104 68  77  100 95  82  79  68  75  78  45
-    04  8   29  47  55  71  62  75  40  43  16  1
-    05  4   13  22  39  31  40  31  35  21  13  
-    06  1   9   12  19  16  20  21  17  12  4   1
-    07      4   6   9   4   10  7   10  5   5   
-    08      2   4   7   2   6   4   4   3       
-    09          3   3   4       3   2   1   1   
-    10      1       1   2   1   2       2       
-    11                  1       1               
-    12                  2                       
-    13      1   1                               
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -V 2 |
+    > src/rate.awk | expand -t 5
+    quick_random()
+         0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
+    00   1372                                              346
+    01   608            157       307       153            256
+    02   335  23   113  133  87   154  80   64   185  30   110
+    03   22   66   67   99   103  122  99   83   72   32   
+    04   8    26   53   64   67   60   49   42   51   20   
+    05   3    7    18   36   36   45   36   37   24   15   
+    06   1    9    7    9    15   22   18   16   9    5    
+    07        2    6    11   11   6    7    15   8    3    1
+    08        1    9    4    3    6    2    4    4    2    
+    09        3         2    5    3    2         1    2    
+    10                  1    2    2         1         3    
+    11                  1    2         1         1         
+    12                            1                        
+    13                  1                                
 I think that hybrid sort with merge sort is better than entire quicksort,
 because
 merge sort is not so degraded by worst input data,
