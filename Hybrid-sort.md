@@ -23,20 +23,19 @@ that copies an source array and use them alternately.
     A : (c), (d), (b, a)  move (c) in A to B
     B : (c, d), (b, a)    append (d) in A to B
 
-    A : (c, d), (b), (a)
+    A : (-, -), (b), (a)
     B : (c, d), (b, a)    Divide (b, a) in B to A
 
-    A : (c, d), (b), (a)  move (b) in B to A
+    A : (-, -), (b), (a)  move (b) in B to A
     B : (c, d), (a, b)    Append (a) in B to A.
 
-    A : (a, b, c, d)      Move (a) in B to A.
+    A : (-, -, -, -)      Move (a) in B to A.
     B : (c, d), (a, b)    Append (b), (c, d) in B to A
 
-    A : (a, b, c, d, e)   Discard B
+    A : (a, b, c, d)      Discard B
+Note that no elements are moved while dividing after initial copying.
 
-
-
-Therefore, if a single element is remained in every merging,
+If a single element is remained in every merging,
 the number of comparisons becomes maximum.
 
     $ src/merge.pl 8 | xargs echo
