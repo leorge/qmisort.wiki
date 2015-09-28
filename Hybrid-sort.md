@@ -48,7 +48,7 @@ merge sort called by -m option.
 The depth of recursion is 10 and N=2^10=1024,
 thus the number of copies is 1024*10=10240 --(A).
 The number of remained single element is equal to the number of calls 1023 --(B).
-They are appended to a merged array without comparison,
+They append to a merged array without comparison,
 therefore the number of comparisons is A-B = 10240-1023 = 9217.
 The number of calls is N-1 because a partitioning is
 equal to inserting a gap between 2 elements.
@@ -72,15 +72,13 @@ The number of comparisons for random data is less than above.
 The numbers of copies and calls are decreased from the worst case,
 but not so different.
 In the number of comparisons,
-the worst case is only 3% increased from random case: 9217/8949=1.03.
-Thus, we need not worry about the worst case.
-This is a **merit** of merge sort.
-The worst time complexity of quicksort is *O*(*n*^2).
-This is a **advantage** of merge sort to quicksort.  
+the worst case is only 3% increased from random case: 9217/8953=1.03.
+Thus we need not worry about the worst case,
+but merge sort appears inefficient:
+This is merit and demerit of merge sort.
 
 For random data,
 comparisons of merge_sort() is less than quicksort.
-This is another **advantage**.  
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mfd3hrC 3 -D 3 -L 1 -V 1
     arguments : -N 100000 -mfd3hrC 3 -D 3 -L 1 -V 1
