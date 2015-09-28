@@ -132,8 +132,9 @@ demerit of merge sort is not a critical defect if N is small.
 Demerit of quicksort is not appeared while N is large.
 Quicksort and merge sort is complementary to each other.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mI m -h3r -C 3 -D 0 -qA M -V 1
-    arguments : -N 100000 -mI m -h3r -C 3 -D 0 -qA M -V 1
+    $ N=100000; src/random.awk $N |
+    > Debug/Sort -N $N -mh3r -C 3 -D 0 -qA M -I m -V 1
+    arguments : -N 100000 -mh3r -C 3 -D 0 -qA M -I m -V 1
     qsort(3)         usec = 53854 call = 0      compare = 1536355 copy = 0
     merge_sort()     usec = 57303 call = 99999  compare = 1536355 copy = 1636354
     qsort_med3()     usec = 59194 call = 63491  compare = 1881338 copy = 1367976
@@ -144,7 +145,7 @@ Quicksort and merge sort is complementary to each other.
 > [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) :
 hybrid quicksort called by **-q** option.  
 -A M : change algorithm to entire indirect merge sort.  
-merge_pointer : Indirect merge sort called by **-I** m option.  
+merge_pointer : Indirect merge sort called by **-I m** option.  
 
 The following chart exhibits performance in various N.
 X axis is log2(n).
