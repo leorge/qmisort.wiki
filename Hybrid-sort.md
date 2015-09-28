@@ -73,12 +73,8 @@ The numbers of copies and calls are decreased from the worst case,
 but not so different.
 In the number of comparisons,
 the worst case is only 3% increased from random case: 9217/8953=1.03.
-Thus we need not worry about the worst case,
-but merge sort appears inefficient:
-This is merit and demerit of merge sort.
-
-For random data,
-comparisons of merge_sort() is less than quicksort.
+Thus merge sort appears inefficient.  
+However, the number of comparisons in merge sort is less than quicksort for random data,
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mfd3hrC 3 -D 3 -L 1 -V 1
     arguments : -N 100000 -mfd3hrC 3 -D 3 -L 1 -V 1
