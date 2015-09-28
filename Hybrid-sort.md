@@ -40,17 +40,17 @@ the number of comparisons becomes maximum.
     arguments : -N 1024 -mV 1
     qsort(3)     usec = 470   call = 0    compare = 9217 copy = 0
     merge_sort() usec = 272   call = 1023 compare = 9217 copy = 10240
-[merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
-Perl script to generate data for the worst case.  
+> [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
+Perl script to generate data to maximize the number of comparisons.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 Array sort of merge sort called by -m option.  
 
 The depth of recursion is 10 and N=2^10=1024,
-thus the number of copies A is 1024*10=10240.
-The number of remained single element is equal to the number of calls B is 1023.
+thus the number of copies is 1024*10=10240 --(A).
+The number of remained single element is equal to the number of calls 1023 --(B).
 They are appended to a merged array without comparison,
 therefore the number of comparisons is A-B = 10240-1023 = 9217.
-The number of calls is N-1 because a recursive call is
+The number of calls is N-1 because a partitioning is
 equal to inserting a gap between 2 elements.
 
 The number of comparisons for random data is less than the worst case.
