@@ -5,6 +5,43 @@ As a result, a merged array is sorted.
 In merging,
 when a sub-array empties,
 another sub-array is appended to the merged array without comparison.
+
+[MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
+is an optimized merge sort written by
+[Robert Sedgewick](http://www.cs.princeton.edu/~rs)
+and [Kevin Wayne](http://www.cs.princeton.edu/~wayne),
+that copies an source array and use them alternately.
+
+    A : (e, a, b, d, c)        source array A
+
+    A : (e, a, b, d, c)        copy and divide A to B
+    B : (e, a), (b, d, c)
+
+    A : (e), (a), (b, d, c)
+    B : (e, a), (b, d, c)      divide (e, a) in B to A
+
+    A : (e), (a), (b, d, c)    move (a) in A to B
+    B : (a, e), (b, d, c)      append (e) in A to B
+
+    A : (a, e), (b), (d, c)
+    B : (a, e), (b, d, c)      Divide (b, d, c) in B to A
+
+    A : (a, e), (b), (d, c)    Divide (d, c) in A to B
+    B : (a, e), (b), (d), (c)
+
+    A : (a, e), (b), (c, d)    move (c) in B to A
+    B : (e, a), (b), (d), (c)  Append (d) in B to A.
+
+    A : (a, e), (b), (c, d)    Move (b) in A to B
+    B : (a, e), (b, c, d)      Append (c, d) in A to B
+
+    A : (a, b, c, d, e)        Move (a) in B to A.
+    B : (a, e), (b, c, d)      Append (b), (c), (d), (e) in B to A
+
+    A : (a, b, c, d, e)        Discard B
+
+
+
 Therefore, if a single element is remained in every merging,
 the number of comparisons becomes maximum.
 
