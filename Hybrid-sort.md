@@ -27,7 +27,7 @@ Simple merge sort duplicates source array and use them alternately as below.
     B : (c, d), (a, b)    Append (b), (c, d) in B to A
 
     A : (a, b, c, d)      Discard B
-Note that no elements are moved while dividing.  
+Note that no elements moves while dividing.  
 In merging,
 when a sub-array empties,
 another sub-array is appended to the merged array without comparison.
@@ -41,9 +41,9 @@ the number of comparisons becomes maximum.
     qsort(3)     usec = 470   call = 0    compare = 9217 copy = 0
     merge_sort() usec = 272   call = 1023 compare = 9217 copy = 10240
 > [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
-Perl script to generate data to maximize the number of comparisons.  
+perl script to generate data to maximize the number of comparisons.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-Array sort of merge sort called by -m option.  
+merge sort called by -m option.  
 
 The depth of recursion is 10 and N=2^10=1024,
 thus the number of copies is 1024*10=10240 --(A).
@@ -53,14 +53,14 @@ therefore the number of comparisons is A-B = 10240-1023 = 9217.
 The number of calls is N-1 because a partitioning is
 equal to inserting a gap between 2 elements.
 
-The number of comparisons for random data is less than the worst case.
+The number of comparisons for random data is less than above.
 
     $ N=1024; for s in merge.pl random.awk; do src/$s $N |
     > Debug/Sort -N $N -m -V 1 | tail - 1; done
     merge_sort() usec = 274 call = 1023 compare = 9217 copy = 10240
     merge_sort() usec = 338 call = 1023 compare = 8912 copy = 9935
     $ # The number of comparisons is at the 10th field.
-    $ # The following command get comparisons 10 times.
+    $ # The following command get the number of comparisons 10 times.
     $ for i in `seq 1 10`; do src/random.awk $N |
     > Debug/Sort -N $N -mV 1 | tail -1; sleep 1; done |
     > awk '{print $10}' | xargs echo
@@ -81,43 +81,20 @@ For random data,
 comparisons of merge_sort() is less than quicksort.
 This is another **advantage**.  
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mfdwhr3 -D 3 -L 1 -V 1
-    arguments : -N 100000 -mfdwhr3 -D 3 -L 1 -V 1
-    qsort(3)        usec = 57291 call = 0     compare = 1536044 copy = 0
-    merge_sort()    usec = 55582 call = 99999 compare = 1536044 copy = 1636043
-    qsort_first()   usec = 58569 call = 64423 compare = 2152886 copy = 1163913
-    qsort_middle()  usec = 62619 call = 63542 compare = 2233297 copy = 1334391
-    qsort_med3()    usec = 57754 call = 63577 compare = 1836508 copy = 1375719
-    quick_hole()    usec = 50263 call = 69552 compare = 2033086 copy = 807634
-    quick_random()  usec = 51538 call = 62729 compare = 2020805 copy = 875408
-    quick_random3() usec = 53774 call = 62718 compare = 1735337 copy = 901048
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mfd3hrC 3 -D 3 -L 1 -V 1
+    arguments : -N 100000 -mfd3hrC 3 -D 3 -L 1 -V 1
+    qsort(3)       usec = 49476 call = 0     compare = 1536446 copy = 0
+    merge_sort()   usec = 60852 call = 99999 compare = 1536446 copy = 1636445
+    qsort_first()  usec = 63405 call = 64449 compare = 2097821 copy = 1163457
+    qsort_middle() usec = 66384 call = 63733 compare = 2023983 copy = 1361004
+    qsort_med3()   usec = 56678 call = 63508 compare = 1883838 copy = 1365357
+    quick_hole()   usec = 48343 call = 69499 compare = 2033262 copy = 804642
+    quick_random() usec = 52419 call = 62401 compare = 1777103 copy = 896035
 The number of comparisons in merge sort is the least.  
 
 However, merge sort has 2 **disadvantages** to quicksort.  
-Space complexity of quicksort is *O*(log(*n*)),
-and that of merge sort is *O*(*n*).  
-[MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
-is an optimized merge sort written by
-[Robert Sedgewick](http://www.cs.princeton.edu/~rs)
-and [Kevin Wayne](http://www.cs.princeton.edu/~wayne),
-that copies an source array and use them alternately.
-
-    A : (3, 1, 2, 0)        Source array A
-
-    A : (3, 1, 2, 0)        Copy and divide A to B
-    B : (3, 1), (2, 0)
-
-    A : (3), (1), (2), (0)
-    B : (3, 1), (2, 0)      Divide B to A
-
-    A : (3), (1), (2), (0)  Merge A to B
-    B : (1, 3), (0, 2)      
-
-    A : (0, 1, 2, 3)        
-    B : (1, 3), (0, 2)      Merge B to A
-
-    A : (0, 1, 2, 3)        Discard B
-The copy of source array requires a large memory if N is large.  
+Space complexity of quicksort is *O*(log(*n*)).
+However merge sort is *O*(*n*) because the input array is duplicated.
 
 The number of copies in merge_sort() is much more than in quicksort.
 In Quicksort, probability of copies after comparisons is about 0.5.
