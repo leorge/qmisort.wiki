@@ -6,11 +6,7 @@ In merging,
 when a sub-array empties,
 another sub-array is appended to the merged array without comparison.
 
-[MergeX.java](http://algs4.cs.princeton.edu/22mergesort/MergeX.java.html)
-is an optimized merge sort written by
-[Robert Sedgewick](http://www.cs.princeton.edu/~rs)
-and [Kevin Wayne](http://www.cs.princeton.edu/~wayne),
-that copies an source array and use them alternately as below.
+Simple merge sort copies an source array and use them alternately as below.
 
     A : (c, d, b, a)      source array A
 
