@@ -10,7 +10,7 @@ Simple merge sort copies an source array and use them alternately as below.
 
     A : (c, d, b, a)      source array A
 
-    A : (c, d, b, a)      copy and divide A to B
+    A : (c, d, b, a)      duplicate and divide A to B
     B : (c, d), (b, a)
 
     A : (c), (d), (b, a)
@@ -29,7 +29,7 @@ Simple merge sort copies an source array and use them alternately as below.
     B : (c, d), (a, b)    Append (b), (c, d) in B to A
 
     A : (a, b, c, d)      Discard B
-Note that no elements are moved while dividing after initial copying.
+Note that no elements are moved while dividing.
 
 If a single element is remained in every merging,
 the number of comparisons becomes maximum.
