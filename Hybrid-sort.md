@@ -3,11 +3,8 @@
 divides an array to two half sub-array recursively until a sub-array contains 1 element.
 then merges back divided two sub-array choosing smaller element of them repeatedly.
 As a result, a merged array is sorted.
-In merging,
-when a sub-array empties,
-another sub-array is appended to the merged array without comparison.
 
-Simple merge sort copies an source array and use them alternately as below.
+Simple merge sort duplicates source array and use them alternately as below.
 
     A : (c, d, b, a)      source array A
 
@@ -30,9 +27,11 @@ Simple merge sort copies an source array and use them alternately as below.
     B : (c, d), (a, b)    Append (b), (c, d) in B to A
 
     A : (a, b, c, d)      Discard B
-Note that no elements are moved while dividing.
-
-If a single element is remained in every merging,
+Note that no elements are moved while dividing.  
+In merging,
+when a sub-array empties,
+another sub-array is appended to the merged array without comparison.
+Thus, if a single element is remained in every merging,
 the number of comparisons becomes maximum.
 
     $ src/merge.pl 8 | xargs echo
