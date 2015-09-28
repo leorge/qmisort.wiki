@@ -32,8 +32,8 @@ The following test compares pointer sort and array sort.
     quick_pmiddle(*) usec = 70717 call = 62722 compare = 2063362 copy = 100007
 > [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
 Pointer sorting quicksort called by **-I q** option.
-
 Pivot is the middle element.  
+
 In this project,
 function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
 
