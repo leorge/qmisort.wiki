@@ -155,7 +155,7 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
 quick_hybrid is the fastest.
 
-quick_hybrid is secure as quick_random3.
+quick_hybrid is secure as quick_random.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
     > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
