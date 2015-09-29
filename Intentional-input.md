@@ -189,12 +189,17 @@ Another example,
 chooses 2 pivots in 5 elements at 3N/14, 5N/14, 7N/14, 9N/14, 11N/14 in an array.
 
     $ for N in 10000 20000 30000 40000; do
-    > KillDualPivot.pl $N | java SortInt; done 2>&1 | uniq
+    > KillDualPivot.pl $N | java SortInt; done 2>&1 | head
     Sort int[10003] = 0.08 sec.
     Sort int[20003] = 0.176 sec.
     Sort int[30003] = 0.257 sec.
     Exception in thread "main" java.lang.StackOverflowError
-	    at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
+    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
+    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
+    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
+    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
+    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
+    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
 KillDualPivot.pl is a perl script which generates a killer data
 for java.util.Arrays.sort() of primitives in Java 7. 
 
