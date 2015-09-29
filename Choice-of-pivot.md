@@ -102,7 +102,7 @@ and the median of log2(N) elements if N>=32.
        1252   13772   66394
     $ grep "pivot_array(base, nmemb = " tmp$$ | wc
         488    6832   41167
-> nmemb.awk : awk script to tally N
+> nmemb.awk : awk script to exhibit the distribution of N
 
 The middle element is chosen 4505 times,
 the median of 3 random elements is chosen 1252 times,
