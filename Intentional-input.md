@@ -144,45 +144,6 @@ QuickX is a bit modified to output elapsed time.
 is a shell script to download files,
 build QuickX and launch it.
 Caution : Try it in a temporary directory.  
-Behavior of pivot choice can be observed by
-[QuickX.pl](https://github.com/leorge/QuickJava/blob/master/QuickX.pl).  
-
-    $ ./KillQuickX.pl 64 | xargs ./QuickX.pl
-    pivot 60 is at 63 in (61,..,62,......,63,..,57,52,07,60) N = 64
-    pivot 56 is at 59 in (57,..,58,......,59,..,53,49,54,56) N = 60
-    pivot 52 is at 55 in (53,..,54,......,55,..,49,45,00,52) N = 56
-    pivot 48 is at 51 in (49,..,50,......,51,..,45,37,46,48) N = 52
-    pivot 44 is at 47 in (45,..,46,......,47,..,41,37,01,44) N = 48
-    pivot 40 is at 43 in (41,..,42,......,43,..,39,37,02,40) N = 44
-    pivot 38 is at 39 in (39,..,18,..,38) N = 40
-    pivot 36 is at 37 in (37,..,17,..,36) N = 38
-    pivot 34 is at 35 in (35,..,16,..,34) N = 36
-    pivot 32 is at 33 in (33,..,15,..,32) N = 34
-    pivot 30 is at 31 in (31,..,14,..,30) N = 32
-    pivot 28 is at 29 in (29,..,13,..,28) N = 30
-    pivot 26 is at 27 in (27,..,12,..,26) N = 28
-    pivot 24 is at 25 in (25,..,11,..,24) N = 26
-    pivot 22 is at 23 in (23,..,10,..,22) N = 24
-    pivot 20 is at 21 in (21,..,09,..,20) N = 22
-    pivot 18 is at 19 in (19,..,08,..,18) N = 20
-    pivot 16 is at 17 in (17,..,07,..,16) N = 18
-    pivot 14 is at 15 in (15,..,00,..,14) N = 16
-    pivot 12 is at 13 in (13,..,01,..,12) N = 14
-    pivot 10 is at 11 in (11,..,02,..,10) N = 12
-    pivot 08 is at 9 in (09,..,03,..,08) N = 10
-    insertion sort (07 06 05 04 03 02 01 00)
-    insertion sort (43 42 41)
-    insertion sort (47 46 45)
-    insertion sort (51 50 49)
-    insertion sort (55 54 53)
-    insertion sort (59 58 57)
-    insertion sort (63 62 61)
-    00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19
-    20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39
-    40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59
-    60 61 62 63
-QuickX chooses a pivot from median of first, middle and last elements if N <= 40,
-and change algorithm to insertion sort if N <=8.  
 
 Another example,
 [dual-pivot quicksort](http://iaroslavski.narod.ru/quicksort/DualPivotQuicksort.pdf)
