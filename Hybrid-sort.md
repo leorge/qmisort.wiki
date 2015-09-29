@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 [Merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 divides an array to two half sub-array recursively until a sub-array contains 1 element.
 then merges back divided two sub-array choosing smaller element of them repeatedly.
@@ -160,25 +159,25 @@ quick_hybrid is secure as quick_random.
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
     > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
     > swap3.pl middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
-    > Debug/Sort -N $N -qA M -V 1 | tail -1 | 
+    > Debug/Sort -N $N -qC 3 -D 3 -A M -V 1 | tail -1 | 
     > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
-    random.awk     usec = 56520 call = 100000 compare = 1602822 copy = 300400
-    nnnn.awk       usec = 1534  call = 1      compare = 100002  copy = 4
-    n111.awk       usec = 1268  call = 1      compare = 100002  copy = 4
-    n11n.awk       usec = 9200  call = 7709   compare = 613560  copy = 7751
-    n1n1.awk       usec = 4542  call = 4      compare = 300003  copy = 50014
-    n1nn.awk       usec = 2672  call = 2      compare = 200002  copy = 9
-    nn11.awk       usec = 3582  call = 3      compare = 200005  copy = 100009
-    nn1n.awk       usec = 1344  call = 3      compare = 100003  copy = 6
-    nnn1.awk       usec = 2361  call = 2      compare = 178142  copy = 10
-    sorted.awk     usec = 22246 call = 100000 compare = 1024143 copy = 64
-    reverse.awk    usec = 25487 call = 100000 compare = 1033754 copy = 150060
-    median3.awk    usec = 25428 call = 100000 compare = 1018583 copy = 100061
-    swap3.pl       usec = 25389 call = 100000 compare = 1246666 copy = 254133
-    middle.pl      usec = 33727 call = 100000 compare = 1229774 copy = 247593
-    hole_middle.pl usec = 33771 call = 100000 compare = 1322853 copy = 247468
-    valley.awk     usec = 32534 call = 100000 compare = 1155648 copy = 306128
-    merge.pl       usec = 56165 call = 100000 compare = 1560561 copy = 313006
+    random.awk     usec = 56177 call = 100000 compare = 1630296 copy = 1415392
+    nnnn.awk       usec = 1393  call = 1      compare = 100002  copy = 4
+    n111.awk       usec = 1490  call = 1      compare = 100002  copy = 4
+    n11n.awk       usec = 10900 call = 8137   compare = 653715  copy = 68841
+    n1n1.awk       usec = 4783  call = 3      compare = 200004  copy = 50012
+    n1nn.awk       usec = 2674  call = 2      compare = 200002  copy = 9
+    nn11.awk       usec = 3433  call = 3      compare = 200005  copy = 100009
+    nn1n.awk       usec = 1677  call = 3      compare = 100003  copy = 8
+    nnn1.awk       usec = 2891  call = 2      compare = 187449  copy = 10
+    sorted.awk     usec = 30183 call = 100000 compare = 1036945 copy = 709503
+    reverse.awk    usec = 27993 call = 100000 compare = 1026653 copy = 807367
+    median3.awk    usec = 28346 call = 100000 compare = 1030984 copy = 712036
+    swap3.pl       usec = 29673 call = 100000 compare = 1233060 copy = 1049666
+    middle.pl      usec = 34832 call = 100000 compare = 1229461 copy = 1012015
+    hole_middle.pl usec = 33904 call = 100000 compare = 1214349 copy = 997651
+    valley.awk     usec = 32868 call = 100000 compare = 1129939 copy = 1008707
+    merge.pl       usec = 56660 call = 100000 compare = 1615744 copy = 1414553
 The number or comparisons for random data is maximum,
 thus there is no problem.  
 ***
