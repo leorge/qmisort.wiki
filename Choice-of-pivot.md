@@ -92,21 +92,19 @@ thus a hybrid choice is better.
 **-C h** option chooses the median of 3 elements if N<32 (=2^5),
 and the median of log2(N) elements if N>=32.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC h -V 2 > tmp$$
-    $ src/nmemb.awk tmp$$
-    log2(10000)=13 1    2    3   4   5   6   7  8  9  10 11 12 13 sum
-    quick_random() 2410 1901 938 507 237 129 61 31 17 6  5  1  1  6244
+    $ N=10000; src/random.awk $N |
+    > Debug/Sort -N $N -rC h -V 2 | tee tmp$$ | tail -1
+    quick_random() usec = 48243 call = 6244 compare = 132296 copy = 75091
     $ grep "pivot is at middle" tmp$$ | wc
        4504   27024  126112
     $ grep "random 3 : distance =" tmp$$ | wc
        1252   13772   66394
     $ grep "pivot_array(base, nmemb = " tmp$$ | wc
         488    6832   41167
-> nmemb.awk : awk script to exhibit the distribution of N
-
 The middle element is chosen 4505 times,
 the median of 3 random elements is chosen 1252 times,
 and the median of random log2(N) elements is chosen 488 times.
+4504+1252+488=6244.
 I think that it is good balance.
 
 The following chart exhibits the difference of performance in various -C options.
