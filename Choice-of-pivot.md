@@ -89,7 +89,7 @@ When n=31, median of 3 elements is not too small.
 The distribution becomes sharp.
 However, the operation with index table is expensive,
 thus a hybrid choice is better.
-**-C h** option chooses the median of 3 elements if N<32 (=2^5),
+**-C h** option chooses the median of 3 elements if N\<32 (=2^5),
 and the median of log2(N) elements if N>=32.
 
     $ N=10000; src/random.awk $N |
