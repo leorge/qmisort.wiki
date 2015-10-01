@@ -116,7 +116,7 @@ where value of quick_hole at N=2^20 is 1.
 
 The function name is corresponded to -C option.
 The median of 3 random elements is the fastest.
-The median of log2(N) random elements is not effective so as to have expected it.
+The median of log2(N) random elements is worse than I expected.
 
 The following chart exhibits the performance of various type of quicksort.
 X axis is log2(N).
