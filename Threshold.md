@@ -1,25 +1,24 @@
 [**Rewriting now**]  
-There is a need to determine the threshold to switch algorithm from quicksort to merge sort.  
-The following charts exhibit performance of qsort_hybrid()
-to decide a cut off number to change algorithm.
-X axis is log2(**B**oundary).
+There is a need to examine the threshold to switch algorithm from quicksort to merge sort.  
+The following charts exhibit performance of qsort_hybrid().
 Names of data series (random, median3, various, log2) mean how to choose a pivot.
+X axis is log2(Threshold).
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where average of qsort_hole() is 1.0.
 
 ![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
 At the right end,
-qsort_hybrid() converge to merge_index()
+qsort_hybrid() converge to merge_pointer()
 because -N $N -L $N option skips quicksort.
 At the left end,
 qsort_hybrid() is almost quicksort.  
-merge_index() is indirect merge sort, and is the fastest.
+merge_pointer() is indirect merge sort, and is the fastest.
 qsort_hole() is faster than qsort_hybrid() because of simpleness.  
 ![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
-qsort_hole() is faster than merge_index(),
+qsort_hole() is faster than merge_pointer(),
 then bottom of qsort_hybrid() is the fastest.
 ![Lopt18_16](https://github.com/leorge/qmisort/wiki/images/Lopt18_16.png)  
-merge_index() is very slow because amount of array exceeds cache memory.
+merge_pointer() is very slow because amount of array exceeds cache memory.
 ![Lopt21_16](https://github.com/leorge/qmisort/wiki/images/Lopt21_16.png)  
 Data for 16 bytes/element :
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_16),
@@ -44,7 +43,7 @@ Data for 256 bytes/element :
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_256),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt21_256).
 
-If merge_index() is faster than qsort_hole() then merge_index() is the fastest,
+If merge_pointer() is faster than qsort_hole() then merge_pointer() is the fastest,
 else bottom of hybrid_sort() is the fastest.  
 A single random element is slow.
 Thus median of several elements is efficient,
