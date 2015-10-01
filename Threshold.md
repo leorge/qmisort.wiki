@@ -6,7 +6,7 @@ Names of data series (random, median3, various, log2) mean how to choose a pivot
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where average of qsort_hole() is 1.0.
 
-![Lopt12_16](https://github.com/leorge/qmisort/wiki/images/Lopt12_16.png)  
+![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
 At the right end,
 qsort_hybrid() converge to merge_index()
 because -N $N -L $N option skips quicksort.
