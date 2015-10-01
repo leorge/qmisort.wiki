@@ -1,4 +1,4 @@
-There is a problem to be examined in choice of pivot:
+There is a need to examined in choice of pivot:
 How many elements to choose the median for a pivot.
 quick_random() has 5 options to choose a pivot.
 **-C r** option chooses a single element.
