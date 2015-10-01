@@ -1,4 +1,5 @@
 [**Rewriting now**]  
+There is a need to determine the threshold to switch algorithm from quicksort to merge sort.  
 The following charts exhibit performance of qsort_hybrid()
 to decide a cut off number to change algorithm.
 X axis is log2(**B**oundary).
@@ -21,29 +22,24 @@ then bottom of qsort_hybrid() is the fastest.
 merge_index() is very slow because amount of array exceeds cache memory.
 ![Lopt21_16](https://github.com/leorge/qmisort/wiki/images/Lopt21_16.png)  
 Data for 16 bytes/element :
-[N=2^12](https://github.com/leorge/qmisort/wiki/text/Lopt12_16)
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_16),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_16),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt18_16).  
 
 The following charts increase size of element to 64.  
-![Lopt12_64](https://github.com/leorge/qmisort/wiki/images/Lopt12_64.png)  
 ![Lopt15_64](https://github.com/leorge/qmisort/wiki/images/Lopt15_64.png)  
 ![Lopt18_64](https://github.com/leorge/qmisort/wiki/images/Lopt18_64.png)  
 ![Lopt21_64](https://github.com/leorge/qmisort/wiki/images/Lopt21_64.png)  
 Data for 64 bytes/element :
-[N=2^12](https://github.com/leorge/qmisort/wiki/text/Lopt12_64),
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_64),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_64),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt21_64).  
 
 The following charts increase size of element to 256.  
-![Lopt12_256](https://github.com/leorge/qmisort/wiki/images/Lopt12_256.png)  
 ![Lopt15_256](https://github.com/leorge/qmisort/wiki/images/Lopt15_256.png)  
 ![Lopt18_256](https://github.com/leorge/qmisort/wiki/images/Lopt18_256.png)  
 ![Lopt21_256](https://github.com/leorge/qmisort/wiki/images/Lopt21_256.png)  
 Data for 256 bytes/element :
-[N=2^12](https://github.com/leorge/qmisort/wiki/text/Lopt12_256),
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_256),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_256),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt21_256).
