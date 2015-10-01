@@ -1,5 +1,5 @@
-There is a need to examined in choice of pivot:
-How many elements to choose the median for a pivot.
+There is a need to examine the number of elements to choose a pivot:
+median of 3, 5 or more.
 quick_random() has 5 options to choose a pivot.
 **-C r** option chooses a single element.
 **-C 3** option chooses a median of 3 elements;
