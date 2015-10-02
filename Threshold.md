@@ -16,16 +16,9 @@ where the average of qsort_hole() is 1.0.
 At the right end,
 qsort_hybrid() converge to merge_pointer()
 because if the threshold equals to N then quicksort is skipped.
-merge_pointer() is very slow because amount of array exceeds cache memory.
-
-The following charts increase size of element to 64.  
-![Lopt15_64](https://github.com/leorge/qmisort/wiki/images/Lopt15_64.png)  
-![Lopt18_64](https://github.com/leorge/qmisort/wiki/images/Lopt18_64.png)  
-![Lopt21_64](https://github.com/leorge/qmisort/wiki/images/Lopt21_64.png)  
-> Data for 64 bytes/element :
-[N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_64),
-[N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_64),
-[N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt21_64).  
+merge_pointer() becomes slow when amount of array 
+[exceeds the cache memory](https://github.com/leorge/qmisort/wiki/Indirect-sort),
+thus threshold should be small enough to avoid the affect.
 
 The following charts increase size of element to 256.  
 ![Lopt15_256](https://github.com/leorge/qmisort/wiki/images/Lopt15_256.png)  
@@ -35,6 +28,16 @@ The following charts increase size of element to 256.
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_256),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_256),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt21_256).
+
+
+The following charts increase size of element to 64.  
+![Lopt15_64](https://github.com/leorge/qmisort/wiki/images/Lopt15_64.png)  
+![Lopt18_64](https://github.com/leorge/qmisort/wiki/images/Lopt18_64.png)  
+![Lopt21_64](https://github.com/leorge/qmisort/wiki/images/Lopt21_64.png)  
+> Data for 64 bytes/element :
+[N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_64),
+[N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_64),
+[N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt21_64).  
 
 In this projcet, I decided the default boundary to 2^13=8192 elements.  
 ***
