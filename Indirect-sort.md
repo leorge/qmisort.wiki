@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 Indirect sort is not a sorting algorithm,
 but a sorting procedure as below.
 
