@@ -1,7 +1,6 @@
 [**Rewriting now**]  
 There is a need to examine the threshold to switch algorithm from quicksort to merge sort.  
 The following charts exhibit performance of qsort_hybrid().
-Names of data series (random, median3, various, log2) mean how to choose a pivot.
 X axis is log2(Threshold).
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where average of qsort_hole() is 1.0.
@@ -12,11 +11,6 @@ qsort_hybrid() converge to merge_pointer()
 because -N $N -L $N option skips quicksort.
 At the left end,
 qsort_hybrid() is almost quicksort.  
-merge_pointer() is indirect merge sort, and is the fastest.
-qsort_hole() is faster than qsort_hybrid() because of simpleness.  
-![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
-qsort_hole() is faster than merge_pointer(),
-then bottom of qsort_hybrid() is the fastest.
 ![Lopt18_16](https://github.com/leorge/qmisort/wiki/images/Lopt18_16.png)  
 merge_pointer() is very slow because amount of array exceeds cache memory.
 ![Lopt21_16](https://github.com/leorge/qmisort/wiki/images/Lopt21_16.png)  
