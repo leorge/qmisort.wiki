@@ -3,7 +3,7 @@ There is a need to examine the threshold to switch algorithm from quicksort to m
 The following charts exhibit performance of qsort_hybrid().
 X axis is log2(Threshold).
 Y axis is normalized **elapsed time / *n*log(*n*)**
-where average of qsort_hole() is 1.0.
+where the average of qsort_hole() is 1.0.
 
 ![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
 At the right end,
