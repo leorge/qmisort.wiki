@@ -6,16 +6,17 @@ Y axis is normalized **elapsed time / *n*log(*n*)**
 where the average of qsort_hole() is 1.0.
 
 ![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
-At the right end,
-qsort_hybrid() converge to merge_pointer()
-because if the threshold equals to N then quicksort is skipped.
 ![Lopt18_16](https://github.com/leorge/qmisort/wiki/images/Lopt18_16.png)  
-merge_pointer() is very slow because amount of array exceeds cache memory.
 ![Lopt21_16](https://github.com/leorge/qmisort/wiki/images/Lopt21_16.png)  
 > Data for 16 bytes/element :
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_16),
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_16),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt18_16).  
+
+At the right end,
+qsort_hybrid() converge to merge_pointer()
+because if the threshold equals to N then quicksort is skipped.
+merge_pointer() is very slow because amount of array exceeds cache memory.
 
 The following charts increase size of element to 64.  
 ![Lopt15_64](https://github.com/leorge/qmisort/wiki/images/Lopt15_64.png)  
