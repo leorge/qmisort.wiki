@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 There is a need to examine the threshold to switch algorithm from quicksort to merge sort.  
 The following charts exhibit performance of qsort_hybrid().
 X axis is log2(**Threshold**).
