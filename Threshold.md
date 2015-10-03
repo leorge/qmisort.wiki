@@ -1,5 +1,5 @@
-There is a need to examine the threshold to switch algorithm from quicksort to merge sort.  
-The following charts exhibit performance of qsort_hybrid().
+There is a need to examine the threshold to switch an algorithm from quicksort to merge sort.  
+The following charts exhibit performance of hybrid quicksort qsort_hybrid().
 X axis is log2(**Threshold**).
 Y axis is relative elapsed time
 where the average of qsort_hole() is 1.
@@ -18,7 +18,7 @@ At the right end,
 qsort_hybrid() converge to merge_pointer()
 because if the threshold equals to N then quicksort is skipped.
 merge_pointer() is slow if amount of array exceeds the cache memory,
-thus threshold should be small to avoid the affect.
+thus threshold value should be small to avoid the affect.
 
 If the size of element is large,
 the [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
