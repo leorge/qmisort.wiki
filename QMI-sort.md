@@ -124,5 +124,5 @@ and it depends on library or lower level.
 Thus, here is the goal of this project.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Large Boundary](https://github.com/leorge/qmisort/wiki/Large-Boundary)  
+[Prev] : [Threshold](https://github.com/leorge/qmisort/wiki/Threshold)  
 [Next] : [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)  
