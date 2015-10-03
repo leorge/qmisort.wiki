@@ -33,7 +33,7 @@ The following charts exhibits the performance whrere 256 bytes/element.
 [N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_256),
 [N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt21_256).
 
-The bottom of lines is the fastest.
+The bottom of quick_hybrid() is the fastest.
 
 The following charts exhibits the performance in the logarithmic middle size of above.  
 ![Lopt15_64](https://github.com/leorge/qmisort/wiki/images/Lopt15_64.png)  
