@@ -184,4 +184,4 @@ thus there is no problem.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
-[Next] : [Large Boundary](https://github.com/leorge/qmisort/wiki/Large-Boundary)  
+[Next] : [Threshold](https://github.com/leorge/qmisort/wiki/Threshold)  
