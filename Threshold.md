@@ -1,43 +1,36 @@
 [**Rewriting now**]  
 There is a need to examine the threshold to switch an algorithm from quicksort to merge sort.  
-The following charts exhibit performance of hybrid quicksort; quick_hybrid().
+The following charts exhibit performance of hybrid quicksort.
+Line of quick_hybrid() shows the effect of hybrid sort.
 Y axis is relative elapsed time
 where the average of qsort_hole() is 1.
 
 ![Lopt21_16](https://github.com/leorge/qmisort/wiki/images/Lopt21_16.png)  
-> [Data](https://github.com/leorge/qmisort/wiki/text/Lopt21_16).  
-
-Line of quick_hybrid() shows the effect of hybrid sort.
 At the right end,
-quick_hybrid() converge to merge_pointer()
-,because if the threshold equals to N,
+quick_hybrid() converge to merge_pointer(),
+because if the threshold equals to N,
 quicksort is skipped.
-merge_pointer() is slow if amount of array exceeds the cache memory.  
+merge_pointer() is slow if amount of array exceeds the cache memory,
+thus the right end of quick_hybrid() is pulled up.
 
 If the size of element is large,
 the [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 is faster than the array sort.
-The following charts exhibits the performance
-whrere 512 bytes/element.  
 ![Lopt21_512](https://github.com/leorge/qmisort/wiki/images/Lopt21_512.png)  
-> [Data](https://github.com/leorge/qmisort/wiki/text/Lopt21_512).
+At the right end,
+line of quick_hybrid() is pulled down,
+and the bottom of curve is disappeared.
 
-The bottom of quick_hybrid() is the fastest.
+Therefore, we must observe the curve in the case that
+quick_hole() and merge_pointer() are not so different.  
+![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
+![Lopt18_256](https://github.com/leorge/qmisort/wiki/images/Lopt18_256.png)  
+![Lopt21_256](https://github.com/leorge/qmisort/wiki/images/Lopt21_256.png)  
+In every charts, 2^11 up to 2^15 is the range of bottom.
+I decided the default value of threshold to 2^13=8192 elements.  
+> Data and other charts are 
+[here](https://github.com/leorge/qmisort/wiki/Charts-of-threshold).  
 
-Bottom of the line is the most effective range of threshold.  
-
-
-The following charts exhibits the performance in the logarithmic middle size of above.  
-![Lopt15_64](https://github.com/leorge/qmisort/wiki/images/Lopt15_64.png)  
-![Lopt18_64](https://github.com/leorge/qmisort/wiki/images/Lopt18_64.png)  
-![Lopt21_64](https://github.com/leorge/qmisort/wiki/images/Lopt21_64.png)  
-> Data for 64 bytes/element :
-[N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_64),
-[N=2^18](https://github.com/leorge/qmisort/wiki/text/Lopt18_64),
-[N=2^21](https://github.com/leorge/qmisort/wiki/text/Lopt21_64).  
-
-In every cases, 2^11 up to 2^15 is the range of bottom.
-In this projcet, I decided the default threshold to 2^13=8192 elements.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)  
