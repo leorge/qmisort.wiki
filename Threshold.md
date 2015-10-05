@@ -7,16 +7,16 @@ where the average of qsort_hole() is 1.
 ![Lopt21_16](https://github.com/leorge/qmisort/wiki/images/Lopt21_16.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/Lopt21_16).  
 
-Line of quick_hybrid() proves the effect of hybrid sort.  
+Line of quick_hybrid() shows the effect of hybrid sort.
 At the right end,
 quick_hybrid() converge to merge_pointer()
 because if the threshold equals to N then quicksort is skipped.
-merge_pointer() is slow if amount of array exceeds the cache memory.  
+merge_pointer() is slow if amount of array exceeds the cache memory.
 If the size of element is large,
 the [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 is faster than the array sort.
 The following charts exhibits the performance
-whrere merge_pointer() is faster than quick_hole().  
+whrere 512 bytes/element.  
 ![Lopt21_512](https://github.com/leorge/qmisort/wiki/images/Lopt21_512.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/Lopt21_512).
 
