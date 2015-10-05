@@ -28,8 +28,8 @@ In every charts, 2^11 up to 2^15 is the range of bottom.
 I decided the default value of threshold to **2^13=8192** elements.  
 
 Data and other charts are below.  
-N is 15, 18 and 21.
-Size of element is 16, 32, 64, 128, 256 and 512.  
+N are 15, 18 and 21.
+Sizes of element are 16, 32, 64, 128, 256 and 512.  
 where the average of qsort_hole() is 1.  
 
 Data of 16 bytes/element :
