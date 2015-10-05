@@ -30,7 +30,6 @@ I decided the default value of threshold to **2^13=8192** elements.
 Data and other charts are below.  
 N is 15, 18 and 21.
 Size of element is 16, 32, 64, 128, 256 and 512.  
-Y axis is relative elapsed time
 where the average of qsort_hole() is 1.  
 
 Data of 16 bytes/element :
