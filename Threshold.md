@@ -1,6 +1,6 @@
 [**Rewriting now**]  
 There is a need to examine the threshold to switch an algorithm from quicksort to merge sort.  
-The following charts exhibit performance of hybrid quicksort quick_hybrid().
+The following charts exhibit performance of hybrid quicksort; quick_hybrid().
 Y axis is relative elapsed time
 where the average of qsort_hole() is 1.
 
