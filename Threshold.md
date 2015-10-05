@@ -10,8 +10,10 @@ where the average of qsort_hole() is 1.
 Line of quick_hybrid() shows the effect of hybrid sort.
 At the right end,
 quick_hybrid() converge to merge_pointer()
-because if the threshold equals to N then quicksort is skipped.
-merge_pointer() is slow if amount of array exceeds the cache memory.
+,because if the threshold equals to N,
+quicksort is skipped.
+merge_pointer() is slow if amount of array exceeds the cache memory.  
+
 If the size of element is large,
 the [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 is faster than the array sort.
