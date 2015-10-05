@@ -5,7 +5,7 @@ Y axis is relative elapsed time
 where the average of qsort_hole() is 1.
 
 ![Lopt21_16](https://github.com/leorge/qmisort/wiki/images/Lopt21_16.png)  
-> [Data](https://github.com/leorge/qmisort/wiki/text/Lopt18_16).  
+> [Data](https://github.com/leorge/qmisort/wiki/text/Lopt21_16).  
 
 At the right end,
 quick_hybrid() converge to merge_pointer()
