@@ -16,7 +16,7 @@ thus sorting functions for small data set are compared as pointer sort.
     qsort(3)         usec = 11  call = 0   compare = 82  copy = 0
     merge_pointer(*) usec = 114 call = 23  compare = 82  copy = 24
     qsort_pointer(*) usec = 17  call = 15  compare = 79  copy = 25
-    insert_sort(*)   usec = 15  call = 23  compare = 178 copy = 24
+    insert_linear(*) usec = 15  call = 23  compare = 178 copy = 24
     insert_binary(*) usec = 13  call = 23  compare = 71  copy = 24
     shellsort(*)     usec = 12  call = 101 compare = 128 copy = 24
     heap_sort(*)     usec = 14  call = 47  compare = 145 copy = 23
@@ -29,7 +29,7 @@ thus sorting functions for small data set are compared as pointer sort.
 call is loops corresponds to recursive calls.  
 merge_pointer : merge sort called by -I m.  
 quick_phole : quicksort called by -I q.  
-insert_sort : insertion sort with linear search called by -I i.  
+insert_linear : insertion sort with linear search called by -I i.  
 insert_binary : insertion sort with binary search called by -I b.  
 shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by -I L.
 Gap list of is
@@ -74,13 +74,13 @@ For example, *k*=6 and 2^n=1024 in the following command.
     > Debug/Sort -N $N -I M -l $k -y i -V 2 |
     > grep 'start.*insert' | tee tmp$$ | wc; head -3 tmp$$
        1024   14336   88064
-    insert_sort() start in ../src/insert_sort.c nmemb = 6 : 4486 2761 4388 1938 3642 2936
-    insert_sort() start in ../src/insert_sort.c nmemb = 6 : 1229 1730 0984 5918 3245 4927
-    insert_sort() start in ../src/insert_sort.c nmemb = 6 : 4000 3356 3654 3450 4635 5722
+    insert_linear() start in ../src/insert_sort.c nmemb = 6 : 4486 2761 4388 1938 3642 2936
+    insert_linear() start in ../src/insert_sort.c nmemb = 6 : 1229 1730 0984 5918 3245 4927
+    insert_linear() start in ../src/insert_sort.c nmemb = 6 : 4000 3356 3654 3450 4635 5722
 wc : linux command to print newline, word, and byte counts for each file
 
-tmp$$ is 1024 lines, therefore insert_sort() is called 1024 times.
-N for insert_sort() are 6.
+tmp$$ is 1024 lines, therefore insert_linear() is called 1024 times.
+N for insert_linear() are 6.
 
 Y axis in the following chart is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of merge is 1 at small boundary is 20.  
