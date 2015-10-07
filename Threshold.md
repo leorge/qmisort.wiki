@@ -14,7 +14,7 @@ thus the right end of quick_hybrid() is pulled up.
 If the size of element is large,
 the [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 is faster than the array sort.
-![Lopt21_512](https://github.com/leorge/qmisort/wiki/images/Lopt21_512.png)  
+![Lopt15_256](https://github.com/leorge/qmisort/wiki/images/Lopt15_256.png)  
 At the right end,
 line of quick_hybrid() is pulled down,
 and the bottom of curve is disappeared.
