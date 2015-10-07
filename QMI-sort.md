@@ -34,9 +34,9 @@ shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-
 Gap list is
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
 heap_top : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
-heap is built up from the second element.  
+Initial heap is built up by top-down.  
 heap_bottom : heap sort called by **-I H** option.
-heap is built up from the farthest node from root.  
+Initial heap is built up by bottom-down.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
 stepup_sort : variation of bubble sort called by **-I u** option.
