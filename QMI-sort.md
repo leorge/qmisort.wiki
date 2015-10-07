@@ -22,7 +22,7 @@ thus sorting functions for small data set are compared as a pointer sort.
     comb_sort(*)     usec = 15  call = 15  compare = 236 copy = 23
     stepup_sort(*)   usec = 16  call = 21  compare = 259 copy = 23
     step_sort(*)     usec = 14  call = 16  compare = 218 copy = 23
--I : Indirect sort. Thus, copies are near to N.
+> -I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
 merge_pointer : merge sort called by **-I m** option.  
 quick_phole : quicksort called by **-I q** option.  
@@ -46,7 +46,8 @@ key element and a element before the found element are exchanged,
 then a key value is stepped up to the found element.
 Unstable.
 May be already published in another name.  
-step_sort: Bi-directional stepup sort Called by **-I p** option.  
+step_sort: Bi-directional stepup sort Called by **-I p** option.
+The number of calls and comparisons are reduced.  
 
 Comparisons are classified in 3 groups.
 Merge sort, quick sort and binary insertion sort are the Least Comparisons Group.
