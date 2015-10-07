@@ -1,15 +1,12 @@
 [**Rewriting now**]  
-It is said that
-[insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
-is relatively efficient for small data set,
-and used as a part of
-[hybrid algorithm](https://en.wikipedia.org/wiki/Hybrid_algorithm).
-Verification is necessary
-because time complexity of insertion sort is *O*(*n*^2) in average-case.
-At first, compare behavior of various algorithms.
+The number of comparisons in merge sort for random data is
+only 2% less than that for the worst data.
+And, time complexity is not a problem if N is small.
+Therefore, another algorithm may be better for small data set.
+There is a need to examine several algorithms.  
 In this project,
-merge sort in QM sort is indirect sort,
-thus sorting functions for small data set are compared as pointer sort.
+merge sort in hybrid sort is indirect sort,
+thus sorting functions for small data set are compared as a pointer sort.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqibLhHBCup -V 1
     arguments : -N 24 -I mqibLhHBCup -V 1
@@ -27,27 +24,29 @@ thus sorting functions for small data set are compared as pointer sort.
     step_sort(*)     usec = 14  call = 16  compare = 218 copy = 23
 -I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
-merge_pointer : merge sort called by -I m.  
-quick_phole : quicksort called by -I q.  
-insert_linear : insertion sort with linear search called by -I i.  
-insert_binary : insertion sort with binary search called by -I b.  
-shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by -I L.
-Gap list of is
+merge_pointer : merge sort called by **-I m** option.  
+quick_phole : quicksort called by **-I q** option.  
+insert_linear : 
+[insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
+with linear search called by **-I i** option.  
+insert_binary : insertion sort with binary search called by **-I b** option.  
+shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
+Gap list is
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
-heap_sort : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by -I h.
+heap_sort : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
 heap is built up from the second element.  
-heap2_sort : heap sort called by -I H.
+heap2_sort : heap sort called by **-I H** option.
 heap is built up from the farthest node from root.  
-bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by -I B.  
-comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by -I C.  
-stepup_sort : variation of bubble sort called by -I u.
+bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
+comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
+stepup_sort : variation of bubble sort called by **-I u** option.
 Loop structure is same to bubble sort.
 Swaps are reduced;
 key element and a element before the found element are exchanged,
 then a key value is stepped up to the found element.
 Unstable.
 May be already published in another name.  
-step_sort: Bi-directional stepup sort Called by -I p.  
+step_sort: Bi-directional stepup sort Called by **-I p** option.  
 
 Comparisons are classified in 3 groups.
 Merge sort, quick sort and binary insertion sort are the Least Comparisons Group.
