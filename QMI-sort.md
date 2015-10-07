@@ -1,7 +1,7 @@
 [**Rewriting now**]  
 The number of comparisons in merge sort for random data is
 only 2% less than that for the worst data.
-And, time complexity is not a problem if N is small.
+And, the time complexity is not a problem if N is small.
 Therefore, another algorithm may be better for small data set.
 There is a need to examine several algorithms.  
 In this project,
@@ -51,13 +51,14 @@ The number of calls and comparisons are reduced.
 
 Comparisons are classified in 3 groups.
 Merge sort, quick sort and binary insertion sort are the Least Comparisons Group.
-Bubble sort and variations are the Largest Comparisons Group.  
+Bubble sort and variations are the Largest Comparisons Group.
 However, this is one-shot data.
 The following chart exhibits comparisons in various N.
-Every point is average of 10 random data.
+Bubble_sort() and stepup_sort() are omitted.
 
 ![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
-Raw data is [here](https://github.com/leorge/qmisort/wiki/text/psort).  
+>[data](https://github.com/leorge/qmisort/wiki/text/psort)
+includes bubble_sort() and stepup_sort().  
 
 Step sort is better than com sort.
 Linear insertion sort is on the same level with 2 heap sorts.
