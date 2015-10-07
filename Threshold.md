@@ -9,14 +9,14 @@ At the right end,
 quick_hybrid() converge to merge_pointer()
 because if the threshold equals to N then quicksort is skipped.
 merge_pointer() is slow if amount of array exceeds the cache memory,
-thus the right end of quick_hybrid() is pulled up.
+thus the right end of quick_hybrid() rises.
 
 If the size of element is large,
 the [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 is faster than the array sort.
-![Lopt15_256](https://github.com/leorge/qmisort/wiki/images/Lopt15_256.png)  
+![Lopt21_512](https://github.com/leorge/qmisort/wiki/images/Lopt21_512.png)  
 At the right end,
-line of quick_hybrid() is pulled down,
+line of quick_hybrid() does not rise,
 and the bottom of curve is disappeared.
 
 Therefore, we must observe the curve in the case that
