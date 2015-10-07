@@ -36,7 +36,7 @@ Gap list is
 heap_top : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
 Initial heap is built up by top-down.  
 heap_bottom : heap sort called by **-I H** option.
-Initial heap is built up by bottom-down.  
+Initial heap is built up by bottom-up.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
 stepup_sort : variation of bubble sort called by **-I u** option.
