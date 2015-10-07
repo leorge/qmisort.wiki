@@ -16,8 +16,8 @@ thus sorting functions for small data set are compared as a pointer sort.
     insert_linear(*) usec = 15  call = 23  compare = 178 copy = 24
     insert_binary(*) usec = 13  call = 23  compare = 71  copy = 24
     shellsort(*)     usec = 12  call = 101 compare = 128 copy = 24
-    heap_sort(*)     usec = 14  call = 47  compare = 145 copy = 23
-    heap2_sort(*)    usec = 12  call = 36  compare = 141 copy = 23
+    heap_top(*)      usec = 14  call = 47  compare = 145 copy = 23
+    heap_bottom(*)   usec = 12  call = 36  compare = 141 copy = 23
     bubble_sort(*)   usec = 29  call = 23  compare = 276 copy = 24
     comb_sort(*)     usec = 15  call = 15  compare = 236 copy = 23
     stepup_sort(*)   usec = 16  call = 21  compare = 259 copy = 23
@@ -33,9 +33,9 @@ insert_binary : insertion sort with binary search called by **-I b** option.
 shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
 Gap list is
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
-heap_sort : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
+heap_top : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
 heap is built up from the second element.  
-heap2_sort : heap sort called by **-I H** option.
+heap_bottom : heap sort called by **-I H** option.
 heap is built up from the farthest node from root.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
