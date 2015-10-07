@@ -54,14 +54,11 @@ Merge sort, quick sort and binary insertion sort are the Least Comparisons Group
 Bubble sort and variations are the Largest Comparisons Group.
 However, this is one-shot data.
 The following chart exhibits comparisons in various N.
-Bubble_sort() and stepup_sort() are omitted.
-
+Bubble_sort() and stepup_sort() are omitted.  
 ![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
 >[data](https://github.com/leorge/qmisort/wiki/text/psort)
 includes bubble_sort() and stepup_sort().  
 
-Step sort is better than com sort.
-Linear insertion sort is on the same level with 2 heap sorts.
 Binary insertion sort is the best.
 
 The following chart exhibits performance of indirect hybrid merge sort with various pointer sorting algorithms,
