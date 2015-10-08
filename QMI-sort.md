@@ -41,8 +41,8 @@ bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
 stepup_sort : variation of bubble sort called by **-I u** option.
 Loop structure is same to bubble sort.
-When a greater element is found a pair of elements are swapped,
-then a key value is **stepped up** to the found element.
+When a greater element is found, then a pair of elements are swapped.
+A key value is **stepped up** to the found element.
 Unstable.
 May be already published in another name.  
 step_sort: Bi-directional stepup sort Called by **-I p** option.
