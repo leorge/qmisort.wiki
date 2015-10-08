@@ -48,19 +48,15 @@ May be already published in another name.
 step_sort: Bi-directional stepup sort Called by **-I p** option.
 The number of calls and comparisons are reduced.  
 
-Comparisons are classified in 3 groups.
-Merge sort, quick sort and binary insertion sort are the Least Comparisons Group.
-Bubble sort and variations are the Largest Comparisons Group.
-However, this is one-shot data.
-The following chart exhibits comparisons in various N.
-Bubble_sort() and stepup_sort() are omitted.  
-![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
->[data](https://github.com/leorge/qmisort/wiki/text/psort)
-includes bubble_sort() and stepup_sort().  
+The following chart exhibits performance of indirect hybrid merge sort
+to examine the cut-off number to switch to other algorithms.
+Y axis is normalized ***elapsed time* / *n*log(*n*)**,
+where elapsed time of merge is 1 at small boundary is 20.  
+![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
+Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
+Elapsed time includes processing time of merge sort,
+and excludes indexing time and reordering time by cyclic permutation.  
 
-Binary insertion sort is the best.
-
-The following chart exhibits performance of indirect hybrid merge sort with various pointer sorting algorithms,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
 where *k* is a small boundary to change pointer sort,
@@ -79,13 +75,6 @@ wc : linux command to print newline, word, and byte counts for each file
 tmp$$ is 1024 lines, therefore insert_linear() is called 1024 times.
 N for insert_linear() are 6.
 
-Y axis in the following chart is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of merge is 1 at small boundary is 20.  
-![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
-Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
-Elapsed time includes processing time of merge sort,
-and excludes indexing time and reordering time by cyclic permutation.  
-
 The performance does not depend on the comparisons.
 Shell sort and 2 heap sorts are in the worst performance group.
 Binary insertion sort and bubble sorts are in the middle perfomance group.
@@ -98,6 +87,13 @@ and hybrid sort of quicksort and merge sort and linear insertion sort is the bes
 I named this **QMI sort** and determined that small boundary is 13,
 because if merge sort divide partition,
 least N of insertion sort is 7.
+
+The following chart exhibits comparisons in various N.
+Bubble_sort() and stepup_sort() are omitted.  
+![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
+>[data](https://github.com/leorge/qmisort/wiki/text/psort)
+includes bubble_sort() and stepup_sort().  
+
 
 The following chart exhibits performance of QMI sort.
 Y axis is normalized **elapsed time / *n*log(*n*)**
