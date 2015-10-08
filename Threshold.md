@@ -29,7 +29,7 @@ I decided the default value of threshold to **2^13=8192** elements.
 
 Data and other charts are below.  
 N are 15, 18 and 21.
-Sizes of element are 16, 32, 64, 128, 256 and 512.  
+Sizes of element are 16, 32, 64, 128, 256 and 512 bytes.  
 
 Data of 16 bytes/element :
 [N=2^15](https://github.com/leorge/qmisort/wiki/text/Lopt15_16),
