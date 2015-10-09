@@ -75,13 +75,10 @@ For example, *k*=6 and N=2^n=1024 in the following command.
     shell_sort() start in ../src/insert_sort.c nmemb = 6 : 3554 2143 6097 2231 5092 2445
 > wc : linux command to print newline, word, and byte counts for each file
 
-tmp$$ is 1024 lines, therefore insert_linear() is called 1024 times.
+tmp$$ is 1024 lines, therefore shell_sort() is called 1024 times.
 N for shell_sort() is 6 following "nmemb =".
 
-The performance does not depend on the comparisons.
-Shell sort and 2 heap sorts are in the worst performance group.
-Binary insertion sort and bubble sorts are in the middle perfomance group.
-And linear insertion sort is the best performance,
+Linear insertion sort is the best performance,
 especially N<=13.  
 
 The performance of merge is almost entire merge sort.
