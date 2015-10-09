@@ -58,7 +58,7 @@ bubble_sort() and stepup_sort() are omitted.
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
 
 Elapsed time includes processing time of merge sort,
-and excludes indexing time and reordering time by cyclic permutation.  
+and excludes indexing time and reordering time.  
 
 N are 4096 times of cut-off number ***k***,
 because it is difficult to sum up short processing times exactly.
