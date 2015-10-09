@@ -109,7 +109,7 @@ I think that it is good balance.
 
 The following chart exhibits the difference of performance in various -C options.
 X axis is log2(N).
-Y axis is normalized **elapsed time / Nlog(N)**
+Y axis is normalized **elapsed time / Nlog2(N)**
 where value of quick_hole at N=2^20 is 1.  
 ![Copt16](https://github.com/leorge/qmisort/wiki/images/Copt16.png)  
 > Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
@@ -120,7 +120,7 @@ The median of log2(N) random elements is worse than I expected.
 
 The following chart exhibits the performance of various type of quicksort.
 X axis is log2(N).
-Y axis is normalized **elapsed time / Nlog(N)**
+Y axis is normalized **elapsed time / Nlog2(N)**
 where value of quick_hole at N=2^20 is 1.  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
 > Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  

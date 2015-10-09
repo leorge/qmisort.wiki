@@ -97,7 +97,7 @@ Nevertheless, quick_hole() appears faster than qsort_first().
 The following chart exhibits accurate performance in various N by the **Release Build** Program.
 **N** is the number of elements in a partition in this project.
 X axis is log2(N).
-Y axis is normalized ***elapsed time* / *n*log(*n*)**,
+Y axis is normalized ***elapsed time* / *n*log2(*n*)**,
 where the elapsed time of quick_hole() at N=2^20=1M is 1.  
 
 ![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
