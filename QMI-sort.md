@@ -63,7 +63,7 @@ N are 4096 times of cut-off number ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
 merge sort divides array to *k* elements and calls pointer sorts 2^n times.
-For example, *k*=6 and 2^n=1024 in the following command. 
+For example, *k*=6 and N=2^n=1024 in the following command. 
 
     $ k=6; N=`echo $k*1024 | bc`; src/random.awk $N |
     > Debug/Sort -N $N -I M -l $k -y L -V 2 |
