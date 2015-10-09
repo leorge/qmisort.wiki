@@ -57,9 +57,6 @@ bubble_sort() and stepup_sort() are omitted.
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
 
-Elapsed time includes processing time of merge sort,
-and excludes indexing time and reordering time.  
-
 N are 4096 times of cut-off number ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
@@ -75,11 +72,14 @@ For example, *k*=6 and N=2^n=1024 in the following command.
     shell_sort() start in ../src/insert_sort.c nmemb = 6 : 3554 2143 6097 2231 5092 2445
 > wc : linux command to print newline, word, and byte counts for each file
 
-tmp$$ is 1024 lines, therefore shell_sort() is called 1024 times.
-N for shell_sort() is 6 following "nmemb =".
+tmp$$ is 1024 lines,
+therefore shell_sort() is called 1024 times,
+and N for shell_sort() is 6.  
+Note that the elapsed time includes processing time of merge sort,
+and excludes indexing time and reordering time.  
 
-Linear insertion sort is the best performance,
-especially N<=13.  
+As a result, performance of linear insertion sort is the best,
+especially N\<20.  
 
 The performance of merge is almost entire merge sort.
 Therefore, hybrid sort of merge sort and linear insertion sort is better if N is not small,
