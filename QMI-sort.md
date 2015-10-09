@@ -54,7 +54,8 @@ X axis is cut-off number.
 Y axis is normalized ***elapsed time* / *n*log2(*n*)**,
 where the value of merge_pointer() is 1.0 at X=20.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
-Raw data and result is [here](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
+> [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
+
 Elapsed time includes processing time of merge sort,
 and excludes indexing time and reordering time by cyclic permutation.  
 
