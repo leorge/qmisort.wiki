@@ -88,11 +88,6 @@ I named it **QMI sort** and determined that small boundary is 13,
 because if merge sort divide partition,
 least N of insertion sort is 7.
 
-The following chart exhibits comparisons in various N.
-![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
->[data](https://github.com/leorge/qmisort/wiki/text/psort)
-includes bubble_sort() and stepup_sort().  
-
 The following chart exhibits performance of QMI sort.
 Y axis is normalized **elapsed time / *n*log2(*n*)**
 where elapsed time of qsort_hole() at N=2^20=1M is 1.
