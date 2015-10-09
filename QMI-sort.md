@@ -80,20 +80,18 @@ and excludes indexing time and reordering time.
 
 As a result, performance of linear insertion sort is the best,
 especially N\<20.  
-
-The performance of merge is almost entire merge sort.
-Therefore, hybrid sort of merge sort and linear insertion sort is better if N is not small,
-and hybrid sort of quicksort and merge sort and linear insertion sort is the best algorithm.
-I named this **QMI sort** and determined that small boundary is 13,
+Performance of merge_pointer() is almost entire merge sort,
+thus the hybrid sort of indirect merge sort and linear insertion sort is better than entire merge sort.
+Therefore, hybrid sort of quicksort,
+indirect merge sort and linear insertion sort is the best algorithm for array sort.
+I named it **QMI sort** and determined that small boundary is 13,
 because if merge sort divide partition,
 least N of insertion sort is 7.
 
 The following chart exhibits comparisons in various N.
-Bubble_sort() and stepup_sort() are omitted.  
 ![psort](https://github.com/leorge/qmisort/wiki/images/psort.png)  
 >[data](https://github.com/leorge/qmisort/wiki/text/psort)
 includes bubble_sort() and stepup_sort().  
-
 
 The following chart exhibits performance of QMI sort.
 Y axis is normalized **elapsed time / *n*log2(*n*)**
