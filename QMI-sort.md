@@ -15,7 +15,7 @@ thus sorting functions for small data set are compared as a pointer sort.
     qsort_pointer(*) usec = 17  call = 15  compare = 79  copy = 25
     insert_linear(*) usec = 15  call = 23  compare = 178 copy = 24
     insert_binary(*) usec = 13  call = 23  compare = 71  copy = 24
-    shellsort(*)     usec = 12  call = 101 compare = 128 copy = 24
+    shell_sort(*)    usec = 12  call = 101 compare = 128 copy = 24
     heap_top(*)      usec = 14  call = 47  compare = 145 copy = 23
     heap_bottom(*)   usec = 12  call = 36  compare = 141 copy = 23
     bubble_sort(*)   usec = 29  call = 23  compare = 276 copy = 24
@@ -30,7 +30,7 @@ insert_linear :
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 with linear search called by **-I i** option.  
 insert_binary : insertion sort with binary search called by **-I b** option.  
-shellsort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
+shell_sort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
 Gap list is
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
 heap_top : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
@@ -59,23 +59,23 @@ where the value of merge_pointer() is 1.0 at X=20.
 Elapsed time includes processing time of merge sort,
 and excludes indexing time and reordering time by cyclic permutation.  
 
+N are 4096 times of cut-off number ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
-where *k* is a small boundary to change pointer sort,
 merge sort divides array to *k* elements and calls pointer sorts 2^n times.
 For example, *k*=6 and 2^n=1024 in the following command. 
 
     $ k=6; N=`echo $k*1024 | bc`; src/random.awk $N |
-    > Debug/Sort -N $N -I M -l $k -y i -V 2 |
-    > grep 'start.*insert' | tee tmp$$ | wc; head -3 tmp$$
-       1024   14336   88064
-    insert_linear() start in ../src/insert_sort.c nmemb = 6 : 4486 2761 4388 1938 3642 2936
-    insert_linear() start in ../src/insert_sort.c nmemb = 6 : 1229 1730 0984 5918 3245 4927
-    insert_linear() start in ../src/insert_sort.c nmemb = 6 : 4000 3356 3654 3450 4635 5722
-wc : linux command to print newline, word, and byte counts for each file
+    > Debug/Sort -N $N -I M -l $k -y L -V 2 |
+    > grep 'shell_sort.*start ' | tee tmp$$ | wc; head -3 tmp$$
+       1024   14336   87040
+    shell_sort() start in ../src/insert_sort.c nmemb = 6 : 5347 0397 6131 5485 4222 1603
+    shell_sort() start in ../src/insert_sort.c nmemb = 6 : 5555 4825 5764 0249 0119 2880
+    shell_sort() start in ../src/insert_sort.c nmemb = 6 : 3554 2143 6097 2231 5092 2445
+> wc : linux command to print newline, word, and byte counts for each file
 
 tmp$$ is 1024 lines, therefore insert_linear() is called 1024 times.
-N for insert_linear() are 6.
+N for shell_sort() is 6 following "nmemb =".
 
 The performance does not depend on the comparisons.
 Shell sort and 2 heap sorts are in the worst performance group.
