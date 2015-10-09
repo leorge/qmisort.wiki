@@ -52,7 +52,8 @@ The following chart exhibits performance of indirect hybrid merge sort
 to examine the cut-off number to switch to other algorithms.
 X axis is cut-off number.
 Y axis is normalized ***elapsed time* / *n*log2(*n*)**,
-where the value of merge_pointer() is 1.0 at X=20.  
+where the value of merge_pointer() is 1.0 at X=20.
+bubble_sort() and stepup_sort() are omitted.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
 
