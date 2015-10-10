@@ -110,8 +110,8 @@ is average of 10 random data, sampled by the following command.
 [evaluate.sh](https://github.com/leorge/qmisort/blob/master/evaluate.sh)
 is a shell script that generates a random data file and
 launches the Release Build Program in various size of element and various N.
-In this case, size is from 2^4 up to 2^4 (=16),
-and N is from 2^12 up to 2^26.  
+In this case, size is 2^4 to 2^4 (=16),
+and N is 2^12 to 2^26.  
 A sample output of the Release Build Program is below.  
 
     $ N=1000; src/random.awk $N | Release/Sort -N $N -f
