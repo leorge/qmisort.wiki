@@ -53,7 +53,7 @@ This is not a bit.
 The reason why is that the sorted data is not shuffled by partitioning,
 when N becomes small enough after several divisions,
 only the first/last element is chosen as a pivot subsequently,
-then the number of comparisons of the sub-partitions becomes quadratic.
+then the number of comparisons of sub-partitions becomes quadratic.
 When a random number **p** is in a range [0.0, 1.0);
 N is less than 1/p then the first element is chosen while p\<0.5,
 N is less than 1/(1-p) then the last element is chosen while p>0.5.
