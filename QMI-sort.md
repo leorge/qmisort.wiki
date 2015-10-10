@@ -70,13 +70,16 @@ For example, *k*=6 and N=2^n=1024 in the following command.
     shell_sort() start in ../src/insert_sort.c nmemb = 6 : 5347 0397 6131 5485 4222 1603
     shell_sort() start in ../src/insert_sort.c nmemb = 6 : 5555 4825 5764 0249 0119 2880
     shell_sort() start in ../src/insert_sort.c nmemb = 6 : 3554 2143 6097 2231 5092 2445
-> wc : linux command to print newline, word, and byte counts for each file
+> -I M : hybrid Merge sort.  
+-l $k : cut-off number.  
+-y L : sheLL sort like **-I L**.  
+wc : linux command to print newline, word, and byte counts for each file
 
 tmp$$ is 1024 lines,
 therefore shell_sort() is called 1024 times,
 and N for shell_sort() is 6.  
-Note that the elapsed time includes processing time of merge sort,
-and excludes indexing time and reordering time.  
+Note that the elapsed time includes the processing time of merge sort,
+and excludes the indexing and reordering time.  
 
 As a result, performance of linear insertion sort is the best,
 especially N\<20.  
