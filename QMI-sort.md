@@ -94,9 +94,9 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
 > [merge_phybrid](https://github.com/leorge/qmisort/blob/master/merge_hybrid.c) :
-indirect hybrid merge sort and linear insertion sort.  
+indirect hybrid merge sort and linear insertion sort called by **-I M** option.  
 [quick_phybrid](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
-indirect hybrid quicksort and merge sort and linear insertion sort.  
+indirect hybrid quicksort and merge sort and linear insertion sort called by **-I Q** option.  
 > [data](https://github.com/leorge/qmisort/wiki/text/qmi).  
 
 ![QMI256](https://github.com/leorge/qmisort/wiki/images/qmi256.png)  
