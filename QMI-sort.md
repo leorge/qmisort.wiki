@@ -6,7 +6,7 @@ therefore another algorithm may be better for small data set.
 There is a need to examine several algorithms.  
 In this project,
 merge sort in hybrid quicksort sort is indirect sort,
-thus sorting functions for small data set are compared as a pointer sort.
+thus sorting functions for small data set are compared as a pointer sort as below.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqibLhHBCup -V 1
     arguments : -N 24 -I mqibLhHBCup -V 1
