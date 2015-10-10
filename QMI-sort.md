@@ -93,10 +93,16 @@ Y axis is normalized **elapsed time / *n*log2(*n*)**
 where elapsed time of qsort_hole() at N=2^20=1M is 1.
 
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
-![QMI256](https://github.com/leorge/qmisort/wiki/images/qmi256.png)  
+> [merge_phybrid](https://github.com/leorge/qmisort/blob/master/merge_hybrid.c) :
+indirect hybrid merge sort and linear insertion sort.  
+[quick_phybrid](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
+indirect hybrid quicksort and merge sort and linear insertion sort.  
 > [data](https://github.com/leorge/qmisort/wiki/text/qmi).  
 
+![QMI256](https://github.com/leorge/qmisort/wiki/images/qmi256.png)  
 QMI sort is the fastest in practical element size.
+If 512 bytes/element merge_phybrid() is the fastest.  
+![QMI512](https://github.com/leorge/qmisort/wiki/images/qmi512.png)  
 
 Parallelization is the next step,
 however C language doesn't support it,
