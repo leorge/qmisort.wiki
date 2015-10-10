@@ -88,9 +88,11 @@ Performance of merge_pointer() is almost entire merge sort,
 thus the hybrid sort of indirect merge sort and linear insertion sort is better than entire merge sort.
 Therefore, hybrid sort of quicksort,
 indirect merge sort and linear insertion sort is the best algorithm for array sort.
-I named it **QMI sort** and determined that small boundary is 13,
+I named it **QMI sort**,
+and decide the cut-off number to 13.
+N of insertion sort is 7 to 13,
 because if merge sort divide partition,
-least N of insertion sort is 7.
+least 
 
 The following chart exhibits performance of QMI sort.
 Y axis is normalized **elapsed time / *n*log2(*n*)**
