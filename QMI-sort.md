@@ -79,11 +79,11 @@ tmp$$ is 1024 lines,
 therefore shell_sort() is called 1024 times,
 and N for shell_sort() is 6.  
 Note that the elapsed time includes the processing time of merge sort,
-thus the elapsed time is longer than the amount of processing time of another algorithm.
+thus the elapsed time is longer than the amount of processing time in another algorithm.
 -V 2 option excludes the indexing and reordering time to reduce the processing time of merge sort.  
 
 In the chart,
-performance of linear insertion sort is the best especially N\<20.  
+performance of linear insertion sort is the best, especially N\<20.  
 Performance of merge_pointer() is almost entire merge sort,
 thus the hybrid sort of indirect merge sort and linear insertion sort is better than entire merge sort.
 Therefore, hybrid sort of quicksort,
