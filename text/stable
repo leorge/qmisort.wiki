@@ -3,8 +3,13 @@ sed -i -e '1,/^@/!d' $0     # Delete data part
 #
 # Compare simplest conventional Quicksort and new Quicksort.
 #
-#   -f : quicksort - pivot is the First element with swaps.
-#   -h : quicksort - prototype with Hole.
+#   -q : hybrid quicksort
+#   -s : stable hybrid quicksort
+#   -I M : Indirect hybrid merge sort
+#   -I s : Indirect hybrid stable quicksort
+#   -L n : Thershold to switch from quicksort to merge sort
+#   -l n : cut-off number to switch from merge sort to insertion sort
+#   -y i : linear insertion sort for small data set
 #
 OUT=tmp.`basename $0`
 for i in `seq 1 10`; do echo "$i"
