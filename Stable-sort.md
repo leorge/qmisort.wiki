@@ -42,11 +42,10 @@ Merge sort for an array of pointers. Stable sort.
 Stable Quicksort for an array of continuous elements.  
 [stable_pointer(*)](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
 Stable Quicksort for an array of pointers.  
-![stable64](https://github.com/leorge/qmisort/wiki/images/stable64.png)  
 ![stable256](https://github.com/leorge/qmisort/wiki/images/stable256.png)  
-Data is here : [16](https://github.com/leorge/qmisort/wiki/text/stable16),
-[64](https://github.com/leorge/qmisort/wiki/text/stable64),
-[256](https://github.com/leorge/qmisort/wiki/text/stable1024) bytes/element.  
+![stable1024](https://github.com/leorge/qmisort/wiki/images/stable1024.png)  
+> [Data](https://github.com/leorge/qmisort/wiki/text/stable)  
+
 For an array of continuous elements,
 imerge_sort() is a bit faster than stable_array().
 stable_array() requires an index,
