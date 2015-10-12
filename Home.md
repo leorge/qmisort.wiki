@@ -34,8 +34,6 @@ because it is easy to update files by the following command.
 1. [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
 1. [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
 1. [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)
-1. Files
-1. Scripts
 
 ***
 How to install [ubuntu](https://sites.google.com/site/qmisort/qmisort/ubuntu),
