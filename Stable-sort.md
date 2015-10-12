@@ -48,4 +48,3 @@ Thus, **merge_phybrid(\*)** is the fastest stable sort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  
-[Next] :  [Measurement](https://github.com/leorge/qmisort/wiki/Measurement)
