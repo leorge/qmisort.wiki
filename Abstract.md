@@ -1,7 +1,8 @@
 I improved
-[quicksort](https://en.wikipedia.org/wiki/Quicksort) that uses a
-[hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
-to reduce the number of copies.  
+[quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and safety.
+[Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
+reduces the number of copies in about 1/3.
+The simplest new quicksort is about 10% faster than conventional quicksort.
 [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
 and excluding continuous elements between two sub-partitions solves
 the [issue of repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements).  
