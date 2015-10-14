@@ -10,7 +10,7 @@ the [issue of repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeate
 Median of
 3 [random](https://github.com/leorge/qmisort/wiki/Random-pivot) elements
 [as a pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-solves other
+avoids other
 [malicious input](https://github.com/leorge/qmisort/wiki/Malicious-input) data.  
 [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
 of quicksort,
