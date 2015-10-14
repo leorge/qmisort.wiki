@@ -36,9 +36,9 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 ![stable256](https://github.com/leorge/qmisort/wiki/images/stable256.png)  
 ![stable1024](https://github.com/leorge/qmisort/wiki/images/stable1024.png)  
 > [stable_array()](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
-Stable Quicksort for an array of continuous elements.  
+Stable quicksort for an array of continuous elements.  
 [stable_pointer(*)](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
-Stable Quicksort for an array of pointers.  
+Stable quicksort for an array of pointers.  
 [merge_phybrid(\*)](https://github.com/leorge/qmisort/blob/master/merge_hybrid.c) :
 indirect hybrid merge sort and linear insertion sort. Stable.  
 [Data](https://github.com/leorge/qmisort/wiki/text/stable)  
