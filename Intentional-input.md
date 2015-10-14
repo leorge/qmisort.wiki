@@ -49,10 +49,10 @@ For example, middle, median-of-3, random etc.
     quick_hole()   usec = 57965 call = 2999 compare = 4498500 copy = 5998
     quick_random() usec = 631   call = 1857 compare = 32665   copy = 6713
 > [qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
-Conventional Quicksort using swaps called by **-d** option.
+Conventional quicksort using swaps called by **-d** option.
 Pivot is the middle element.  
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
-Conventional Quicksort using swaps called by **-3** option.
+Conventional quicksort using swaps called by **-3** option.
 Pivot is median of the first, middle and last elements.  
 
 The number of comparisons are reduced in qsort_middle(), qsort_med3() and quick_random().
@@ -92,7 +92,7 @@ it may be possible to make a killer data for the
 
 For example,
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
-is an optimized version of Quicksort
+is an optimized version of quicksort
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
