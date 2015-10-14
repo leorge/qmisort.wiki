@@ -1,9 +1,9 @@
 #!/bin/sh
 sed -i -e '1,/^@/!d' $0     # Delete data part
 #
-# Compare QMI sort to new entire Quicksort.
+# Compare quicksorts.
 #
-#   -f      : conventional quicksort. pivot is  the first element.
+#   -f      : conventional quicksort. pivot is the first element.
 #   -h      : prototype of new quicksort with hole.
 #   -q      : hybrid quicksort.
 #   -C 3    : pivot is median of 3 random elements.
