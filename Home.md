@@ -27,24 +27,10 @@ But, I recommend to install git,
 because it is easy to update files by the following command.  
 
     $ git pull
-
-**Contents** :  
-
-1. [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-1. [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
-1. [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
-1. [Malicious input](https://github.com/leorge/qmisort/wiki/Malicious-input)  
-1. [Random pivot](https://github.com/leorge/qmisort/wiki/Random-pivot)
-1. [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
-1. [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
-1. [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
-1. [Threshold](https://github.com/leorge/qmisort/wiki/Threshold)  
-1. [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
-1. [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)
-
 ***
 How to install [ubuntu](https://sites.google.com/site/qmisort/qmisort/ubuntu),
 [Eclipse](https://sites.google.com/site/qmisort/qmisort/eclipse),
 and [other applications](https://sites.google.com/site/qmisort/qmisort/ubuntu/applications)  
 [How to build](https://sites.google.com/site/qmisort/qmisort/eclipse)  
-[Java version](https://github.com/leorge/QuickJava/wiki)
+[Next page] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
+[Java version](https://github.com/leorge/QuickJava/wiki)  
