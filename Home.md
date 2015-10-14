@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 Welcome to the qmisort wiki!  
 This
 [project](https://github.com/leorge/qmisort)
