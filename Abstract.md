@@ -5,8 +5,8 @@ I improved
 reduces the number of copies in about 1/3,
 then the simplest new quicksort is faster than the linux library qsort(3).  
 [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
-and excluding continuous equal elements to the pivot solves
-the [issue of repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements).  
+and excluding continuous equal elements to the pivot in partitioning
+solves the [issue of repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements).  
 Median of
 3 [random](https://github.com/leorge/qmisort/wiki/Random-pivot) elements
 [as a pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
