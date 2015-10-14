@@ -13,7 +13,7 @@ Median of
 solves other
 [malicious input](https://github.com/leorge/qmisort/wiki/Malicious-input) data.  
 [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
-of quicksort ,
+of quicksort,
 [indirect](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 merge sort and linear insertion sort
 ([QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort))
