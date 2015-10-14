@@ -1,16 +1,17 @@
 [**Rewriting now**]  
 Welcome to the qmisort wiki!  
-
 This
 [project](https://github.com/leorge/qmisort)
 is a laboratory to improve
 [quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C.  
+
+The following chart exhibits relative performance in various N.  
 ![abstract](https://github.com/leorge/qmisort//wiki/images/abstract.png)  
 > qsort : linux library qsort(3).  
 qsort_first : the simplest conventional quicksort. pivot is the first element  
-quick_hole : prototype of new quicksort.  
-quick_hybrid : new hybrid quicksort.  
+quick_hole : prototype of new quicksort. pivot is the last element.  
+quick_hybrid : hybrid quicksort (QMI sort).  
 [data](https://github.com/leorge/qmisort//wiki/text/abstract)  
 
 Download this project first.  
