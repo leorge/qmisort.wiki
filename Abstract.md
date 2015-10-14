@@ -13,16 +13,19 @@ avoid
 [intentional input](https://github.com/leorge/qmisort/wiki/Intentional-input) data,
 however a bit slower than the simplest quicksort.  
 
+
+Merge sort and quicksort are complementary to each other as described later,
+[hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
+of quicksort and 
+[indirect](https://github.com/leorge/qmisort/wiki/Indirect-sort)
+merge sort is good combination.
+
 Experimentally, the number of comparisons in merge sort is less than in quicksort.
 On the contrary, the number of copies in merge sort is much more than in quicksort.
-[Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 reduce the number of copies to about N.
-However, indirect sort becomes slower than array sort
-if whole array size exceeds size of cache memory.
-
-
-
-however [hybrid quicksort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
+However, if whole array size exceeds size of cache memory,
+indirect sort becomes slower than array sort.
+however 
 with indirect merge sort
  is a bit faster than the simplest quicksort.
 [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort),
