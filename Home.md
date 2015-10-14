@@ -4,7 +4,6 @@ This
 is a laboratory to improve
 [quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C.  
-
 The following chart exhibits relative performance in various N.  
 ![abstract](https://github.com/leorge/qmisort//wiki/images/abstract.png)  
 > qsort : linux library qsort(3).  
