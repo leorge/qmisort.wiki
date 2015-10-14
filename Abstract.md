@@ -1,5 +1,5 @@
 I improved
-[quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and secure.
+[quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and secure.  
 [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
 reduces the number of copies in about 1/3.
 The simplest new quicksort is about 10% faster than conventional quicksort.

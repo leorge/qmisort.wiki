@@ -49,7 +49,7 @@ then a hole becomes lo.
 In inner loop, eq stays at the initial hi,
 and hi reaches to lo.
 Thus, Partition() returns lo and initial hi,
-then the following recursive Quicksort() returns by the IF statement.  
+then the following recursive quicksort() returns by the IF statement.  
 For example:
 
     $ src/nnnn.awk 9 | xargs echo
@@ -181,7 +181,7 @@ Shuffled 3 data :
     253 252 251 250 239 260 248 230 245 246 224 258 234 233 250
 > tee : linux command to read from standard input and write to standard output and files
 
-The number of calls in 3-way Quicksort would be 99.
+The number of calls in 3-way quicksort would be 99.
 However, about 250 calls in quick_random() is small enough.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  

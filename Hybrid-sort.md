@@ -92,7 +92,7 @@ On the other hand,
 space complexity of merge sort is *O*(*n*) because the input array is duplicated.
 
 The number of copies in merge sort is much more than in quicksort.
-In Quicksort, probability of copies after comparisons is about 0.5.
+In quicksort, probability of copies after comparisons is about 0.5.
 In merge sort, copies are comparisons + calls.
 This is another **disadvantage** of merge sort.
 Therefore, I think that
