@@ -6,6 +6,13 @@ This
 is a laboratory to improve
 [quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C.  
+![abstract](https://github.com/leorge/qmisort//wiki/images/abstract.png)  
+> qsort : linux library qsort(3).  
+qsort_first : the simplest conventional quicksort. pivot is the first element  
+quick_hole : prototype of new quicksort.  
+quick_hybrid : new hybrid quicksort.  
+[data](https://github.com/leorge/qmisort//wiki/text/abstract)  
+
 Download this project first.  
 
     $ git clone https://github.com/leorge/qmisort
