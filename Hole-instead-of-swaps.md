@@ -42,10 +42,10 @@ Behavior of the simplest new quicksort is below.
     (A, B, D, C)       Restore the pivot B.
     (A), B, (D, C)     Divide the partition.
     A, B, (D, C)       (A) has only 1 element.
-    A, B, (D, -)  C    save C as a pivot.
-    A, B, (-, D)  C    move D (>c) to the last position.
-    A, B, (C, D)       restore the pivot C.
-    A, B, C, D         divide the partition (C, D).
+    A, B, (D, -)  C    Save the last element C as a pivot.
+    A, B, (-, D)  C    Move D to the hole.
+    A, B, (C, D)       Restore the pivot C.
+    A, B, C, D         Divide the partition (C, D).
 
 The simplest pseudo code is below.
 
