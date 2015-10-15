@@ -22,7 +22,8 @@ Behavior of the simplest conventional quicksort is below.
     A, B, C, D         (D) has only 1 element.
 Swapping is redundant.
 I suggest to use a **hole** instead of swaps.
-Copied element is regarded as a empty hole
+When an element moved away,
+the position is regarded as a empty hole
 like a positive hole in the electric current.
 A larger or smaller element moves to a hole alternately,
 then the hole appears moving.
