@@ -28,9 +28,9 @@ because it is easy to update files by the following command.
 
     $ git pull
 ***
+[Next page] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 How to install [ubuntu](https://sites.google.com/site/qmisort/qmisort/ubuntu),
 [Eclipse](https://sites.google.com/site/qmisort/qmisort/eclipse),
 and [other applications](https://sites.google.com/site/qmisort/qmisort/ubuntu/applications)  
 [How to build](https://sites.google.com/site/qmisort/qmisort/eclipse)  
-[Next page] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Java version](https://github.com/leorge/QuickJava/wiki)  
