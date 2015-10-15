@@ -23,7 +23,7 @@ Swapping is redundant.
 I suggest to use a **hole** instead of swaps.
 Copied element is regarded as a empty hole
 like a positive hole in the electric current.
-A greater or smaller element moves to a hole alternately,
+A larger or smaller element moves to a hole alternately,
 then the hole appears moving.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.  
@@ -39,13 +39,14 @@ Behavior of the simplest new quicksort is below.
                        find C, then move C to the hole.
     (A, -, D, C)  B    Search a smaller element from the position before C
                        and find A, then move A to the hole.
-    (A, B, D, C)       Restore the pivot B.
+    (A, B, D, C)       Restore the pivot B to the hole.
     (A), B, (D, C)     Divide the partition.
     A, B, (D, C)       (A) has only 1 element.
     A, B, (D, -)  C    Save the last element C as a pivot.
     A, B, (-, D)  C    Move D to the hole.
     A, B, (C, D)       Restore the pivot C.
-    A, B, C, D         Divide the partition (C, D).
+    A, B, C, (D)       Divide the partition (C, D).
+    A, B, C, D         (D) has only 1 element.
 
 The simplest pseudo code is below.
 
