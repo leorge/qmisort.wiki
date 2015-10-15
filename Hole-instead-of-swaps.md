@@ -34,16 +34,17 @@ and the pivot between them.
 
 Behavior of the simplest new quicksort is below.  
 
-    (c, a, d, b)        input array.
-    (c, a, d, -) {b}    save the last element b as a pivot. - is a hole.
-    (-, a, d, c) {b}    move c (>b) to the last.
-    (a, -, d, c) {b}    move a (<b) to the first.
-    (a, b, d, c)        restore b.
-    (a), b, (d, c)      divide.
-    a, b, (d, -) {c}    save c as a pivot.
-    a, b, (-, d) {c}    move d (>c) to the last.
-    a, b, (c, d)        restore c.
-    a, b, c, d          divide (c, d).
+    (C, A, D, B)         Input array.
+    (C, A, D, -)  {B}    Save the last element B as a pivot. - is a hole.
+    (-, A, D, C)  {B}    Search a larger element from the first position and
+                         find C, then move C to the last position.
+    (A, -, D, C)  {B}    move a (<b) to the first.
+    (A, B, D, C)         restore b.
+    (A), B, (D, C)       divide.
+    A, B, (D, -)  {C}    save c as a pivot.
+    A, B, (-, D)  {C}    move d (>c) to the last.
+    A, B, (C, D)         restore c.
+    A, B, C, D           divide (c, d).
 
 The simplest pseudo code is below.
 
