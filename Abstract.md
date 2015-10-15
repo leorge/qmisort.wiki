@@ -2,7 +2,7 @@
 I improved
 [quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and secure.  
 [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
-reduces the number of copies in about 1/3,
+reduces the number of copies about 1/3,
 then the simplest new quicksort is faster than the linux library qsort(3).  
 [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
 and excluding continuous equal elements to the pivot in partitioning
