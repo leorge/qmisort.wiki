@@ -37,9 +37,9 @@ Behavior of the simplest new quicksort is below.
 
     (C, A, D, B)       Input array.
     (C, A, D, -)  B    Save the last element B as a pivot. - is a hole.
-    (-, A, D, C)  B    Search a larger element from the first position and
-                       find C, then move C to the hole.
-    (A, -, D, C)  B    Search a smaller element from the position before C
+    (-, A, D, C)  B    Search a larger element from the first position,
+                       and find C, then move C to the hole.
+    (A, -, D, C)  B    Search a smaller element from the position before C,
                        and find A, then move A to the hole.
     (A, B, D, C)       Restore the pivot B to the hole.
     (A), B, (D, C)     Divide the partition.
