@@ -49,7 +49,7 @@ Behavior of the simplest new quicksort is below.
     A, B, (C, D)       Restore the pivot C.
     A, B, C, (D)       Divide the partition (C, D).
     A, B, C, D         (D) has only 1 element.
-
+The number of copies is decreased from 9 (3 swaps) to 7.  
 The simplest pseudo code is below.
 
     Quicksort(a[], lo, hi)
