@@ -17,7 +17,8 @@ Behavior of conventional quicksort is below.
     (-, A), C, (D)  B  Pivot is B, and A < B then save the pivot B.
     (A, -), C, (D)  B  Move A to the first position.
     (A, B), C, (D)     Restore the pivot B (B and A are swapped).
-    A, B, C, (D)       Divide (A, B).
+    (A), B, C, (D)     Divide the partition (A, B).
+    A, B, C, (D)       (A) has only 1 element.
     A, B, C, D         (D) has only 1 element.
 Swapping is redundant.
 I suggest to use a **hole** instead of swaps.
