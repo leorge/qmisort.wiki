@@ -1,24 +1,25 @@
 [**Rewriting now**]  
 I improved
-[quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and secure.  
+[quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and secure.
 [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
 reduces the number of copies about 1/3,
-then the simplest new quicksort is faster than the linux library qsort(3).  
+then the simplest new quicksort is faster than the linux library qsort(3).
 [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
 and excluding continuous equal elements in partitioning
-solves the [issue of repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements).  
+solves the [issue of repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements).
 Median of
 3 [random](https://github.com/leorge/qmisort/wiki/Random-pivot) elements
 [as a pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
 avoids other
-[malicious input](https://github.com/leorge/qmisort/wiki/Malicious-input) data.  
+[malicious input](https://github.com/leorge/qmisort/wiki/Malicious-input) data.
 [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
 of quicksort,
 [indirect](https://github.com/leorge/qmisort/wiki/Indirect-sort)
-merge sort and linear insertion sort
+[merge  sort](https://en.wikipedia.org/wiki/Merge_sort)
+and linear [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 ([QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort))
 is the fastest in practical element size.  
-[Stable quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort) is slow.  
+In addition, [stable quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort) is slow.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Next] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
