@@ -5,9 +5,9 @@ and t is a temporary space.
 Behavior of conventional quicksort is below.  
 
     (C, A, D, B)        Input array. Pivot is the first element C.
-    (C, A, -, B) {D}    Search a larger element from the 2nd position and find D.
-                        Search a smaller element from the last position and find B.
-                        Save D.
+    (C, A, -, B) {D}    Search a larger element from the 2nd position and
+                        find D. Search a smaller element from the last
+                        position and find B. Save D.
     (C, A, B, -) {D}    Move B to the 3rd position.
     (C, A, B, D)        Restore D to the last position (D and B are swapped).
     (-, A, B, D) {C}    No element is remained, then save the pivot C.
