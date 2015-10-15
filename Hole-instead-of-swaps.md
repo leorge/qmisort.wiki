@@ -4,21 +4,21 @@ where a and b are elements,
 and t is a temporary space.
 Behavior of conventional quicksort is below.  
 
-    (C, A, D, B)         Input array. Pivot is the first element C.
-    (C, A, -, B)  {D}    Search a larger element from the 2nd position and
-                         find D. Search a smaller element from the last
-                         position and find B. Save D.
-    (C, A, B, -)  {D}    Move B to the 3rd position.
-    (C, A, B, D)         Restore D to the last position (D and B are swapped).
-    (-, A, B, D)  {C}    No element is remained, then save the pivot C.
-    (B, A, -, D)  {C}    Move the last smaller element B to the first position.
-    (B, A, C, D)         Restore the pivot C (C and B are swapped)>
-    (B, A), C, (D)       Divide the partition.
-    (-, A), C, (D)  {B}  Pivot is B, and A < B then save the pivot B.
-    (A, -), C, (D)  {B}  Move A to the first position.
-    (A, B), C, (D)       Restore the pivot B (B and A are swapped).
-    A, B, C, (D)         Divide (A, B).
-    A, B, C, D           (D) has only 1 element.
+    (C, A, D, B)       Input array. Pivot is the first element C.
+    (C, A, -, B)  D    Search a larger element from the 2nd position and
+                       find D. Search a smaller element from the last
+                       position and find B. Save D.
+    (C, A, B, -)  D    Move B to the 3rd position.
+    (C, A, B, D)       Restore D to the last position (D and B are swapped).
+    (-, A, B, D)  C    No element is remained, then save the pivot C.
+    (B, A, -, D)  C    Move the last smaller element B to the first position.
+    (B, A, C, D)       Restore the pivot C (C and B are swapped)>
+    (B, A), C, (D)     Divide the partition.
+    (-, A), C, (D)  B  Pivot is B, and A < B then save the pivot B.
+    (A, -), C, (D)  B  Move A to the first position.
+    (A, B), C, (D)     Restore the pivot B (B and A are swapped).
+    A, B, C, (D)       Divide (A, B).
+    A, B, C, D         (D) has only 1 element.
 Swapping is redundant.
 I suggest to use a **hole** instead of swaps.
 Copied element is regarded as a empty hole
@@ -31,20 +31,21 @@ An input array is divided into 3 partitions;
 less or equal elements in the left partition,
 greater or equal elements in the right partition,
 and the pivot between them.  
-
 Behavior of the simplest new quicksort is below.  
 
-    (C, A, D, B)         Input array.
-    (C, A, D, -)  {B}    Save the last element B as a pivot. - is a hole.
-    (-, A, D, C)  {B}    Search a larger element from the first position and
-                         find C, then move C to the last position.
-    (A, -, D, C)  {B}    move a (<b) to the first.
-    (A, B, D, C)         restore b.
-    (A), B, (D, C)       divide.
-    A, B, (D, -)  {C}    save c as a pivot.
-    A, B, (-, D)  {C}    move d (>c) to the last.
-    A, B, (C, D)         restore c.
-    A, B, C, D           divide (c, d).
+    (C, A, D, B)       Input array.
+    (C, A, D, -)  B    Save the last element B as a pivot. - is a hole.
+    (-, A, D, C)  B    Search a larger element from the first position and
+                       find C, then move C to the hole.
+    (A, -, D, C)  B    Search a smaller element from the position before C
+                       and find A, then move A to the hole.
+    (A, B, D, C)       Restore the pivot B.
+    (A), B, (D, C)     Divide the partition.
+    A, B, (D, C)       (A) has only 1 element.
+    A, B, (D, -)  C    save C as a pivot.
+    A, B, (-, D)  C    move D (>c) to the last position.
+    A, B, (C, D)       restore the pivot C.
+    A, B, C, D         divide the partition (C, D).
 
 The simplest pseudo code is below.
 
