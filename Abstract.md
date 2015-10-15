@@ -13,10 +13,10 @@ Median of
 avoids other
 [malicious input](https://github.com/leorge/qmisort/wiki/Malicious-input) data.
 [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
-of quicksort,
+of **Q**uicksort,
 [indirect](https://github.com/leorge/qmisort/wiki/Indirect-sort)
-[merge  sort](https://en.wikipedia.org/wiki/Merge_sort)
-and linear [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
+[**M**erge  sort](https://en.wikipedia.org/wiki/Merge_sort)
+and linear [**I**nsertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 ([QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort))
 is the fastest in practical element size.  
 In addition, [stable quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort) is slow.  
