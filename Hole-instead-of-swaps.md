@@ -29,7 +29,7 @@ A larger or smaller element moves to a hole alternately,
 then the hole appears moving.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.
-Then the partition is divided into 3 sub-partitions;
+Then a partition is divided into 3 partitions;
 less or equal elements in the left partition,
 greater or equal elements in the right partition,
 and the pivot between them.  
