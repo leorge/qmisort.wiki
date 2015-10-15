@@ -149,7 +149,7 @@ First data in the 10th field is omitted
 because every first processing time is a bit larger.
 Perhaps it takes a short time to load a program code into a cache memory,
 therefore the first elapsed time of qsort(3) is the largest.
-The largest value enclosed in parentheses in the last 11 data also is omitted,
+Also the largest value enclosed in parentheses in the last 11 fields is omitted,
 because it may be sometimes huge.
 If a function uses a random number,
 processing time may be huge in probability.
