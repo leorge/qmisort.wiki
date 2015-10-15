@@ -2,7 +2,7 @@ The conventional swap needs 3 copies to exchange 2 elements of array;
 t <-- a, a <-- b, b <-- t;
 where a and b are elements,
 and t is a temporary space.
-Behavior of conventional quicksort is below.  
+Behavior of the simplest conventional quicksort is below.  
 
     (C, A, D, B)       Input array. Pivot is the first element C.
     (C, A, -, B)  D    Search a larger element from the 2nd position and
