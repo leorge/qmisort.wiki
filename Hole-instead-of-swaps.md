@@ -106,14 +106,15 @@ by [Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
 [quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
 Implemented pseudo code above,
 called by **-h** option.  
+-V 1 : Tracing level in Debug program.
+
 In this project,
 tabs are converted to spaces,
 name of functions **qsort_xxx** is a conventional quicksort using swaps,
 and **quick_xxx** is a new quicksort using a hole.  
--V 1 : Tracing level in Debug program.
 
-The number of calls and comparisons in quick_hole() are not so different from qsort_first().
-However, the number of copies in quick_hole() is about **2/3** in qsort_first().  
+The number of copies in quick_hole() is about **2/3** in qsort_first()
+even though the number of calls and comparisons are not so different.
 Processing time in microseconds (usec = xxx) is inaccurate in the Debug build program.
 Nevertheless, quick_hole() appears faster than qsort_first().  
 
