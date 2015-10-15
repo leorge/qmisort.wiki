@@ -28,8 +28,8 @@ like a positive hole in the electric current.
 A larger or smaller element moves to a hole alternately,
 then the hole appears moving.
 The first hole is dug at a pivot element,
-and the final hole is filled with the saved pivot.  
-An input array is divided into 3 partitions;
+and the final hole is filled with the saved pivot.
+Then the partition is divided into 3 sub-partitions;
 less or equal elements in the left partition,
 greater or equal elements in the right partition,
 and the pivot between them.  
