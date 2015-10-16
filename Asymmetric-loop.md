@@ -1,3 +1,4 @@
+[**rewriting now**]  
 [Many repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
 in input data is an issue of quicksort.
 Repeated **same** data is one of them.
@@ -41,13 +42,13 @@ The following code is improved pseudo code.
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
 This pseudo code divide an array to 3 partitions;
-smaller, equal, and larger **or equal** elements.
+smaller, equal, and larger **or equal** elements.  
 For the same data, outer loop stops at the first element,
 then a hole becomes lo.
 In inner loop, eq stays at the initial hi,
 and hi reaches to lo.
 Thus, Partition() returns lo and initial hi,
-then the following recursive quicksort() exits soon by the IF lo \< hi statement.  
+then the following 2 recursive quicksort() exit soon.  
 For example:
 
     $ src/nnnn.awk 9 | xargs echo
@@ -58,14 +59,13 @@ For example:
     quick_hole()   usec = 741995 call = 9999 compare = 49995000 copy = 19998
     quick_random() usec = 197    call = 1    compare = 9999     copy = 4
 > [nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
-awk script to generate a same data.  
+awk script to generate same data.  
 [quick_random()](https://github.com/leorge/qmisort/blob/master/quick_random.c) :
 quicksort using a hole called by **-r** option, pivot is a random element.  
 
 quick_hole() has simple symmetric loop,
 and quick_random() has asymmetric loop as above.
-Thus, quick_random() exits loop soon
-then the number of calls and comparisons are N-1,
+Thus the number of calls is 1 and the number of comparisons is N-1 in quick_random().
 
 Note that the outer loop stops at an equal element.
 If the outer loop watches continuous eq elements like the inner loop,
