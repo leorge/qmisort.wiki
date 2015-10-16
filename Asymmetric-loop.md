@@ -8,8 +8,7 @@ developed by
 [J. Bentley](https://en.wikipedia.org/wiki/Jon_Bentley) and 
 [D. McIlroy](https://en.wikipedia.org/wiki/Douglas_McIlroy).
 However,
-the **exclusion of continuous equal elements** in dividing is easy enough.
-[time complexity](https://en.wikipedia.org/wiki/Time_complexity).  
+the **exclusion of continuous equal elements** in partitioning is easy enough.  
 The following code is improved pseudo code.
 
     Quicksort(a[], lo, hi)
@@ -71,7 +70,8 @@ then the number of calls and comparisons are N-1,
 Note that the outer loop stops at an equal element.
 If the outer loop watches continuous eq elements like the inner loop,
 and input data is zigzag(n, 1, n, 1, ..., n, 1),
-time complexity becomes quadratic.
+[time complexity](https://en.wikipedia.org/wiki/Time_complexity).  
+becomes quadratic.
 When a pivot is n,
 the outer loop reaches to the second last element and sets eq to hi-1,
 then partition() returns hi-1 and hi.
