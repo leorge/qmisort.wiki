@@ -8,7 +8,7 @@ developed by
 [J. Bentley](https://en.wikipedia.org/wiki/Jon_Bentley) and 
 [D. McIlroy](https://en.wikipedia.org/wiki/Douglas_McIlroy).
 However,
-the **exclusion of continuous equal elements** in partitioning is easy enough.  
+the **exclusion of continuous equal elements** in partitioning is easy and effective enough.  
 The following code is improved pseudo code.
 
     Quicksort(a[], lo, hi)
