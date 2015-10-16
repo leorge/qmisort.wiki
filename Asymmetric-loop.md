@@ -61,11 +61,9 @@ For example:
 > [nnnn.awk](https://github.com/leorge/qmisort/blob/master/nnnn.awk) :
 awk script to generate same data.  
 [quick_random()](https://github.com/leorge/qmisort/blob/master/quick_random.c) :
-quicksort using a hole called by **-r** option, pivot is a random element.  
+implemented improved pseudo code above called by **-r** option, pivot is a random element.  
 
-quick_hole() has simple symmetric loop,
-and quick_random() has asymmetric loop as above.
-Thus the number of calls is 1 and the number of comparisons is N-1 in quick_random().
+In quick_random(), the number of calls is 1 and the number of comparisons is N-1.
 
 Note that the outer loop stops at an equal element.
 If the outer loop watches continuous eq elements like the inner loop,
