@@ -1,4 +1,4 @@
-The conventional swap needs 3 copies to exchange 2 elements of array;
+The swap needs 3 copies to exchange 2 elements;
 t <-- a, a <-- b, b <-- t;
 where a and b are elements,
 and t is a temporary space.  
