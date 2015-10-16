@@ -30,8 +30,8 @@ then the hole appears moving.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.
 Then a partition is divided into 3 partitions;
-less or equal elements in the left partition,
-greater or equal elements in the right partition,
+smaller or equal elements in the left partition,
+larger or equal elements in the right partition,
 and the pivot between them.  
 Behavior of the simplest new quicksort is below.  
 
