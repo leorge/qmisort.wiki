@@ -78,7 +78,7 @@ A test program and functions are written in
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
 Eclipse generates 2 executable programs; Debug build and Release build.  
-The following list is a sample of terminal console operation with the Debug build program. 
+The following list is a sample of terminal console operation with the Debug Build Program. 
 
     $ src/random.awk 15 | xargs echo  # Sample of random data
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
@@ -115,10 +115,11 @@ and **quick_xxx** is a new quicksort using a hole.
 
 The number of copies in quick_hole() is about **2/3** in qsort_first()
 even though the number of calls and comparisons are not so different.
-Processing time in microseconds (usec = xxx) is inaccurate in the Debug build program.
-Nevertheless, quick_hole() appears faster than qsort_first().  
+Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Program.
+Nevertheless, quick_hole() appears faster than qsort_first().
+qsort(3) is not quicksort.  
 
-The following chart exhibits accurate performance in various N by the **Release Build** Program.
+The following chart exhibits accurate performance by the **Release Build** program in various N.
 **N** is the number of elements in a partition in this project.
 X axis is log2(N).
 Y axis is normalized ***elapsed time* / *n*log2(*n*)**,
@@ -150,30 +151,26 @@ because every first processing time is a bit larger.
 Perhaps it takes a short time to load a program code into a cache memory,
 therefore the first elapsed time of qsort(3) is the largest.
 Also the largest value enclosed in parentheses in the last 11 fields is omitted,
-because it may be sometimes huge.
-If a function uses a random number,
-processing time may be huge in probability.
+because it may be sometimes huge in probability.
 4th field is average of remaining 10 data,
 and the 7th field is a sample based standard deviation (Stdev) in percentage:
 Stdev / mean * 100.
 
     Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))    (i=1,2,..,n)
-Each function test repeats until stdev becomes less than 3%: Stdev / mean < 0.025.  
-Stdev can be examined by an awk script esd.awk.
-For example, that calculates the first line of qsort(3) as below.
+Each function repeats test until stdev becomes less than 3%: Stdev / mean < 0.025.  
+Stdev can be examined by an awk script
+[esd.awk](https://github.com/leorge/qmisort/blob/master/esd.awk).
+For example, calculate the first line of qsort(3) as below.
 
     $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
     mean = 461	esd = 119	 26 %
-> [esd.awk](https://github.com/leorge/qmisort/blob/master/esd.awk)
-: calculate **e**stimated **s**tandard **d**eviation.
-
-Even if a function doesn't use a random number,
-the processing time is not constant because operating system (OS) handles hardware interrupts.
-While the Release build program is launched on the terminal console in the single user mode of linux,
+Note that the processing time is not constant
+because operating system (OS) handles many hardware interrupts.
+Even if a program runs on the terminal console in the single user mode,
 timer interrupt is active.
-And there is many interrupts on the window system.
-Therefore in this project,
-Release build program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout.
+There are many interrupts on the window system,
+therefore in this project,
+Release Build Program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout.
 Press Ctrl+Alt+F7 to return to GUI login screen.
 
 Reference :  
