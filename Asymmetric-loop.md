@@ -41,7 +41,7 @@ The following code is improved pseudo code.
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
 This pseudo code divide an array to 3 partitions;
-less, equal, and greater **or equal** elements.
+smaller, equal, and larger **or equal** elements.
 For the same data, outer loop stops at the first element,
 then a hole becomes lo.
 In inner loop, eq stays at the initial hi,
