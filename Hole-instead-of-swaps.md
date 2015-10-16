@@ -77,7 +77,7 @@ A test program and functions are written in
 [**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
-Eclipse generates 2 executable programs; Debug build and Release build.  
+Eclipse generates 2 executable programs; Debug Build and Release Build.  
 The following list is a sample of terminal console operation with the Debug Build Program. 
 
     $ src/random.awk 15 | xargs echo  # Sample of random data
@@ -91,7 +91,7 @@ The following list is a sample of terminal console operation with the Debug Buil
 : awk script in the src sub-directory to generate a random data.  
 xargs : linux command to build and execute command lines from standard input  
 echo : linux command to display a line of text  
-Debug/Sort : Test program of the **Debug build**.
+Debug/Sort : Test program of the **Debug Build**.
 Sort -? shows command options.  
 qsort(3) : GNU C library.
 Calls and copies are uncountable.  
