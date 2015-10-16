@@ -73,7 +73,7 @@ The simplest pseudo code is below.
             lo++
         a[hole] = pivot
         RETURN hole
-A test program and functions are written in
+A test program is written in
 [**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
