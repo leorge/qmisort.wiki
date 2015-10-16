@@ -47,7 +47,7 @@ then a hole becomes lo.
 In inner loop, eq stays at the initial hi,
 and hi reaches to lo.
 Thus, Partition() returns lo and initial hi,
-then the following recursive quicksort() returns by the IF statement.  
+then the following recursive quicksort() exits soon by the IF lo \< hi statement.  
 For example:
 
     $ src/nnnn.awk 9 | xargs echo
