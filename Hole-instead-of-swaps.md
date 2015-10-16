@@ -94,6 +94,7 @@ echo : linux command to display a line of text
 Debug/Sort : Test program of the **Debug Build**.
 Sort -? shows command options.  
 qsort(3) : GNU C library.
+Ver.2.19.
 Calls and copies are uncountable.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
 The simplest conventional quicksort using swaps called by **-f** option.  
