@@ -147,7 +147,7 @@ A sample output of the Release Build Program is below.
 The first field is a function name.
 Processing time of the function are shown in the last 12 fields.
 The First data enclosed by the square bracket is omitted
-because it is a bit larger every time.
+because it is a bit larger in every time.
 Perhaps it takes a short time to load a program code into a cache memory,
 therefore the first processing time of qsort(3) is the largest.
 The largest value in the last 11 fields is omitted
