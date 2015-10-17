@@ -4,7 +4,7 @@ in input data is an issue of quicksort.
 Repeated **same** data is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divides a partition to 3 partitions;
-smaller elements, equal elements, and larger elements than the pivot;
+less elements, equal elements, and greater elements than the pivot;
 developed by
 [J. Bentley](https://en.wikipedia.org/wiki/Jon_Bentley) and 
 [D. McIlroy](https://en.wikipedia.org/wiki/Douglas_McIlroy).
@@ -42,7 +42,7 @@ The following code is improved pseudo code.
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
 This pseudo code divide an array to 3 partitions;
-smaller, equal, and larger **or equal** elements.  
+less, equal, and greater **or equal** elements.  
 For the same data, outer loop stops at the first element,
 then a hole becomes lo.
 In inner loop, eq stays at the initial hi,

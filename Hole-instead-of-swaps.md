@@ -5,13 +5,13 @@ and t is a temporary space.
 Behavior of the simplest conventional quicksort is below.  
 
     (C, A, D, B)       Input array. Pivot is the first element C.
-    (C, A, -, B)  D    Search a larger element from the 2nd position and
-                       find D. Search a smaller element from the last
+    (C, A, -, B)  D    Search a greater element from the 2nd position and
+                       find D. Search a less element from the last
                        position and find B. Save D.
     (C, A, B, -)  D    Move B to the 3rd position.
     (C, A, B, D)       Restore D to the last position (D and B are swapped).
     (-, A, B, D)  C    No element is remained, then save the pivot C.
-    (B, A, -, D)  C    Move the last smaller element B to the first position.
+    (B, A, -, D)  C    Move the last less element B to the first position.
     (B, A, C, D)       Restore the pivot C (C and B are swapped)>
     (B, A), C, (D)     Divide the partition.
     (-, A), C, (D)  B  Pivot is B, and A < B then save the pivot B.
@@ -25,21 +25,21 @@ I suggest to use a **hole** instead of swaps.
 When an element moved away,
 the position is regarded as a empty hole
 like a positive hole in the electric current.
-A larger or smaller element moves to a hole alternately,
+A greater or less element moves to a hole alternately,
 then the hole appears moving.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.
 Then a partition is divided into 3 partitions;
-smaller or equal elements in the left partition,
-larger or equal elements in the right partition,
+less or equal elements in the left partition,
+greater or equal elements in the right partition,
 and the pivot between them.  
 Behavior of the simplest new quicksort is below.  
 
     (C, A, D, B)       Input array.
     (C, A, D, -)  B    Save the last element B as a pivot. - is a hole.
-    (-, A, D, C)  B    Search a larger element from the first position,
+    (-, A, D, C)  B    Search a greater element from the first position,
                        and find C, then move C to the hole.
-    (A, -, D, C)  B    Search a smaller element from the position before C,
+    (A, -, D, C)  B    Search a less element from the position before C,
                        and find A, then move A to the hole.
     (A, B, D, C)       Restore the pivot B to the hole.
     (A), B, (D, C)     Divide the partition.
@@ -147,7 +147,7 @@ A sample output of the Release Build Program is below.
 The first field is a function name.
 Processing time of the function are shown in the last 12 fields.
 The First data enclosed by the square bracket is omitted
-because it is a bit larger in every time.
+because it is a bit greater in every time.
 Perhaps it takes a short time to load a program code into a cache memory,
 therefore the first processing time of qsort(3) is the largest.
 The largest value in the last 11 fields is omitted
