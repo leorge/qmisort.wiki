@@ -167,8 +167,8 @@ For example, calculate the first line of qsort(3) as below.
     mean = 461	esd = 119	 26 %
 Note that the processing time is not constant
 because operating system (OS) handles many hardware interrupts.
-Even if a program runs on the terminal console in the single user mode,
-timer interrupt is active.
+For example,
+timer interrupt is active every time.
 There are many interrupts on the window system,
 therefore in this project,
 Release Build Program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout.
