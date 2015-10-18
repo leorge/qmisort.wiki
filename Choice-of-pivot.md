@@ -111,7 +111,7 @@ The following chart exhibits the difference of performance in various -C options
 X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog2(N)**
 where value of quick_hole at N=2^20 is 1.  
-![Copt16](https://github.com/leorge/qmisort/wiki/images/Copt16.png)  
+![pivot16](https://github.com/leorge/qmisort/wiki/images/pivot16.png)  
 > Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
 
 The function name is corresponded to -C option.
