@@ -112,7 +112,7 @@ X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog2(N)**
 where value of quick_hole at N=2^20 is 1.  
 ![pivot16](https://github.com/leorge/qmisort/wiki/images/pivot16.png)  
-> Data is [here](https://github.com/leorge/qmisort/wiki/text/Copt16).  
+> Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot16).  
 
 The function name is corresponded to -C option.
 The median of 3 random elements is the fastest.
