@@ -15,7 +15,7 @@ Behavior of the simplest conventional quicksort is below.
     (A), B, C, (D)  Divide the partition (A, B).
     A, B, C, (D)    (A) has only 1 element.
     A, B, C, D      (D) has only 1 element.
-
+This algorithm requires 3 swaps 9 copies.  
 I suggest to use a **hole** instead of swaps.
 When an element moved away,
 the position is regarded as a empty hole
@@ -44,7 +44,8 @@ Behavior of the simplest new quicksort is below.
     A, B, (C, D)      Restore the pivot C.
     A, B, C, (D)      Divide the partition (C, D).
     A, B, C, D        (D) has only 1 element.
-The number of copies is decreased from 9 (3 swaps) to 7.  
+The number of copies is decreased to 7.  
+
 The simplest pseudo code is below.
 
     Quicksort(a[], lo, hi)
