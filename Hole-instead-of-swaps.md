@@ -184,7 +184,7 @@ All of the elapsed user CPU time is larger than that of time-stamp.
 A pair of time-stamp is outside of a pair of CPU time.
 This result is unexpected, but it is difficult to measure CPU time exactly.
 In this project, elapsed time is the difference of time-stamps
-that contains system CPU time.
+that contains system CPU time.  
 There are many messages on the window system.
 Therefore Release Build Program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout,
 Press Ctrl+Alt+F7 to return to GUI login screen.
