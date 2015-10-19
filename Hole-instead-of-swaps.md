@@ -2,7 +2,7 @@ The swap needs 3 copies to exchange 2 elements;
 t <-- a, a <-- b, b <-- t;
 where a and b are elements,
 and t is a temporary space.
-I think this movement to be redundant.  
+I think this movement redundant.  
 Behavior of the simplest conventional quicksort is below.  
 
     (C, A, D, B)    Input array. Pivot is the first element C.
