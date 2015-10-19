@@ -161,8 +161,8 @@ For example, calculate the first line of qsort(3) as below.
     $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
     mean = 461	esd = 119	 26 %
 The processing time is the difference of time-stamps gotten by gettimeofday(3).
-There is another way to get elapsed time by getrusage(3)
-that obtain user CPU time and system CPU time as below.
+There is another way to get the processing time by getrusage(3)
+which obtain user CPU time and system CPU time as below.
 <!-- Executable program is compiled with a symbol RUSAGE -->
     $ N=100000;  src/random.awk $N | Release/Sort -N $N 
     getrusage() : 54671 - 6636 = 48035
