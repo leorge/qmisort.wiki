@@ -162,7 +162,7 @@ For example, calculate the first line of qsort(3) as below.
     mean = 461	esd = 119	 26 %
 The processing time is the difference of time-stamps gotten by gettimeofday(3).
 There is another way to get the processing time by getrusage(3)
-which obtain user CPU time and system CPU time as below.
+which obtain user CPU time as below.
 <!-- Executable program is compiled with a symbol RUSAGE -->
     $ N=100000;  src/random.awk $N | Release/Sort -N $N 
     getrusage() : 54671 - 6636 = 48035
@@ -193,8 +193,7 @@ This is unexpected, but it is difficult to measure CPU time exactly.
 In this project, elapsed time is the difference of time-stamps
 that contains system CPU time.
 Therefore the elapsed time is not constant,
-for example,
-timer interrupt is active every time.
+for example timer interrupt is active every time.
 There are many messages on the window system.
 Therefore Release Build Program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout,
 and sorting time is calculated statistically.
