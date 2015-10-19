@@ -185,8 +185,9 @@ This result is unexpected because the difference of time-stamps contains system 
 and a pair of gettimeofday() is outside of a pair of getrusage().
 However it is difficult to measure CPU time **exactly**.
 In this project, elapsed time is the difference of time-stamps.  
-There are many messages on the window system.
-Therefore Release Build Program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout,
+Release Build Program runs on a console
+launched by Ctrl+Alt+F1-F6 after GUI logout
+to reduce running processes and noise of window messages.
 Press Ctrl+Alt+F7 to return to GUI login screen.
 
 Reference :  
