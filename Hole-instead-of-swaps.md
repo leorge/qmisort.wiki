@@ -166,9 +166,9 @@ For example, calculate the first line of qsort(3) as below.
     $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
     mean = 461	esd = 119	 26 %
 The processing time is the difference of time-stamps gotten by gettimeofday(3).
-There is another way to get elapsed time by getrusage(3) that obtain user CPU time and system CPU time.
-However, the difference of user CPU times is larger than the difference of time-stamps as below.
-
+There is another way to get elapsed time by getrusage(3)
+that obtain user CPU time and system CPU time as below.
+<!-- Executable program is compiled with a symbol RUSAGE -->
     $ N=100000;  src/random.awk $N | Release/Sort -N $N 
     getrusage() : 54671 - 6636 = 48035
     getrusage() : 92003 - 54671 = 37332
@@ -185,17 +185,24 @@ However, the difference of user CPU times is larger than the difference of time-
     qsort(3) usec = 36569 spread = 326 1 % [43948] 36909 36620 36642 36130 (37333) 36920 36264 36183 36540 36413 37067
     $ src/esd.awk 37332 37116 36746 36241 36969 36357 36267 36703 36473 37095
     mean = 36730	esd = 389	  1 %
+The sequence is below.
 
+1. gettimeofday() to get time-stamp.
+1. getrusage() to get user CPU time before sort.
+1. sort.
+1. getrusage() to get user CPU time after sort.
+1. gettimeofday() to get time-stamp.
 
-
-
-Note that the processing time is not constant
-because operating system (OS) handles many hardware interrupts.
-For example,
+The result said that the difference of user CPU times is larger than the difference of time-stamps.
+This is unexpected, but it is difficult to measure CPU time exactly.  
+In this project, elapsed time is the difference of time-stamps
+that contains system CPU time.
+Therefore the elapsed time is not constant,
+for example,
 timer interrupt is active every time.
-There are many interrupts on the window system,
-therefore in this project,
-Release Build Program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout.
+There are many messages on the window system.
+Therefore Release Build Program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout,
+and sorting time is calculated statistically.
 Press Ctrl+Alt+F7 to return to GUI login screen.
 
 Reference :  
