@@ -140,7 +140,7 @@ A sample output of the Release Build Program is below.
     qsort(3)      usec = 461 spread = 119  26 % [1467] (599) 595 593 590 593 476 354 353 353 352 352
     qsort(3)      usec = 358 spread = 5     1 % [373] 365 364 362 (376) 362 357 354 354 354 353 352
     qsort_first() usec = 221 spread = 0     0 % [238] (224) 222 222 221 221 221 222 221 221 221 221
-The first field is a function name.  
+The first field is a function name.
 The 4th field is an average of the processing times of function shown in the last 12 fields.
 The First data enclosed by the square bracket is omitted
 because it is a bit greater in every time.
@@ -148,7 +148,7 @@ Perhaps it takes a short time to load a program code into a cache memory,
 therefore the first processing time of qsort(3) is the largest.
 The largest value is omitted in the last 11 fields
 because it may be sometimes huge in probability,
-and the value is enclosed in parentheses.  
+and the value is enclosed in parentheses.
 The 7th field is a sample based standard deviation (Stdev) in percentage:
 Stdev / mean * 100.
 
