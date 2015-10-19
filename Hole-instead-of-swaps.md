@@ -150,7 +150,7 @@ The First data enclosed by the square bracket is omitted
 because it is a bit greater in every time.
 Perhaps it takes a short time to load a program code into a cache memory,
 therefore the first processing time of qsort(3) is the largest.
-The largest value in the last 11 fields is omitted
+The largest value is omitted in the last 11 fields
 because it may be sometimes huge in probability,
 and the value is enclosed in parentheses.
 4th field is average of remaining 10 data.
@@ -159,12 +159,36 @@ Stdev / mean * 100.
 
     Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))    (i=1,2,..,n)
 Each function repeats test until stdev becomes less than 3%: Stdev / mean < 0.025.  
-Stdev can be examined by an awk script
+Stdev can be examined in another way by an awk script
 [esd.awk](https://github.com/leorge/qmisort/blob/master/esd.awk).
 For example, calculate the first line of qsort(3) as below.
 
     $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
     mean = 461	esd = 119	 26 %
+The processing time is the difference of time-stamps gotten by gettimeofday(3).
+There is another way to get elapsed time by getrusage(3) that obtain user CPU time and system CPU time.
+However, the difference of user CPU times is larger than the difference of time-stamps as below.
+
+    $ N=100000;  src/random.awk $N | Release/Sort -N $N 
+    getrusage() : 54671 - 6636 = 48035
+    getrusage() : 92003 - 54671 = 37332
+    getrusage() : 129119 - 92003 = 37116
+    getrusage() : 165865 - 129119 = 36746
+    getrusage() : 202106 - 165865 = 36241
+    getrusage() : 239479 - 202106 = 37373
+    getrusage() : 276448 - 239479 = 36969
+    getrusage() : 312805 - 276448 = 36357
+    getrusage() : 349072 - 312805 = 36267
+    getrusage() : 385775 - 349072 = 36703
+    getrusage() : 422248 - 385775 = 36473
+    getrusage() : 459343 - 422248 = 37095
+    qsort(3) usec = 36569 spread = 326 1 % [43948] 36909 36620 36642 36130 (37333) 36920 36264 36183 36540 36413 37067
+    $ src/esd.awk 37332 37116 36746 36241 36969 36357 36267 36703 36473 37095
+    mean = 36730	esd = 389	  1 %
+
+
+
+
 Note that the processing time is not constant
 because operating system (OS) handles many hardware interrupts.
 For example,
