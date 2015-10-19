@@ -187,7 +187,7 @@ However it is difficult to measure CPU time **exactly**.
 In this project, elapsed time is the difference of time-stamps.  
 Release Build Program runs on a console
 launched by Ctrl+Alt+F1-F6 after GUI logout
-to reduce running processes.
+to reduce active processes.
 Press Ctrl+Alt+F7 to return to GUI login screen.
 
 Reference :  
