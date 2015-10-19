@@ -6,7 +6,7 @@ I think this movement to be redundant.
 Behavior of the simplest conventional quicksort is below.  
 
     (C, A, D, B)     Input array. Pivot is the first element C.
-    (C, A, B, D)     Search a greater element from the 2nd position and find D.
+    (C, A, B, D)     Search a greater element from the 2nd position and find
                      Search a less element from the last position and find B.
                      Swap D and B.
     (B, A, C, D)     Swap the pivot C and B.
