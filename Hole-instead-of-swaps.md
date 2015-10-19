@@ -1,7 +1,8 @@
 The swap needs 3 copies to exchange 2 elements;
 t <-- a, a <-- b, b <-- t;
 where a and b are elements,
-and t is a temporary space.  
+and t is a temporary space.
+I think this movement to be redundant.  
 Behavior of the simplest conventional quicksort is below.  
 
     (C, A, D, B)       Input array. Pivot is the first element C.
@@ -20,7 +21,6 @@ Behavior of the simplest conventional quicksort is below.
     (A), B, C, (D)     Divide the partition (A, B).
     A, B, C, (D)       (A) has only 1 element.
     A, B, C, D         (D) has only 1 element.
-Swapping is redundant.
 I suggest to use a **hole** instead of swaps.
 When an element moved away,
 the position is regarded as a empty hole
