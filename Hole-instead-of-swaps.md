@@ -190,7 +190,7 @@ The sequence is below.
 1. call gettimeofday() to get time-stamp.
 
 A pair of time-stamp is outside of a pair of CPU time.
-The result unexpected, but it is difficult to measure CPU time exactly.
+This result is unexpected, but it is difficult to measure CPU time exactly.
 In this project, elapsed time is the difference of time-stamps
 that contains system CPU time.
 There are many messages on the window system.
