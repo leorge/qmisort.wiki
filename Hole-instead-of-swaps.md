@@ -181,14 +181,6 @@ which obtain user CPU time as below.
     $ src/esd.awk 37332 37116 36746 36241 36969 36357 36267 36703 36473 37095
     mean = 36730	esd = 389	  1 %
 All of the elapsed user CPU time is larger than that of time-stamp.
-The sequence is below.
-
-1. call gettimeofday() to get time-stamp.
-1. call getrusage() to get user CPU time before sort.
-1. sort.
-1. call getrusage() to get user CPU time after sort.
-1. call gettimeofday() to get time-stamp.
-
 A pair of time-stamp is outside of a pair of CPU time.
 This result is unexpected, but it is difficult to measure CPU time exactly.
 In this project, elapsed time is the difference of time-stamps
