@@ -181,10 +181,10 @@ which obtain user CPU time as below.
     $ src/esd.awk 37332 37116 36746 36241 36969 36357 36267 36703 36473 37095
     mean = 36730	esd = 389	  1 %
 All of the elapsed user CPU time is larger than that of time-stamp.
-A pair of gettimeofday() is outside of a pair of getrusage().
-This result is unexpected, but it is difficult to measure CPU time **exactly**.
-In this project, elapsed time is the difference of time-stamps
-that contains system CPU time.  
+This result is unexpected because the difference of time-stamps contains system CPU time
+and a pair of gettimeofday() is outside of a pair of getrusage().
+However it is difficult to measure CPU time **exactly**.
+In this project, elapsed time is the difference of time-stamps.  
 There are many messages on the window system.
 Therefore Release Build Program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout,
 Press Ctrl+Alt+F7 to return to GUI login screen.
