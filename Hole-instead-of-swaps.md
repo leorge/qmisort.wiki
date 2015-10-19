@@ -149,7 +149,7 @@ therefore the first processing time of qsort(3) is the largest.
 The largest value is omitted in the last 11 fields
 because it may be sometimes huge in probability,
 and the value is enclosed in parentheses.
-The 7th field is a sample based standard deviation (Stdev) in percentage:
+The 7th field is a estimated standard deviation (Stdev) in percentage:
 Stdev / mean * 100.
 
     Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))    (i=1,2,..,n)
