@@ -5,16 +5,16 @@ and t is a temporary space.
 I think this movement to be redundant.  
 Behavior of the simplest conventional quicksort is below.  
 
-    (C, A, D, B)     Input array. Pivot is the first element C.
-    (C, A, B, D)     Search a greater element from the 2nd position and find D
-                     Search a less element from the last position and find B.
-                     Swap D and B.
-    (B, A, C, D)     Swap the pivot C and B.
-    (B, A), C, (D)   Divide the partition.
-    (A, B), C, (D)   Pivot is B, and A < B then save the pivot B.
-    (A), B, C, (D)   Divide the partition (A, B).
-    A, B, C, (D)     (A) has only 1 element.
-    A, B, C, D       (D) has only 1 element.
+    (C, A, D, B)    Input array. Pivot is the first element C.
+    (C, A, B, D)    Search a greater element from the 2nd position and find D.
+                    Search a less element from the last position and find B.
+                    Swap D and B.
+    (B, A, C, D)    Swap the pivot C and B.
+    (B, A), C, (D)  Divide the partition.
+    (A, B), C, (D)  Pivot is B, and A < B then save the pivot B.
+    (A), B, C, (D)  Divide the partition (A, B).
+    A, B, C, (D)    (A) has only 1 element.
+    A, B, C, D      (D) has only 1 element.
 
 I suggest to use a **hole** instead of swaps.
 When an element moved away,
