@@ -180,6 +180,7 @@ which obtain user CPU time as below.
     qsort(3) usec = 36569 spread = 326 1 % [43948] 36909 36620 36642 36130 (37333) 36920 36264 36183 36540 36413 37067
     $ src/esd.awk 37332 37116 36746 36241 36969 36357 36267 36703 36473 37095
     mean = 36730	esd = 389	  1 %
+All of the elapsed user CPU time is larger than that of time-stamp.
 The sequence is below.
 
 1. call gettimeofday() to get time-stamp.
@@ -188,8 +189,8 @@ The sequence is below.
 1. call getrusage() to get user CPU time after sort.
 1. call gettimeofday() to get time-stamp.
 
-The result said that the difference of user CPU times is larger than the difference of time-stamps.
-This is unexpected, but it is difficult to measure CPU time exactly.
+A pair of time-stamp is outside of a pair of CPU time.
+The result unexpected, but it is difficult to measure CPU time exactly.
 In this project, elapsed time is the difference of time-stamps
 that contains system CPU time.
 There are many messages on the window system.
