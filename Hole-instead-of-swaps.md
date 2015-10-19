@@ -191,10 +191,8 @@ The sequence is below.
 The result said that the difference of user CPU times is larger than the difference of time-stamps.
 This is unexpected, but it is difficult to measure CPU time exactly.
 In this project, elapsed time is the difference of time-stamps
-that contains system CPU time.
-Therefore the elapsed time is not constant,
-for example a timer interrupt is active in every time,
-and the sorting time is calculated statistically as above.
+that contains system CPU time,
+thus the elapsed time is not constant.
 There are many messages on the window system.
 Therefore Release Build Program runs on a console launched by Ctrl+Alt+F1-F6 after GUI logout,
 Press Ctrl+Alt+F7 to return to GUI login screen.
