@@ -160,8 +160,8 @@ For example, calculate the first line of qsort(3) as below.
 
     $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
     mean = 461	esd = 119	 26 %
-The processing time is the difference of time-stamps gotten by gettimeofday(3).
-There is another way to get the processing time by getrusage(3)
+The processing time is the difference of time-stamps gotten by **gettimeofday(3)**.
+There is another way to get the processing time by **getrusage(3)**
 which obtain user CPU time as below.
 <!-- Executable program is compiled with a symbol RUSAGE -->
     $ N=100000;  src/random.awk $N | Release/Sort -N $N 
@@ -181,8 +181,8 @@ which obtain user CPU time as below.
     $ src/esd.awk 37332 37116 36746 36241 36969 36357 36267 36703 36473 37095
     mean = 36730	esd = 389	  1 %
 All of the elapsed user CPU time is larger than that of time-stamp.
-A pair of time-stamp is outside of a pair of CPU time.
-This result is unexpected, but it is difficult to measure CPU time exactly.
+A pair of gettimeofday() is outside of a pair of getrusage().
+This result is unexpected, but it is difficult to measure CPU time **exactly**.
 In this project, elapsed time is the difference of time-stamps
 that contains system CPU time.  
 There are many messages on the window system.
