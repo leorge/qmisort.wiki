@@ -189,7 +189,7 @@ The sequence is below.
 1. call gettimeofday() to get time-stamp.
 
 The result said that the difference of user CPU times is larger than the difference of time-stamps.
-This is unexpected, but it is difficult to measure CPU time exactly.  
+This is unexpected, but it is difficult to measure CPU time exactly.
 In this project, elapsed time is the difference of time-stamps
 that contains system CPU time.
 Therefore the elapsed time is not constant,
