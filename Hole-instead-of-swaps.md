@@ -5,22 +5,16 @@ and t is a temporary space.
 I think this movement to be redundant.  
 Behavior of the simplest conventional quicksort is below.  
 
-    (C, A, D, B)       Input array. Pivot is the first element C.
-    (C, A, -, B)  D    Search a greater element from the 2nd position and
-                       find D. Search a less element from the last
-                       position and find B. Save D.
-    (C, A, B, -)  D    Move B to the 3rd position.
-    (C, A, B, D)       Restore D to the last position (D and B are swapped).
-    (-, A, B, D)  C    No element is remained, then save the pivot C.
-    (B, A, -, D)  C    Move the last less element B to the first position.
-    (B, A, C, D)       Restore the pivot C (C and B are swapped)>
-    (B, A), C, (D)     Divide the partition.
-    (-, A), C, (D)  B  Pivot is B, and A < B then save the pivot B.
-    (A, -), C, (D)  B  Move A to the first position.
-    (A, B), C, (D)     Restore the pivot B (B and A are swapped).
-    (A), B, C, (D)     Divide the partition (A, B).
-    A, B, C, (D)       (A) has only 1 element.
-    A, B, C, D         (D) has only 1 element.
+    (C, A, D, B)      Input array. Pivot is the first element C.
+    (C, A, B, D)      Search a greater element from the 2nd position and
+                      find D. Search a less element from the last
+                      position and find B. Swap D and B.
+    (B, A, C, D)      Swap the pivot C and B 
+    (B, A), C, (D)    Divide the partition.
+    (A, B), C, (D)    Pivot is B, and A < B then save the pivot B.
+    (A), B, C, (D)    Divide the partition (A, B).
+    A, B, C, (D)      (A) has only 1 element.
+    A, B, C, D        (D) has only 1 element.
 I suggest to use a **hole** instead of swaps.
 When an element moved away,
 the position is regarded as a empty hole
@@ -35,20 +29,20 @@ greater or equal elements in the right partition,
 and the pivot between them.  
 Behavior of the simplest new quicksort is below.  
 
-    (C, A, D, B)       Input array.
-    (C, A, D, -)  B    Save the last element B as a pivot. - is a hole.
-    (-, A, D, C)  B    Search a greater element from the first position,
-                       and find C, then move C to the hole.
-    (A, -, D, C)  B    Search a less element from the position before C,
-                       and find A, then move A to the hole.
-    (A, B, D, C)       Restore the pivot B to the hole.
-    (A), B, (D, C)     Divide the partition.
-    A, B, (D, C)       (A) has only 1 element.
-    A, B, (D, -)  C    Save the last element C as a pivot.
-    A, B, (-, D)  C    Move D to the hole.
-    A, B, (C, D)       Restore the pivot C.
-    A, B, C, (D)       Divide the partition (C, D).
-    A, B, C, D         (D) has only 1 element.
+    (C, A, D, B)      Input array.
+    (C, A, D, -)  B   Save the last element B as a pivot. - is a hole.
+    (-, A, D, C)  B   Search a greater element from the first position,
+                      and find C, then move C to the hole.
+    (A, -, D, C)  B   Search a less element from the position before C,
+                      and find A, then move A to the hole.
+    (A, B, D, C)      Restore the pivot B to the hole.
+    (A), B, (D, C)    Divide the partition.
+    A, B, (D, C)      (A) has only 1 element.
+    A, B, (D, -)  C   Save the last element C as a pivot.
+    A, B, (-, D)  C   Move D to the hole.
+    A, B, (C, D)      Restore the pivot C.
+    A, B, C, (D)      Divide the partition (C, D).
+    A, B, C, D        (D) has only 1 element.
 The number of copies is decreased from 9 (3 swaps) to 7.  
 The simplest pseudo code is below.
 
