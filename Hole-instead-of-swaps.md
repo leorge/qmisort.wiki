@@ -187,11 +187,11 @@ that obtain user CPU time and system CPU time as below.
     mean = 36730	esd = 389	  1 %
 The sequence is below.
 
-1. gettimeofday() to get time-stamp.
-1. getrusage() to get user CPU time before sort.
+1. call gettimeofday() to get time-stamp.
+1. call getrusage() to get user CPU time before sort.
 1. sort.
-1. getrusage() to get user CPU time after sort.
-1. gettimeofday() to get time-stamp.
+1. call getrusage() to get user CPU time after sort.
+1. call gettimeofday() to get time-stamp.
 
 The result said that the difference of user CPU times is larger than the difference of time-stamps.
 This is unexpected, but it is difficult to measure CPU time exactly.  
