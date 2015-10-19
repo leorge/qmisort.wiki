@@ -11,7 +11,7 @@ Behavior of the simplest conventional quicksort is below.
                     Swap D and B.
     (B, A, C, D)    Swap B and the pivot C.
     (B, A), C, (D)  Divide the partition.
-    (A, B), C, (D)  Pivot is B, and A < B then save the pivot B.
+    (A, B), C, (D)  Pivot is B, and A < B then swap A and the pivot B.
     (A), B, C, (D)  Divide the partition (A, B).
     A, B, C, (D)    (A) has only 1 element.
     A, B, C, D      (D) has only 1 element.
