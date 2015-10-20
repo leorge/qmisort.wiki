@@ -140,7 +140,7 @@ Then time complexity is *O*(*n*^2).
 > head : unix command to output the first part of files
 
 Time complexity is quadratic as exhibited while N < 40000.
-If N is 40000 this program is **crashed!**  
+If N is 40000 this QuickX **crashed!**  
 QuickX is a bit modified to output elapsed time.
 [CrashX.sh](https://github.com/leorge/qmisort/blob/master/CrashX.sh)
 is a shell script to download files,
