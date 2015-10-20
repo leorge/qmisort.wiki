@@ -11,11 +11,14 @@ Thus, it is expensive to choose a random pivot each time.
     quick_random() usec = 364   call = 629   compare = 10578   copy = 5665
     quick_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
     quick_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
+> -D : limits the rand() by the depth of recursive call of partitioning.
+-D $N reaches to the bottom of recursion.  
+grep : linux command to print lines matching a pattern  
+
 The number of calls is about 0.6N,
 therefore rand() should be limited to call.
 Nevertheless, shuffling data before sort is more expensive
 because a shuffling generates random numbers N-1 times to pick up an element.
-**-D** option limits the call by the depth of recursion.
 Default depth is 3, then the call is limited in seven times: 1+2+4=7.
 I guess that it is **not expensive**.
 
@@ -25,8 +28,8 @@ The following commands repeats the test of reuse N times and output the largest 
 
     $ src/sorted.awk 12 | xargs echo    # example
     00 01 02 03 04 05 06 07 08 09 10 11
-    $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -R $N -ruD 1 -V 1 > depth1
-    $ head -5 depth1
+    $ N=10000; src/sorted.awk $N |
+    > Debug/Sort -N $N -R $N -ruD 1 -V 1 | tee depth1 | head -5
     arguments : -N 10000 -R 10000 -ruD 1 -V 1
     qsort(3)       usec = 1524 call = 0    compare = 64608  copy = 0
     quick_random() usec = 2961 call = 5978 compare = 115645 copy = 23912
@@ -42,9 +45,10 @@ awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
+A random number is generated once by **-D 1** option.
 49995000 comparisons means that
-a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused.
-Thus, only the first or last element is chosen as a pivot and divided in any partition.
+a random number is less than 0.0001 or greater than 0.9999 and entirely reused,
+and the first or last element is chosen as a pivot each time.
 
 The least, median and 95 percentile of comparisons are below.
 
@@ -53,7 +57,7 @@ The least, median and 95 percentile of comparisons are below.
     113631 141755 661339
 661339 at 95 percentile is about 5 times of median.
 This is not a bit.
-The reason why is that the sorted data is not shuffled by partitioning,
+The reason why is that the sorted data is not changed by partitioning,
 when N becomes small enough after several divisions,
 only the first/last element is chosen as a pivot subsequently,
 then the number of comparisons of sub-partitions becomes quadratic.
