@@ -112,7 +112,7 @@ Positions of 9 elements are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.
         exch(a, ninther, lo);
     }
 [KillQuickX.pl](https://github.com/leorge/QuickJava/blob/master/KillQuickX.pl)
-is a perl script that generates a killer data for QuickX.java.
+is a perl script which generates a killer data for QuickX.java.
 Largest 4 elements n-3, n-2, n-1, n-4 are stored at lo, lo+eps, hi-eps, hi in an array.
 Other elements are less than n-4.
 Thus, QuickX chooses n-3 for m1, n-4 for m3, and m2 is less than n-4,
