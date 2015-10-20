@@ -15,7 +15,7 @@ The number of calls is about 0.6N,
 therefore rand() should be limited to call.
 Nevertheless, shuffling data before sort is more expensive
 because a shuffling generates random numbers N-1 times to pick up an element.
-**-D** option limits calls of rand() by the depth of recursion.
+**-D** option limits the call by the depth of recursion.
 Default depth is 3, then calls is limited in seven times: 1+2+4=7.
 I guess that it is **not expensive**.
 
