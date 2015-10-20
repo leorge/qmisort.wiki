@@ -8,7 +8,7 @@ Therefore, amount of comparisons is about (N^2)/2 times.
 Quadratic time complexity is represented as *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
-    $ src/sorted.awk 12 | xargs echo   # output sample of sorted data
+    $ src/sorted.awk 12 | xargs echo   # sample of sorted data
     00 01 02 03 04 05 06 07 08 09 10 11
     $ for N in 1000 2000 3000; do src/sorted.awk $N |
     > Debug/Sort -N $N -fhV 1; done
@@ -36,10 +36,10 @@ print a sequence of numbers (0..$N-1).
 [reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
 print a sequence of numbers in reverse order($N-1..0).  
 
-The number of comparisons in quick_hole() is (N-1)+(N-2)+...+1=N(N-1)/2.  
+The number of comparisons in quick_hole() is exactly (N-1)+(N-2)+...+1=N(N-1)/2.  
 <!-- Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1. -->
 
-Choice of another element as a pivot solves the issue.
+Choice of another element solves the issue.
 For example, middle, median-of-3, random etc.  
 
     $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fd3hrV 1
