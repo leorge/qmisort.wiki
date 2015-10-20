@@ -1,3 +1,4 @@
+[**rewriting now**]  
 rand() function that generates a random number
 [is more expensive than a floating-point operation](https://github.com/leorge/CmpFunc/wiki),
 It is expensive to choose a random pivot in every partitioning.
