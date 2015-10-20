@@ -1,7 +1,9 @@
 [**rewriting now**]  
-rand() function that generates a random number
-[is more expensive than a floating-point operation](https://github.com/leorge/CmpFunc/wiki),
-It is expensive to choose a random pivot in every partitioning.
+rand() function is used to generates a random number,
+however it is
+[around 10 times slower](https://github.com/leorge/CmpFunc/wiki)
+than a fixed point operation.
+Thus, it is expensive to choose a random pivot each time.
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
     > Debug/Sort -N $N -rD $N -V 1; done | grep random
@@ -9,13 +11,13 @@ It is expensive to choose a random pivot in every partitioning.
     quick_random() usec = 364   call = 629   compare = 10578   copy = 5665
     quick_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
     quick_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
-rand() are called about 0.6N,
-therefore calls of rand() should be limited.
+The number of calls is about 0.6N,
+therefore rand() should be limited to call.
 Nevertheless, shuffling data before sort is more expensive
 because a shuffling generates random numbers N-1 times to pick up an element.
--D option limits calls of rand() by the depth of recursion.
+**-D** option limits calls of rand() by the depth of recursion.
 Default depth is 3, then calls is limited in seven times: 1+2+4=7.
-This is **not expensive**.
+I guess that it is **not expensive**.
 
 While a single random element is chosen as a pivot,
 **reuse** of the random number is not secure for sorted data.
