@@ -9,10 +9,10 @@ Behavior of the simplest conventional quicksort is below.
     (C, A, B, D)    Search a greater element from the 2nd position and find D.
                     Search a less element from the last position and find B.
                     Swap D and B.
-    (B, A, C, D)    Swap B and the pivot C.
+    (B, A, C, D)    All of elements are checked then swap B and the pivot C.
     (B, A), C, (D)  Divide the partition.
     (A, B), C, (D)  Pivot is B, and A < B then swap A and the pivot B.
-    (A), B, C, (D)  Divide the partition (A, B).
+    (A), B, C, (D)  Divide the partition (A, B) to (A) and B.
     A, B, C, (D)    (A) has only 1 element.
     A, B, C, D      (D) has only 1 element.
 This algorithm requires 3 swaps 9 copies.  
@@ -42,7 +42,7 @@ Behavior of the simplest new quicksort is below.
     A, B, (D, -)  C   Save the last element C as a pivot.
     A, B, (-, D)  C   Move D to the hole.
     A, B, (C, D)      Restore the pivot C.
-    A, B, C, (D)      Divide the partition (C, D).
+    A, B, C, (D)      Divide the partition (C, D) to C and (D).
     A, B, C, D        (D) has only 1 element.
 The number of copies is decreased to 7.  
 
@@ -110,13 +110,14 @@ tabs are converted to spaces,
 name of functions **qsort_xxx** is a conventional quicksort using swaps,
 and **quick_xxx** is a new quicksort using a hole.  
 
-The number of copies in quick_hole() is about **2/3** in qsort_first()
+The number of copies in quick_hole() is about **2/3** of qsort_first()
 even though the number of calls and comparisons are not so different.
 Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Program.
 Nevertheless, quick_hole() appears faster than qsort_first().
 qsort(3) is not quicksort.  
 
-The following chart exhibits accurate performance by the **Release Build** program in various N.
+The following chart exhibits accurate relative performance
+by the **Release Build** program in various N.
 **N** is the number of elements in a partition in this project.
 X axis is log2(N).
 Y axis is normalized ***elapsed time* / *n*log2(*n*)**,
