@@ -1,10 +1,12 @@
+[**rewriting now**]  
 Time complexity of both qsort_first() and quick_hole() are quadratic
-for sorted data or sorted data in reverse order;
-represented as *O*(*n*^2) in
-[big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
-Because every partition is divided into a last/first element and others.
+for sorted data or sorted data in reverse order.
+Because the largest or least element is chosen as a pivot,
+and every partition is divided into a last/first element and others.
 Thus number of elements decreases by one such as n-1, n-2, n-3....
-Thus, amount of comparisons is about (N^2)/2 times.
+Therefore, amount of comparisons is about (N^2)/2 times.
+Quadratic time complexity is represented as *O*(*n*^2) in
+[big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
     $ src/sorted.awk 12 | xargs echo   # output sample of sorted data
     00 01 02 03 04 05 06 07 08 09 10 11
