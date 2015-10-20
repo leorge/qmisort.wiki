@@ -1,4 +1,3 @@
-[**rewriting now**]  
 [Many repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
 in input data is an issue of quicksort.
 Repeated **same** data is one of them.
@@ -41,12 +40,12 @@ The following code is improved pseudo code.
             lo++
         a[hole] = pivot
         RETURN hole, eq < 0 ? hole : eq
-This pseudo code divide an array to 3 partitions;
+This pseudo code divide a partition to 3 sub-partitions;
 less, equal, and greater **or equal** elements.  
 For the same data, outer loop stops at the first element,
-then a hole becomes lo.
+then a hole moves to lo.
 In inner loop, eq stays at the initial hi,
-and hi reaches to lo.
+and hi reaches to lo: the hole doesn't move.
 Thus, Partition() returns lo and initial hi,
 then the following 2 recursive quicksort() exit soon.  
 For example:
@@ -63,12 +62,12 @@ awk script to generate same data.
 [quick_random()](https://github.com/leorge/qmisort/blob/master/quick_random.c) :
 implemented improved pseudo code above called by **-r** option, pivot is a random element.  
 
-In quick_random(), the number of calls is 1 and the number of comparisons is N-1.
+The number of calls is 1 and the number of comparisons is N-1 in quick_random().
 
 Note that the outer loop stops at an equal element.
 If the outer loop watches continuous eq elements like the inner loop,
 and input data is zigzag(n, 1, n, 1, ..., n, 1),
-[time complexity](https://en.wikipedia.org/wiki/Time_complexity).  
+[time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 becomes quadratic.
 When a pivot is n,
 the outer loop reaches to the second last element and sets eq to hi-1,
@@ -81,7 +80,6 @@ and the inner loop reaches to the second element and sets eq to lo+1,
 then partition() returns lo and lo+1.
 Thus, the second recursive call is Quicksort(a, lo+2, hi):
 number of element decreases 2.
-This is inefficient.  
 I found **asymmetric loop** to solve this issue.
 When a pivot is 1, behavior is same to above.
 However when a pivot is n,
