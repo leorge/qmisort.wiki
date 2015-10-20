@@ -1,4 +1,3 @@
-[**rewriting now**]  
 Time complexity of both qsort_first() and quick_hole() are quadratic
 for sorted data or sorted data in reverse order.
 Because the largest or least element is chosen as a pivot,
