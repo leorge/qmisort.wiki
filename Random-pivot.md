@@ -5,7 +5,7 @@ however it is
 than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time,
 however it is excess.
-I think that several randomization is enough to make algorithm be secure.
+I think that several randomization is enough to make algorithm secure.
 
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
