@@ -10,9 +10,7 @@ developed by
 However,
 the **exclusion of continuous equal elements** in partitioning is easy and effective enough,
 and combination with **asymmetric loop** solves other repeated data.  
-The following code is improved pseudo code.  
-
-
+The following code is improved pseudo code.
 
 
     Quicksort(a[], lo, hi)
