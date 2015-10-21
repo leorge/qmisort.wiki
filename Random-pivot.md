@@ -4,6 +4,8 @@ however it is
 [around 10 times slower](https://github.com/leorge/CmpFunc/wiki)
 than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time.
+However the entire randomization is excess.
+I think that several randomization is enough to make algorithm be secure.
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
     > Debug/Sort -N $N -rD $N -V 1; done | grep random
