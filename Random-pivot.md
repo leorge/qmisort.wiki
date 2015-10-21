@@ -1,11 +1,12 @@
 [**rewriting now**]  
-rand() function is used to generate a random number,
-however it is
-[around 10 times slower](https://github.com/leorge/CmpFunc/wiki)
+rand() function is used to generate a random number.
+However it is
+[about 10 times slower](https://github.com/leorge/CmpFunc/wiki)
 than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time,
 however it is excess.
-I think that several randomization is enough to make algorithm secure.
+I suggest up to 7 times to choose a random element as a pivot.
+The number 7 is the amount of partitions in the first 3 depth of recursive calls: 1+2+4=7.
 
 
     $ for N in 100 1000 10000 100000; do src/random.awk $N | 
