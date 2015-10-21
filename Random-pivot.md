@@ -227,5 +227,5 @@ Comparisons for repeated data are less than that of random data,
 and comparisons for intentional data are not so different from random data.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Malicious input](https://github.com/leorge/qmisort/wiki/Malicious-input)  
+[Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
