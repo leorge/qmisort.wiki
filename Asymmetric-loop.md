@@ -9,7 +9,7 @@ developed by
 [D. McIlroy](https://en.wikipedia.org/wiki/Douglas_McIlroy).
 However,
 the **exclusion of continuous equal elements** in partitioning is easy and effective enough,
-and combination with **asymmetric loop** solves other repeated data.  
+and more, combination with **asymmetric loop** solves other repeated data.  
 The following code is improved pseudo code.
 
 
