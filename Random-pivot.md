@@ -1,5 +1,5 @@
 [**rewriting now**]  
-rand() function is used to generates a random number,
+rand() function is used to generate a random number,
 however it is
 [around 10 times slower](https://github.com/leorge/CmpFunc/wiki)
 than a fixed point operation.
