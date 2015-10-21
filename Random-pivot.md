@@ -3,8 +3,8 @@ rand() function is used to generate a random number.
 However it is
 [about 10 times slower](https://github.com/leorge/CmpFunc/wiki)
 than a fixed point operation.
-Thus, it is expensive to choose a random pivot each time,
-however it is excess.
+Thus, it is expensive to choose a random pivot each time.
+However it is excess.
 I suggest up to 7 times to choose a random element as a pivot.
 The number 7 is the amount of partitions in the first 3 depth of recursive calls: 1+2+4=7.
 
