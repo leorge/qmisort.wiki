@@ -5,26 +5,17 @@ However it is
 than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time.
 However it is excess.
-I suggest up to 7 times to choose a random element as a pivot.
+I suggest randamization up to 7 times to choose a pivot.
 The number 7 is the amount of partitions in the first 3 depth of recursive calls: 1+2+4=7.
 
 
-    $ for N in 100 1000 10000 100000; do src/random.awk $N | 
-    > Debug/Sort -N $N -rD $N -V 1; done | grep random
-    quick_random() usec = 37    call = 65    compare = 642     copy = 411
-    quick_random() usec = 364   call = 629   compare = 10578   copy = 5665
-    quick_random() usec = 5115  call = 6276  compare = 144143  copy = 73446
-    quick_random() usec = 53660 call = 62620 compare = 1953159 copy = 876372
+
+
+
 > -D : limits the rand() by the depth of recursive call of partitioning.
 -D $N reaches to the bottom of recursion.  
 grep : linux command to print lines matching a pattern  
 
-The number of calls is about 0.6N,
-therefore rand() should be limited to call.
-Nevertheless, shuffling data before sort is more expensive
-because a shuffling generates random numbers N-1 times to pick up an element.
-Default depth is 3, then the call is limited in seven times: 1+2+4=7.
-I guess that it is **not expensive**.
 
 While a single random element is chosen as a pivot,
 **reuse** of the random number is not secure for sorted data.
