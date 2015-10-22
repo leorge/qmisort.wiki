@@ -52,7 +52,7 @@ The following test exhibits the largest comparisons in every depth.
     > Debug/Sort -N $N -R $N -rC r -ul 1 -D $D -V 1 sorted | 
     > awk 'NR>2{print $10}' | sort -n | tail -1; done | xargs echo
     49995000 29809626 22821130 10796913 17806145 8415278 5382376
-The simplest solution is to reset the random number to 0.5.
+The simplest solution is to reset the random number to **0.5**.
 
     $ N=10000; src/sorted.awk $N |
     > Debug/Sort -N $N -R $N -rC r -l 1 -D 1 -V 1 |
@@ -60,7 +60,7 @@ The simplest solution is to reset the random number to 0.5.
     123604 123604 123617 123617 123617 123617 123617
 > -u option is omitted to reset the random number to 0.5.
 
-The largest comparison 123617 is between the least and median of above.  
+The largest number of comparisons 123617 is between the least and median of above.  
 
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000' | xargs echo
