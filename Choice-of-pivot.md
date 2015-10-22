@@ -101,6 +101,8 @@ and the median of log2(N) elements if N>=32.
        1252   13772   66394
     $ grep "pivot_array(base, nmemb = " tmp$$ | wc
         488    6832   41167
+> grep : linux command to print lines matching a pattern  
+
 The middle element is chosen 4505 times,
 the median of 3 random elements is chosen 1252 times,
 and the median of random log2(N) elements is chosen 488 times.
