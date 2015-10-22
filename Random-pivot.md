@@ -6,10 +6,12 @@ than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time.
 However it is excess.
 I suggest to limit the randomization in the first 3 depth of recursive calls,
-then rand() is called up to 7 times: 1+2+4=7.  
+then rand() is called up to 7 times: 1+2+4=7.
+When the depth exceeds 3,
+the random number should be reset to 0.5 for sorted data.
 
 If the randomization is **once** and the generated random number is **reused**,
-sorted data make time complexity quadratic in probability 1/N.  
+sorted data make the worst complexity in probability 1/N.  
 The following commands repeats a test N times
 and output the largest 7 numbers of comparisons.
 
@@ -44,7 +46,7 @@ This is not secure.
 The reason is that the first/last element is chosen when N becomes small.
 If a random number **p** is 0.01 then the first element is chosen when N\<=100.
 
-The depth of recursion doesn't solve it as below.
+The depth of recursion doesn't solve it.
 The following test exhibits the largest comparisons in every depth.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
