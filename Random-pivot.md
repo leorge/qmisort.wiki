@@ -11,7 +11,9 @@ When the depth exceeds 3,
 the random number should be reset to 0.5 for sorted data.
 
 If the randomization is **once** and the generated random number is **reused**,
-sorted data make the worst complexity in probability 1/N.  
+sorted data make the worst complexity in probability 1/N.
+In the worst case,
+the random number **p** is p\<1/(2N) or p>=1-1/(2N) in range [0, 1).  
 The following commands repeats a test N times
 and output the largest 7 numbers of comparisons.
 
@@ -42,8 +44,10 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 49995000 (=N(N-1)/2) appears once as expected.
 And other largest comparisons are large, too.
 This is a problem.
-The reason is that the first/last element is chosen when N becomes small.
-If a random number **p** is 0.01 then the first element is chosen when N\<=100.
+Because if a random number **p** is not 0.5,
+the first/last element is chosen when N becomes small.
+For example, p is 0.01 then the first element is chosen when N\<100.  
+
 The depth of recursion doesn't solve it.
 The following test exhibits the largest comparisons in every depth.
 
@@ -60,12 +64,12 @@ The simplest solution is to reset the random number to **0.5**.
     123604 123604 123617 123617 123617 123617 123617
 > -u option is omitted to reset the random number to 0.5.
 
-The largest number of comparisons 123617 is between the least and median of above.  
+The largest number of comparisons 123617 is between the least and median of depth1 above.  
 
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000' | xargs echo
     113631 141830
-The issue of sorted data is solved.
+The problem of sorted data is solved.
 
 However, 0.5 causes another issue.
 If the first random number is nearly 0.5,
