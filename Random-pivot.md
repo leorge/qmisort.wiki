@@ -5,8 +5,8 @@ However it is
 than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time.
 However it is excess.
-I suggest to limit the randomization in the first 3 depth of recursive calls.
-rand() is called up to 7 times: 1+2+4=7.  
+I suggest to limit the randomization in the first 3 depth of recursive calls,
+then rand() is called up to 7 times: 1+2+4=7.  
 
 If the randomization is **once** and the generated random number is **reused**,
 sorted data make time complexity quadratic in probability 1/N.  
@@ -37,23 +37,11 @@ awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
-49995000 comparisons means that
-a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused,
-then the first or last element is chosen as a pivot each time.
+49995000 (=N(N-1)/2) appears once as expected.
+And other largest comparisons are large, too.
+This is not secure.
 
-Other largest comparisons are large numbers
-i.e. the worst case is not critical.
-The least, median and 95 percentile of comparisons are below.
-
-    $ awk 'NR>2{print $10}' depth1 | sort -n |
-    > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
-    113631 141755 661339
-661339 at 95 percentile is about 5 times of median.
-This is unexpected.
-The reason why is that the sorted data is not changed by partitioning,
-when N becomes small enough after several divisions,
-only the first/last element is chosen as a pivot subsequently,
-then the number of comparisons of sub-partitions becomes quadratic.
+The reason is that the first/last element is chosen when N becomes small.
 When a random number **p** is in a range [0.0, 1.0);
 N is less than 1/p then the first element is chosen while p\<0.5,
 N is less than 1/(1-p) then the last element is chosen while p>0.5.
@@ -64,7 +52,7 @@ The following test exhibits the largest comparisons in every depth.
 
     $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
     $ for D in `seq 1 7`; do  # depth 1 up to 7
-    > Debug/Sort -N $N -R $N -ruD $D -V 1 sorted | 
+    > Debug/Sort -N $N -R $N -rC r -ul 1 -D $D -V 1 sorted | 
     > awk 'NR>2{print $10}' | sort -n | tail -1; done | xargs echo
     49995000 29809626 22821130 10796913 17806145 8415278 5382376
 The simplest solution is to reset the random number to 0.5.
@@ -72,7 +60,7 @@ The simplest solution is to reset the random number to 0.5.
     $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -R $N -rD 1 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
--u option is omitted.
+> -u option is omitted.
 
 The largest comparison 123617 is less than the median 141755 above.  
 
