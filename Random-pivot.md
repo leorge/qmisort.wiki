@@ -6,22 +6,12 @@ than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time.
 However it is excess.
 I suggest to limit the randomization in the first 3 depth of recursive calls.
-rand() will be called up to 7 times: 1+2+4=7.
+rand() will be called up to 7 times: 1+2+4=7.  
 
-
-
-
-
-
-
-> -D : limits the rand() by the depth of recursive call of partitioning.
--D $N reaches to the bottom of recursion.  
-grep : linux command to print lines matching a pattern  
-
-
-While a single random element is chosen as a pivot,
-**reuse** of the random number is not secure for sorted data.
-The following commands repeats the test of reuse N times and output the largest 7 comparisons.
+If the randomization is **once** and the generated random number is **reused**,
+sorted data make time complexity quadratic in probability 1/N.  
+The following commands repeats the reuse test N times
+and output the largest 7 numbers of comparisons.
 
     $ src/sorted.awk 12 | xargs echo    # example
     00 01 02 03 04 05 06 07 08 09 10 11
@@ -37,14 +27,16 @@ The following commands repeats the test of reuse N times and output the largest 
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
 > -R $N : Repeat the test N times  
 -u : reuse random number in Debug build program.  
-tail : unix command to output the last part of files  
+-D : limits the rand() by the depth of recursive call of partitioning.  
+tee : linux command to read from standard input and write to standard output and files
+tail : linux command to output the last part of files  
 awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 A random number is generated once by **-D 1** option.
 49995000 comparisons means that
-a random number is less than 0.0001 or greater than 0.9999 and entirely reused,
+the random number is less than 0.0001 or greater than 0.9999 and entirely reused,
 and the first or last element is chosen as a pivot each time.
 
 The least, median and 95 percentile of comparisons are below.
@@ -53,7 +45,7 @@ The least, median and 95 percentile of comparisons are below.
     > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
     113631 141755 661339
 661339 at 95 percentile is about 5 times of median.
-This is not a bit.
+This is small.
 The reason why is that the sorted data is not changed by partitioning,
 when N becomes small enough after several divisions,
 only the first/last element is chosen as a pivot subsequently,
@@ -226,3 +218,4 @@ and comparisons for intentional data are not so different from random data.
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
+grep : linux command to print lines matching a pattern  
