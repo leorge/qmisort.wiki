@@ -68,7 +68,7 @@ The largest comparison 123617 is between the least and median of above.
 The issue of sorted data is solved.
 
 However, 0.5 causes another issue.
-If the first random number is 0.5 within 1/N,
+If the first random number is nearly 0.5,
 the behavior of partitioning is same to the choice of the middle element entirely.
 The following test displays the largest 7 comparisons in depth 0 to 7 for the
 [killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl).
