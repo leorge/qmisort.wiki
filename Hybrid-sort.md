@@ -56,7 +56,7 @@ The number of comparisons for random data is less than above.
 
     $ N=1024; for i in `seq 1 10`; do src/random.awk $N |
     > Debug/Sort -N $N -mV 1 | tail -1 | tee /dev/stderr
-    > sleep 1; done | awk '{print $10}' | xargs src/esd.awk
+    > done | awk '{print $10}' | xargs src/esd.awk
     merge_sort() usec = 482 call = 1023 compare = 8976 copy = 9999
     merge_sort() usec = 300 call = 1023 compare = 8954 copy = 9977
     merge_sort() usec = 329 call = 1023 compare = 8948 copy = 9971
