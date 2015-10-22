@@ -5,8 +5,10 @@ However it is
 than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time.
 However it is excess.
-I suggest randamization up to 7 times to choose a pivot.
-The number 7 is the amount of partitions in the first 3 depth of recursive calls: 1+2+4=7.
+I suggest to limit the randomization in the first 3 depth of recursive calls.
+rand() will be called up to 7 times: 1+2+4=7.
+
+
 
 
 
