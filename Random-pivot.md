@@ -213,4 +213,3 @@ and comparisons for intentional data are not so different from random data.
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
 [Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-grep : linux command to print lines matching a pattern  
