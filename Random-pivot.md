@@ -26,15 +26,15 @@ and output the largest 7 numbers of comparisons.
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
 > -R $N : Repeat the test N times  
--r C : pivot is a random element 
+-r C : pivot is a random element  
 -u : reuse random number in Debug build program.  
 -l 1 : inhibit hybrid sort.  
--D 1 : limits the rand() by the depth of recursive call of partitioning.  
+-D 1 : limits the rand() by the depth of recursive call of partitioning.
 A random number is generated once.  
 tee : linux command to read from standard input and write to standard output and files.  
 tail : linux command to output the last part of files  
 awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
-And the following commands output the largest 7 comparisons.  
+And the following commands output the largest 7 comparisons.
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 49995000 comparisons means that
