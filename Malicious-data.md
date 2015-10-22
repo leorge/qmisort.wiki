@@ -136,7 +136,7 @@ Then time complexity is *O*(*n*^2).
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
-> head : unix command to output the first part of files
+> head : linux command to output the first part of files
 
 Time complexity is quadratic as exhibited while N < 40000.
 If N is 40000 this QuickX **crashed!**  
