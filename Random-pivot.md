@@ -41,11 +41,9 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 
 49995000 (=N(N-1)/2) appears once as expected.
 And other largest comparisons are large, too.
-This is not secure.
-
+This is a problem.
 The reason is that the first/last element is chosen when N becomes small.
 If a random number **p** is 0.01 then the first element is chosen when N\<=100.
-
 The depth of recursion doesn't solve it.
 The following test exhibits the largest comparisons in every depth.
 
@@ -61,7 +59,7 @@ The simplest solution is to reset the random number to 0.5.
     123604 123604 123617 123617 123617 123617 123617
 > -u option is omitted.
 
-The largest comparison 123617 is between the least and median above.  
+The largest comparison 123617 is between the least and median of above.  
 
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000' | xargs echo
