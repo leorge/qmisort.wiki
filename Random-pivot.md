@@ -57,13 +57,17 @@ The simplest solution is to reset the random number to 0.5.
     $ N=10000; src/sorted.awk $N | Debug/Sort -N $N -R $N -rD 1 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
-> -u option is omitted.
+> -u option is omitted to reset the random number to 0.5.
 
 The largest comparison 123617 is between the least and median of above.  
 
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000' | xargs echo
     113631 141830
+
+
+
+
 
 However, depth 1 by -D 1 option is not enough.
 If the first random number is 0.5 within 1/N,
