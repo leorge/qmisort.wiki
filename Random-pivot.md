@@ -10,7 +10,7 @@ rand() will be called up to 7 times: 1+2+4=7.
 
 If the randomization is **once** and the generated random number is **reused**,
 sorted data make time complexity quadratic in probability 1/N.  
-The following commands repeats the reuse test N times
+The following commands repeats a test N times
 and output the largest 7 numbers of comparisons.
 
     $ src/sorted.awk 12 | xargs echo    # example
@@ -36,16 +36,18 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 
 A random number is generated once by **-D 1** option.
 49995000 comparisons means that
-the random number is less than 0.0001 or greater than 0.9999 and entirely reused,
-and the first or last element is chosen as a pivot each time.
+a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused,
+then the first or last element is always chosen as a pivot.
 
+Other largest comparisons are large numbers near to the worst case
+i.e. the worst case is not critical.
 The least, median and 95 percentile of comparisons are below.
 
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000 || NR==9500' | xargs echo
     113631 141755 661339
 661339 at 95 percentile is about 5 times of median.
-This is small.
+This is unexpected.
 The reason why is that the sorted data is not changed by partitioning,
 when N becomes small enough after several divisions,
 only the first/last element is chosen as a pivot subsequently,
