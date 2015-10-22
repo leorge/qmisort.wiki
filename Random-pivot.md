@@ -1,12 +1,12 @@
 [**rewriting now**]  
-rand() function is used to generate a random number.
+rand() function is used to generate a random number in linux.
 However it is
 [about 10 times slower](https://github.com/leorge/CmpFunc/wiki)
 than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time.
 However it is excess.
 I suggest to limit the randomization in the first 3 depth of recursive calls.
-rand() will be called up to 7 times: 1+2+4=7.  
+rand() is called up to 7 times: 1+2+4=7.  
 
 If the randomization is **once** and the generated random number is **reused**,
 sorted data make time complexity quadratic in probability 1/N.  
@@ -16,8 +16,8 @@ and output the largest 7 numbers of comparisons.
     $ src/sorted.awk 12 | xargs echo    # example
     00 01 02 03 04 05 06 07 08 09 10 11
     $ N=10000; src/sorted.awk $N |
-    > Debug/Sort -N $N -R $N -ruD 1 -V 1 | tee depth1 | head -5
-    arguments : -N 10000 -R 10000 -ruD 1 -V 1
+    > Debug/Sort -N $N -R $N -rC r -ul 1 -D 1 -V 1 | tee depth1 | head -5
+    arguments : -N 10000 -R 10000 -rC r -ul 1 -D 1 -V 1
     qsort(3)       usec = 1524 call = 0    compare = 64608  copy = 0
     quick_random() usec = 2961 call = 5978 compare = 115645 copy = 23912
     quick_random() usec = 1157 call = 6833 compare = 146649 copy = 27332
@@ -26,20 +26,22 @@ and output the largest 7 numbers of comparisons.
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
 > -R $N : Repeat the test N times  
+-r C : pivot is a random element 
 -u : reuse random number in Debug build program.  
--D : limits the rand() by the depth of recursive call of partitioning.  
-tee : linux command to read from standard input and write to standard output and files
+-l 1 : inhibit hybrid sort.  
+-D 1 : limits the rand() by the depth of recursive call of partitioning.  
+A random number is generated once.  
+tee : linux command to read from standard input and write to standard output and files.  
 tail : linux command to output the last part of files  
 awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
-A random number is generated once by **-D 1** option.
 49995000 comparisons means that
 a random number less than 0.0001 or greater than 0.9999 is generated and entirely reused,
-then the first or last element is always chosen as a pivot.
+then the first or last element is chosen as a pivot each time.
 
-Other largest comparisons are large numbers near to the worst case
+Other largest comparisons are large numbers
 i.e. the worst case is not critical.
 The least, median and 95 percentile of comparisons are below.
 
