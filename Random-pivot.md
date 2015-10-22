@@ -43,7 +43,6 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 
 49995000 (=N(N-1)/2) appears once as expected.
 And other largest comparisons are large, too.
-This is a problem.
 Because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
 For example, p is 0.01 then the first element is chosen when N\<100.  
@@ -56,6 +55,8 @@ The following test exhibits the largest comparisons in every depth.
     > Debug/Sort -N $N -R $N -rC r -ul 1 -D $D -V 1 sorted | 
     > awk 'NR>2{print $10}' | sort -n | tail -1; done | xargs echo
     49995000 29809626 22821130 10796913 17806145 8415278 5382376
+The convergence is slow.
+
 The simplest solution is to reset the random number to **0.5**.
 
     $ N=10000; src/sorted.awk $N |
@@ -69,7 +70,7 @@ The largest number of comparisons 123617 is between the least and median of dept
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000' | xargs echo
     113631 141830
-The problem of sorted data is solved.
+The issue of sorted data is solved.
 
 However, 0.5 causes another issue.
 If the first random number is nearly 0.5,
