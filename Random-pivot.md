@@ -98,6 +98,7 @@ then the worst pivot is chosen entirely.
 The second line is depth 1,
 then the worst case is rare.
 5th line or after is deep enough, thus -D 5 option solves it.
+However, it might be a bit deep.
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is wrong data.  
 
