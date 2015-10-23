@@ -20,16 +20,16 @@ and output the largest 7 numbers of comparisons.
     $ src/sorted.awk 12 | xargs echo    # example
     00 01 02 03 04 05 06 07 08 09 10 11
     $ N=10000; src/sorted.awk $N |
-    > Debug/Sort -N $N -R $N -rC r -ul 1 -D 1 -V 1 | tee depth1 | head -5
+    > Debug/Sort -N $N -R $N -rC r -ul 1 -D 1 -V 1 > depth1; head -5 depth1
     arguments : -N 10000 -R 10000 -rC r -ul 1 -D 1 -V 1
-    qsort(3)       usec = 1524 call = 0    compare = 64608  copy = 0
-    quick_random() usec = 2961 call = 5978 compare = 115645 copy = 23912
-    quick_random() usec = 1157 call = 6833 compare = 146649 copy = 27332
-    quick_random() usec = 3381 call = 7062 compare = 169128 copy = 28248
+    qsort(3)       usec = 1524   call = 0    compare = 64608    copy = 0
+    quick_random() usec = 2961   call = 5978 compare = 115645   copy = 23912
+    quick_random() usec = 1157   call = 6833 compare = 146649   copy = 27332
+    quick_random() usec = 3381   call = 7062 compare = 169128   copy = 28248
     $ # Get max. comparisons in the 10th field
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
-> -R $N : Repeat the test N times  
+> -R $N : Repeat the test N times
 -r C : pivot is a random element  
 -u : reuse random number in Debug build program.  
 -l 1 : inhibit hybrid sort.  
@@ -38,7 +38,7 @@ A random number is generated once.
 tee : linux command to read from standard input and write to standard output and files.  
 tail : linux command to output the last part of files  
 awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
-And the following commands output the largest 7 comparisons.
+And the following commands output the largest 7 comparisons.  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 49995000 (=N(N-1)/2) appears once as expected.
@@ -46,7 +46,6 @@ And other largest comparisons are large, too.
 Because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
 For example, p is 0.01 then the first element is chosen when N\<50.  
-
 The depth of recursion doesn't solve it.
 The following test exhibits the largest comparisons in every depth.
 
@@ -55,8 +54,7 @@ The following test exhibits the largest comparisons in every depth.
     > Debug/Sort -N $N -R $N -rC r -ul 1 -D $D -V 1 sorted | 
     > awk 'NR>2{print $10}' | sort -n | tail -1; done | xargs echo
     49995000 29809626 22821130 10796913 17806145 8415278 5382376
-The convergence is slow.
-
+The convergence is slow.  
 The simplest solution is to reset the random number to **0.5**.
 
     $ N=10000; src/sorted.awk $N |
@@ -70,21 +68,25 @@ The largest number of comparisons 123617 is between the least and median of dept
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000' | xargs echo
     113631 141830
-The issue of sorted data is solved.
-
+The issue of sorted data is solved.  
 However, 0.5 causes another issue.
 If the first random number is nearly 0.5,
 the behavior of partitioning is same to the choice of the middle element entirely.
-The following test displays the largest 7 comparisons in depth 0 to 7 for the
-[killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl).
 
     $ src/hole_middle.pl 12 | xargs echo   # sample of output
     00 02 04 06 08 10 11 03 07 01 09 05
     $ N=1000; src/hole_middle.pl $N > middle  # generate a data
-    $ for D in `seq 0 7`; do
+    $ Debug/Sort -N $N -rC r -l 1 -D 0 -V 1 middle  # test doesn't use rand()
+    arguments : -N 1000 -rC r -l 1 -D 0 -V 1 middle
+    qsort(3)       usec = 656  call = 0   compare = 6684   copy = 0
+    quick_random() usec = 7030 call = 999 compare = 499500 copy = 2997
+The number of comparisons is 499500=N(N-1)/2.  
+The following test displays the largest 7 comparisons in depth 1 to 7 for the
+[killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl).
+
+    $ for D in `seq 1 7`; do
     > Debug/Sort -N $N -R $N -rC r -l 1 -D $D -V 1 middle |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
-    499500 499500 499500 499500 499500 499500 499500
     465484 465484 465484 465484 482231 499500 499500
     302421 313564 315447 334787 337802 375930 407407
     111417 130156 151915 156321 158254 170149 187880
@@ -92,13 +94,10 @@ The following test displays the largest 7 comparisons in depth 0 to 7 for the
     12583 12608 12666 12671 12865 13014 13888
     12507 12641 12651 12653 12967 13088 13391
     12323 12327 12501 12605 12670 12674 12959
-The first output line is depth zero,
-thus a random number is not generated,
-then the worst pivot is chosen entirely.
-The second line is depth 1,
-then the worst case is rare.
+The first output line is depth 1,
+then the worst case is in probability 1/N.
 5th line or after is deep enough, thus -D 5 option solves it.
-However, it might be a bit deep.
+However, depth 5 might be a bit deep.
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is wrong data.  
 
