@@ -45,7 +45,7 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 And other largest comparisons are large, too.
 Because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
-For example, p is 0.01 then the first element is chosen when N\<100.  
+For example, p is 0.01 then the first element is chosen when N\<50.  
 
 The depth of recursion doesn't solve it.
 The following test exhibits the largest comparisons in every depth.
