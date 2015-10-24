@@ -96,7 +96,7 @@ the worst case appears once by the probability 1/N.
 The worst number of comparisons 499500 appears once as expected.
 While a single element is chosen as a pivot,
 and the depth of recursion is **d**,
-The probability of the worst case is 1/(N^d) as below.
+The probability of the worst case is **1/(N^d)** as below.
 
     $ N=100; src/hole_middle.pl $N > mid100
     $ Debug/Sort -N $N -rC r -l 1 -D 2 -V 1 -R 10000 mid100 |
@@ -108,12 +108,12 @@ The probability of the worst case is 1/(N^d) as below.
 The worst case appears once as expected:
 when the depth is 2 by -D 2 option, test is repeated N^2 times;
 when the depth is 3, test is repeated N^3 times.
-If N is 1K then 1G times is required to encounter the worst case.
-Therefore, I think that the depth 3 is enough to be secure.
+If N is 1K then 1G times of try is required to encounter the worst case.
+Therefore, I think that the depth 3 is enough to be **secure**.
 
 The following test displays the largest 7 comparisons in depth 1 to 7 for the
 
-    $ for D in `seq 1 7`; do
+    $ N=1000; for D in `seq 1 7`; do
     > Debug/Sort -N $N -R $N -rC r -l 1 -D $D -V 1 middle |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
     465484 465484 465484 465484 482231 499500 499500
