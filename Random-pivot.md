@@ -43,8 +43,8 @@ depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).
 Awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.
 The worst number of comparisons 49995000 (=N(N-1)/2) appears once as expected.
-And other largest comparisons are large, too.
-Because if a random number **p** is not 0.5,
+And other largest comparisons are large too,
+because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
 For example, p is 0.01 then the first element is chosen when N\<50.  
 The depth of recursion doesn't solve it.
