@@ -110,7 +110,8 @@ The following text exhibits the number of calls for zigzag data.
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -rD $N -V 1 -R 20 |
     > awk '/random/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
--R 20 : Repeat the test 20 times
+> -R 20 : Repeat the test 20 times  
+awk : pattern scanning and processing language in lunux.
 
 The followings are several samples of repeated data.
 All of quick_random() is efficient.  
