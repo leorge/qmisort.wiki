@@ -110,7 +110,8 @@ the number of comparisons in the worst case is 4950,
 when N=100 and the depth is 2, the test is repeated 10,000 times,
 and when the depth is 3, the test is repeated 1,000,000 times.
 If N=1k then 1G times of try might be required to encounter the worst case.
-Therefore, I think that the **depth 3** is enough to be **secure**.
+Therefore, I think that the **depth 3 is secure**.
+
 
 The following test displays the largest 7 comparisons in depth 1 to 7 for the
 
@@ -221,27 +222,24 @@ however I recommend the depth to 3 for safe.
 The following test examines quick_random() for various data sequences.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
-    > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
-    > swap3.pl middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
-    > Debug/Sort -N $N -3D 3 -V 1 | tail -1 | 
+    > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk \
+    > median3.awk middle.pl hole_middle.pl; do src/$s $N | 
+    > Debug/Sort -N $N -rC r -l 1 -D 3 -V 1 | tail -1 | 
     > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
-    random.awk     usec = 49417 call = 62638 compare = 1810019 copy = 892100
-    nnnn.awk       usec = 1273  call = 1     compare = 100002  copy = 4
-    n111.awk       usec = 1253  call = 1     compare = 100002  copy = 4
-    n11n.awk       usec = 10168 call = 55    compare = 704280  copy = 220
-    n1n1.awk       usec = 12495 call = 9     compare = 799962  copy = 50034
-    n1nn.awk       usec = 3045  call = 2     compare = 200002  copy = 9
-    nn11.awk       usec = 4023  call = 3     compare = 200005  copy = 100009
-    nn1n.awk       usec = 1494  call = 2     compare = 100003  copy = 10
-    nnn1.awk       usec = 2967  call = 2     compare = 196377  copy = 10
-    sorted.awk     usec = 32378 call = 58876 compare = 1508264 copy = 217751
-    reverse.awk    usec = 34347	call = 63697 compare = 1520441 copy = 338248
-    median3.awk    usec = 31406 call = 69954 compare = 1539105 copy = 260625
-    swap3.pl       usec = 34206 call = 66494 compare = 1679074 copy = 584461
-    middle.pl      usec = 41698 call = 66608 compare = 1700698 copy = 657231
-    hole_middle.pl usec = 48428 call = 66081 compare = 1614165 copy = 600726
-    valley.awk     usec = 55881 call = 63976 compare = 1665732 copy = 949937
-    merge.pl       usec = 50090 call = 66601 compare = 1820601 copy = 900847
+    random.awk     usec = 57781  call = 62864 compare = 2039664  copy = 869409
+    nnnn.awk       usec = 1469   call = 1     compare = 99999    copy = 4
+    n111.awk       usec = 1431   call = 1     compare = 99999    copy = 4
+    n11n.awk       usec = 4028   call = 18    compare = 291445   copy = 72
+    n1n1.awk       usec = 2902   call = 3     compare = 199996   copy = 50010
+    n1nn.awk       usec = 2707   call = 2     compare = 199996   copy = 9
+    nn11.awk       usec = 3996   call = 3     compare = 199996   copy = 100009
+    nn1n.awk       usec = 1918   call = 2     compare = 100000   copy = 10
+    nnn1.awk       usec = 1738   call = 2     compare = 125460   copy = 10
+    sorted.awk     usec = 27688  call = 58965 compare = 1542405  copy = 217929
+    reverse.awk    usec = 29900  call = 63504 compare = 1565539  copy = 348742
+    median3.awk    usec = 32439  call = 71860 compare = 1685712  copy = 263719
+    middle.pl      usec = 48800  call = 66237 compare = 1978140  copy = 543614
+    hole_middle.pl usec = 49350  call = 65537 compare = 2197698  copy = 597248
 Comparisons for repeated data are less than that of random data,
 and comparisons for intentional data are not so different from random data.  
 ***
