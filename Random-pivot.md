@@ -41,7 +41,7 @@ awk script output comparisons at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.  
 depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
-49995000 (=N(N-1)/2) appears once as expected.
+The worst number of comparisons 49995000 (=N(N-1)/2) appears once as expected.
 And other largest comparisons are large, too.
 Because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
@@ -69,20 +69,31 @@ The largest number of comparisons 123617 is between the least and median of dept
     > awk 'NR==1 || NR==5000' | xargs echo
     113631 141830
 The issue of sorted data is solved.  
-However, 0.5 causes another issue.
+However, 0.5 raises another issue.
 If the first random number is nearly 0.5,
-the behavior of partitioning is same to the choice of the middle element entirely.
+the middle element is chosen as a pivot entirely.
+Therefore if a random number is generated one time,
+a [killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl)
+make time complexity quadratic in probability 1/N.
 
-    $ src/hole_middle.pl 12 | xargs echo   # sample of output
+    $ src/hole_middle.pl 12 | xargs echo   # sample of killer data
     00 02 04 06 08 10 11 03 07 01 09 05
-    $ N=1000; src/hole_middle.pl $N > middle  # generate a data
-    $ Debug/Sort -N $N -rC r -l 1 -D 0 -V 1 middle  # test doesn't use rand()
+    $ N=1000; src/hole_middle.pl $N > middle  # generate a killer data
+    $ Debug/Sort -N $N -rC r -l 1 -D 0 -V 1 middle    # -D 0 inhibits rand()
     arguments : -N 1000 -rC r -l 1 -D 0 -V 1 middle
     qsort(3)       usec = 656  call = 0   compare = 6684   copy = 0
     quick_random() usec = 7030 call = 999 compare = 499500 copy = 2997
-The number of comparisons is 499500=N(N-1)/2.  
+    $ Debug/Sort -N $N -rC r -l 1 -D 1 -V 1 middle |  # -D 1 calls rand() once
+    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
+    461692 461692 465484 465484 477201 477201 499500
+> sort : linux command to sort lines of text files.
+-n option compare according to string numerical value.  
+tail : linux command to output the last part of files.
+
+If randomization is not used by -D 0 option,
+the number of comparisons is the worst: 499500=N(N-1)/2.
+
 The following test displays the largest 7 comparisons in depth 1 to 7 for the
-[killer data](https://github.com/leorge/qmisort/blob/master/hole_middle.pl).
 
     $ for D in `seq 1 7`; do
     > Debug/Sort -N $N -R $N -rC r -l 1 -D $D -V 1 middle |
