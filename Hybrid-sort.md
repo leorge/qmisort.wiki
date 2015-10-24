@@ -159,7 +159,7 @@ quick_hybrid is secure as quick_random.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
     > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
-    > swap3.pl middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
+    > middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
     > Debug/Sort -N $N -qC 3 -D 3 -A M -V 1 | tail -1 | 
     > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
     random.awk     usec = 56177 call = 100000 compare = 1630296 copy = 1415392
@@ -174,7 +174,6 @@ quick_hybrid is secure as quick_random.
     sorted.awk     usec = 30183 call = 100000 compare = 1036945 copy = 709503
     reverse.awk    usec = 27993 call = 100000 compare = 1026653 copy = 807367
     median3.awk    usec = 28346 call = 100000 compare = 1030984 copy = 712036
-    swap3.pl       usec = 29673 call = 100000 compare = 1233060 copy = 1049666
     middle.pl      usec = 34832 call = 100000 compare = 1229461 copy = 1012015
     hole_middle.pl usec = 33904 call = 100000 compare = 1214349 copy = 997651
     valley.awk     usec = 32868 call = 100000 compare = 1129939 copy = 1008707
