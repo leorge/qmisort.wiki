@@ -87,6 +87,26 @@ The number of comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).
 Note that if pivot is median of **2m-1**(m=1,2,..) elements,
 the number of comparisons is about **(N^2)/2m** in the worst case.  
 
+Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
+is inefficient for most quicksort algorithms.
+
+    $ src/valley.awk 16 | xargs echo   # sample
+    15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hrC r -l 1 -D 3 -V 1
+    arguments : -N 10000 -fd3hrC r -l 1 -D 3 -V 1
+    qsort(3)       usec = 1792  call = 0    compare = 71807   copy = 0
+    qsort_first()  usec = 7285  call = 6720 compare = 380894  copy = 93984
+    qsort_middle() usec = 29578 call = 5696 compare = 1973602 copy = 79428
+    qsort_med3()   usec = 7026  call = 5679 compare = 350823  copy = 105936
+    quick_hole()   usec = 6790  call = 6649 compare = 403154  copy = 67196
+    quick_random() usec = 9587  call = 6101 compare = 528406  copy = 64592
+    $ src/random.awk $N | Debug/Sort -N $N -hV 1  # compare to random data
+    arguments : -N 10000 -hV 1
+    qsort(3)       usec = 3739  call = 0    compare = 120498  copy = 0
+    quick_hole()   usec = 4724  call = 6951 compare = 149874  copy = 65124
+> [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
+awk script to generate a valley data.  
+
 If a pivot is chosen from several elements in **fixed positions**,
 it may be possible to make a killer data for the
 [worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
