@@ -112,7 +112,8 @@ and when the depth is 3, the test is repeated 1,000,000 times.
 If N=1k then 1G times of try might be required to encounter the worst case.
 Therefore, I think that the **depth 3 is secure**.
 
-
+The following test displays the largest number of comparison in depth 1 to 10 for
+several data sequences.
 
     $ N=1000; for a in random.awk sorted.awk hole_middle.pl valley.awk; do
     >     src/$a $N > data
@@ -124,141 +125,33 @@ Therefore, I think that the **depth 3 is secure**.
     8977   9870   10546  11420  11431 11499 11916 11897 12447 12632
     499500 413140 177437 176493 13390 12953 13845 13217 13449 13231
     83203  132061 99783  96764  48058 42036 26940 24973 22399 16761
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-The following test displays the largest 7 comparisons in depth 1 to 7 for the
-
-    $ N=1000; for D in `seq 1 7`; do
-    > Debug/Sort -N $N -R $N -rC r -l 1 -D $D -V 1 middle |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
-    465484 465484 465484 465484 482231 499500 499500
-    302421 313564 315447 334787 337802 375930 407407
-    111417 130156 151915 156321 158254 170149 187880
-    12647 12991 13167 14803 21082 46328 57805
-    12583 12608 12666 12671 12865 13014 13888
-    12507 12641 12651 12653 12967 13088 13391
-    12323 12327 12501 12605 12670 12674 12959
-The first output line is depth 1,
-then the worst case is in probability 1/N.
-5th line or after is deep enough, thus -D 5 option solves it.
-However, depth 5 might be a bit deep.
-
-Comparisons for a valley data is 6 times of comparisons for a random data.  
-The following test displays the worst 7 comparisons in every depth for a valley data.
-
-    $ N=1000; src/valley.awk $N > valley
-    $ for D in `seq 0 10`; do Debug/Sort -N $N -R $N -rD $D -V 1 valley |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
-    40149 40149 40149 40149 40149 40149 40149
-    80248 80248 80653 80774 81512 83203 84092
-    117278 118231 118303 122101 122373 123165 133073
-    80713 83210 83519 87379 88916 91952 101936
-    46901 48304 50133 51529 51938 55629 60686
-    32597 33251 37409 37469 38508 39155 56074
-    26650 26954 27187 27888 30155 33024 36772
-    21980 22350 22693 24544 25160 25413 26555
-    18233 19032 19037 19763 20237 23310 24379
-    16600 16631 16741 17036 17450 17709 17859
-    14391 14403 14608 14888 15148 15696 16231
-The convergence is slower than for the killer data of the median element above.
--D option does not guarantee convergence of comparisons.
-However if the median of 3 random elements is chosen as a pivot,
-the convergence is fast as below.
-
-    $ for D in `seq 0 5`; do Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 valley |
-    > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo; done
-    9232 9232 9232 9232 9232 9232 9232
-    9624 9624 9624 9625 9625 9625 9625
-    9869 9884 9914 9937 9942 9964 10278
-    9854 9863 9915 9976 10013 10128 10193
-    9827 9836 9848 9886 10019 10070 10470
-    9802 9804 9881 9896 9907 10018 10129
-> -C 3 : Chose a median of 3 random elements as a pivot.
-The first element is chosen at random in the first N/3 elements.
-Distances between the elements are also N/3.  
-
-The number of comparisons is reduced.
-Random pivot (depth>0) appears worse than fixed pivot (depth=0),
-however the result above is in the worst case.
-
-The following test exhibits the convergence for other data patterns.
-
-    $ for s in sorted.awk random.awk hole_middle.awk; do echo $s
-    >     src/$s $N > data
-    >     for D in `seq 0 4`; do
-    >         Debug/Sort -N $N -R $N -rC 3 -D $D -V 1 data |
-    >         awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
-    > done; done
-    sorted.awk
-    8368 8368 8368 8368 8368 8368 8368
-    8714 8714 8714 8714 8715 8715 8715
-    8697 8699 8704 8706 8706 8712 8715
-    8678 8679 8679 8692 8696 8697 8708
-    8722 8724 8730 8731 8731 8750 8764
-    random.awk
-    9882 9882 9882 9882 9882 9882 9882
-    10964 10964 10964 10964 11143 11143 11143
-    11096 11125 11153 11166 11210 11215 11369
-    11179 11218 11393 11436 11442 11478 11541
-    10965 11092 11094 11109 11286 11670 11812
-    hole_middle.pl
-    9731 9731 9731 9731 9731 9731 9731
-    10389 10556 10556 10556 10556 10556 10556
-    10259 10293 10298 10349 10356 10410 10437
-    10186 10192 10211 10235 10316 10321 10348
-    10221 10223 10267 10337 10362 10512 10765
-Depth 1 by -D 1 option is not enough as above.
-If the random number is around 0.5,
-3 random elements are picked up at positions N/6, 3N/6, 5N/6,
-thus a killer data can be made.
-The depth 2 may be enough,
-however I recommend the depth to 3 for safe.
+The depth 10 appears enough to randomize.
 
 The following test examines quick_random() for various data sequences.
 
-    $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
-    > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk \
-    > median3.awk middle.pl hole_middle.pl; do src/$s $N | 
-    > Debug/Sort -N $N -rC r -l 1 -D 3 -V 1 | tail -1 | 
+    $ N=100000; for s in n111.awk n11n.awk n1n1.awk n1nn.awk nn11.awk nn1n.awk \
+    > nnn1.awk nnnn.awk random.awk sorted.awk reverse.awk median3.awk middle.pl \
+    > hole_middle.pl valley.awk; do src/$s $N |
+    > Debug/Sort -N $N -rC r -l 1 -D 10 -V 1 | tail -1 |
     > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
-    random.awk     usec = 55265   call = 62777 compare = 1931965  copy = 882074
-    nnnn.awk       usec = 1244    call = 1     compare = 99999    copy = 4
-    n111.awk       usec = 1457    call = 1     compare = 99999    copy = 4
-    n11n.awk       usec = 1676    call = 14    compare = 108764   copy = 56
-    n1n1.awk       usec = 5377    call = 4     compare = 299991   copy = 50014
-    n1nn.awk       usec = 2927    call = 2     compare = 199996   copy = 9
-    nn11.awk       usec = 10798   call = 8     compare = 699971   copy = 100021
-    nn1n.awk       usec = 1383    call = 2     compare = 100000   copy = 10
-    nnn1.awk       usec = 2072    call = 2     compare = 150159   copy = 10
-    sorted.awk     usec = 30251   call = 61198 compare = 1501326  copy = 222395
-    reverse.awk    usec = 32623   call = 63568 compare = 1545101  copy = 342594
-    median3.awk    usec = 31225   call = 71693 compare = 1553589  copy = 263385
-    middle.pl      usec = 58329   call = 65645 compare = 2729132  copy = 583126
-    hole_middle.pl usec = 115494  call = 64983 compare = 6332123  copy = 582525
-    valley.awk     usec = 1369026 call = 58632 compare = 83636569 copy = 705395
-    merge.pl       usec = 51734   call = 66551 compare = 1905482  copy = 891580
-Comparisons for repeated data are less than that of random data,
-and comparisons for malicious data are not so different from random data without valley data.
-Therefore a pivot element should be chosen from several elements.  
+    n111.awk       usec = 1628   call = 1     compare = 99999   copy = 4
+    n11n.awk       usec = 4865   call = 17    compare = 325113  copy = 68
+    n1n1.awk       usec = 3356   call = 3     compare = 199996  copy = 50012
+    n1nn.awk       usec = 3748   call = 2     compare = 199996  copy = 9
+    nn11.awk       usec = 5367   call = 4     compare = 299993  copy = 100013
+    nn1n.awk       usec = 1271   call = 2     compare = 100000  copy = 10
+    nnn1.awk       usec = 2544   call = 2     compare = 177345  copy = 10
+    nnnn.awk       usec = 1339   call = 1     compare = 99999   copy = 4
+    random.awk     usec = 57099  call = 62845 compare = 2086929 copy = 868052
+    sorted.awk     usec = 32076  call = 59123 compare = 1770365 copy = 218296
+    reverse.awk    usec = 35515  call = 65052 compare = 1742474 copy = 340900
+    median3.awk    usec = 36407  call = 71538 compare = 1781506 copy = 263107
+    middle.pl      usec = 54430  call = 66191 compare = 2695916 copy = 611710
+    hole_middle.pl usec = 49177  call = 65324 compare = 2308003 copy = 606782
+    valley.awk     usec = 100456 call = 60088 compare = 5629116 copy = 803424
+The number of comparisons for repeated data are less than other data sequeces,
+and valley data is large.
+Therefore a single element is not efficient to choose a pivot.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
