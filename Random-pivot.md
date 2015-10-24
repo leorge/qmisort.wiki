@@ -113,6 +113,38 @@ If N=1k then 1G times of try might be required to encounter the worst case.
 Therefore, I think that the **depth 3 is secure**.
 
 
+
+    $ N=1000; for a in random.awk sorted.awk hole_middle.pl valley.awk; do
+    >     src/$a $N > data
+    >     for D in `seq 1 10`; do
+    >         Debug/Sort -N $N -R $N -rC r -l 1 -D $D -V 1 data |
+    >         awk 'NR>2{print $10}' | sort -n | tail -1
+    >     done | xargs echo; done
+    13722  13656  13523  13651  14054 14347 14578 14405 13768 14132
+    8977   9870   10546  11420  11431 11499 11916 11897 12447 12632
+    499500 413140 177437 176493 13390 12953 13845 13217 13449 13231
+    83203  132061 99783  96764  48058 42036 26940 24973 22399 16761
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 The following test displays the largest 7 comparisons in depth 1 to 7 for the
 
     $ N=1000; for D in `seq 1 7`; do
@@ -129,24 +161,6 @@ The first output line is depth 1,
 then the worst case is in probability 1/N.
 5th line or after is deep enough, thus -D 5 option solves it.
 However, depth 5 might be a bit deep.
-
-Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2) is wrong data.  
-
-    $ src/valley.awk 16 | xargs echo   # example
-    15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=1000; src/valley.awk $N | Debug/Sort -N $N -hrD 1 -V 1
-    arguments : -N 1000 -hrD 1 -V 1
-    qsort(3)       usec = 831  call = 0   compare = 5487  copy = 0
-    quick_hole()   usec = 642  call = 659 compare = 22099 copy = 5084
-    quick_random() usec = 1278 call = 614 compare = 66128 copy = 4631
-    $ # random data to compare
-    $ src/random.awk $N | Debug/Sort -N $N -hrD 1 -V 1
-    arguments : -N 1000 -hrD 1 -V 1
-    qsort(3)       usec = 1063 call = 0   compare = 8686  copy = 0
-    quick_hole()   usec = 270  call = 696 compare = 11320 copy = 4941
-    quick_random() usec = 301  call = 633 compare = 10542 copy = 5714
-> [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
-awk script to generate a valley data.  
 
 Comparisons for a valley data is 6 times of comparisons for a random data.  
 The following test displays the worst 7 comparisons in every depth for a valley data.
@@ -226,22 +240,25 @@ The following test examines quick_random() for various data sequences.
     > median3.awk middle.pl hole_middle.pl; do src/$s $N | 
     > Debug/Sort -N $N -rC r -l 1 -D 3 -V 1 | tail -1 | 
     > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
-    random.awk     usec = 57781  call = 62864 compare = 2039664  copy = 869409
-    nnnn.awk       usec = 1469   call = 1     compare = 99999    copy = 4
-    n111.awk       usec = 1431   call = 1     compare = 99999    copy = 4
-    n11n.awk       usec = 4028   call = 18    compare = 291445   copy = 72
-    n1n1.awk       usec = 2902   call = 3     compare = 199996   copy = 50010
-    n1nn.awk       usec = 2707   call = 2     compare = 199996   copy = 9
-    nn11.awk       usec = 3996   call = 3     compare = 199996   copy = 100009
-    nn1n.awk       usec = 1918   call = 2     compare = 100000   copy = 10
-    nnn1.awk       usec = 1738   call = 2     compare = 125460   copy = 10
-    sorted.awk     usec = 27688  call = 58965 compare = 1542405  copy = 217929
-    reverse.awk    usec = 29900  call = 63504 compare = 1565539  copy = 348742
-    median3.awk    usec = 32439  call = 71860 compare = 1685712  copy = 263719
-    middle.pl      usec = 48800  call = 66237 compare = 1978140  copy = 543614
-    hole_middle.pl usec = 49350  call = 65537 compare = 2197698  copy = 597248
+    random.awk     usec = 55265   call = 62777 compare = 1931965  copy = 882074
+    nnnn.awk       usec = 1244    call = 1     compare = 99999    copy = 4
+    n111.awk       usec = 1457    call = 1     compare = 99999    copy = 4
+    n11n.awk       usec = 1676    call = 14    compare = 108764   copy = 56
+    n1n1.awk       usec = 5377    call = 4     compare = 299991   copy = 50014
+    n1nn.awk       usec = 2927    call = 2     compare = 199996   copy = 9
+    nn11.awk       usec = 10798   call = 8     compare = 699971   copy = 100021
+    nn1n.awk       usec = 1383    call = 2     compare = 100000   copy = 10
+    nnn1.awk       usec = 2072    call = 2     compare = 150159   copy = 10
+    sorted.awk     usec = 30251   call = 61198 compare = 1501326  copy = 222395
+    reverse.awk    usec = 32623   call = 63568 compare = 1545101  copy = 342594
+    median3.awk    usec = 31225   call = 71693 compare = 1553589  copy = 263385
+    middle.pl      usec = 58329   call = 65645 compare = 2729132  copy = 583126
+    hole_middle.pl usec = 115494  call = 64983 compare = 6332123  copy = 582525
+    valley.awk     usec = 1369026 call = 58632 compare = 83636569 copy = 705395
+    merge.pl       usec = 51734   call = 66551 compare = 1905482  copy = 891580
 Comparisons for repeated data are less than that of random data,
-and comparisons for intentional data are not so different from random data.  
+and comparisons for malicious data are not so different from random data without valley data.
+Therefore a pivot element should be chosen from several elements.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
