@@ -111,14 +111,7 @@ Positions of 9 elements are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.
         exch(a, ninther, lo);
     }
 [KillQuickX.pl](https://github.com/leorge/QuickJava/blob/master/KillQuickX.pl)
-is a perl script which generates a killer data for QuickX.java.
-Largest 4 elements n-3, n-2, n-1, n-4 are stored at lo, lo+eps, hi-eps, hi in an array.
-Other elements are less than n-4.
-Thus, QuickX chooses n-3 for m1, n-4 for m3, and m2 is less than n-4,
-then m3(=n-4) is chosen as a pivot.
-As a result,
-an array is divided to 3 greater elements(n-1, n-2, n-3) and a pivot(n-4) and others.
-Then time complexity is *O*(*n*^2).  
+is a perl script which generates a killer data for QuickX.java as below.
 
     $ for N in 10000 20000 30000 40000; do
     > ./KillQuickX.pl $N | java -cp :. QuickX 2> tmp$$; done |
