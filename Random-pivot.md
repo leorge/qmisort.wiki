@@ -29,7 +29,7 @@ and output the largest 7 numbers of comparisons.
     $ # Get max. comparisons in the 10th field
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
-> -R $N : Repeat the test N times
+> -R $N : Repeat the test N times  
 -r C : pivot is a random element  
 -u : reuse random number in Debug build program.  
 -l 1 : inhibit hybrid sort.  
@@ -109,7 +109,7 @@ The worst case appears once as expected:
 the number of comparisons in the worst case is 4950,
 when N=100 and the depth is 2, the test is repeated 10,000 times,
 and when the depth is 3, the test is repeated 1,000,000 times.
-If N=1k then 1G times of try might be required to encounter the worst case.
+If N=1K then 1G times of try might be required to encounter the worst case.
 Therefore, I think that the **depth 3 is secure**.
 
 The following test displays the largest number of comparison in depth 1 to 10 for
@@ -149,9 +149,9 @@ The following test examines quick_random() for various data sequences.
     middle.pl      usec = 54430  call = 66191 compare = 2695916 copy = 611710
     hole_middle.pl usec = 49177  call = 65324 compare = 2308003 copy = 606782
     valley.awk     usec = 100456 call = 60088 compare = 5629116 copy = 803424
-The number of comparisons for repeated data are less than other data sequeces,
-and valley data is large.
-Therefore a single element is not efficient to choose a pivot.  
+The number of comparisons for repeated data are less than other data sequeces.
+The valley data is large,
+thus the depth 10 is not enough.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
