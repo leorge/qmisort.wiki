@@ -66,9 +66,9 @@ implemented improved pseudo code above called by **-r** option, pivot is a rando
 
 The number of calls is 1 and the number of comparisons is N-1 in quick_random().
 
-Note that the outer loop stops at an equal element.
-If the outer loop watches continuous eq elements like the inner loop,
-and input data is zigzag(n, 1, n, 1, ..., n, 1),
+Note that the outer loop stops at an equal element, but inner loop doesn't stop.
+If the outer loop watches continuous equal elements like the inner loop,
+and input array is zigzag(n, 1, n, 1, ..., n, 1) data,
 [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 becomes quadratic.
 When a pivot is n,
