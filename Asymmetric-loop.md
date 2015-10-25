@@ -44,7 +44,7 @@ The following code is improved pseudo code.
         RETURN hole, eq < 0 ? hole : eq
 This pseudo code divide a partition to 3 sub-partitions;
 less, equal, and greater **or equal** elements.  
-For the same data, outer loop stops at the first element,
+For the **same** data, outer loop stops at the first element,
 then a hole moves to lo.
 In inner loop, eq stays at the initial hi,
 and hi reaches to lo: the hole doesn't move.
@@ -68,7 +68,7 @@ The number of calls is 1 and the number of comparisons is N-1 in quick_random().
 
 Note that the outer loop stops at an equal element, but inner loop doesn't stop.
 If the outer loop watches continuous equal elements like the inner loop,
-and input array is zigzag(n, 1, n, 1, ..., n, 1) data,
+and input array is **zigzag**(n, 1, n, 1, ..., n, 1) data,
 [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
 becomes quadratic.
 When a pivot is n,
