@@ -49,7 +49,7 @@ then a hole moves to lo.
 In inner loop, eq stays at the initial hi,
 and hi reaches to lo: the hole doesn't move.
 Thus, Partition() returns lo and initial hi,
-then the following 2 recursive quicksort() exit soon.  
+then the following 2 recursive quicksort() do nothing.  
 For example:
 
     $ src/nnnn.awk 9 | xargs echo
