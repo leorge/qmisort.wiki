@@ -10,7 +10,7 @@ Behavior of the simplest conventional quicksort is below.
                     Search a less element from the last position and find B.
                     Swap D and B.
     (B, A, C, D)    All of elements are checked then swap B and the pivot C.
-    (B, A), C, (D)  Divide the partition.
+    (B, A), C, (D)  Divide the array to 2 partitions and the pivot.
     (A, B), C, (D)  Pivot is B, and A < B then swap A and the pivot B.
     (A), B, C, (D)  Divide the partition (A, B) to (A) and B.
     A, B, C, (D)    (A) has only 1 element.
