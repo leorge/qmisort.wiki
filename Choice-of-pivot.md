@@ -94,7 +94,7 @@ perl scritp to generate a killer data.
 When **-D 0** option inhibits randomization,
 the number of comparisons is the worst: 499500=N(N-1)/2.
 When a random number is generated once by **-D 1** option,
-the worst number of comparisons 499500 appears once by the probability 1/N.  
+499500 appears once by the probability 1/N.  
 While a single element is chosen as a pivot,
 and the depth of recursion is **d**,
 the probability of the worst case is **(1/N)^d** as below.
@@ -106,12 +106,10 @@ the probability of the worst case is **(1/N)^d** as below.
     $ Debug/Sort -N $N -rC r -l 1 -D 3 -V 1 -R 1000000 mid100 |
     > awk 'NR>2{print $10}' | sort -n | tail | xargs echo
     4567 4568 4758 4758 4758 4853 4853 4853 4853 4950
-The worst case appears once as expected:
-the number of comparisons in the worst case is 4950,
-when N=100 and the depth is 2, the test is repeated 10,000 times,
-and when the depth is 3, the test is repeated 1,000,000 times.
-If N=1K then 1G times of try might be required to encounter the worst case.
-Therefore, I think that the **depth 3 is secure**.
+The worst number of comparisons 4950 appears once as expected:
+-D 2 option requires -R 10000,
+and -D 3 option requires -R 1000000 when N=100.
+Therefore, I suggest **depth 3**.
 
 
 
