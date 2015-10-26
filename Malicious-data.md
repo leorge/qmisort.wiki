@@ -179,7 +179,7 @@ chooses 2 pivots in 5 elements at 3N/14, 5N/14, 7N/14, 9N/14, 11N/14 in an array
 KillDualPivot.pl is a perl script which generates a killer data
 for java.util.Arrays.sort() which sorts primitives in Java 7. 
 
-A pivot should be chosen at random position.  
+A pivot should be chosen from random position.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
