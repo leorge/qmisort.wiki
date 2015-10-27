@@ -109,12 +109,12 @@ the probability of the worst case is **(1/N)^d** as below.
 The worst number of comparisons 4950 appears once as expected:
 -D 2 option requires -R 10000,
 and -D 3 option requires -R 1000000 when N=100.
-Therefore, I think that the **depth 3** is necessary.
+Therefore, I guess the **depth 3** is necessary.
 
 The best pivot is the median of array.
-However a single random element is ineffective.  
+However a **single** random element is **ineffective**.  
 The following table exhibits rates of division in partitioning.
-The Rate is `left/(left+right)` in the number of elements.
+The Rate is `left/(left+right)` in number of elements.
 Range of 0.5 is [0.45, 0.55).
 Left index is log2(N).  
 
@@ -141,6 +141,8 @@ expand : linux command to convert tabs to spaces.
 
 The rate is distributed equally.
 The following table choose median of 3 elements as a pivot.
+The first element is chosen in the first N/3 elements at random,
+and distances between elements are N/3.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -l 1 -D 3 -V 2 |
     > src/rate.awk | expand -t 5
@@ -163,7 +165,12 @@ The following table choose median of 3 elements as a pivot.
 > -C 3 : choose the median of 3 elements as a pivot
 
 The distribution is gathered to the center.  
-The following table choose median of 3 elements as a pivot.
+
+
+The following table choose median of odd(log2(N)) elements as a pivot
+where `odd(x) = (x - 1) | 1`.
+If x is an even number then x is decreased one,
+else if x is an odd number then x is not changed.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 1 -D 3 -V 2 |
     > src/rate.awk | expand -t 5
@@ -189,20 +196,10 @@ The shape of distribution becomes sharper like an arrow head.
 
 
 
-
-;
-the first element is chosen in the first N/3 elements at random,
-and distances between elements are N/3.
-Three pointers p1, p2, p3 hold pointer to them,
-and they are compared as below.
-
-    pivot = (comp(p1, p3) < 0 ?
-            (comp(p2, p1) < 0 ? p1: (comp(p2, p3) < 0 ? p2 : p3)) :
-            (comp(p2, p3) < 0 ? p3: (comp(p2, p1) < 0 ? p2 : p1)));
 The median of 3 is expensive when N is small,
-thus test program choose a middle element as a pivot.
-The threshold can be defined by **-l** option,
-and the default value is 8.
+thus the test program choose a middle element as a pivot.
+
+
 
 However, it appears inefficient.
 Therefore, the test program can choose among more elements for a pivot.
