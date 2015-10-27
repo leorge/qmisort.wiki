@@ -114,7 +114,7 @@ Therefore, I guess the **depth 3** is necessary.
 The best pivot is the median of array.
 However a **single** random element is **ineffective**.  
 The following table exhibits rates of division in partitioning.
-The Rate is `left/(left+right)` in number of elements.
+The Rate is left/(left+right) in number of elements.
 Range of 0.5 is [0.45, 0.55).
 Left index is log2(N).  
 
