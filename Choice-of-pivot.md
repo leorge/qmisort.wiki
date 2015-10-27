@@ -220,7 +220,7 @@ However, the median of 3 is also expensive when N is more smaller,
 thus the test program choose a middle element as a pivot.
 The cut-off number is defined by **-l** option.
 The default value is 8,
-and this option is applied to any choice of pivot.
+and this option is applied to any choices of median.
 
     $ N=10000; src/random.awk $N |
     > Debug/Sort -N $N -rC h -l 8 -V 2 | tee tmp$$ | tail -1
