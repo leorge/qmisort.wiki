@@ -166,7 +166,6 @@ and distances between elements are N/3.
 
 The distribution is gathered to the center.  
 
-
 The following table choose median of odd(log2(N)) elements as a pivot
 where `odd(x) = (x - 1) | 1`.
 If x is an even number then x is decreased one,
@@ -190,26 +189,18 @@ else if x is an odd number then x is not changed.
     11                            1    1         1         
     12                                      2              
     13                       1                             
-> -C l : choose the median of log2(N) elements as a pivot.
+> -C l : choose the median of odd(log2(N)) elements as a pivot.
+The first element is chosen in the first N/k elements at random,
+and distances between elements are also N/k.
 
 The shape of distribution becomes sharper like an arrow head.
+Median of log2(N) is adequate choice;
+when N=2M, 21 elements are not too many,
+when N=31, 3 elements are not too few.  
 
-
-
-The median of 3 is expensive when N is small,
-thus the test program choose a middle element as a pivot.
-
-
-
-However, it appears inefficient.
-Therefore, the test program can choose among more elements for a pivot.
-**-C v** option chooses a median of k elements with index table.
-The default value of k is 5.
-k is modified by `(k-1) OR 1` to be odd number.
-The first element is chosen in the first N/k elements at random,
-and distances between element are also N/k.
-The index table holds k pointers,
-and partial array is sorted in the side that includes the middle element.  
+An index table is used to search the median of elements.
+The index table holds pointers,
+and partial array is sorted including the middle element.  
 
     (c, b, d, a, e)     sort pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
@@ -221,12 +212,10 @@ and partial array is sorted in the side that includes the middle element.
     (a, -, c)       {b} move c (>b) to the 3rd, move a (<b) to the first.
     (a, b, c)           restore b then sorted.
           (c)           sort a partial array (c) after b. done.
-**-C l** option chooses a median of about log2(n) elements as above;
-log2(n) is also modified to be odd number.
-When n=2M, median of 21 elements is not too large.
-When n=31, median of 3 elements is not too small.
+**-C v -V k** option is available to choose a median of k elements with index table.
+The default value of k is 5,
+and k is modified to be odd number.
 
-The distribution becomes sharp.
 However, the operation with index table is expensive,
 thus a hybrid choice is better.
 **-C h** option chooses the median of 3 elements if N\<32 (=2^5),
@@ -248,6 +237,12 @@ the median of 3 random elements is chosen 1252 times,
 and the median of random log2(N) elements is chosen 488 times.
 4504+1252+488=6244.
 I think that it is good balance.
+
+
+The median of 3 is expensive when N is small,
+thus the test program choose a middle element as a pivot.
+
+
 
 The following chart exhibits the difference of performance in various -C options.
 X axis is log2(N).
