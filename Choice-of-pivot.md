@@ -34,7 +34,7 @@ and output the largest 7 numbers of comparisons.
 > -R $N : Repeat the test N times  
 -r C : pivot is a random element  
 -u : reuse random number in Debug build program.  
--l 1 : inhibit hybrid sort.  
+-l 1 : inhibit hybrid choice which is explained below. 
 -D 1 : limits the rand() by the depth of recursive call of partitioning.
 A random number is generated once.  
 sort : linux command to sort lines of text files.
@@ -237,32 +237,25 @@ The middle element is chosen 4505 times,
 the median of 3 random elements is chosen 1252 times,
 and the median of random log2(N) elements is chosen 488 times.
 4504+1252+488=6244.
-I think that it is good balance.
 
 **-C v -V k** option is also available to choose a median of odd(**k**) elements with index table.
 The default value of k is 5.
 
-The following chart exhibits the difference of performance in various -C options.
+The following chart exhibits the relative performance in various -C options.
 X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog2(N)**
 where value of quick_hole at N=2^20 is 1.  
 ![pivot16](https://github.com/leorge/qmisort/wiki/images/pivot16.png)  
-> Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot16).  
+> The function name is corresponded to -C option.
+quick_mix() is hybrid choice,
+because quick_hybrid() is already exists.  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot16).  
 
-The function name is corresponded to -C option.
 The median of 3 random elements is the fastest.
-The median of log2(N) random elements is worse than I expected.
-
-
-
-
-
-
-
-
-
-
-
+However, line of quick_log2, quick_various and quick_mix is down slope,
+and line of quick_random3 is up slope.
+Thus quick_mix will be the fastest if N is huge.
+More investigation is required.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
