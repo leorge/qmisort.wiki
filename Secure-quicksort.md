@@ -1,6 +1,6 @@
-[** Writing now**]  
-The probability of quadratic time complexity can not be reduced to **zero** by the depth of recursion.
-
+[**Writing now**]  
+The probability of quadratic time complexity can not be reduced to **zero** by the depth of recursion.  
+I suggest to **XXXXXXXXXX** to make quicksort secure.
 
 
 
@@ -53,6 +53,7 @@ to prevent from quadratic time complexity for intentional data.
 1. A pivot is the middle element if N<9.
 1. Randomization is limited by the depth of recursion. Default depth is 3.
 1. Reset the random numbers to 0.5 after the recursive calls reached to the limit.
+1. **XXXXXXXXXXXXX** to make quicksort secure.
 
 Next step is the hybrid sort.
 Thus, here is the goal of entire quicksort.
