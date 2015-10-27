@@ -111,6 +111,42 @@ The worst number of comparisons 4950 appears once as expected:
 and -D 3 option requires -R 1000000 when N=100.
 Therefore, I think that the **depth 3** is necessary.
 
+The best pivot is the median of array.
+However a single random element is ineffective.  
+The following table exhibits rates of division in partitioning.
+The Rate is `left/(left+right)` in the number of elements.
+Range of 0.5 is [0.45, 0.55).
+Left index is log2(N).  
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC r -l 1 -D 3 -V 2 |
+    > src/rate.awk | expand -t 5
+    quick_random()
+         0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
+    00   1345                                              331
+    01   556            134       287       130            270
+    02   281  40   89   153  92   121  83   67   178  25   117
+    03   111  75   65   89   93   75   81   55   91   77   50
+    04   41   48   40   46   50   57   55   40   58   48   30
+    05   21   25   30   26   28   26   31   28   33   28   14
+    06   9    15   15   14   16   13   11   18   16   19   10
+    07   1    4    10   7    8    7    9    4    7    8    1
+    08   4    5    9    3    4    3    2    4    4         3
+    09   2    2    2    2         2    2    5    2    1    1
+    10        1    2    1    1              1    1    1    
+    11        2    1    1                   1    1         
+    12   1                             1              1    
+    13                       1                             
+> rate.awk : awk script to make a table above from the debugging information level 2.  
+expand : linux command to convert tabs to spaces.
+
+The rate is distributed equally.
+If a pivot is median of 3 elements,
+
+
+
+
+
+
 
 
 
@@ -155,8 +191,6 @@ Left index is log2(N).
     11                            1         2    2         
     12             1                                       
     13        1                   1                        
-> rate.awk : awk script to make a table above from the debugging information level 2.  
-expand : linux command to convert tabs to spaces.
 
 The distribution is gathered to the center.
 However, it appears inefficient.
