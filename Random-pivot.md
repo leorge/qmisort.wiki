@@ -110,7 +110,7 @@ the number of comparisons in the worst case is 4950,
 when N=100 and the depth is 2, the test is repeated 10,000 times,
 and when the depth is 3, the test is repeated 1,000,000 times.
 If N=1K then 1G times of try might be required to encounter the worst case.
-Therefore, I think that the **depth 3 is secure**.
+Therefore, I think that the **depth 3 is necessary**.
 
 The following test displays the largest number of comparison in depth 1 to 10 for
 several data sequences.
