@@ -140,21 +140,57 @@ Left index is log2(N).
 expand : linux command to convert tabs to spaces.
 
 The rate is distributed equally.
-If a pivot is median of 3 elements,
+The following table choose median of 3 elements as a pivot.
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -l 1 -D 3 -V 2 |
+    > src/rate.awk | expand -t 5
+    quick_random()
+         0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
+    00   1083                                              517
+    01   249            229       594       215            
+    02   129  26   107  195  134  189  136  77   141  9    
+    03   20   55   58   113  112  105  94   80   56   35   
+    04   8    34   41   68   72   59   66   51   44   10   1
+    05   1    18   28   40   39   34   35   25   24   7    1
+    06   2    5    5    24   24   19   14   12   14   5    
+    07        2    6    9    8    9    11   8    7    1    
+    08   2    2    2    4    2    4    5    2    3    1    
+    09        2         1    3         5    5    5    1    1
+    10             1         1    3              1         
+    11                  1    1    1              1         
+    12                  1                   1              
+    13                  1                                  
+> -C 3 : choose the median of 3 elements as a pivot
+
+The distribution is gathered to the center.  
+The following table choose median of 3 elements as a pivot.
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 1 -D 3 -V 2 |
+    > src/rate.awk | expand -t 5
+    quick_random()
+         0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
+    00   1386                                              404
+    01   573            162       290       168            257
+    02   284  30   82   147  102  147  111  63   185  18   119
+    03   26   53   67   99   110  126  96   65   77   29   
+    04   11   25   42   68   60   57   79   58   42   21   2
+    05        8    17   23   50   48   36   33   18   4    
+    06        5    8    18   24   17   17   12   14   3    
+    07        1    1    14   12   10   18   8    5    1    
+    08                  4    3    11   7    4    1         
+    09             1    1    3    4    3    1              
+    10             1         4         2    1    1         
+    11                            1    1         1         
+    12                                      2              
+    13                       1                             
+> -C l : choose the median of log2(N) elements as a pivot.
+
+The shape of distribution becomes sharper like an arrow head.
 
 
 
 
-
-
-
-
-
-There is a need to examine the number of elements to choose a pivot:
-median of 3, 5 or more.
-quick_random() has 5 options to choose a pivot.
-**-C r** option chooses a single element.
-**-C 3** option chooses a median of 3 elements;
+;
 the first element is chosen in the first N/3 elements at random,
 and distances between elements are N/3.
 Three pointers p1, p2, p3 hold pointer to them,
@@ -168,31 +204,6 @@ thus test program choose a middle element as a pivot.
 The threshold can be defined by **-l** option,
 and the default value is 8.
 
-The following table exhibits rates of division in partitioning.
-The Rate is `left/(left+right)` in the number of elements.
-Range of 0.5 is [0.45, 0.55).
-Left index is log2(N).  
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -V 2 |
-    > src/rate.awk | expand -t 5
-    quick_random()
-         0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
-    00   1341                                              380
-    01   590            161       286       189            280
-    02   358  31   93   133  83   142  93   48   173  21   120
-    03   28   59   60   113  110  118  100  70   64   39   
-    04   11   27   40   54   71   58   77   59   39   18   1
-    05   3    12   23   26   42   31   28   26   32   12   2
-    06        5    11   15   12   22   22   25   16   13   2
-    07        3    7    6    8    14   8    8    9    4    1
-    08        2    2    4    5    4    7    2    2    1    1
-    09        1    2    2    3    5    2    2    1         
-    10                            3    1    1         1    
-    11                            1         2    2         
-    12             1                                       
-    13        1                   1                        
-
-The distribution is gathered to the center.
 However, it appears inefficient.
 Therefore, the test program can choose among more elements for a pivot.
 **-C v** option chooses a median of k elements with index table.
@@ -218,24 +229,6 @@ log2(n) is also modified to be odd number.
 When n=2M, median of 21 elements is not too large.
 When n=31, median of 3 elements is not too small.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -V 2 |
-    > src/rate.awk | expand -t 5
-    quick_random()
-         0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
-    00   1360                                              352
-    01   584            143       304       148            270
-    02   329  18   86   144  84   138  85   62   202  33   143
-    03   24   51   69   127  108  120  103  64   69   44   
-    04   11   26   37   55   72   68   67   55   46   11   
-    05   1    6    22   29   43   46   30   38   21   4    
-    06        3    9    16   26   21   18   15   15   3    
-    07             3    6    17   12   12   7    1    2    
-    08             1    4    12   3    3    6    1         
-    09                  2    1    4    4    4              
-    10             1    1         1    3         1    1    
-    11                  1              2    1              
-    12                  1    1                             
-    13                            1                          
 The distribution becomes sharp.
 However, the operation with index table is expensive,
 thus a hybrid choice is better.
@@ -275,28 +268,6 @@ The median of log2(N) random elements is worse than I expected.
 
 
 
-The following test examines quick_random() for various data sequences.
-
-    $ N=100000; for s in n111.awk n11n.awk n1n1.awk n1nn.awk nn11.awk nn1n.awk \
-    > nnn1.awk nnnn.awk random.awk sorted.awk reverse.awk median3.awk middle.pl \
-    > hole_middle.pl valley.awk; do src/$s $N |
-    > Debug/Sort -N $N -rC r -l 1 -D 10 -V 1 | tail -1 |
-    > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
-    n111.awk       usec = 1628   call = 1     compare = 99999   copy = 4
-    n11n.awk       usec = 4865   call = 17    compare = 325113  copy = 68
-    n1n1.awk       usec = 3356   call = 3     compare = 199996  copy = 50012
-    n1nn.awk       usec = 3748   call = 2     compare = 199996  copy = 9
-    nn11.awk       usec = 5367   call = 4     compare = 299993  copy = 100013
-    nn1n.awk       usec = 1271   call = 2     compare = 100000  copy = 10
-    nnn1.awk       usec = 2544   call = 2     compare = 177345  copy = 10
-    nnnn.awk       usec = 1339   call = 1     compare = 99999   copy = 4
-    random.awk     usec = 57099  call = 62845 compare = 2086929 copy = 868052
-    sorted.awk     usec = 32076  call = 59123 compare = 1770365 copy = 218296
-    reverse.awk    usec = 35515  call = 65052 compare = 1742474 copy = 340900
-    median3.awk    usec = 36407  call = 71538 compare = 1781506 copy = 263107
-    middle.pl      usec = 54430  call = 66191 compare = 2695916 copy = 611710
-    hole_middle.pl usec = 49177  call = 65324 compare = 2308003 copy = 606782
-    valley.awk     usec = 100456 call = 60088 compare = 5629116 copy = 803424
 
 
 
