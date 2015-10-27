@@ -1,7 +1,5 @@
 [** Writing now**]  
 The probability of quadratic time complexity can not be reduced to zero by the depth of recursion.
-However there is a way to prevent from stack-overflow.
-The following list is the final pseudo code for entire quicksort.
 
 
 
