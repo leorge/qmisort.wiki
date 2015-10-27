@@ -141,8 +141,6 @@ expand : linux command to convert tabs to spaces.
 
 The rate is distributed equally.
 The following table choose median of 3 elements as a pivot.
-The first element is chosen in the first N/3 elements at random,
-and distances between elements are N/3.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -l 1 -D 3 -V 2 |
     > src/rate.awk | expand -t 5
@@ -162,7 +160,9 @@ and distances between elements are N/3.
     11                  1    1    1              1         
     12                  1                   1              
     13                  1                                  
-> -C 3 : choose the median of 3 elements as a pivot
+> -C 3 : choose the median of 3 elements as a pivot.
+The first element is chosen in the first N/3 elements at random,
+and distances between elements are N/3.
 
 The distribution is gathered to the center.  
 
@@ -194,7 +194,7 @@ The first element is chosen in the first N/k elements at random,
 and distances between elements are also N/k.
 
 The shape of distribution becomes sharper like an arrow head.
-Median of log2(N) is adequate choice;
+log2(N) is adequate number to pick up;
 when N=2M, 21 elements are not too many,
 when N=31, 3 elements are not too few.  
 
@@ -212,17 +212,18 @@ and partial array is sorted including the middle element.
     (a, -, c)       {b} move c (>b) to the 3rd, move a (<b) to the first.
     (a, b, c)           restore b then sorted.
           (c)           sort a partial array (c) after b. done.
-**-C v -V k** option is available to choose a median of k elements with index table.
-The default value of k is 5,
-and k is modified to be odd number.
-
 However, the operation with index table is expensive,
-thus a hybrid choice is better.
+thus a hybrid choice is also available.
 **-C h** option chooses the median of 3 elements if N\<32 (=2^5),
 and the median of log2(N) elements if N>=32.
+However, the median of 3 is also expensive when N is more smaller,
+thus the test program choose a middle element as a pivot.
+The cut-off number is defined by **-l** option.
+The default value is 8,
+and this option is applied to any choice of pivot.
 
     $ N=10000; src/random.awk $N |
-    > Debug/Sort -N $N -rC h -V 2 | tee tmp$$ | tail -1
+    > Debug/Sort -N $N -rC h -l 8 -V 2 | tee tmp$$ | tail -1
     quick_random() usec = 48243 call = 6244 compare = 132296 copy = 75091
     $ grep "pivot is at middle" tmp$$ | wc
        4504   27024  126112
@@ -238,11 +239,8 @@ and the median of random log2(N) elements is chosen 488 times.
 4504+1252+488=6244.
 I think that it is good balance.
 
-
-The median of 3 is expensive when N is small,
-thus the test program choose a middle element as a pivot.
-
-
+**-C v -V k** option is also available to choose a median of odd(**k**) elements with index table.
+The default value of k is 5.
 
 The following chart exhibits the difference of performance in various -C options.
 X axis is log2(N).
