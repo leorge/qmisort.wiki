@@ -109,7 +109,7 @@ the probability of the worst case is **(1/N)^d** as below.
 The worst number of comparisons 4950 appears once as expected:
 -D 2 option requires -R 10000,
 and -D 3 option requires -R 1000000 when N=100.
-Therefore, I suggest **depth 3**.
+Therefore, I think that the **depth 3** is necessary.
 
 
 
