@@ -1,5 +1,5 @@
 [** Writing now**]  
-The probability of quadratic time complexity can not be reduced to zero by the depth of recursion.
+The probability of quadratic time complexity can not be reduced to **zero** by the depth of recursion.
 
 
 
