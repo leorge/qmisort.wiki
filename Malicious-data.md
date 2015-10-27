@@ -93,14 +93,14 @@ is inefficient for most quicksort algorithms.
 
     $ src/valley.awk 16 | xargs echo   # sample
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hrC r -l 1 -D 3 -V 1
-    arguments : -N 10000 -fd3hrC r -l 1 -D 3 -V 1
-    qsort(3)       usec = 1792  call = 0    compare = 71807   copy = 0
-    qsort_first()  usec = 7285  call = 6720 compare = 380894  copy = 93984
-    qsort_middle() usec = 29578 call = 5696 compare = 1973602 copy = 79428
-    qsort_med3()   usec = 7026  call = 5679 compare = 350823  copy = 105936
-    quick_hole()   usec = 6790  call = 6649 compare = 403154  copy = 67196
-    quick_random() usec = 9587  call = 6101 compare = 528406  copy = 64592
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hrC r -l 1 -D $N -V 1
+    arguments : -N 10000 -fd3hrC r -l 1 -D 10000 -V 1
+    qsort(3)       usec = 1904  call = 0    compare = 71807   copy = 0
+    qsort_first()  usec = 8795  call = 6720 compare = 380894  copy = 93984
+    qsort_middle() usec = 31194 call = 5696 compare = 1973602 copy = 79428
+    qsort_med3()   usec = 6974  call = 5679 compare = 350823  copy = 105936
+    quick_hole()   usec = 6792  call = 6649 compare = 403154  copy = 67196
+    quick_random() usec = 3743  call = 6663 compare = 148604  copy = 75431
     $ src/random.awk $N | Debug/Sort -N $N -hV 1  # compare to random data
     arguments : -N 10000 -hV 1
     qsort(3)       usec = 3739  call = 0    compare = 120498  copy = 0
