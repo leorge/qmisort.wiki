@@ -154,5 +154,3 @@ The valley data is large,
 thus the depth 10 is not enough.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
-[Next] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
