@@ -255,7 +255,7 @@ The median of 3 random elements is the fastest.
 However, line of quick_log2, quick_various and quick_mix is down slope,
 and line of quick_random3 is up slope.
 Thus quick_mix will be the fastest if N is huge.
-More investigation is required.  
+A further investigation is required.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
