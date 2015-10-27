@@ -252,7 +252,7 @@ because quick_hybrid() is already exists.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot16).  
 
 The median of 3 random elements is the fastest.
-However, line of quick_log2, quick_various and quick_mix is down slope,
+However, lines of quick_log2, quick_various and quick_mix are down slope,
 and line of quick_random3 is up slope.
 Thus quick_mix will be the fastest if N is huge.
 A further investigation is required.  
