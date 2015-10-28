@@ -12,10 +12,7 @@ When the depth exceeds 3,
 the random number should be reset to 0.5 for sorted data.
 
 If the randomization is **once** and the generated random number is **reused**,
-sorted data make the worst complexity in probability **1/N**.
-In the worst case,
-generated random number **p** is p\<1/(2N) or p>=1-1/(2N) in range [0, 1),
-then the first or last element is always chosen as a pivot.  
+sorted data make the worst complexity in probability **1/N**.  
 The following commands repeats a test N times
 and output the largest 7 numbers of comparisons.
 
@@ -46,6 +43,9 @@ Awk script output the number of comparisons in quick_random()
 at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.
 The worst comparisons 49995000 (=N(N-1)/2) appears once as expected.
+In the worst case,
+generated random number **p** is p\<1/(2N) or p>=1-1/(2N) in range [0, 1),
+then the first or last element is always chosen as a pivot.  
 Other largest comparisons are large too,
 because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
