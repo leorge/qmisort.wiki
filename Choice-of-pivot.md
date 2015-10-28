@@ -39,7 +39,7 @@ tail : linux command to output the last part of files
 Awk script output the number of comparisons in quick_random()
 at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.  
-depth1 is [here](https://github.com/leorge/qmisort/wiki/text/depth1).  
+[depth1](https://github.com/leorge/qmisort/wiki/text/depth1).  
 
 The worst comparisons 49995000 (=N(N-1)/2) appears once as expected.
 In the worst case,
