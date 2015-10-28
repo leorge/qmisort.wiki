@@ -11,7 +11,7 @@ When the depth exceeds 3,
 the random number should be reset to 0.5 for sorted data.
 
 If the randomization is **once** and the generated random number is **reused**,
-sorted data make the worst complexity in probability **1/N**.  
+sorted data make the worst complexity in probability **1/N**.
 The following commands repeats a test N times
 and output the largest 7 numbers of comparisons.
 
