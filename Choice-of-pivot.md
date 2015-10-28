@@ -31,7 +31,7 @@ and output the largest 7 numbers of comparisons.
 -C r : pivot is a random element  
 -u : reuse a random number in Debug build program.  
 -l 1 : inhibit a choice of middle element.  
--D 1 : A random number is generated once.  
+-D 1 : Recursive depth is 1, thus a random number is generated once.  
 sort : linux command to sort lines of text files.
 -n option compare according to string numerical value.  
 tail : linux command to output the last part of files  
