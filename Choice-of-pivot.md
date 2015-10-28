@@ -225,8 +225,11 @@ and partial array is sorted including the middle element.
     (a, -, c)       {b} move c (>b) to the 3rd, move a (<b) to the first.
     (a, b, c)           restore b then sorted.
           (c)           sort a partial array (c) after b. done.
-However, the operation with index table is expensive,
-thus a hybrid choice is also available.
+However, the operation with index table is expensive.
+On the contrary,
+the median of 3 uses 3 pointers and compares with ternary operator,
+thus median of 3 uses 3 is not expensive.
+Therefore a hybrid choice is also available.
 **-C h** option chooses the median of 3 elements if N\<32 (=2^5),
 and the median of log2(N) elements if N>=32.
 However, the median of 3 is also expensive when N is more smaller,
