@@ -5,7 +5,7 @@ However it is
 than a fixed point operation.
 Thus, it is expensive to choose a random pivot each time.
 However it is excess.
-I suggest to limit the randomization in 3 depth of recursive calls,
+I suggest to limit the randomization in 3 recursive depth,
 then rand() is called up to 7 times: 1+2+4=7.
 When the depth exceeds 3,
 the random number should be reset to 0.5 for sorted data.
