@@ -206,6 +206,7 @@ The first element is chosen in the first N/k elements at random,
 and distances between elements are also N/k.
 
 The shape of distribution becomes sharper like an arrow head.
+Thus, the median of odd(log2(N)) is more efficient than median of 3.  
 log2(N) is adequate number to pick up;
 when N=2M, 21 elements are not too many,
 when N=31, 3 elements are not too few.  
