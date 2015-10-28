@@ -249,7 +249,7 @@ This is the number of calls following to "call = ".
 **-C v -V k** option is also available to choose a median of odd(**k**) elements with index table.
 The default value of k is 5.
 
-The following chart exhibits the relative performance in various -C options.
+The following chart exhibits relative performance in various -C options.
 Y axis is normalized **elapsed time / Nlog2(N)**
 where value of quick_hole at N=2^20 is 1.
 X axis is log2(N).  
