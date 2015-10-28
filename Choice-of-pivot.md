@@ -211,8 +211,8 @@ log2(N) is adequate number to pick up;
 when N=2M, 21 elements are not too many,
 when N=31, 3 elements are not too few.  
 
-An index table is used to search the median of elements.
-The index table holds pointers,
+An index table is used to search the median of several elements.
+The index table consists of pointer variables to array elements,
 and partial array is sorted including the middle element.  
 
     (c, b, d, a, e)     sort pointers. pivot is the middle pointer d.
@@ -227,7 +227,7 @@ and partial array is sorted including the middle element.
           (c)           sort a partial array (c) after b. done.
 However, the operation with index table is expensive.
 On the contrary,
-the median of 3 uses 3 pointers and compares with ternary operator,
+the median of 3 uses 3 pointer variables and compares with ternary operator,
 thus median of 3 uses 3 is not expensive.
 Therefore a hybrid choice is also available.
 **-C h** option chooses the median of 3 elements if N\<32 (=2^5),
