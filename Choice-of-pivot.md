@@ -73,7 +73,8 @@ The largest number of comparisons 123617 is between the least and median of dept
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000' | xargs echo
     113631 141830
-The issue of sorted data is solved.  
+**The issue of sorted data is solved**.  
+
 However, this solution raises another issue.
 If the first random number is nearly 0.5 in probability 1/N,
 the middle element is always chosen as a pivot.
@@ -115,7 +116,7 @@ The best pivot is the median of array.
 However a **single** random element is **ineffective**.  
 The following table exhibits rates of division in partitioning.
 The Rate is left/(left+right) in number of elements.
-Range of 0.5 is [0.45, 0.55).
+Range 0.5 is [0.45, 0.55).
 Left index is log2(N).  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC r -l 1 -D 3 -V 2 |
@@ -164,7 +165,8 @@ The following table choose median of 3 elements as a pivot.
 The first element is chosen in the first N/3 elements at random,
 and distances between elements are N/3.
 
-The distribution is gathered to the center.  
+The distribution is gathered to the center.
+Thus, the median of 3 elements is more efficient than a single element.
 
 The following table choose median of odd(log2(N)) elements as a pivot
 where `odd(x) = (x - 1) | 1`.
@@ -217,10 +219,9 @@ thus a hybrid choice is also available.
 **-C h** option chooses the median of 3 elements if N\<32 (=2^5),
 and the median of log2(N) elements if N>=32.
 However, the median of 3 is also expensive when N is more smaller,
-thus the test program choose a middle element as a pivot.
-The cut-off number is defined by **-l** option.
-The default value is 8,
-and this option is applied to any choices of median.
+thus the quick_random() choose a middle element as a pivot.
+The cut-off number is defined by **-l** option,
+and the default value is 8.
 
     $ N=10000; src/random.awk $N |
     > Debug/Sort -N $N -rC h -l 8 -V 2 | tee tmp$$ | tail -1
@@ -235,16 +236,17 @@ and this option is applied to any choices of median.
 
 The middle element is chosen 4505 times,
 the median of 3 random elements is chosen 1252 times,
-and the median of random log2(N) elements is chosen 488 times.
-4504+1252+488=6244.
+and the median of random odd(log2(N)) elements is chosen 488 times.
+4504+1252+488=6244:
+This is the number of calls following to "call = ".
 
 **-C v -V k** option is also available to choose a median of odd(**k**) elements with index table.
 The default value of k is 5.
 
 The following chart exhibits the relative performance in various -C options.
-X axis is log2(N).
 Y axis is normalized **elapsed time / Nlog2(N)**
-where value of quick_hole at N=2^20 is 1.  
+where value of quick_hole at N=2^20 is 1.
+X axis is log2(N).  
 ![pivot16](https://github.com/leorge/qmisort/wiki/images/pivot16.png)  
 > The function name is corresponded to -C option.
 quick_mix() is hybrid choice,
@@ -255,7 +257,7 @@ The median of 3 random elements is the fastest.
 However, lines of quick_log2, quick_various and quick_mix are down slope,
 and line of quick_random3 is up slope.
 Thus quick_mix will be the fastest if N is huge.
-A further investigation is required.  
+A further investigation with huge main memory is required.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
