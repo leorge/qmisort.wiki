@@ -50,15 +50,6 @@ because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
 For example, p\<0.001 then the first element is chosen when N\<500.
 This is not a rare case.  
-<!-- The depth of recursion doesn't solve it.
-The following test exhibits the largest number of comparisons in 7 depth.
-
-    $ N=10000; src/sorted.awk $N > sorted    # output 0000 to 9999
-    $ for D in `seq 1 7`; do  # depth 1 up to 7
-    > Debug/Sort -N $N -R $N -rC r -ul 1 -D $D -V 1 sorted | 
-    > awk 'NR>2{print $10}' | sort -n | tail -1; done | xargs echo
-    49995000 29809626 22821130 10796913 17806145 8415278 5382376
-The convergence is slow.  -->
 The simplest solution is to reset the random number to **0.5** instead of reuse.
 
     $ N=10000; src/sorted.awk $N |
