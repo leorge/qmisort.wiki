@@ -118,7 +118,7 @@ Thus, the choice of the **median of several elements** is a simple solution.
     arguments : -N 100000 -rC 3 -D 3 -l 8 -V 1
     qsort(3)       usec = 34277 call = 0     compare = 1078487 copy = 0
     quick_random() usec = 46177 call = 66792 compare = 1645588 copy = 648631
-> -C 3 : Choose the median of 3 random elements.
+> -C 3 : Choose the median of 3 random elements as a pivot.
 
 And more,
 a single random element is ineffective to choose a good pivot.  
