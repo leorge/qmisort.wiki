@@ -46,7 +46,7 @@ The worst comparisons 49995000 (=N(N-1)/2) appears once as expected.
 In the worst case,
 generated random number **p** is p\<1/(2N) or p>=1-1/(2N) in range [0, 1),
 then the first or last element is always chosen as a pivot.
-And other largest comparisons are large too,
+And other number of comparisons are large too,
 because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
 For example, p\<0.001 then the first element is chosen when N\<500.
