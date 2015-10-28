@@ -29,8 +29,8 @@ and output the largest 7 numbers of comparisons.
     20398911 20531443 21082578 23116890 29974418 34743762 49995000
 > -R $N : Repeat the test N times  
 -r C : pivot is a random element  
--u : reuse random number in Debug build program.  
--l 1 : inhibit hybrid choice which is explained below. 
+-u : reuse a random number in Debug build program.  
+-l 1 : inhibit a choice of middle element.  
 -D 1 : limits the rand() by the depth of recursive call of partitioning.
 A random number is generated once.  
 sort : linux command to sort lines of text files.
