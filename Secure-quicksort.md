@@ -7,7 +7,7 @@ I suggest to **XXXXXXXXXX** to make quicksort secure.
 
 The following chart exhibits the performance of various type of quicksort.
 X axis is log2(N).
-Y axis is normalized **elapsed time / Nlog2(N)**
+Y axis is normalized **elapsed time / *n*log2(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
 > Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
