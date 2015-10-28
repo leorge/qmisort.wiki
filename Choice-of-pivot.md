@@ -48,7 +48,7 @@ And other number of comparisons are also large,
 because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
 For example, p\<0.001 then the first element is chosen when N\<500.
-Thus a random number close to zero was generated many times.  
+Thus a random number closed to zero was generated many times.  
 
 The simplest solution is to reset the random number to **0.5** instead of reuse.
 
