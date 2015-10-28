@@ -254,7 +254,7 @@ I guess this portion adequate.
 The default value of k is 5.
 
 The following chart exhibits relative performance in various -C options.
-Y axis is normalized **elapsed time / Nlog2(N)**
+Y axis is normalized **elapsed time / *n*log2(*n*)**
 where value of quick_hole at N=2^20 is 1.
 X axis is log2(N).  
 ![pivot16](https://github.com/leorge/qmisort/wiki/images/pivot16.png)  
