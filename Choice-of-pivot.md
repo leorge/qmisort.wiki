@@ -45,7 +45,7 @@ The worst comparisons 49995000 (=N(N-1)/2) appears once as expected.
 In the worst case,
 generated random number **p** is p\<1/(2N) or p>=1-1/(2N) in range [0, 1),
 then the first or last element is always chosen as a pivot.
-And other number of comparisons are large too,
+And other number of comparisons are also large,
 because if a random number **p** is not 0.5,
 the first/last element is chosen when N becomes small.
 For example, p\<0.001 then the first element is chosen when N\<500.
@@ -120,7 +120,9 @@ Therefore, the choice of the **median of several elements** is a simple solution
     quick_random() usec = 46177 call = 66792 compare = 1645588 copy = 648631
 > -C 3 : Choose the median of 3 random elements as a pivot.
 
-The median of 3 is more efficient than a single random element as a pivot.  
+The best pivot is the median of an array,
+and the pivot divides an array into two equally,
+however it is impossible to find it before sort.  
 The following table exhibits rates of division in partitioning for a single random element.
 The Rate is left/(left+right) in number of elements.
 Range 0.5 is [0.45, 0.55).
@@ -148,6 +150,8 @@ Left index is log2(N).
 expand : linux command to convert tabs to spaces.
 
 The rate is distributed equally.
+Thus, a single random element is inefficient.  
+
 The following table choose median of 3 elements as a pivot.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -l 1 -D 3 -V 2 |
@@ -168,7 +172,7 @@ The following table choose median of 3 elements as a pivot.
     11                  1    1    1              1         
     12                  1                   1              
     13                  1                                  
-The first element is chosen in the first N/3 elements at random,
+> The first element is chosen in the first N/3 elements at random,
 and distances between elements are N/3.
 
 The distribution is gathered to the center.
