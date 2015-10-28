@@ -85,7 +85,7 @@ the middle element is always chosen as a pivot.
     arguments : -N 1000 -rC r -l 1 -D 0 -V 1 middle
     qsort(3)       usec = 656  call = 0   compare = 6684   copy = 0
     quick_random() usec = 7030 call = 999 compare = 499500 copy = 2997
-    $ Debug/Sort -N $N -R $N -rC r -l 1 -D 1 -V 1 middle |  # -D 1 calls rand() once
+    $ Debug/Sort -N $N -R $N -rC r -l 1 -D 1 -V 1 middle |  # rand() is once
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     461692 461692 465484 465484 477201 477201 499500
 > [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
