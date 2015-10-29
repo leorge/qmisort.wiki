@@ -208,7 +208,9 @@ when N=2M, 21 elements are not too many,
 when N=31, 3 elements are not too few.  
 
 An index table is used to search the median of more than 3 elements.
-The index table contains pointers to array elements,
+The index table contains
+[pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s
+to array elements,
 and partial array is sorted including the middle pointer.  
 
     (c, b, d, a, e)     picked up pointers. pivot is the middle pointer d.
