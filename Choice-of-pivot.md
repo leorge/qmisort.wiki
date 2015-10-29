@@ -207,11 +207,10 @@ log2(N) makes adequate number to pick up;
 when N=2M, 21 elements are not too many,
 when N=31, 3 elements are not too few.  
 
-An index table is used to search the median of more than 3 elements.
-The index table contains
+An array of
 [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s
-to array elements,
-and partial array is sorted including the middle pointer.  
+is used to search the median of more than 3 elements.
+Partial array is sorted including the middle pointer.  
 
     (c, b, d, a, e)     picked up pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
@@ -224,7 +223,7 @@ and partial array is sorted including the middle pointer.
     (a, b, c)           restore b.
     (a), b, (c)         divide to sub-partitions.
             (c)         (c) is the middle element. done.
-However, operation with index table is expensive.
+However, this operation is expensive.
 On the contrary,
 the median of 3 uses 3 pointers and compares with ternary operator,
 thus median of 3 uses 3 is not expensive.
@@ -253,7 +252,7 @@ and the median of random odd(log2(N)) elements is chosen 488 times.
 4504+1252+488=6244:
 I guess this portion adequate.
 
-**-C v -V k** option is also available to choose a median of various elements with index table.
+**-C v -V k** option is also available to choose a median of various elements with an array of pointers.
 The default value of k is 5,
 and k is reduced to a odd number.
 
