@@ -9,16 +9,15 @@ The procedure is below.
 
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
 holds a memory address of an array element A[x].
-The memory address of A[x] is provided in the following calculating formula.
+The memory address is provided in the following calculating formula.
 
     base_address_of_A + element_size * offset_x.
 A pointer holds the result of calculation,
 thus an access with \*p is faster than A[x].
-This is a merit of C language.
 Size of a pointer does not depend on size of an array element,
 thus indirect sort is suitable for large element array.  
 
-The following test compares pointer sort and array sort.
+The following test compares indirect sort and array sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -rD 0 -I q -V 1
     arguments : -N 100000 -rD 0 -I q -V 1
