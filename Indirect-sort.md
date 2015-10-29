@@ -1,4 +1,5 @@
-Indirect sort reduce the number of copies.
+[**editing now**]  
+Indirect sort reduces the number of copies to about N.
 The procedure is below.
 
 1. Create an array of pointers to each array element.
@@ -8,16 +9,13 @@ The procedure is below.
 
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
 holds a memory address of an array element A[x].
-The memory address of A[x] is calculated as below.
+The memory address of A[x] is provided in the following calculating formula.
 
     base_address_of_A + element_size * offset_x.
 A pointer holds the result of calculation,
-thus pointer access is simpler than array indexing.
-For example,
-Compare(p, q) is simpler than Compare(&A[i], &A[j]).
+thus an access with \*p is faster than A[x].
 This is a merit of C language.
 Size of a pointer does not depend on size of an array element,
-and cyclic permutation reduces the number of copies to about N,
 thus indirect sort is suitable for large element array.  
 
 The following test compares pointer sort and array sort.
