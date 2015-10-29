@@ -1,13 +1,11 @@
-Indirect reduce the number of copies by cyclic permutation.
+Indirect sort reduce the number of copies.
 The procedure is below.
 
-1. Create an index.
-1. Sort the index (pointer sort).
-1. Reorder the array by cyclic permutation.
-1. Discard the index.
+1. Create an array of pointers to each array element.
+1. Sort the array (pointer sort).
+1. Reorder the array elements by cyclic permutation.
+1. Discard the array of pointers.
 
-[Index](https://en.wikipedia.org/wiki/Index#Computer_science)
-is an array of pointers.
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
 holds a memory address of an array element A[x].
 The memory address of A[x] is calculated as below.
@@ -18,9 +16,9 @@ thus pointer access is simpler than array indexing.
 For example,
 Compare(p, q) is simpler than Compare(&A[i], &A[j]).
 This is a merit of C language.
-Byte size of a pointer does not depend on size of the array element,
+Size of a pointer does not depend on size of an array element,
 and cyclic permutation reduces the number of copies to about N,
-thus indirect sort is suitable for the large element array.  
+thus indirect sort is suitable for large element array.  
 
 The following test compares pointer sort and array sort.
 
