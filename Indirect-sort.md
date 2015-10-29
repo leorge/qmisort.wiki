@@ -1,5 +1,5 @@
-Indirect sort is not a sorting algorithm,
-but a sorting procedure as below.
+Indirect reduce the number of copies by cyclic permutation.
+The procedure is below.
 
 1. Create an index.
 1. Sort the index (pointer sort).
