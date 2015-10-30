@@ -89,7 +89,7 @@ and when **N > 2^17** in **64** bytes/element,
 this is a disadvantage.
 The reason is size of cache memory as below.  
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
-L2 cache is 2MiB/2CPU and L3 cache is 8MiB/8CPU.
+L2 cache is 2MiB/2core and L3 cache is 8MiB.
 Size of a pointer is 8 bytes.  
 log2(10\*1024\*1024/(16+8))=**18.7** in 16 bytes/element  
 log2(10\*1024\*1024/(32+8))=**18.0** in 32 bytes/element  
@@ -103,6 +103,7 @@ because partition is shrunk enough for cache memory after several divisions.
 If an external benchmark tool works to measure performances,
 it shares cache memory thus indirect sort might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).  
+<!-- http://www.cpu-world.com/CPUs/Bulldozer/AMD-FX-Series%20FX-8300.html -->
 <!-- Reference :  
 [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth).
 The Art of Computer Programming,
