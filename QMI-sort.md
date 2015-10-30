@@ -91,7 +91,7 @@ I named it **QMI sort**.
 I decide the cut-off number to 13,
 thus the N of insertion sort becomes 7(=14/2) to 13.
 
-The following chart exhibits performance of QMI sort.
+The following chart exhibits relative performance of QMI sort.
 Y axis is normalized **elapsed time / *n*log2(*n*)**
 where elapsed time of qsort_hole() at N=2^20=1M is 1.
 
