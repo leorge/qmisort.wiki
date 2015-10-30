@@ -47,7 +47,7 @@ May be already published in another name.
 step_sort: Bi-directional stepup sort Called by **-I p** option.
 The number of calls and comparisons are reduced.  
 
-The following chart exhibits performance of indirect hybrid merge sort
+The following chart exhibits relative performance of indirect hybrid merge sort
 to examine the cut-off number to switch to another algorithm.
 X axis is cut-off number.
 Y axis is normalized ***elapsed time* / *n*log2(*n*)**,
