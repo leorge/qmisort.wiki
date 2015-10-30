@@ -19,11 +19,11 @@ thus indirect sort is suitable for large element array.
 
 The following test compares indirect sort and array sort.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -rD 0 -I q -V 1
-    arguments : -N 100000 -rD 0 -I q -V 1
-    qsort(3)         usec = 57585 call = 0     compare = 1536115 copy = 0
-    quick_random()   usec = 57635 call = 62722 compare = 2063362 copy = 869390
-    quick_pmiddle(*) usec = 70717 call = 62722 compare = 2063362 copy = 100007
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -rC r -D 0 -I q -V 1
+    arguments : -N 100000 -rC r -D 0 -I q -V 1
+    qsort(3)         usec = 54928 call = 0     compare = 1536288 copy = 0
+    quick_random()   usec = 58448 call = 63043 compare = 1952077 copy = 878141
+    quick_pmiddle(*) usec = 64000 call = 63043 compare = 1952077 copy = 100010
 > [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
 Pointer sorting quicksort called by **-I q** option.
 Pivot is the middle element.  
