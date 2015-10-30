@@ -80,34 +80,39 @@ X axis is log2(N).
 ![indirect1024](https://github.com/leorge/qmisort/wiki/images/indirect1024.png)    
 > [Data](https://github.com/leorge/qmisort/wiki/text/indirect).  
 
-When a size of element is larger than 256 bytes,
-quick_pmiddle is faster than quick_random:
-This is an advantage of indirect sort.
-However,
-Indirect sort rises
+quick_pmiddle is faster than quick_random as expected
+if a size of element is larger than 256 bytes,
+this is an advantage of indirect sort to array sort.
+However indirect sort rises
 when **N > 2^18** in **16** and **32** bytes/element,
-and when **N > 2^17** in **64** bytes/element.
-This is a disadvantage of indirect sort.
-Size of cache memory cause this behavior.
-My PC has 9MiB cache and size of a pointer is 8 bytes;
-log2(9\*1024\*1024/(16+8))=**18.58** in 16 bytes/element,
-log2(9\*1024\*1024/(32+8))=**17.85** in 32 bytes/element,
-and log2(9\*1024\*1024/(64+8))=**17.00** in 64 bytes/element.
-I guess when all of data can't stay in cache memory,
+and when **N > 2^17** in **64** bytes/element,
+this is a disadvantage.
+The reason is size of cache memory.
+My PC has 9MiB cache and size of a pointer is 8 bytes.
+
+    $ sudo lshw -short | grep memory
+    [sudo] password for xxxxx: 
+
+> blank spaces are shorten.
+
+log2(9\*1024\*1024/(16+8))=**18.58** in 16 bytes/element  
+log2(9\*1024\*1024/(32+8))=**17.85** in 32 bytes/element  
+log2(9\*1024\*1024/(64+8))=**17.00** in 64 bytes/element  
+I guess that when all of data can't stay in cache memory,
 memory stall comes up and performance falls.
-Array sort is flat while element size is small,
+On the contrary,
+array sort is flat while element size is small,
 because partition is shrunk enough for cache memory after several divisions.
 **Space locality** is a merit of array sorting quicksort.  
 If an external benchmark tool works to measure performances,
 it shares cache memory thus indirect sort might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).  
-
-Reference :  
+<!-- Reference :  
 [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth).
 The Art of Computer Programming,
 Volume 3: Sorting and Searching,
 Second Edition,
-Exercise 5.2-10.  
+Exercise 5.2-10.  -->
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
