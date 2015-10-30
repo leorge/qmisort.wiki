@@ -88,16 +88,12 @@ when **N > 2^18** in **16** and **32** bytes/element,
 and when **N > 2^17** in **64** bytes/element,
 this is a disadvantage.
 The reason is size of cache memory as below.  
-My PC has 9MiB cache and size of a pointer is 8 bytes.
-
-    $ sudo lshw -short | grep memory
-    [sudo] password for xxxxx: 
-
-> blank spaces are shorten.
-
-log2(9\*1024\*1024/(16+8))=**18.58** in 16 bytes/element  
-log2(9\*1024\*1024/(32+8))=**17.85** in 32 bytes/element  
-log2(9\*1024\*1024/(64+8))=**17.00** in 64 bytes/element  
+CPU of My PC is AMD FX-8300 which has 10MiB cache:
+L2 cache is 2MiB/2CPU and L3 cache is 8MiB/8CPU.
+Size of a pointer is 8 bytes.  
+log2(10\*1024\*1024/(16+8))=**18.7** in 16 bytes/element  
+log2(10\*1024\*1024/(32+8))=**18.0** in 32 bytes/element  
+log2(10\*1024\*1024/(64+8))=**17.2** in 64 bytes/element  
 I guess that when all of data can't stay in cache memory,
 memory stall comes up and performance falls.
 On the contrary,
