@@ -147,7 +147,7 @@ hybrid quicksort called by **-q** option.
 [merge_pointer](https://github.com/leorge/qmisort/blob/master/merge_sort.c)
 : Indirect merge sort called by **-I m** option.  
 
-The following chart exhibits performance in various N.
+The following chart exhibits relative performance in various N.
 X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
