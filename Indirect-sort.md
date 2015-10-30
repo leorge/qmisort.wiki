@@ -105,7 +105,7 @@ because partition is shrunk enough for cache memory after several divisions.
 **Space locality** is an advantage of array sort to indirect sort.  
 
 If an external benchmark tool works to measure performances,
-it shares cache memory thus indirect sort might rise at another point by
+it shares cache memory thus indirect sort may rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).  
 <!-- http://www.cpu-world.com/CPUs/Bulldozer/AMD-FX-Series%20FX-8300.html -->
 <!-- Reference :  
