@@ -91,8 +91,8 @@ The following table exhibits boundary in various N.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
-Thus, cache size is 10Mib:10\*1024\*1024=**10485760**.
-Pointer size is sizeof(void \*)=**8**.
+Thus, cache size is 10Mib=10\*1024\*1024=**10485760** bytes.
+Pointer size is sizeof(void \*)=**8** bytes.
 
      16    32    64    128   256   512  1024 [bytes/element]
     ----  ----  ----  ----  ----  ----  ----
@@ -101,7 +101,7 @@ Pointer size is sizeof(void \*)=**8**.
 
 On the contrary,
 array sort is flat while element size is small,
-because partition is shrunk enough for cache memory after several divisions.  
+because partition is shrunk enough for cache memory after several divisions.
 **Space locality** is an advantage of array sort to indirect sort.  
 
 If an external benchmark tool works to measure performances,
