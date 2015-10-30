@@ -87,7 +87,7 @@ However indirect sort rises
 when **N > 2^18** in **16** and **32** bytes/element,
 and when **N > 2^17** in **64** bytes/element,
 this is a disadvantage.
-The reason is size of cache memory.
+The reason is size of cache memory.  
 My PC has 9MiB cache and size of a pointer is 8 bytes.
 
     $ sudo lshw -short | grep memory
