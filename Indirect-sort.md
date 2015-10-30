@@ -9,11 +9,11 @@ The procedure is below.
 
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
 holds a memory address of an array element A[x].
-The memory address is provided in the following calculating formula.
+The memory address is calculated in the following formula.
 
     base_address_of_A + element_size * offset_x.
 A pointer holds the result of calculation,
-thus an access with \*p is faster than A[x].
+thus memory access with a pointer \*p is faster than A[x].
 Size of a pointer does not depend on size of an array element,
 thus indirect sort is suitable for large element array.  
 
@@ -34,8 +34,8 @@ function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
 -D 0 option inhibits quick_random() to randomize,
 thus any random numbers are reset to 0.5,
 and entirely the middle elements are chosen as a pivot.
-Therefore the number of calls and comparisons are equal each together.
-However the number of copies in quick_pmiddle() is reduced to nearly N(=100000).  
+Therefore the number of copies in quick_pmiddle() is reduced to nearly N(=100000),
+although the number of calls and comparisons are equal each together.
 
 Behavior of indirect sort is below.  
 
@@ -45,19 +45,19 @@ Behavior of indirect sort is below.
                           &a points the 1st element, &b points the 4th element.
                           &c points the 2nd element, &d points the 3rd element.
     ( a,  c,  d,  b)      The 1st destination is the 1st position in the array.
-                          Pick up the 1st index '&a' that points the 1st
-                          position, that is the destination, thus do nothing.
+                          Pick up the 1st index '&a' it points the 1st
+                          position, it is the destination, thus do nothing.
     ( a,  -,  d,  b) {c}  Next destination is the 2nd position. Pick up the
-                          2nd index '&b' that does not points the destination,
+                          2nd index '&b' it does not points the destination,
                           thus save the 2nd element 'c' to a temporary area {},
                           then the 2nd position becomes a hole '-'.
     ( a,  b,  d,  -) {c}  Picked up index '&b' points the 4th position, thus
                           fill the hole with the 4th element 'b', then the 4th
                           position becomes a next hole.
-    ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position that is not
+    ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position it is not
                           the destination, thus fill the hole with the 3rd
                           element 'd', then the 3rd position becomes a next hole.
-    ( a,  b,  c,  d) {-}  3rd index '&c' points the 2nd position that is the
+    ( a,  b,  c,  d) {-}  3rd index '&c' points the 2nd position it is the
                           destination, thus restore saved 'c' to the hole.
     ( a,  b,  c,  d)      Next destination is the 3rd position. The 3rd index
                           '&c' points the destination, thus do nothing.
@@ -66,7 +66,7 @@ Behavior of indirect sort is below.
     [ ]                   Discard the index.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
-The following charts exhibits performance in various element size and N
+The following charts exhibits relative performance in various element size and N
 to compare array sort and indirect sort.
 X axis is log2(N).
 Y axis is normalized **elapsed time / *n*log2(*n*)** 
