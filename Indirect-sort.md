@@ -82,24 +82,28 @@ X axis is log2(N).
 
 quick_pmiddle is faster than quick_random as expected
 if a size of element is larger than 256 bytes,
-this is an advantage of indirect sort to array sort.
-However indirect sort rises
-when **N > 2^18** in **16** and **32** bytes/element,
-and when **N > 2^17** in **64** bytes/element,
-this is a disadvantage.
-The reason is size of cache memory as below.  
+this is an advantage of indirect sort to array sort.  
+However line of indirect sort rises if N is large.
+I guess the reason is size of cache memory;
+when whole data overflows from cache memory,
+memory stall comes up and the performance falls.
+The following table exhibits boundary in various N.
+The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
-Size of a pointer is 8 bytes.  
-log2(10\*1024\*1024/(16+8))=**18.7** in 16 bytes/element  
-log2(10\*1024\*1024/(32+8))=**18.0** in 32 bytes/element  
-log2(10\*1024\*1024/(64+8))=**17.2** in 64 bytes/element  
-I guess that when all of data can't stay in cache memory,
-memory stall comes up and performance falls.
+Thus, cache size is 10Mib:10\*1024\*1024=**10485760**.
+Pointer size is sizeof(void \*)=**8**.
+
+     16    32    64    128   256   512  1024 [bytes/element]
+    ----  ----  ----  ----  ----  ----  ----
+    18.7  18.0  17.2  16.2  15.3  14.3  13.3
+
+
 On the contrary,
 array sort is flat while element size is small,
-because partition is shrunk enough for cache memory after several divisions.
-**Space locality** is a merit of array sorting quicksort.  
+because partition is shrunk enough for cache memory after several divisions.  
+**Space locality** is an advantage of array sort to indirect sort.  
+
 If an external benchmark tool works to measure performances,
 it shares cache memory thus indirect sort might rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).  
