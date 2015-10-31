@@ -1,4 +1,36 @@
 [**Rewriting now**]  
+In quicksort, efficiency is decreased when N decreased.
+This is an demerit of quicksort.
+The following table is the rate of division.
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -l 1 -D 3 -V 2 |
+    > src/rate.awk | expand -t 5
+    quick_random()
+         0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
+    00   1083                                              517
+    01   249            229       594       215            
+    02   129  26   107  195  134  189  136  77   141  9    
+    03   20   55   58   113  112  105  94   80   56   35   
+    04   8    34   41   68   72   59   66   51   44   10   1
+    05   1    18   28   40   39   34   35   25   24   7    1
+    06   2    5    5    24   24   19   14   12   14   5    
+    07        2    6    9    8    9    11   8    7    1    
+    08   2    2    2    4    2    4    5    2    3    1    
+    09        2         1    3         5    5    5    1    1
+    10             1         1    3              1         
+    11                  1    1    1              1         
+    12                  1                   1              
+    13                  1                                  
+I think that hybrid sort with another sorting algorithm is better than entire quicksort.
+
+because
+merge sort is not so degraded by worst input data,
+comparisons of merge sort is less than quicksort in random data,
+demerit of merge sort is not a critical defect if N is small.
+Demerit of quicksort is not appeared while N is large.
+Quicksort and merge sort is complementary to each other.
+
+
 [Merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 divides an array to two half sub-array recursively until a sub-array contains 1 element.
 then merges back divided two sub-array choosing less element of them repeatedly.
