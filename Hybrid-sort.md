@@ -1,3 +1,4 @@
+[**Rewriting now**]  
 [Merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 divides an array to two half sub-array recursively until a sub-array contains 1 element.
 then merges back divided two sub-array choosing less element of them repeatedly.
