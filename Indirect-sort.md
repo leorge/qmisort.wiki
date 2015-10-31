@@ -26,11 +26,11 @@ The following test compares indirect sort and array sort.
     quick_pmiddle(*) usec = 64000 call = 63043 compare = 1952077 copy = 100010
 > [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
 Pointer sorting quicksort called by **-I q** option.
-Pivot is the middle element.  
+Pivot is the middle element.
 In this project,
 function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
 
-The number of copies in quick_pmiddle() is reduced to nearly N(=100000),
+The number of copies in quick_pmiddle() is reduced to nearly N,
 although the number of calls and comparisons are equal each together.
 -D 0 option inhibits quick_random() to randomize,
 thus any random numbers are reset to 0.5,
