@@ -1,4 +1,3 @@
-[**editing now**]  
 Indirect sort reduces the number of copies to about N.
 The procedure is below.
 
