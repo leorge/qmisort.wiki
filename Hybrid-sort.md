@@ -21,7 +21,7 @@ The following table is the rate of division.
     12                  1                   1              
     13                  1                                  
 This is an demerit of quicksort.
-I think that hybrid sort with another sorting algorithm is better than entire quicksort.  
+Thus, hybrid sort with another sorting algorithm is better than entire quicksort.  
 
 merge sort is not so degraded by worst input data,
 comparisons of merge sort is less than quicksort in random data,
