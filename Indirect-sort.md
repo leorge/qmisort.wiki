@@ -1,10 +1,10 @@
 Indirect sort reduces the number of copies to about N.
 The procedure is below.
 
-1. Create an array of pointers to each array element.
-1. Sort the array (pointer sort).
+1. Create an index consist of pointers to each array element.
+1. Sort the index.
 1. Reorder the array elements by cyclic permutation.
-1. Discard the array of pointers.
+1. Discard the index.
 
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
 holds a memory address of an array element A[x].
@@ -16,7 +16,7 @@ thus memory access with a pointer \*p is faster than A[x].
 Size of a pointer does not depend on size of an array element,
 thus indirect sort is suitable for large element array.  
 
-The following test compares indirect sort and array sort.
+The following test compares indirect sort to array sort.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -rC r -D 0 -I q -V 1
     arguments : -N 100000 -rC r -D 0 -I q -V 1
@@ -24,7 +24,7 @@ The following test compares indirect sort and array sort.
     quick_random()   usec = 58448 call = 63043 compare = 1952077 copy = 878141
     quick_pmiddle(*) usec = 64000 call = 63043 compare = 1952077 copy = 100010
 > [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
-Pointer sorting quicksort called by **-I q** option.
+Indirect sorting quicksort called by **-I q** option.
 Pivot is the middle element.  
 In this project,
 function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
@@ -37,30 +37,29 @@ and entirely the middle elements are chosen as a pivot.
 
 Behavior of indirect sort is below.  
 
-    ( a,  c,  d,  b)      Input array enclosed in parentheses.
-    [&a, &c, &d, &b]      Create an index enclosed in square brackets.
-    [&a, &b, &c, &d]      Sort the index.
-                          &a points the 1st element, &b points the 4th element.
-                          &c points the 2nd element, &d points the 3rd element.
-    ( a,  c,  d,  b)      The 1st destination is the 1st position in the array.
-                          Pick up the 1st index '&a' it points the 1st
-                          position, it is the destination, thus do nothing.
-    ( a,  -,  d,  b) {c}  Next destination is the 2nd position. Pick up the
-                          2nd index '&b' it does not points the destination,
-                          thus save the 2nd element 'c' to a temporary area {},
-                          then the 2nd position becomes a hole '-'.
-    ( a,  b,  d,  -) {c}  Picked up index '&b' points the 4th position, thus
-                          fill the hole with the 4th element 'b', then the 4th
-                          position becomes a next hole.
-    ( a,  b,  -,  d) {c}  4th index '&d' points the 3rd position it is not
-                          the destination, thus fill the hole with the 3rd
-                          element 'd', then the 3rd position becomes a next hole.
-    ( a,  b,  c,  d) {-}  3rd index '&c' points the 2nd position it is the
-                          destination, thus restore saved 'c' to the hole.
-    ( a,  b,  c,  d)      Next destination is the 3rd position. The 3rd index
-                          '&c' points the destination, thus do nothing.
-    ( a,  b,  c,  d)      Next destination is the 4th position. The 4th index
-                          '&d' points the destination, thus do nothing.
+    ( A,  C,  D,  B)      Input array enclosed in parentheses.
+    [&A, &C, &D, &B]      Create an index enclosed in square brackets.
+    [&A, &B, &C, &D]      Sort the index.
+                          &A points the 1st element, &B points the 4th element.
+                          &C points the 2nd element, &D points the 3rd element.
+    ( A,  C,  D,  B)      Pickup the 1st pointer &A which points the 1st element,
+                          thus do nothing.
+    ( A,  -,  D,  B) {C}  Pickup the 2nd pointer &B which does not points the
+                          2nd element, thus save the 2nd element C to a temporary
+                          area {}, then the 2nd position becomes a hole '-'.
+    ( A,  B,  D,  -) {C}  Picked up &B points the 4th element,
+                          thus move the 4th element B to the hole,
+                          then the 4th position becomes a next hole.
+    ( A,  B,  -,  D) {C}  4th pointer &D points the 3rd element,
+                          thus move the 3rd element D to the hole,
+                          then the 3rd position becomes a next hole.
+    ( A,  B,  C,  D) {-}  3rd pointer &C points the 2nd element,
+                          it is the destination,
+                          thus restore saved C to the hole.
+    ( A,  B,  C,  D)      Pick up the 3rd pointer &C which points the 3rd element,
+                          thus do nothing.
+    ( A,  B,  C,  D)      Pick up the 4th pointer &D which points the 4th element,
+                          thus do nothing.
     [ ]                   Discard the index.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
