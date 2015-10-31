@@ -5,21 +5,21 @@ As a result, a merged array is sorted.
 
 Simple merge sort duplicates source array and use them alternately as below.
 
-    A : (c, d, b, a)      source array A
+    A : (c, d, b, a)      Source array A
 
-    A : (c, d, b, a)      duplicate and divide A to B
+    A : (c, d, b, a)      Duplicate and divide A to B
     B : (c, d), (b, a)
 
     A : (c), (d), (b, a)
-    B : (c, d), (b, a)    divide (c, d) in B to A
+    B : (c, d), (b, a)    Divide (c, d) in B to A
 
-    A : (c), (d), (b, a)  move (c) in A to B
-    B : (c, d), (b, a)    append (d) in A to B
+    A : (c), (d), (b, a)  Move (c) in A to B
+    B : (c, d), (b, a)    Append (d) in A to B
 
     A : (-, -), (b), (a)
     B : (c, d), (b, a)    Divide (b, a) in B to A
 
-    A : (-, -), (b), (a)  move (b) in B to A
+    A : (-, -), (b), (a)  Move (b) in B to A
     B : (c, d), (a, b)    Append (a) in B to A.
 
     A : (-, -, -, -)      Move (a) in B to A.
