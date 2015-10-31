@@ -26,7 +26,7 @@ The following test compares indirect sort and array sort.
     quick_pmiddle(*) usec = 64000 call = 63043 compare = 1952077 copy = 100010
 > [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
 Pointer sorting quicksort called by **-I q** option.
-Pivot is the middle element.
+Pivot is the middle element.  
 In this project,
 function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
 
@@ -86,7 +86,7 @@ However line of indirect sort rises if N is large.
 I guess the reason is size of cache memory.
 when whole data cannot stay in cache memory,
 memory stall comes up and the performance falls.
-The following table exhibits boundary in various N.
+The following table exhibits boundaries in various N.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
@@ -96,7 +96,7 @@ Pointer size is sizeof(void \*)=**8** bytes.
      16    32    64    128   256   512  1024 [bytes/element]
     ----  ----  ----  ----  ----  ----  ----
     18.7  18.0  17.2  16.2  15.3  14.3  13.3
-
+Rising points are around the boundaries.
 
 On the contrary,
 array sort is flat while element size is small,
