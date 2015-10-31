@@ -86,7 +86,7 @@ However line of indirect sort rises if N is large.
 I guess the reason is size of cache memory.
 when whole data cannot stay in cache memory,
 memory stall comes up and the performance falls.  
-The following table exhibits boundaries in various N.
+The following table exhibits the boundaries in various N.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
