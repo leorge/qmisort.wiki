@@ -85,7 +85,7 @@ if a size of element is larger than 256 bytes,
 this is an advantage of indirect sort to array sort.  
 However line of indirect sort rises if N is large.
 I guess the reason is size of cache memory.
-when whole data overflows from cache memory,
+when whole data cannot stay in cache memory,
 memory stall comes up and the performance falls.
 The following table exhibits boundary in various N.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
