@@ -25,7 +25,7 @@ The following table exhibits efficiency by the rate of division in quick_random(
 > -l 8 option is different from the table in a
 [former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
-Therefore, hybrid sort with another sorting algorithm is better than entire quicksort.
+Therefore, hybrid sort with another sorting algorithm is better than entire quicksort.  
 I suggest to switch quicksort to
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 because they are complementary to each other as below.
