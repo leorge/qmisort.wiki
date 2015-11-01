@@ -83,7 +83,8 @@ quick_pmiddle is faster than quick_random
 if a size of element is larger than 256 bytes as expected.
 However line of indirect sort rises if N is small
 although line of array sort is flat.
-I guess the reason is cache memory:
+I guess the reason is
+[cache memory](https://en.wikipedia.org/wiki/CPU_cache):
 when whole data cannot stay in cache memory,
 memory stall comes up and the performance falls.  
 The following table exhibits the maximum N to stay in cache memory in various element size.
