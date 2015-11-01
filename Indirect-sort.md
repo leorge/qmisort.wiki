@@ -63,8 +63,9 @@ Behavior of indirect sort is below.
     [ ]                   Discard the index.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
-The following charts exhibits relative performance in various element size and N
-to compare array sort and indirect sort.
+The following charts exhibits relative performance
+to compare array sort and indirect sort
+in various element size and N.
 Y axis is normalized **elapsed time / *n*log2(*n*)** 
 where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.
 X axis is log2(N).  
