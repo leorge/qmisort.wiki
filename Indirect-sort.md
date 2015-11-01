@@ -84,9 +84,9 @@ if a size of element is larger than 256 bytes as expected.
 However line of indirect sort rises if N is small
 although line of array sort is flat.
 I guess the reason is cache memory:
-when whole data cannot hold in cache memory,
+when whole data cannot stay in cache memory,
 memory stall comes up and the performance falls.  
-The following table exhibits the maximum N to hold in cache memories in various element size.
+The following table exhibits the maximum N to stay in cache memory in various element size.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
