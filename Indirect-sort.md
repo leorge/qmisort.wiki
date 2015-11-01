@@ -77,14 +77,14 @@ X axis is log2(N).
 ![indirect1024](https://github.com/leorge/qmisort/wiki/images/indirect1024.png)    
 > [Data](https://github.com/leorge/qmisort/wiki/text/indirect).  
 
-quick_pmiddle is faster than quick_random as expected
-if a size of element is larger than 256 bytes,
-this is an advantage of indirect sort to array sort.  
-However line of indirect sort rises if N is large.
-I guess the reason is size of cache memory.
+quick_pmiddle is faster than quick_random
+if a size of element is larger than 256 bytes as expected.
+However line of indirect sort rises if N is small
+although line of array sort is flat.
+I guess the reason is cache memory:
 when whole data cannot stay in cache memory,
 memory stall comes up and the performance falls.  
-The following table exhibits the boundaries in various N.
+The following table exhibits the boundary of N to overflow the cache memory in various size of element.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
@@ -94,10 +94,10 @@ Pointer size is sizeof(void \*)=**8** bytes.
      16    32    64    128   256   512  1024 [bytes/element]
     ----  ----  ----  ----  ----  ----  ----
     18.7  18.0  17.2  16.2  15.3  14.3  13.3
-Rising points are around the boundaries.
+Rising points in the charts above are around the boundaries.
 
 On the contrary,
-array sort is flat while element size is small,
+lines of array sort is flat while element size is small,
 because partition is shrunk enough for cache memory after several divisions.
 **Space locality** is an advantage of array sort to indirect sort.  
 
