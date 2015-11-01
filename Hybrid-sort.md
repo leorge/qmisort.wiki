@@ -1,6 +1,7 @@
 [**Rewriting now**]  
-In quicksort, efficiency is decreased when N is small.
-This is an demerit of quicksort.
+In quicksort, efficiency is decreased when N is small
+if a pivot is median of several elements.
+This is a demerit of quicksort.
 The following table exhibits efficiency by the rate of division in quick_random().
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 8 -D 3 -V 2 |
@@ -30,8 +31,8 @@ I suggest to switch quicksort to
 because they are complementary to each other as below.
 
 Merge sort divides an array to two half sub-array recursively until a sub-array contains 1 element.
-then merges back divided two sub-array choosing less element of them repeatedly.
-As a result, a merged array is sorted.
+then merges back divided two sub-array choosing less element of them iteratively.
+As a result, the merged array is sorted.
 
 Simple merge sort duplicates source array and use them alternately as below.
 
