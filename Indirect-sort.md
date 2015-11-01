@@ -44,9 +44,9 @@ Behavior of indirect sort is below.
                           &C points the 2nd element, &D points the 3rd element.
     ( A,  C,  D,  B)      Pickup the 1st pointer &A which points the 1st
                           element, thus do nothing.
-    ( A,  -,  D,  B) {C}  Pickup the 2nd pointer &B which doesn't points the 2nd
-                          element, thus save the 2nd element C to a temporary
-                          area {}, then the 2nd position becomes a hole '-'.
+    ( A,  -,  D,  B) {C}  Pickup the 2nd pointer &B which doesn't points the
+                          2nd element, thus save the 2nd element C to {},
+                          then the 2nd position becomes a hole '-'.
     ( A,  B,  D,  -) {C}  Picked up &B points the 4th element,
                           thus move the 4th element B to the hole,
                           then the 4th position becomes a next hole.
