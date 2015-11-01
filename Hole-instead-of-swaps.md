@@ -7,7 +7,7 @@ Behavior of the simplest conventional quicksort is below.
 
     (C, A, D, B)    Input array. Pivot is the first element C.
     (C, A, B, D)    Search a greater element from the 2nd position and find D.
-                    Search a less element from the last position and find B.
+                    Search a lesser element from the last position and find B.
                     Swap D and B.
     (B, A, C, D)    All of elements are checked then swap B and the pivot C.
     (B, A), C, (D)  Divide the array to 2 partitions and the pivot.
@@ -20,7 +20,7 @@ I devised to use a **hole** instead of swaps.
 When an element moved away,
 the position is regarded as a empty hole
 like a positive hole in the electric current.
-A greater or less element moves to a hole alternately,
+A greater or lesser element moves to a hole alternately,
 then the hole appears moving.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.
