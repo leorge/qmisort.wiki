@@ -91,7 +91,7 @@ The following table exhibits the maximum N to stay in CPU cache in various eleme
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
-Thus, cache size is 10Mib=10\*1024\*1024=**10485760** bytes.
+Thus, cache size is 10MiB=10\*1024\*1024=**10485760** bytes.
 Pointer size is **8** bytes in 64 bits application program.
 
      16    32    64    128   256   512  1024 [bytes/element]
