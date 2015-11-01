@@ -44,8 +44,8 @@ Behavior of indirect sort is below.
                           &C points the 2nd element, &D points the 3rd element.
     ( A,  C,  D,  B)      Pickup the 1st pointer &A which points the 1st element,
                           thus do nothing.
-    ( A,  -,  D,  B) {C}  Pickup the 2nd pointer &B which does not points the
-                          2nd element, thus save the 2nd element C to a temporary
+    ( A,  -,  D,  B) {C}  Pickup the 2nd pointer &B which doesn't points the 2nd
+                          element, thus save the 2nd element C to a temporary
                           area {}, then the 2nd position becomes a hole '-'.
     ( A,  B,  D,  -) {C}  Picked up &B points the 4th element,
                           thus move the 4th element B to the hole,
@@ -56,10 +56,10 @@ Behavior of indirect sort is below.
     ( A,  B,  C,  D) {-}  3rd pointer &C points the 2nd element,
                           it is the destination,
                           thus restore saved C to the hole.
-    ( A,  B,  C,  D)      Pick up the 3rd pointer &C which points the 3rd element,
-                          thus do nothing.
-    ( A,  B,  C,  D)      Pick up the 4th pointer &D which points the 4th element,
-                          thus do nothing.
+    ( A,  B,  C,  D)      Pick up the 3rd pointer &C which points the 3rd
+                          element, thus do nothing.
+    ( A,  B,  C,  D)      Pick up the 4th pointer &D which points the 4th
+                          element, thus do nothing.
     [ ]                   Discard the index.
 Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.  
 
