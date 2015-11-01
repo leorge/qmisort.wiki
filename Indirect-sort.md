@@ -7,12 +7,11 @@ The procedure is below.
 1. Discard the index.
 
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
-points an array element A[x].
-The memory address is calculated in the following formula.
+holds an memory address of array element A[x].
+That is calculated in the following formula.
 
     base_address_of_A + element_size * offset_x.
-A pointer holds the result of calculation,
-thus memory access with a pointer \*p is faster than A[x].
+Thus memory access with a pointer \*p is faster than A[x].  
 Size of a pointer does not depend on size of an array element,
 thus indirect sort is suitable for large element array.  
 
@@ -26,14 +25,15 @@ The following test compares indirect sort to array sort.
 > [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
 Indirect sorting quicksort called by **-I q** option.
 Pivot is the middle element.  
+-D 0 option inhibits quick_random() to randomize,
+thus any random numbers are reset to 0.5,
+and entirely the middle elements are chosen as a pivot.
 In this project,
 function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
 
 The number of copies in quick_pmiddle() is reduced to nearly N,
 although the number of calls and comparisons are equal each together.
--D 0 option inhibits quick_random() to randomize,
-thus any random numbers are reset to 0.5,
-and entirely the middle elements are chosen as a pivot.
+Note that quick_random() is faster than quick_pmiddle() at a glance.
 
 Behavior of indirect sort is below.  
 
