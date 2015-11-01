@@ -100,9 +100,8 @@ The number of comparisons for random data is less than above.
     merge_sort() usec = 345 call = 1023 compare = 8958 copy = 9981
     mean = 8953	esd = 13	  0 %
 The numbers of copies and calls are decreased from the worst case,
-but not so different.
-In the number of comparisons,
-the worst case is only 3% increased from random case: 9217/8953=1.03.
+however they are not so different.
+The number of comparisons in the worst case increases only 3% from a random case: 9217/8953=1.03.
 Thus merge sort appears inefficient.  
 However, the number of comparisons in merge sort is less than quicksort for random data,
 
@@ -115,18 +114,17 @@ However, the number of comparisons in merge sort is less than quicksort for rand
     qsort_med3()   usec = 56678 call = 63508 compare = 1883838 copy = 1365357
     quick_hole()   usec = 48343 call = 69499 compare = 2033262 copy = 804642
     quick_random() usec = 52419 call = 62401 compare = 1777103 copy = 896035
-The number of comparisons in merge sort is the least.  
+The number of comparisons in merge sort is the least.
+This is an advantage of merge sort to quicksort.
 
-Merge sort has 2 **disadvantages** to quicksort.  
-Space complexity of quicksort is *O*(log(*n*)).
-On the other hand,
+However, merge sort has 2 **disadvantages** to quicksort.  
+Space complexity of quicksort is *O*(log(*n*)),
+on the other hand,
 space complexity of merge sort is *O*(*n*) because the input array is duplicated.
-
-The number of copies in merge sort is much more than in quicksort.
+Another disadvantage is the number of copies.
 In quicksort, probability of copies after comparisons is about 0.5.
-In merge sort, copies are comparisons + calls.
-This is another **disadvantage** of merge sort.
-Therefore, I think that
+In merge sort, copies are comparisons + calls.  
+Therefore,
 [**indirect sort**](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 is suitable for merge sort in C language.
 Because indirect sort reduce the number of copies,
