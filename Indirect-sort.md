@@ -79,8 +79,8 @@ X axis is log2(N).
 ![indirect1024](https://github.com/leorge/qmisort/wiki/images/indirect1024.png)    
 > [Data](https://github.com/leorge/qmisort/wiki/text/indirect).  
 
-quick_pmiddle is faster than quick_random
-if a size of element is larger than 256 bytes as expected.
+quick_pmiddle() is faster than quick_random as expected
+if the element size is larger than 256 bytes.
 However line of indirect sort rises if N is small
 although line of array sort is flat.
 I guess the reason is
@@ -89,7 +89,9 @@ when whole data cannot stay in CPU cache,
 memory stall comes up and the performance falls.  
 The following table exhibits the maximum N to stay in CPU cache in various element size.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
-CPU of My PC is AMD FX-8300 which has 10MiB cache:
+CPU of My PC is
+[AMD FX-8300](http://www.cpu-world.com/CPUs/Bulldozer/AMD-FX-Series%20FX-8300.html)
+which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
 Thus, cache size is 10MiB=10\*1024\*1024=**10485760** bytes.
 Pointer size is **8** bytes in 64 bits application program.
@@ -107,7 +109,6 @@ because partition is shrunk enough for CPU cache after several divisions.
 If an external benchmark tool works to measure performances,
 it shares CPU cache thus indirect sort may rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).  
-<!-- http://www.cpu-world.com/CPUs/Bulldozer/AMD-FX-Series%20FX-8300.html -->
 <!-- Reference :  
 [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth).
 The Art of Computer Programming,
