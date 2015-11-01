@@ -1,8 +1,6 @@
 [**Rewriting now**]  
-In quicksort, efficiency is decreased when N is small
-if a pivot is median of several elements.
-This is a demerit of quicksort.
-The following table exhibits efficiency by the rate of division in quick_random().
+Quicksort decrease efficiency when N is small and a pivot is median of several elements.  
+The following table exhibits the efficiency by the rate of division in quick_random().
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 8 -D 3 -V 2 |
     > src/rate.awk | expand -t 5
@@ -25,44 +23,42 @@ The following table exhibits efficiency by the rate of division in quick_random(
 > -l 8 option is different from the table in a
 [former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
-Therefore, hybrid sort with another sorting algorithm is better than entire quicksort.  
-I suggest to switch quicksort to
+Therefore, I suggest to switch to
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-because they are complementary to each other as below.
+because quicksort and merge sort are complementary to each other as below.
 
-Merge sort divides an array to two half sub-array recursively until a sub-array contains 1 element.
-then merges back divided two sub-array choosing less element of them iteratively.
+Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
+then merges back divided two sub-arrays choosing lesser element of them iteratively.
 As a result, the merged array is sorted.
 
 Simple merge sort duplicates source array and use them alternately as below.
 
-    A : (c, d, b, a)      Source array A
+    A : (c, d, b, a)      Source array A.
 
-    A : (c, d, b, a)      Duplicate and divide A to B
+    A : (c, d, b, a)      Duplicate and divide A to B.
     B : (c, d), (b, a)
 
     A : (c), (d), (b, a)
-    B : (c, d), (b, a)    Divide (c, d) in B to A
+    B : (c, d), (b, a)    Divide (c, d) in B to A.
 
-    A : (c), (d), (b, a)  Move (c) in A to B
-    B : (c, d), (b, a)    Append (d) in A to B
+    A : (c), (d), (b, a)  Move (c) in A to B,
+    B : (c, d), (b, a)    append (d) in A to B.
 
     A : (-, -), (b), (a)
-    B : (c, d), (b, a)    Divide (b, a) in B to A
+    B : (c, d), (b, a)    Divide (b, a) in B to A.
 
-    A : (-, -), (b), (a)  Move (b) in B to A
-    B : (c, d), (a, b)    Append (a) in B to A.
+    A : (-, -), (b), (a)  Move (b) in B to A,
+    B : (c, d), (a, b)    append (a) in B to A.
 
-    A : (-, -, -, -)      Move (a) in B to A.
-    B : (c, d), (a, b)    Append (b), (c, d) in B to A
+    A : (-, -, -, -)      Move (a) in B to A,
+    B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
-    A : (a, b, c, d)      Discard B
+    A : (a, b, c, d)      Discard B.
 Note that no elements moves while dividing.  
-In merging,
-when a sub-array empties,
+When a sub-array empties,
 another sub-array is appended to the merged array without comparison.
-Thus, if a single element is remained in every merging,
-the number of comparisons becomes maximum.
+Thus, if a single element is remained in every merge,
+the number of comparisons is maximum.
 
     $ src/merge.pl 8 | xargs echo
     7 3 5 1 6 2 4 0
@@ -73,15 +69,19 @@ the number of comparisons becomes maximum.
 > [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 perl script to generate data to maximize the number of comparisons.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-merge sort called by -m option.  
+merge sort called by **-m** option.  
 
-The depth of recursion is 10 and N=2^10=1024,
-thus the number of copies is 1024*10=10240 --(A).
-The number of remained single element is equal to the number of calls 1023 --(B).
-They append to a merged array without comparison,
-therefore the number of comparisons is A-B = 10240-1023 = 9217.
-The number of calls is N-1 because a partitioning is
-equal to inserting a gap between 2 elements.
+In this case, all of the numbers of times are calculable.
+The number of copies is 1024*10=10240 --(A) as above,
+because all of elements are copied to another array in every recursive calls,
+and the depth of recursion is 10 and N=1024.
+The number of calls is N-1 = 1023 --(B) as above,
+because every recursive call divides an array,
+it equals to insert a gap between 2 elements.
+The number of comparisons is (A)-(B) = 10240-1023 = 9217 as above,
+because a remained single element moves without comparison,
+it equals to the number of merges in every recursive calls,
+thus it equals to the number of recursive calls.
 
 The number of comparisons for random data is less than above.
 
