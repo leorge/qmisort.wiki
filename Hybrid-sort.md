@@ -1,5 +1,5 @@
 [**Rewriting now**]  
-In quicksort, efficiency is decreased when N decreased.
+In quicksort, efficiency is decreased when N is small.
 This is an demerit of quicksort.
 The following table exhibits efficiency by the rate of division in quick_random().
 
