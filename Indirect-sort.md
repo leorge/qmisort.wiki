@@ -84,10 +84,10 @@ if a size of element is larger than 256 bytes as expected.
 However line of indirect sort rises if N is small
 although line of array sort is flat.
 I guess the reason is
-[cache memory](https://en.wikipedia.org/wiki/CPU_cache):
-when whole data cannot stay in cache memory,
+[CPU cache](https://en.wikipedia.org/wiki/CPU_cache):
+when whole data cannot stay in CPU cache,
 memory stall comes up and the performance falls.  
-The following table exhibits the maximum N to stay in cache memory in various element size.
+The following table exhibits the maximum N to stay in CPU cache in various element size.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
@@ -101,11 +101,11 @@ Rising points in the charts above are around them.
 
 On the contrary,
 lines of array sort is flat while element size is small,
-because partition is shrunk enough for cache memory after several divisions.
+because partition is shrunk enough for CPU cache after several divisions.
 **Space locality** is an advantage of array sort to indirect sort.  
 
 If an external benchmark tool works to measure performances,
-it shares cache memory thus indirect sort may rise at another point by
+it shares CPU cache thus indirect sort may rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).  
 <!-- http://www.cpu-world.com/CPUs/Bulldozer/AMD-FX-Series%20FX-8300.html -->
 <!-- Reference :  
