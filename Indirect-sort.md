@@ -7,7 +7,7 @@ The procedure is below.
 1. Discard the index.
 
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
-holds a memory address of an array element A[x].
+points an array element A[x].
 The memory address is calculated in the following formula.
 
     base_address_of_A + element_size * offset_x.
