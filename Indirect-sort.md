@@ -85,7 +85,7 @@ although line of array sort is flat.
 I guess the reason is cache memory:
 when whole data cannot stay in cache memory,
 memory stall comes up and the performance falls.  
-The following table exhibits the boundary of N to overflow the cache memory in various size of element.
+The following table exhibits the boundary of N to overflow the cache memory in various element size.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
