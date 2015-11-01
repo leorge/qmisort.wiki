@@ -1,7 +1,7 @@
 Indirect sort reduces the number of copies to about N.
 The procedure is below.
 
-1. Create an index consist of pointers to each array element.
+1. Create an index which consists of pointers to each array element.
 1. Sort the index.
 1. Reorder the array elements by cyclic permutation.
 1. Discard the index.
@@ -11,7 +11,7 @@ holds an memory address of array element A[x].
 That is calculated in the following formula.
 
     base_address_of_A + element_size * offset_x.
-Thus memory access with a pointer \*p is faster than A[x].  
+Thus memory access with a pointer is faster than indexed array.  
 Size of a pointer does not depend on size of an array element,
 thus indirect sort is suitable for large element array.  
 
@@ -34,6 +34,7 @@ function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
 The number of copies in quick_pmiddle() is reduced to nearly N,
 although the number of calls and comparisons are equal each together.
 Note that quick_random() is faster than quick_pmiddle() at a glance.
+That is, the access speed of array sort may be 10 times faster than indirect sort.
 
 Behavior of indirect sort is below.  
 
@@ -83,19 +84,19 @@ if a size of element is larger than 256 bytes as expected.
 However line of indirect sort rises if N is small
 although line of array sort is flat.
 I guess the reason is cache memory:
-when whole data cannot stay in cache memory,
+when whole data cannot hold in cache memory,
 memory stall comes up and the performance falls.  
-The following table exhibits the boundary of N to overflow the cache memory in various element size.
+The following table exhibits the maximum N to hold in cache memories in various element size.
 The calculating formula is **log2(cache_size / (element_size + pointer_size))**.
 CPU of My PC is AMD FX-8300 which has 10MiB cache:
 L2 cache is 2MiB/2core and L3 cache is 8MiB.
 Thus, cache size is 10Mib=10\*1024\*1024=**10485760** bytes.
-Pointer size is sizeof(void \*)=**8** bytes.
+Pointer size is **8** bytes in 64 bits application program.
 
      16    32    64    128   256   512  1024 [bytes/element]
     ----  ----  ----  ----  ----  ----  ----
     18.7  18.0  17.2  16.2  15.3  14.3  13.3
-Rising points in the charts above are around the boundaries.
+Rising points in the charts above are around them.
 
 On the contrary,
 lines of array sort is flat while element size is small,
