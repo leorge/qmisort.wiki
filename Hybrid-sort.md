@@ -23,10 +23,22 @@ The following table exhibits the efficiency by the rate of division.
 > -l 8 option is different from the table in a
 [former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
-Therefore, I suggest to switch algorithm from quicksort to
+Therefore, I suggest to switch algorithm to indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
-when N becomes small,
-because quicksort and merge sort are complementary to each other as below.
+when N becomes small.
+Because the number of comparisons in merge sort is 10% less than quicksort,
+dependency to data sequence is small in merge sort,
+however a simple merge sort requires large space if N is large,
+and the number of copies in merge sort is about 2 times of quicksort.
+Disadvantages of merge sort are reduced by indirect sort.
+
+Differences between merge sort and quicksort in number are below.
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrC l -l 8 -D 3 -V 1
+    arguments : -N 10000 -mrC l -l 8 -D 3 -V 1
+    qsort(3)       usec = 5511 call = 0    compare = 120406 copy = 0
+    merge_sort()   usec = 4389 call = 9999 compare = 120406 copy = 130405
+    quick_random() usec = 3595 call = 6205 compare = 132946 copy = 74885
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
@@ -55,10 +67,19 @@ Simple merge sort duplicates source array and use them alternately as below.
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
-Note that no elements moves while dividing.  
 When a sub-array empties,
 another sub-array is appended to the merged array without comparison.
-Thus, if a single element is remained in every merge,
+Thus, the number of copies is added number of comparisons and calls.
+
+In merge sort, 9999 + 120406 = 130405.
+The number of copies 
+
+However the number of copies of merge sort is about 2 times of quicksort.
+Because probability of copies after comparisons is about 0.5 in quicksort.
+In merge sort, copies are comparisons + calls.  
+
+
+if a single element is remained in every merge,
 the number of comparisons is maximum.
 
     $ src/merge.pl 8 | xargs echo
