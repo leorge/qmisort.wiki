@@ -23,8 +23,9 @@ The following table exhibits the efficiency by the rate of division.
 > -l 8 option is different from the table in a
 [former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
-Therefore, I suggest to switch to
+Therefore, I suggest to switch algorithm from quicksort to
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
+when N becomes small,
 because quicksort and merge sort are complementary to each other as below.
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
