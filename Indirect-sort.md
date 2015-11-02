@@ -33,8 +33,6 @@ function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
 
 The number of copies in quick_pmiddle() is reduced to nearly N,
 although the number of calls and comparisons are equal each together.
-Note that quick_random() is faster than quick_pmiddle() at a glance.
-That is, the access speed of array sort may be 10 times faster than indirect sort.
 
 Behavior of indirect sort is below.  
 
@@ -100,15 +98,14 @@ Pointer size is **8** bytes in 64 bits application program.
     ----  ----  ----  ----  ----  ----  ----
     18.7  18.0  17.2  16.2  15.3  14.3  13.3
 Rising points in the charts above are around them.
-
-On the contrary,
-lines of array sort is flat while element size is small,
-because partition is shrunk enough for CPU cache after several divisions.
-**Space locality** is an advantage of array sort to indirect sort.  
-
 If an external benchmark tool works to measure performances,
 it shares CPU cache thus indirect sort may rise at another point by
 [observer effect](https://en.wikipedia.org/wiki/Observer_effect_(information_technology)).  
+
+On the contrary,
+lines of array sort is flat while element size is small,
+because partition is shrunk into CPU cache after several divisions.
+**Space locality** is an advantage of array sort to indirect sort.  
 <!-- Reference :  
 [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth).
 The Art of Computer Programming,
