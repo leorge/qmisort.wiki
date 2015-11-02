@@ -8,7 +8,7 @@ The procedure is below.
 
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
 holds an memory address of array element A[x].
-That is calculated in the following formula.
+It is calculated in the following formula.
 
     base_address_of_A + element_size * offset_x.
 Thus memory access with a pointer is faster than indexed array.  
