@@ -104,7 +104,7 @@ it shares CPU cache thus indirect sort may rise at another point by
 
 On the contrary,
 lines of array sort is flat while element size is small,
-because partition is shrunk into CPU cache after several divisions.
+because partition is shrunk into CPU cache size after several divisions.
 **Space locality** is an advantage of array sort to indirect sort.  
 <!-- Reference :  
 [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth).
