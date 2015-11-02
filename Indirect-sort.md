@@ -77,8 +77,8 @@ X axis is log2(N).
 ![indirect1024](https://github.com/leorge/qmisort/wiki/images/indirect1024.png)    
 > [Data](https://github.com/leorge/qmisort/wiki/text/indirect).  
 
-quick_pmiddle() is faster than quick_random as expected
-if the element size is larger than 256 bytes.
+If the element size is larger than 256 bytes,
+quick_pmiddle() is faster than quick_random as expected.
 However line of indirect sort rises if N is small
 although line of array sort is flat.
 I guess the reason is
