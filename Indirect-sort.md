@@ -3,7 +3,7 @@ The procedure is below.
 
 1. Create an index which consists of pointers to each array element.
 1. Sort the index.
-1. Reorder the array elements by cyclic permutation.
+1. Reorder the array elements in cyclic permutation.
 1. Discard the index.
 
 A [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))
