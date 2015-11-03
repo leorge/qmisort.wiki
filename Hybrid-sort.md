@@ -23,10 +23,11 @@ The following table exhibits the efficiency by the rate of division.
 > -l 8 option is different from the table in a
 [former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
-I suggest to switch algorithm to indirect
+I suggest to switch algorithm to
+[**indirect**](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 when N becomes small.
-Because the number of comparisons in merge sort is about 15% less than in quicksort,
+Because the number of comparisons in merge sort is about 10% less than in quicksort,
 and dependency of merge sort to the sequence of data is small,
 however a simple merge sort requires large work space if N is large,
 and the number of copies in merge sort is about 2 times in quicksort.
@@ -111,25 +112,6 @@ The number of comparison for random data in average is below.
 The number of comparisons in the worst case is much more than 3% in a random data: 9217/8953=1.03.
 Thus dependency to the sequence of data is small.  
 
-The number of comparisons in merge sort is less than quicksort for random data,
-
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mfd3hrC 3 -D 3 -L 1 -V 1
-    arguments : -N 100000 -mfd3hrC 3 -D 3 -L 1 -V 1
-    qsort(3)       usec = 49476 call = 0     compare = 1536446 copy = 0
-    merge_sort()   usec = 60852 call = 99999 compare = 1536446 copy = 1636445
-    qsort_first()  usec = 63405 call = 64449 compare = 2097821 copy = 1163457
-    qsort_middle() usec = 66384 call = 63733 compare = 2023983 copy = 1361004
-    qsort_med3()   usec = 56678 call = 63508 compare = 1883838 copy = 1365357
-    quick_hole()   usec = 48343 call = 69499 compare = 2033262 copy = 804642
-    quick_random() usec = 52419 call = 62401 compare = 1777103 copy = 896035
-The least number of comparisons in quicksort is 1777103 in quick_random,
-it is an much more than 10% than merge sort: (1 - 1536447 / 1777103) \* 100 = 14 %.
-
-However, merge sort has 2 **disadvantages** to quicksort.  
-Space complexity of quicksort is *O*(log(*n*)),
-on the other hand,
-space complexity of merge sort is *O*(*n*) because the input array is duplicated.
-Another disadvantage is the number of copies.
 In quicksort, probability of copies after comparisons is about 0.5.
 In merge sort, copies are comparisons + calls.  
 Therefore,
