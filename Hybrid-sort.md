@@ -76,7 +76,7 @@ An element moves after comparison,
 and remained element(s) are appended to the merged array without comparison
 when one of sub-array empties.
 Thus the number of copies is added number of comparisons and calls:
-9999 + 120406 = 130405.  
+9999 + 120406 = 130405.
 The number of calls is N-1,
 because every recursive call insert a gap between 2 sub-arrays,
 and finally a source array is divided into individual elements
