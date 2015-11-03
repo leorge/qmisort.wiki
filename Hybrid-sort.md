@@ -113,7 +113,7 @@ The number of comparison for random data in average is below.
     merge_sort() usec = 309 call = 1023 compare = 8971 copy = 9994
     merge_sort() usec = 345 call = 1023 compare = 8958 copy = 9981
     mean = 8953	esd = 13	  0 %
-The number of comparisons in the worst case is more than 3% in a random data: 9217/8953=1.03.
+The number of comparisons in the worst case is 3% more than in a random data: 9217/8953=1.03.
 Thus dependency to the sequence of data is small.  
 
 The following chart exhibits relative performance in various N.
