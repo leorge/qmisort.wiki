@@ -27,19 +27,21 @@ I suggest to switch algorithm to
 [**indirect**](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 when N becomes small.
-Because the number of comparisons in merge sort is about 10% less than in quicksort,
+Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
 and dependency of merge sort to the sequence of data is small,
 however a simple merge sort requires large work space if N is large,
-and the number of copies in merge sort is about 2 times in quicksort.
-Disadvantages of merge sort are reduced in indirect sort and in small N.
-
-Differences between merge sort and quicksort in number are below.
+and the number of copies in merge sort is about 2 times in quicksort as below.
+Disadvantages of merge sort are reduced in indirect sort and in small N.  
+The following command exhibits the differences between merge sort and quicksort.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrC l -l 8 -D 3 -V 1
     arguments : -N 10000 -mrC l -l 8 -D 3 -V 1
     qsort(3)       usec = 5511 call = 0    compare = 120406 copy = 0
     merge_sort()   usec = 4389 call = 9999 compare = 120406 copy = 130405
     quick_random() usec = 3595 call = 6205 compare = 132946 copy = 74885
+The difference of number of comparison is the difference of algorithm.
+The number of copies = comparisons + calls in merge sort as below,
+on the contrary the probability of copies after comparisons is about 0.5 in quicksort,
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
@@ -111,60 +113,6 @@ The number of comparison for random data in average is below.
     mean = 8953	esd = 13	  0 %
 The number of comparisons in the worst case is much more than 3% in a random data: 9217/8953=1.03.
 Thus dependency to the sequence of data is small.  
-
-In quicksort, probability of copies after comparisons is about 0.5.
-In merge sort, copies are comparisons + calls.  
-Therefore,
-[**indirect sort**](https://github.com/leorge/qmisort/wiki/Indirect-sort)
-is suitable for merge sort in C language.
-Because indirect sort reduce the number of copies,
-
-In quicksort, efficiency is decreased when N is small.
-This is an **demerit** of quicksort.
-The following table is the rate of division sampled
-[again](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -V 2 |
-    > src/rate.awk | expand -t 5
-    quick_random()
-         0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
-    00   1372                                              346
-    01   608            157       307       153            256
-    02   335  23   113  133  87   154  80   64   185  30   110
-    03   22   66   67   99   103  122  99   83   72   32   
-    04   8    26   53   64   67   60   49   42   51   20   
-    05   3    7    18   36   36   45   36   37   24   15   
-    06   1    9    7    9    15   22   18   16   9    5    
-    07        2    6    11   11   6    7    15   8    3    1
-    08        1    9    4    3    6    2    4    4    2    
-    09        3         2    5    3    2         1    2    
-    10                  1    2    2         1         3    
-    11                  1    2         1         1         
-    12                            1                        
-    13                  1                                
-I think that hybrid sort with merge sort is better than entire quicksort,
-because
-merge sort is not so degraded by worst input data,
-comparisons of merge sort is less than quicksort in random data,
-demerit of merge sort is not a critical defect if N is small.
-Demerit of quicksort is not appeared while N is large.
-Quicksort and merge sort is complementary to each other.
-
-    $ N=100000; src/random.awk $N |
-    > Debug/Sort -N $N -m3hr -C 3 -D 3 -qA M -I m -V 1
-    arguments : -N 100000 -m3hr -C 3 -D 3 -qA M -I m -V 1
-    qsort(3)         usec = 51685 call = 0      compare = 1536529 copy = 0
-    merge_sort()     usec = 57566 call = 99999  compare = 1536529 copy = 1636528
-    qsort_med3()     usec = 58444 call = 63654  compare = 1849300 copy = 1371351
-    quick_hole()     usec = 55757 call = 69461  compare = 2124268 copy = 794893
-    quick_random()   usec = 53334 call = 62408  compare = 1773136 copy = 897497
-    quick_hybrid()   usec = 51535 call = 100000 compare = 1573670 copy = 297703
-    merge_pointer(*) usec = 54190 call = 99999  compare = 1536529 copy = 100008
-> [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) :
-hybrid quicksort called by **-q** option.  
--A M : change algorithm to entire indirect merge sort.  
-[merge_pointer](https://github.com/leorge/qmisort/blob/master/merge_sort.c)
-: Indirect merge sort called by **-I m** option.  
 
 The following chart exhibits relative performance in various N.
 X axis is log2(n).
