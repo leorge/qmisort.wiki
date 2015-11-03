@@ -129,7 +129,7 @@ merge_pointer : Indirect merge sort called by **-I m** option.
 
 quick_hybrid is the fastest.
 
-quick_hybrid is secure as quick_random.
+quick_hybrid is secure.
 
     $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
     > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
