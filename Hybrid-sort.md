@@ -79,7 +79,8 @@ Thus the number of copies is added number of comparisons and calls:
 9999 + 120406 = 130405.  
 The number of calls is N-1,
 because every recursive call insert a gap between 2 sub-arrays,
-and finally a source array is divided into individual elements.
+and finally a source array is divided into individual elements
+and N-1 gaps are inserted.
 
 If a single element is remained in every merging,
 the number of comparisons is maximum.
