@@ -124,8 +124,7 @@ Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
 X axis is log2(n).  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort16.png)  
-> merge_sort : merge sort called by **-m** option.  
-quick_hybrid : Hybrid sort of quicksort called by **-q** option.
+> quick_hybrid : Hybrid sort of quicksort called by **-q** option.
 indirect merge sort is called by **-A M** option.  
 merge_pointer : Indirect merge sort called by **-I m** option.  
 [Data](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
