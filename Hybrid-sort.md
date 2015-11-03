@@ -83,8 +83,7 @@ the number of comparisons is maximum.
 perl script to generate data to maximize the number of comparisons.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
-
-In this case, all of the numbers of times are calculable.
+<!-- In this case, all of the numbers of times are calculable.
 The number of copies is 1024*10=10240 --(A) as above,
 because all of elements are copied to another array in every recursive calls,
 and the depth of recursion is 10 and N=1024.
@@ -94,7 +93,7 @@ It equals to insert a gap between 2 elements.
 The number of comparisons is (A)-(B) = 10240-1023 = 9217 as above.
 Because a remained single element moves without comparison,
 it equals to the number of merges in every recursive calls,
-thus it equals to the number of recursive calls.
+thus it equals to the number of recursive calls.  -->
 
 The number of comparisons for random data is less than above.
 
