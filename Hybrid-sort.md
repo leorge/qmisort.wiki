@@ -35,19 +35,21 @@ Disadvantages of merge sort are reduced in
 and in small N.  
 The following command exhibits the differences between merge sort and quicksort.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC l -D 3 -A m -l 8 -V 1
-    arguments : -N 10000 -mrqC l -D 3 -A m -l 8 -V 1
-    qsort(3)       usec = 7336 call = 0     compare = 120507 copy = 0
-    merge_sort()   usec = 4472 call = 9999  compare = 120507 copy = 130506
-    quick_random() usec = 4269 call = 6212  compare = 132843 copy = 74810
-    quick_hybrid() usec = 4485 call = 10000 compare = 120464 copy = 125424
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC l -D 3 -A M -l 8 -V 1
+    arguments : -N 10000 -mrqC l -D 3 -A M -l 8 -V 1
+    qsort(3)       usec = 5926 call = 0     compare = 120465 copy = 0
+    merge_sort()   usec = 4416 call = 9999  compare = 120465 copy = 130464
+    quick_random() usec = 4326 call = 6194  compare = 132003 copy = 74830
+    quick_hybrid() usec = 3874 call = 10000 compare = 121760 copy = 14193
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of quicksort called by **-q** option.
-indirect merge sort is called by **-A m** option.  
+indirect merge sort is called by **-A M** option.  
 
-The reason of difference in number of copies is that
+The number of comparison in merge_sort() and quick_hybrid() is comparable,
+and the number of copies in quick_hybrid() is the least.  
+The reason of difference in number of copies between merge_sort() and quick_random() is that
 the number of copies is added number of comparisons and calls in merge sort as below,
 on the contrary the probability of copies after comparisons is about 0.5 in quicksort.  
 The difference of number in comparisons is the difference of algorithm.
