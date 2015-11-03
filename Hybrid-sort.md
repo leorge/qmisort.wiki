@@ -35,13 +35,16 @@ Disadvantages of merge sort are reduced in
 and in small N.  
 The following command exhibits the differences between merge sort and quicksort.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrC l -l 8 -D 3 -V 1
-    arguments : -N 10000 -mrC l -l 8 -D 3 -V 1
-    qsort(3)       usec = 5511 call = 0    compare = 120406 copy = 0
-    merge_sort()   usec = 4389 call = 9999 compare = 120406 copy = 130405
-    quick_random() usec = 3595 call = 6205 compare = 132946 copy = 74885
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC l -A m -l 8 -D 3 -V 1
+    arguments : -N 10000 -mrqC l -A m -l 8 -D 3 -V 1
+    qsort(3)       usec = 7336 call = 0     compare = 120507 copy = 0
+    merge_sort()   usec = 4472 call = 9999  compare = 120507 copy = 130506
+    quick_random() usec = 4269 call = 6212  compare = 132843 copy = 74810
+    quick_hybrid() usec = 4485 call = 10000 compare = 120464 copy = 125424
 > [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
+quick_hybrid : Hybrid sort of quicksort called by **-q** option.
+indirect merge sort is called by **-A M** option.  
 
 The reason of difference in number of copies is that
 the number of copies is added number of comparisons and calls in merge sort as below,
@@ -124,9 +127,7 @@ Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
 X axis is log2(n).  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort16.png)  
-> quick_hybrid : Hybrid sort of quicksort called by **-q** option.
-indirect merge sort is called by **-A M** option.  
-merge_pointer : Indirect merge sort called by **-I m** option.  
+> merge_pointer : Indirect merge sort called by **-I m** option.  
 [Data](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
 
 quick_hybrid is the fastest.
