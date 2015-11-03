@@ -42,8 +42,7 @@ Differences between merge sort and quicksort in number are below.
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
-As a result, the merged array is sorted.
-
+As a result, the merged array is sorted.  
 Simple merge sort duplicates source array and use them alternately as below.
 
     A : (c, d, b, a)      Source array A.
@@ -90,10 +89,10 @@ The number of copies is 1024*10=10240 --(A) as above,
 because all of elements are copied to another array in every recursive calls,
 and the depth of recursion is 10 and N=1024.
 The number of calls is N-1 = 1023 --(B) as above,
-because every recursive call divides an array,
-it equals to insert a gap between 2 elements.
-The number of comparisons is (A)-(B) = 10240-1023 = 9217 as above,
-because a remained single element moves without comparison,
+because every recursive call divides an array.
+It equals to insert a gap between 2 elements.
+The number of comparisons is (A)-(B) = 10240-1023 = 9217 as above.
+Because a remained single element moves without comparison,
 it equals to the number of merges in every recursive calls,
 thus it equals to the number of recursive calls.
 
