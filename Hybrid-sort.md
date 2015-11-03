@@ -27,7 +27,7 @@ I suggest to switch algorithm to indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 when N becomes small.
 Because the number of comparisons in merge sort is 10% less than in quicksort,
-and dependency of merge sort to data sequence is small,
+and dependency of merge sort to the sequence of data is small,
 however a simple merge sort requires large work space if N is large,
 and the number of copies in merge sort is about 2 times in quicksort.
 Disadvantages of merge sort are reduced in indirect sort and in small N.
@@ -89,10 +89,10 @@ perl script to generate data to maximize the number of comparisons.
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
 
-The numbers of copies and comparisons are decreased from the worst case,
-because more than one element are copied without comparison sometimes
-when a sub-array empties.
-However the differences are not so much.
+The number of copies is *N*log2(*N*): 1024 \* 10 = 10240.
+The number of comparison = 10240 - (N-1) = 9217.  
+
+The number of comparison for random data in average is below.
 
     $ N=1024; for i in `seq 1 10`; do src/random.awk $N |
     > Debug/Sort -N $N -mV 1 | tail -1 | tee /dev/stderr
@@ -109,7 +109,7 @@ However the differences are not so much.
     merge_sort() usec = 345 call = 1023 compare = 8958 copy = 9981
     mean = 8953	esd = 13	  0 %
 The number of comparisons in the worst case increases only 3% from a random case: 9217/8953=1.03.
-Thus dependency of merge sort to data sequence is small.  
+Thus dependency to the sequence of data is small.  
 
 The number of comparisons in merge sort is less than quicksort for random data,
 
