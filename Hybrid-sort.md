@@ -113,7 +113,7 @@ The number of comparison for random data in average is below.
     merge_sort() usec = 309 call = 1023 compare = 8971 copy = 9994
     merge_sort() usec = 345 call = 1023 compare = 8958 copy = 9981
     mean = 8953	esd = 13	  0 %
-The number of comparisons in the worst case is much more than 3% in a random data: 9217/8953=1.03.
+The number of comparisons in the worst case is more than 3% in a random data: 9217/8953=1.03.
 Thus dependency to the sequence of data is small.  
 
 The following chart exhibits relative performance in various N.
@@ -121,7 +121,12 @@ Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
 X axis is log2(n).  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort16.png)  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
+> merge_sort : merge sort called by **-m** option.  
+quick_hybrid : Hybrid sort of quicksort called by **-q** option.
+indirect merge sort is called by **-A M** option.  
+merge_pointer : Indirect merge sort called by **-I m** option.  
+[Data](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
+
 quick_hybrid is the fastest.
 
 quick_hybrid is secure as quick_random.
