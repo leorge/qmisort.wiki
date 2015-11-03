@@ -95,7 +95,10 @@ Because a remained single element moves without comparison,
 it equals to the number of merges in every recursive calls,
 thus it equals to the number of recursive calls.  -->
 
-The number of comparisons for random data is less than above.
+The numbers of copies and comparisons are decreased from the worst case,
+because more than one element are copied without comparison sometimes
+when a sub-array empties.
+However the differences are not so much.
 
     $ N=1024; for i in `seq 1 10`; do src/random.awk $N |
     > Debug/Sort -N $N -mV 1 | tail -1 | tee /dev/stderr
@@ -111,11 +114,10 @@ The number of comparisons for random data is less than above.
     merge_sort() usec = 309 call = 1023 compare = 8971 copy = 9994
     merge_sort() usec = 345 call = 1023 compare = 8958 copy = 9981
     mean = 8953	esd = 13	  0 %
-The numbers of copies and calls are decreased from the worst case,
-however they are not so different.
 The number of comparisons in the worst case increases only 3% from a random case: 9217/8953=1.03.
-Thus merge sort appears inefficient.  
-However, the number of comparisons in merge sort is less than quicksort for random data,
+Thus dependency of merge sort to data sequence is small.  
+
+The number of comparisons in merge sort is less than quicksort for random data,
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mfd3hrC 3 -D 3 -L 1 -V 1
     arguments : -N 100000 -mfd3hrC 3 -D 3 -L 1 -V 1
