@@ -73,7 +73,8 @@ Thus, space complexity is *O*(*N*).
 
     A : (a, b, c, d)      Discard B.
 An element moves after comparison,
-and when a sub-array empties remained element(s) are appended to the merged array without comparison.
+and remained element(s) are appended to the merged array without comparison
+when one of sub-array empties.
 Thus the number of copies is added number of comparisons and calls:
 9999 + 120406 = 130405.
 The number of calls is N-1,
