@@ -42,7 +42,7 @@ The following command exhibits the differences between merge sort and quicksort.
     quick_random() usec = 3595 call = 6205 compare = 132946 copy = 74885
 The reason of difference in the number of copies is that
 the number of copies is added number of comparisons and calls in merge sort as below,
-on the contrary the probability of copies after comparisons is about 0.5 in quicksort.
+on the contrary the probability of copies after comparisons is about 0.5 in quicksort.  
 The difference of number in comparisons is the difference of algorithm.
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
