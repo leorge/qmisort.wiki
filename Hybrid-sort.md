@@ -131,27 +131,27 @@ quick_hybrid is the fastest.
 
 quick_hybrid is secure.
 
-    $ N=100000; for s in random.awk nnnn.awk n111.awk n11n.awk n1n1.awk \
-    > n1nn.awk nn11.awk nn1n.awk nnn1.awk sorted.awk reverse.awk median3.awk \
+    $ N=100000; for s in random.awk n111.awk n11n.awk n1n1.awk n1nn.awk \
+    > nn11.awk nn1n.awk nnn1.awk nnnn.awk sorted.awk reverse.awk median3.awk \
     > middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
-    > Debug/Sort -N $N -qC 3 -D 3 -A M -V 1 | tail -1 | 
+    > Debug/Sort -N $N -qC 3 -D 3 -A m -V 1 | tail -1 | 
     > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
-    random.awk     usec = 56177 call = 100000 compare = 1630296 copy = 1415392
-    nnnn.awk       usec = 1393  call = 1      compare = 100002  copy = 4
-    n111.awk       usec = 1490  call = 1      compare = 100002  copy = 4
-    n11n.awk       usec = 10900 call = 8137   compare = 653715  copy = 68841
-    n1n1.awk       usec = 4783  call = 3      compare = 200004  copy = 50012
-    n1nn.awk       usec = 2674  call = 2      compare = 200002  copy = 9
-    nn11.awk       usec = 3433  call = 3      compare = 200005  copy = 100009
-    nn1n.awk       usec = 1677  call = 3      compare = 100003  copy = 8
-    nnn1.awk       usec = 2891  call = 2      compare = 187449  copy = 10
-    sorted.awk     usec = 30183 call = 100000 compare = 1036945 copy = 709503
-    reverse.awk    usec = 27993 call = 100000 compare = 1026653 copy = 807367
-    median3.awk    usec = 28346 call = 100000 compare = 1030984 copy = 712036
-    middle.pl      usec = 34832 call = 100000 compare = 1229461 copy = 1012015
-    hole_middle.pl usec = 33904 call = 100000 compare = 1214349 copy = 997651
-    valley.awk     usec = 32868 call = 100000 compare = 1129939 copy = 1008707
-    merge.pl       usec = 56660 call = 100000 compare = 1615744 copy = 1414553
+    random.awk     usec = 56808 call = 100000 compare = 1639169 copy = 1413658
+    n111.awk       usec = 1401  call = 1      compare = 100002  copy = 4
+    n11n.awk       usec = 9557  call = 7869   compare = 612389  copy = 65966
+    n1n1.awk       usec = 6013  call = 5      compare = 399999  copy = 50018
+    n1nn.awk       usec = 2883  call = 2      compare = 200002  copy = 9
+    nn11.awk       usec = 5716  call = 4      compare = 300005  copy = 100013
+    nn1n.awk       usec = 1493  call = 3      compare = 100003  copy = 8
+    nnn1.awk       usec = 2859  call = 2      compare = 187017  copy = 10
+    nnnn.awk       usec = 1757  call = 1      compare = 100002  copy = 4
+    sorted.awk     usec = 30166 call = 100000 compare = 1032907 copy = 720440
+    reverse.awk    usec = 30885 call = 100000 compare = 1036623 copy = 819049
+    median3.awk    usec = 27889 call = 100000 compare = 1034775 copy = 715231
+    middle.pl      usec = 35623 call = 100000 compare = 1281134 copy = 1051639
+    hole_middle.pl usec = 35731 call = 100000 compare = 1267546 copy = 1034622
+    valley.awk     usec = 34719 call = 100000 compare = 1145347 copy = 1014291
+    merge.pl       usec = 55288 call = 100000 compare = 1590362 copy = 1405218
 The number or comparisons for random data is maximum,
 thus there is no problem.  
 ***
