@@ -45,7 +45,7 @@ The following command exhibits the differences between merge sort and quicksort.
 merge sort called by **-m** option.  
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of quicksort called by **-q** option.
-indirect merge sort is called by **-A M** option.  
+indirect merge sort is called by **-A m** option.  
 
 The reason of difference in number of copies is that
 the number of copies is added number of comparisons and calls in merge sort as below,
