@@ -26,7 +26,7 @@ The following table exhibits the efficiency by the rate of division.
 I suggest to switch algorithm to indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 when N becomes small.
-Because the number of comparisons in merge sort is 10% less than in quicksort,
+Because the number of comparisons in merge sort is about 15% less than in quicksort,
 and dependency of merge sort to the sequence of data is small,
 however a simple merge sort requires large work space if N is large,
 and the number of copies in merge sort is about 2 times in quicksort.
@@ -108,7 +108,7 @@ The number of comparison for random data in average is below.
     merge_sort() usec = 309 call = 1023 compare = 8971 copy = 9994
     merge_sort() usec = 345 call = 1023 compare = 8958 copy = 9981
     mean = 8953	esd = 13	  0 %
-The number of comparisons in the worst case increases only 3% from a random case: 9217/8953=1.03.
+The number of comparisons in the worst case is much more than 3% in a random data: 9217/8953=1.03.
 Thus dependency to the sequence of data is small.  
 
 The number of comparisons in merge sort is less than quicksort for random data,
@@ -122,8 +122,8 @@ The number of comparisons in merge sort is less than quicksort for random data,
     qsort_med3()   usec = 56678 call = 63508 compare = 1883838 copy = 1365357
     quick_hole()   usec = 48343 call = 69499 compare = 2033262 copy = 804642
     quick_random() usec = 52419 call = 62401 compare = 1777103 copy = 896035
-The number of comparisons in merge sort is the least.
-This is an advantage of merge sort to quicksort.
+The least number of comparisons in quicksort is 1777103 in quick_random,
+it is an much more than 10% than merge sort: 1777103 / 1536447 = 1.16.
 
 However, merge sort has 2 **disadvantages** to quicksort.  
 Space complexity of quicksort is *O*(log(*n*)),
