@@ -39,6 +39,13 @@ Differences between merge sort and quicksort in number are below.
     qsort(3)       usec = 5511 call = 0    compare = 120406 copy = 0
     merge_sort()   usec = 4389 call = 9999 compare = 120406 copy = 130405
     quick_random() usec = 3595 call = 6205 compare = 132946 copy = 74885
+The number of copies is added number of comparisons and calls in merge sort:
+9999 + 120406 = 130405.
+Because
+
+
+
+
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
@@ -68,8 +75,6 @@ Simple merge sort duplicates source array and use them alternately as below.
     A : (a, b, c, d)      Discard B.
 When a sub-array empties,
 another sub-array is appended to the merged array without comparison.
-Thus, the number of copies is added number of comparisons and calls.  
-In merge_sort() above, 9999 + 120406 = 130405.  
 If a single element is remained in every merge,
 the number of comparisons is maximum.
 
