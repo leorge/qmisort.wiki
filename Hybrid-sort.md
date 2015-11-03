@@ -117,9 +117,9 @@ The number of comparisons in the worst case is much more than 3% in a random dat
 Thus dependency to the sequence of data is small.  
 
 The following chart exhibits relative performance in various N.
-X axis is log2(n).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of qsort_hole() at N=2^20=1M is 1.  
+where elapsed time of qsort_hole() at N=2^20=1M is 1.
+X axis is log2(n).  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort16.png)  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
 quick_hybrid is the fastest.
