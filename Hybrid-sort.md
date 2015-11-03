@@ -35,12 +35,12 @@ Disadvantages of merge sort are reduced in
 and in small N.  
 The following command exhibits the differences between merge sort and quicksort.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC l -D 3 -A M -l 8 -V 1
-    arguments : -N 10000 -mrqC l -D 3 -A M -l 8 -V 1
-    qsort(3)       usec = 5926 call = 0     compare = 120465 copy = 0
-    merge_sort()   usec = 4416 call = 9999  compare = 120465 copy = 130464
-    quick_random() usec = 4326 call = 6194  compare = 132003 copy = 74830
-    quick_hybrid() usec = 3874 call = 10000 compare = 121760 copy = 14193
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
+    arguments : -N 10000 -mrqC 3 -D 3 -A M -l 8 -V 1
+    qsort(3)       usec = 8893 call = 0     compare = 120417 copy = 0
+    merge_sort()   usec = 4716 call = 9999  compare = 120417 copy = 130416
+    quick_random() usec = 4648 call = 6247  compare = 139147 copy = 73943
+    quick_hybrid() usec = 4602 call = 10000 compare = 120447 copy = 15032
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
@@ -140,24 +140,24 @@ quick_hybrid is secure.
     $ N=100000; for s in random.awk n111.awk n11n.awk n1n1.awk n1nn.awk \
     > nn11.awk nn1n.awk nnn1.awk nnnn.awk sorted.awk reverse.awk median3.awk \
     > middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
-    > Debug/Sort -N $N -qC 3 -D 3 -A m -V 1 | tail -1 | 
+    > Debug/Sort -N $N -qC 3 -D 3 -A M -V 1 | tail -1 | 
     > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
-    random.awk     usec = 56808 call = 100000 compare = 1639169 copy = 1413658
-    n111.awk       usec = 1401  call = 1      compare = 100002  copy = 4
-    n11n.awk       usec = 9557  call = 7869   compare = 612389  copy = 65966
-    n1n1.awk       usec = 6013  call = 5      compare = 399999  copy = 50018
-    n1nn.awk       usec = 2883  call = 2      compare = 200002  copy = 9
-    nn11.awk       usec = 5716  call = 4      compare = 300005  copy = 100013
-    nn1n.awk       usec = 1493  call = 3      compare = 100003  copy = 8
-    nnn1.awk       usec = 2859  call = 2      compare = 187017  copy = 10
-    nnnn.awk       usec = 1757  call = 1      compare = 100002  copy = 4
-    sorted.awk     usec = 30166 call = 100000 compare = 1032907 copy = 720440
-    reverse.awk    usec = 30885 call = 100000 compare = 1036623 copy = 819049
-    median3.awk    usec = 27889 call = 100000 compare = 1034775 copy = 715231
-    middle.pl      usec = 35623 call = 100000 compare = 1281134 copy = 1051639
-    hole_middle.pl usec = 35731 call = 100000 compare = 1267546 copy = 1034622
-    valley.awk     usec = 34719 call = 100000 compare = 1145347 copy = 1014291
-    merge.pl       usec = 55288 call = 100000 compare = 1590362 copy = 1405218
+    random.awk     usec = 57577 call = 100000 compare = 1659665 copy = 305736
+    n111.awk       usec = 1729  call = 1      compare = 100002  copy = 4
+    n11n.awk       usec = 9126  call = 7957   compare = 545149  copy = 7996
+    n1n1.awk       usec = 4508  call = 4      compare = 300003  copy = 50014
+    n1nn.awk       usec = 2954  call = 2      compare = 200002  copy = 9
+    nn11.awk       usec = 3857  call = 3      compare = 200005  copy = 100009
+    nn1n.awk       usec = 1481  call = 3      compare = 100003  copy = 6
+    nnn1.awk       usec = 2848  call = 2      compare = 199024  copy = 10
+    nnnn.awk       usec = 1417  call = 1      compare = 100002  copy = 4
+    sorted.awk     usec = 23306 call = 100000 compare = 1032929 copy = 68
+    reverse.awk    usec = 26404 call = 100000 compare = 1027291 copy = 150060
+    median3.awk    usec = 28382 call = 100000 compare = 1036382 copy = 100073
+    middle.pl      usec = 33973 call = 100000 compare = 1279174 copy = 261953
+    hole_middle.pl usec = 31960 call = 100000 compare = 1278340 copy = 257266
+    valley.awk     usec = 32275 call = 100000 compare = 1198294 copy = 320360
+    merge.pl       usec = 57602 call = 100000 compare = 1599899 copy = 303228
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
