@@ -69,17 +69,9 @@ Simple merge sort duplicates source array and use them alternately as below.
     A : (a, b, c, d)      Discard B.
 When a sub-array empties,
 another sub-array is appended to the merged array without comparison.
-Thus, the number of copies is added number of comparisons and calls.
-
-In merge sort, 9999 + 120406 = 130405.
-The number of copies 
-
-However the number of copies of merge sort is about 2 times of quicksort.
-Because probability of copies after comparisons is about 0.5 in quicksort.
-In merge sort, copies are comparisons + calls.  
-
-
-if a single element is remained in every merge,
+Thus, the number of copies is added number of comparisons and calls.  
+In merge_sort() above, 9999 + 120406 = 130405.  
+If a single element is remained in every merge,
 the number of comparisons is maximum.
 
     $ src/merge.pl 8 | xargs echo
