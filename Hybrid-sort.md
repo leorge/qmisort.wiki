@@ -30,7 +30,7 @@ Because the number of comparisons in merge sort is 10% less than in quicksort,
 dependency of merge sort to data sequence is small,
 however a simple merge sort requires large work space if N is large,
 and the number of copies in merge sort is about 2 times in quicksort.
-Disadvantages of merge sort are reduced by indirect sort.
+Disadvantages of merge sort are reduced in indirect sort.
 
 Differences between merge sort and quicksort in number are below.
 
