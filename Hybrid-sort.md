@@ -40,6 +40,9 @@ The following command exhibits the differences between merge sort and quicksort.
     qsort(3)       usec = 5511 call = 0    compare = 120406 copy = 0
     merge_sort()   usec = 4389 call = 9999 compare = 120406 copy = 130405
     quick_random() usec = 3595 call = 6205 compare = 132946 copy = 74885
+> [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+merge sort called by **-m** option.  
+
 The reason of difference in number of copies is that
 the number of copies is added number of comparisons and calls in merge sort as below,
 on the contrary the probability of copies after comparisons is about 0.5 in quicksort.  
@@ -93,8 +96,6 @@ the number of comparisons is maximum.
     merge_sort() usec = 272   call = 1023 compare = 9217 copy = 10240
 > [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 perl script to generate data to maximize the number of comparisons.  
-[merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-merge sort called by **-m** option.  
 
 The number of copies is *N*log2(*N*): 1024 \* 10 = 10240.
 The number of comparison = 10240 - (N-1) = 9217.  
