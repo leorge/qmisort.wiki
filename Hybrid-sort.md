@@ -23,15 +23,16 @@ The following table exhibits the efficiency in the rate of division.
 > -l 8 option is different from the table in a
 [former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
-I suggest to switch algorithm to
-[**indirect**](https://github.com/leorge/qmisort/wiki/Indirect-sort)
+I suggest to switch algorithm to indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 when N becomes small.
 Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
 and dependency of merge sort to the sequence of data is small,
 however a simple merge sort requires large work space if N is large,
 and the number of copies in merge sort is about 2 times in quicksort as below.
-Disadvantages of merge sort are reduced in indirect sort and in small N.  
+Disadvantages of merge sort are reduced in
+[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
+and in small N.  
 The following command exhibits the differences between merge sort and quicksort.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrC l -l 8 -D 3 -V 1
@@ -39,9 +40,10 @@ The following command exhibits the differences between merge sort and quicksort.
     qsort(3)       usec = 5511 call = 0    compare = 120406 copy = 0
     merge_sort()   usec = 4389 call = 9999 compare = 120406 copy = 130405
     quick_random() usec = 3595 call = 6205 compare = 132946 copy = 74885
-The difference of number of comparison is the difference of algorithm.
-The number of copies = comparisons + calls in merge sort as below,
-on the contrary the probability of copies after comparisons is about 0.5 in quicksort,
+The reason of difference in the number of copies is that
+the number of copies = comparisons + calls in merge sort as below,
+on the contrary the probability of copies after comparisons is about 0.5 in quicksort.
+The difference of number in comparisons is the difference of algorithm.
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
