@@ -123,7 +123,7 @@ The number of comparisons in merge sort is less than quicksort for random data,
     quick_hole()   usec = 48343 call = 69499 compare = 2033262 copy = 804642
     quick_random() usec = 52419 call = 62401 compare = 1777103 copy = 896035
 The least number of comparisons in quicksort is 1777103 in quick_random,
-it is an much more than 10% than merge sort: 1777103 / 1536447 = 1.16.
+it is an much more than 10% than merge sort: (1 - 1536447 / 1777103) \* 100 = 14 %.
 
 However, merge sort has 2 **disadvantages** to quicksort.  
 Space complexity of quicksort is *O*(log(*n*)),
