@@ -71,6 +71,9 @@ An element moves after comparison,
 and when a sub-array empties remained element(s) are appended to the merged array without comparison.
 Thus the number of copies is added number of comparisons and calls:
 9999 + 120406 = 130405.
+The number of calls is N-1,
+because every recursive call is equal to insertion of a gap between 2 sub-arrays,
+and finally a source array is divided into individual elements.
 
 If a single element is remained in every merging,
 the number of comparisons is maximum.
@@ -85,17 +88,6 @@ the number of comparisons is maximum.
 perl script to generate data to maximize the number of comparisons.  
 [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
-<!-- In this case, all of the numbers of times are calculable.
-The number of copies is 1024*10=10240 --(A) as above,
-because all of elements are copied to another array in every recursive calls,
-and the depth of recursion is 10 and N=1024.
-The number of calls is N-1 = 1023 --(B) as above,
-because every recursive call divides an array.
-It equals to insert a gap between 2 elements.
-The number of comparisons is (A)-(B) = 10240-1023 = 9217 as above.
-Because a remained single element moves without comparison,
-it equals to the number of merges in every recursive calls,
-thus it equals to the number of recursive calls.  -->
 
 The numbers of copies and comparisons are decreased from the worst case,
 because more than one element are copied without comparison sometimes
