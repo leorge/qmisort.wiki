@@ -41,7 +41,7 @@ The following command exhibits the differences between merge sort and quicksort.
     merge_sort()   usec = 4472 call = 9999  compare = 120507 copy = 130506
     quick_random() usec = 4269 call = 6212  compare = 132843 copy = 74810
     quick_hybrid() usec = 4485 call = 10000 compare = 120464 copy = 125424
-> [merge_sort()](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+> [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of quicksort called by **-q** option.
