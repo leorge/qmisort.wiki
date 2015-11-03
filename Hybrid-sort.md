@@ -47,7 +47,7 @@ merge sort called by **-m** option.
 Hybrid sort of quicksort called by **-q** option.
 indirect merge sort is called by **-A M** option.  
 
-The numbers of comparison in merge_sort() and quick_hybrid() are comparable,
+The numbers of comparisons in merge_sort() and quick_hybrid() are comparable,
 and the number of copies in quick_hybrid() is the least.  
 The reason of difference in number of copies between merge_sort() and quick_random() is that
 the number of copies is added number of comparisons and calls in merge sort as below,
