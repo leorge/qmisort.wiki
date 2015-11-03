@@ -1,6 +1,6 @@
 [**Rewriting now**]  
 If N is small and a pivot is median of several elements, quicksort decrease efficiency.  
-The following table exhibits the efficiency by the rate of division.
+The following table exhibits the efficiency in the rate of division.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 8 -D 3 -V 2 |
     > src/rate.awk | expand -t 5
