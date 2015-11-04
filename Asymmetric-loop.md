@@ -144,7 +144,7 @@ All of quick_random() is efficient.
     quick_hole()   usec = 920091 call = 9999 compare = 49995000 copy = 24998
     quick_random() usec = 674    call = 4    compare = 29993    copy = 10013
     
-    nn1n.awk : 12 12 12 12 12 12 12 12 12 12 1 12
+    nn1n.awk : 12 12 12 12 12 12 12 12 12 12 01 12
     arguments : -N 10000 -hrD 10000 -l 1 -V 1
     qsort(3)       usec = 2383   call = 0    compare = 64621    copy = 0
     quick_hole()   usec = 929676 call = 9999 compare = 49995000 copy = 19999
