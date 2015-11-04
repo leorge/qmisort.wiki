@@ -104,7 +104,7 @@ Awk script to generate a zigzag data.
 -D : depth of recursion to generate a random number to choose a pivot.
 -D $N is too deep to quit randomization.  
 
-The following text exhibits the number of calls for zigzag data.
+The following command exhibits the number of calls for zigzag data.
 
     $ # pick up the calls in the 7th field.
     $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -rD $N -V 1 -R 20 |
@@ -116,36 +116,45 @@ awk : pattern scanning and processing language in lunux.
 The followings are several samples of repeated data.
 All of quick_random() is efficient.  
 
-[First is large](https://github.com/leorge/qmisort/blob/master/n111.awk)
-(n, 1, 1, ...., 1)
+    $ N=10000; for a in n111 n11n n1nn nn11 nn1n nnn1; do
+    > echo "";  echo "$a.awk : `src/$a.awk 12`" | xargs echo
+    > src/$a.awk $N | Debug/Sort -N $N -hrD $N -l 1 -V 1; done
 
-    $ src/n111.awk 12 | xargs echo
-    12 01 01 01 01 01 01 01 01 01 01 01
-    $ N=10000; src/n111.awk $N | Debug/Sort -N $N -hrD $N -V 1
-    arguments : -N 10000 -hrD 10000 -V 1
-    qsort(3)       usec = 3739   call = 0    compare = 74594    copy = 0
-    quick_hole()   usec = 776245 call = 9999 compare = 49995000 copy = 19999
-    quick_random() usec = 152    call = 1    compare = 9999     copy = 4
-[Last is small](https://github.com/leorge/qmisort/blob/master/nnn1.awk)
-(n,..., n, n, 1)
-
-    $ src/nnn1.awk 12 | xargs echo
-    12 12 12 12 12 12 12 12 12 12 12 01
-    $ N=10000; src/nnn1.awk $N | Debug/Sort -N $N -hrD $N -V 1
-    arguments : -N 10000 -hrD 10000 -V 1
-    qsort(3)       usec = 4352   call = 0    compare = 64621    copy = 0
-    quick_hole()   usec = 739214 call = 9999 compare = 49995000 copy = 19999
-    quick_random() usec = 265    call = 2    compare = 16700    copy = 10
-[Half & half](https://github.com/leorge/qmisort/blob/master/nn11.awk)
-(n,.., n, 1,.., 1) :  
-
-    $ src/nn11.awk 12 | xargs echo
-    12 12 12 12 12 12 01 01 01 01 01 01
-    $ N=10000; src/nn11.awk $N | Debug/Sort -N $N -hrD $N -V 1
-    arguments : -N 10000 -hrD 10000 -V 1
-    qsort(3)       usec = 2123   call = 0    compare = 64608    copy = 0
-    quick_hole()   usec = 754262 call = 9999 compare = 49995000 copy = 24998
-    quick_random() usec = 624    call = 4    compare = 29993    copy = 10013
+    n111.awk : 12 01 01 01 01 01 01 01 01 01 01 01
+    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    qsort(3)       usec = 2838   call = 0    compare = 74594    copy = 0
+    quick_hole()   usec = 946101 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 204    call = 1    compare = 9999     copy = 4
+    
+    n11n.awk : 12 01 01 01 01 01 01 01 01 01 01 12
+    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    qsort(3)       usec = 2265   call = 0    compare = 74594    copy = 0
+    quick_hole()   usec = 961456 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 514    call = 8    compare = 25365    copy = 33
+    
+    n1nn.awk : 12 01 12 12 12 12 12 12 12 12 12 12
+    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    qsort(3)       usec = 3125   call = 0    compare = 64608    copy = 0
+    quick_hole()   usec = 930886 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 424    call = 2    compare = 19996    copy = 9
+    
+    nn11.awk : 12 12 12 12 12 12 01 01 01 01 01 01
+    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    qsort(3)       usec = 2638   call = 0    compare = 64608    copy = 0
+    quick_hole()   usec = 920091 call = 9999 compare = 49995000 copy = 24998
+    quick_random() usec = 674    call = 4    compare = 29993    copy = 10013
+    
+    nn1n.awk : 12 12 12 12 12 12 12 12 12 12 1 12
+    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    qsort(3)       usec = 2383   call = 0    compare = 64621    copy = 0
+    quick_hole()   usec = 929676 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 208    call = 2    compare = 10000    copy = 10
+    
+    nnn1.awk : 12 12 12 12 12 12 12 12 12 12 12 01
+    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    qsort(3)       usec = 3190   call = 0    compare = 64621    copy = 0
+    quick_hole()   usec = 952491 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 392    call = 2    compare = 19705    copy = 10
 
 Shuffled half & half data :  
 
