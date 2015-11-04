@@ -44,7 +44,7 @@ When a greater element is found, then a pair of elements are swapped,
 and a key is **stepped up** to the found element.
 Unstable.
 May be published already in another name.  
-step_sort: Bi-directional stepup sort Called by **-I p** option.
+step_sort : Bi-directional stepup sort Called by **-I p** option.
 The number of calls and comparisons are reduced.  
 
 The following chart exhibits relative performance of indirect hybrid merge sort
