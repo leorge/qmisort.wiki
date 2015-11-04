@@ -73,14 +73,14 @@ For example, *k*=6 and N=6\*2^10=6\*1024 in the following command.
 > -I M : hybrid Merge sort.  
 -l $k : cut-off number.  
 -y L : sheLL sort like **-I L**.  
+-V 2 : excludes the indexing and reordering time to reduce the processing time of merge sort.  
 wc : linux command to print newline, word, and byte counts for each file
 
 tmp$$ is 1024 lines,
 therefore shell_sort() is called 1024 times,
-and N for shell_sort() is 6.  
+and every N are 6.  
 Note that the elapsed time includes the processing time of merge sort,
 thus the elapsed time is longer than the amount of processing time in another algorithm.
--V 2 option excludes the indexing and reordering time to reduce the processing time of merge sort.  
 
 In the chart,
 performance of linear insertion sort is the best, especially N\<20.  
