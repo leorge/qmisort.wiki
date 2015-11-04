@@ -80,7 +80,7 @@ tmp$$ is 1024 lines,
 therefore shell_sort() is called 1024 times,
 and every N are 6.  
 Note that the elapsed time includes the processing time of merge sort,
-thus the elapsed time is longer than the amount of processing time in another algorithm.
+thus the elapsed time is longer than amount of processing time in another algorithm.
 
 In the chart,
 performance of linear insertion sort is the best, especially N\<20.  
