@@ -23,7 +23,7 @@ The following table exhibits the efficiency in the rate of division.
 > -l 8 option is different from the table in a
 [former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
-I suggest to switch algorithm to indirect
+I suggest to switch quicksort to indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 when N becomes small.
 Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
