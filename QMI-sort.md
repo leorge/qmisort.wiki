@@ -1,5 +1,5 @@
 The number of comparisons in merge sort for random data is
-only 2% less than that of for the worst data,
+only 3% less than that of for the worst data,
 and the time complexity is not a problem if N is small,
 therefore another algorithm may be better for small data set.
 There is a need to examine several algorithms.  
