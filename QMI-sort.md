@@ -1,11 +1,11 @@
 The number of comparisons in merge sort for random data is
 only 3% less than that of for the worst data,
-and the time complexity is not a problem if N is small,
-therefore another algorithm may be better for small data set.
+and the time complexity is not a problem if N is small.
+Therefore another algorithm may be better for small data set.
 There is a need to examine several algorithms.  
 In this project,
 merge sort in hybrid quicksort sort is indirect sort,
-thus sorting functions for small data set are compared as a pointer sort as below.
+thus sorting functions for small data set are compared as a indirect sort as below.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqibLhHBCup -V 1
     arguments : -N 24 -I mqibLhHBCup -V 1
