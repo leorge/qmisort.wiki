@@ -50,7 +50,7 @@ The numbers of comparisons in merge_sort() and quick_hybrid() are comparable,
 and the number of copies in quick_hybrid() is the least.  
 The number of copies in merge sort is added number of comparisons and calls as below,
 on the contrary in quicksort is half of comparisons because of probability.  
-The difference of number in comparisons is the difference of algorithm.
+<!--The difference of number in comparisons is the difference of algorithm.-->
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
@@ -72,16 +72,16 @@ Thus, space complexity is *O*(*N*).
     A : (-, -), (b), (a)
     B : (c, d), (b, a)    Divide (b, a) in B to A.
 
-    A : (-, -), (b), (a)  Move (b) in B to A,
-    B : (c, d), (a, b)    append (a) in B to A.
+    A : (-, -), (b), (a)  Move (a) in A to B,
+    B : (c, d), (a, b)    append (b) in A to B.
 
     A : (-, -, -, -)      Move (a) in B to A,
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
 An element moves after comparison,
-and remained element(s) are appended to the merged array without comparison
-when one of sub-array empties.
+and when one of sub-array empties
+remained element(s) are appended to the merged array without comparison.
 Thus the number of copies is added number of comparisons and calls:
 9999 + 120406 = 130405.
 The number of calls is N-1,
