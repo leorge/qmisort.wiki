@@ -3,10 +3,10 @@ The number of comparisons in merge sort for random data is
 only 3% less than that of for the worst data,
 and the time complexity is not a problem if N is small.
 Therefore another algorithm may be better for small data set.
-There is a need to examine several algorithms.  
+It is worth to examine several algorithms.  
 In this project,
 merge sort in hybrid quicksort sort is indirect sort,
-thus sorting functions for small data set are compared as a indirect sort as below.
+thus they are compared as a indirect sort as below.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqibLhHBCup -V 1
     arguments : -N 24 -I mqibLhHBCup -V 1
@@ -57,7 +57,7 @@ bubble_sort() and stepup_sort() are omitted.
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
 
-N are 4096 times of cut-off number ***k***,
+N is 4096 times of cut-off number ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
 merge sort divides array to *k* elements and calls pointer sorts 2^n times.
