@@ -49,7 +49,7 @@ indirect merge sort is called by **-A M** option.
 The numbers of comparisons in merge_sort() and quick_hybrid() are comparable,
 and the number of copies in quick_hybrid() is the least.  
 The number of copies in merge sort is added number of comparisons and calls as below,
-on the contrary the number of copies in quicksort is half of comparisons because of probability.  
+on the contrary in quicksort is half of comparisons because of probability.  
 The difference of number in comparisons is the difference of algorithm.
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
