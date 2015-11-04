@@ -1,5 +1,5 @@
 [**Rewriting now**]  
-There is a need to examine the threshold to switch an algorithm from quicksort to merge sort.
+There is a need to examine the threshold to switch algorithm from quicksort to merge sort.
 The following charts exhibit relative performance of hybrid quicksort.
 Line of quick_hybrid() shows the effect of hybrid sort.
 Y axis is relative elapsed time
@@ -20,7 +20,7 @@ At the right end,
 line of quick_hybrid() does not rise,
 and the bottom of curve is disappeared.
 
-Therefore, we must observe the curve in the case that
+Therefore, the line should be observed under the case
 quick_hole() and merge_pointer() are not so different as below.  
 ![Lopt15_16](https://github.com/leorge/qmisort/wiki/images/Lopt15_16.png)  
 ![Lopt18_256](https://github.com/leorge/qmisort/wiki/images/Lopt18_256.png)  
