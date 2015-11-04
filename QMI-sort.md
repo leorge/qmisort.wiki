@@ -43,7 +43,7 @@ Loop structure is same to bubble sort.
 When a greater element is found, then a pair of elements are swapped,
 and a key is **stepped up** to the found element.
 Unstable.
-May be already published in another name.  
+May be published already in another name.  
 step_sort: Bi-directional stepup sort Called by **-I p** option.
 The number of calls and comparisons are reduced.  
 
