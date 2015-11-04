@@ -33,7 +33,6 @@ and the number of copies in merge sort is about 2 times in quicksort as below.
 Disadvantages of merge sort are reduced in
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 and in small N.  
-The following command exhibits the differences between merge sort and quicksort.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
     arguments : -N 10000 -mrqC 3 -D 3 -A M -l 8 -V 1
@@ -49,9 +48,8 @@ indirect merge sort is called by **-A M** option.
 
 The numbers of comparisons in merge_sort() and quick_hybrid() are comparable,
 and the number of copies in quick_hybrid() is the least.  
-The reason of difference in number of copies between merge_sort() and quick_random() is that
-the number of copies is added number of comparisons and calls in merge sort as below,
-on the contrary the probability of copies after comparisons is about 0.5 in quicksort.  
+The number of copies in merge sort is added number of comparisons and calls as below,
+on the contrary the number of copies in quicksort is half of comparisons because of probability.  
 The difference of number in comparisons is the difference of algorithm.
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
