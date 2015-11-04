@@ -4,7 +4,7 @@ This page is an additional experiment.
 Any sorting algorithms can be a stable sort.
 There are 2 types of array structure passed to a sorting function in C language.
 One is continuous elements, another is an array of pointers.  
-It is easy for the former type,
+It is easy for the 1st type,
 insert one step between pointer sort and reordering in the
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 as below.
@@ -18,7 +18,7 @@ as below.
 3rd step make the algorithm to be stable.
 Indirect sort requires an *O*(*n*) index as a work space.
 
-The latter type requires an array of the following structure.
+The 2nd type requires an array of the following structure.
 
     struct {
         size_t  index;          // 0..N-1
