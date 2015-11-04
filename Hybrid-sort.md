@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 If N is small and a pivot is median of several elements, quicksort decrease efficiency.  
 The following table exhibits the efficiency in the rate of division.
 
