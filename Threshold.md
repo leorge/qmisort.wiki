@@ -27,8 +27,7 @@ quick_hole() and merge_pointer() are not so different as below.
 ![Lopt21_256](https://github.com/leorge/qmisort/wiki/images/Lopt21_256.png)  
 In every charts, 2^11 up to 2^15 is the range of bottom.
 I decided the default value of threshold to **2^13=8192** elements.
-However, I think that the threshold should depends on N,
-therefore more investigation is required in various conditions.
+However, I think that the threshold should depends on N.
 
 Data and other charts are below.  
 N are 15, 18 and 21.
@@ -81,6 +80,7 @@ Data of 512 bytes/element :
 ![Lopt15_512](https://github.com/leorge/qmisort/wiki/images/Lopt15_512.png)  
 ![Lopt18_512](https://github.com/leorge/qmisort/wiki/images/Lopt18_512.png)  
 ![Lopt21_512](https://github.com/leorge/qmisort/wiki/images/Lopt21_512.png)  
+More investigation is required in various conditions such as memory, CPU, CPU cache and so on.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)  
