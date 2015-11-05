@@ -1,4 +1,5 @@
 [**Writing now**]  
+[**Working on Java**]  
 The probability of quadratic time complexity can not be reduced to **zero** by the depth of recursion.  
 I suggest to **XXXXXXXXXX** to make quicksort secure.
 
