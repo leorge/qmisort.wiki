@@ -35,7 +35,7 @@ to sort primitives because the cost of copies and comparisons is very small for 
 
 I devised another way to solve the issue.
 **Exclusion of continuous equal elements** in partitioning is easy and effective enough,
-and combination with **asymmetric loop** solves other repeated data.  
+and the combination with **asymmetric loop** solves other repeated data.  
 The following code is improved pseudo code.
 
 
