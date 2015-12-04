@@ -8,7 +8,32 @@ developed by
 [J. Bentley](https://en.wikipedia.org/wiki/Jon_Bentley) and 
 [D. McIlroy](https://en.wikipedia.org/wiki/Douglas_McIlroy).
 However,
-the **exclusion of continuous equal elements** in partitioning is easy and effective enough,
+it is expensive to move equal elements.
+[Dual Pivot Quicksort](http://codeblab.com/wp-content/uploads/2009/09/DualPivotQuicksort.pdf)
+developed by Vladimir Yaroslavskiy is a variant of 3 partitioning.  
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N$N -hjV 1
+    arguments : -N100000 -hjV 1
+    qsort(3)     usec = 55705 call = 0     compare = 1536378 copy = 0
+    quick_hole() usec = 48774 call = 69490 compare = 1983100 copy = 807173
+    dual_pivot() usec = 60277 call = 6498  compare = 1989494 copy = 2085706
+[dual_pivot()](https://github.com/leorge/qmisort/blob/master/dual_pivot.c) :
+[dual pivot quicksort](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7-b147/java/util/DualPivotQuicksort.java)
+called by **-j** opiton.
+
+dual_pivot() is a hybrid sort of dual pivot quicksort, single pivot quick sort and insertion sort.
+Thus, the number of calls is very small.
+However the number of copies is large.
+
+![dual_pivot](https://github.com/leorge/qmisort/wiki/images/dual_pivot.png)  
+> [Data](https://github.com/leorge/qmisort/wiki/text/dual_pivot)  
+
+Dual pivot quicksort is used in
+[Java 7](http://sourceforge.net/projects/jdk7src/)
+to sort primitives because the cost of copies and comparisons is low for simple numeric array.
+
+I devised another way to solve the issue.
+**Exclusion of continuous equal elements** in partitioning is easy and effective enough,
 and combination with **asymmetric loop** solves other repeated data.  
 The following code is improved pseudo code.
 
