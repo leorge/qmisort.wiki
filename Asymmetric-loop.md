@@ -28,9 +28,10 @@ However the number of copies is large.
 ![dual_pivot](https://github.com/leorge/qmisort/wiki/images/dual_pivot.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/dual_pivot)  
 
-Dual pivot quicksort is used in
+Dual pivot quicksort is the slowest,
+however it is used in
 [Java 7](http://sourceforge.net/projects/jdk7src/)
-to sort primitives because the cost of copies and comparisons is low for simple numeric array.
+to sort primitives because the cost of copies and comparisons is very small for simple numeric array.
 
 I devised another way to solve the issue.
 **Exclusion of continuous equal elements** in partitioning is easy and effective enough,
