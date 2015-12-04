@@ -21,7 +21,7 @@ developed by Vladimir Yaroslavskiy is a variant of 3 partitioning.
 [dual pivot quicksort](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7-b147/java/util/DualPivotQuicksort.java)
 called by **-j** opiton.
 
-dual_pivot() is a hybrid sort of dual pivot quicksort, single pivot quick sort and insertion sort.
+dual_pivot() is a hybrid sort of dual pivot quicksort, single pivot quicksort and insertion sort.
 Thus, the number of calls is very small.
 However the number of copies is large.
 
