@@ -50,7 +50,7 @@ The number of calls and comparisons are reduced.
 The following chart exhibits relative performance of indirect hybrid merge sort
 to examine the cut-off number to switch to another algorithm.
 X axis is cut-off number.
-Y axis is normalized ***elapsed time* / *n*log2(*n*)**,
+Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the value of merge_pointer() is 1.0 at X=20.
 bubble_sort() and stepup_sort() are omitted.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
@@ -91,7 +91,7 @@ I named it **QMI sort**.
 I determined the cut-off number to 13.
 
 The following chart exhibits relative performance of QMI sort.
-Y axis is normalized **elapsed time / *n*log2(*n*)**
+Y axis is normalized **elapsed time / *n*log(*n*)**
 where elapsed time of qsort_hole() at N=2^20=1M is 1.
 
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
