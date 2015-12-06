@@ -257,7 +257,7 @@ The default value of k is 5,
 and k is reduced to a odd number.
 
 The following chart exhibits relative performance in various -C options.
-Y axis is normalized **elapsed time / *n*log2(*n*)**
+Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.
 X axis is log2(N).  
 ![pivot16](https://github.com/leorge/qmisort/wiki/images/pivot16.png)  
