@@ -65,7 +65,7 @@ Elements are moved **cyclic**, { } <-- c <-- b <-- d <-- {c}.
 The following charts exhibits relative performance
 to compare array sort and indirect sort
 in various element size and N.
-Y axis is normalized **elapsed time / *n*log2(*n*)** 
+Y axis is normalized **elapsed time / *n*log(*n*)** 
 where value of qsort_hole() at N=2^20 in 16 bytes/element is 1.
 X axis is log2(N).  
 ![indirect16](https://github.com/leorge/qmisort/wiki/images/indirect16.png)  
