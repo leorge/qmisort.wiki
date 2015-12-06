@@ -36,7 +36,7 @@ X axis is log2(N).
 Dual pivot quicksort is the slowest,
 however it is used in
 [Java 7](http://sourceforge.net/projects/jdk7src/)
-to sort primitives because the copies and comparisons are very fast for simple numeric array.
+to sort primitives because the copy and comparison are very fast for simple numeric array.
 
 I devised another way to solve the issue.
 **Exclusion of continuous equal elements** in partitioning is easy and effective enough,
