@@ -1,5 +1,5 @@
 Quicksort decrease efficiency when N becomes small as below if a pivot is median of several elements.
-The following table exhibits the efficiency in the rate of division.
+The following table exhibits the rate of division.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 8 -D 3 -V 2 |
     > src/rate.awk | expand -t 5
@@ -22,10 +22,10 @@ The following table exhibits the efficiency in the rate of division.
 > -l 8 option is different from the table in a
 [former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
-While N is large, the rate is about 0.5.
+While N is large, the rate gathers to the center by the effect of median pivoting.
 However, when N becomes small, the rate spreads.  
-I suggest to switch quicksort to indirect
-[merge sort](https://en.wikipedia.org/wiki/Merge_sort)
+I suggest to switch quicksort to **indirect
+[merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
 when N becomes small.
 Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
 and dependency of merge sort to the sequence of data is small,
@@ -133,30 +133,11 @@ X axis is log2(n).
 [Data](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
 
 quick_hybrid is the fastest.
+Behavior of merge_pointer is a typical pattern of
+[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort).
+merge_sort is the slowest because of the number of copies.
+Thus, 
 
-quick_hybrid is .
-
-    $ N=100000; for s in random.awk n111.awk n11n.awk n1n1.awk n1nn.awk \
-    > nn11.awk nn1n.awk nnn1.awk nnnn.awk sorted.awk reverse.awk median3.awk \
-    > middle.pl hole_middle.pl valley.awk merge.pl; do src/$s $N | 
-    > Debug/Sort -N $N -qC 3 -D 3 -A M -V 1 | tail -1 | 
-    > awk -v s=$s 'BEGIN{OFS="\t"}{$1=s;print}' ; done
-    random.awk     usec = 57577 call = 100000 compare = 1659665 copy = 305736
-    n111.awk       usec = 1729  call = 1      compare = 100002  copy = 4
-    n11n.awk       usec = 9126  call = 7957   compare = 545149  copy = 7996
-    n1n1.awk       usec = 4508  call = 4      compare = 300003  copy = 50014
-    n1nn.awk       usec = 2954  call = 2      compare = 200002  copy = 9
-    nn11.awk       usec = 3857  call = 3      compare = 200005  copy = 100009
-    nn1n.awk       usec = 1481  call = 3      compare = 100003  copy = 6
-    nnn1.awk       usec = 2848  call = 2      compare = 199024  copy = 10
-    nnnn.awk       usec = 1417  call = 1      compare = 100002  copy = 4
-    sorted.awk     usec = 23306 call = 100000 compare = 1032929 copy = 68
-    reverse.awk    usec = 26404 call = 100000 compare = 1027291 copy = 150060
-    median3.awk    usec = 28382 call = 100000 compare = 1036382 copy = 100073
-    middle.pl      usec = 33973 call = 100000 compare = 1279174 copy = 261953
-    hole_middle.pl usec = 31960 call = 100000 compare = 1278340 copy = 257266
-    valley.awk     usec = 32275 call = 100000 compare = 1198294 copy = 320360
-    merge.pl       usec = 57602 call = 100000 compare = 1599899 copy = 303228
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
