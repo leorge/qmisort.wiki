@@ -78,13 +78,19 @@ The number of calls is N-1,
 because every recursive call inserts a gap between 2 sub-arrays,
 and finally a source array is divided into individual elements
 and N-1 gaps are inserted.  
-
-The number of copies
 In quicksort, probability to copy after comparison is 0.5,
-thus about half of because of.  
+thus the number of copies is about half of comparisons.  
+Therefore the number of copies in quick_random() is about half of merge_sort().  
+This is the reason why quicksort is faster than merge sort usually.
+For example, I have
+[another project written in Java](https://github.com/leorge/JavaSort).
+In the project, QuickMedian is faster than QuickLib.
+QuickMedian corresponds to quick_random(),
+and QuickLib sorts by java.util.Arrays.sort(Object [ ])
+that is a hybrid of merge sort and insertion sort (timsort).
 
 
-The numbers of comparisons in merge_sort() and quick_hybrid() are comparable,
+
 and the number of copies in quick_hybrid() is the least.  
 Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
 and dependency of merge sort to the sequence of data is small,
