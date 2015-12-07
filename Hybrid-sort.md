@@ -23,7 +23,7 @@ The following table exhibits the rate of division.
 > -C l : Choose the median of log2(N) elements as a pivot.  
 -l 8 : cut-off number to change algorithm for small N.  
 
-While N is large, the rate gathers to the center by the effect of median pivoting.
+While N is large, the rate gathers to the center by the effect of medians.
 However, when N becomes small, the rate spreads.  
 I suggest to switch algorithm from quicksort to **indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
