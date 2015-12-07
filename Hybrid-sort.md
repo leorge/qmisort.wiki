@@ -27,36 +27,11 @@ However, when N becomes small, the rate spreads.
 I suggest to switch quicksort to **indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
 when N becomes small.
-Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
-and dependency of merge sort to the sequence of data is small,
-however a simple merge sort requires large work space if N is large,
-and the number of copies in merge sort is about 2 times in quicksort as below.
-Disadvantages of merge sort are reduced in
-[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
-and in small N.  
-
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
-    arguments : -N 10000 -mrqC 3 -D 3 -A M -l 8 -V 1
-    qsort(3)       usec = 8893 call = 0     compare = 120417 copy = 0
-    merge_sort()   usec = 4716 call = 9999  compare = 120417 copy = 130416
-    quick_random() usec = 4648 call = 6247  compare = 139147 copy = 73943
-    quick_hybrid() usec = 4602 call = 10000 compare = 120447 copy = 15032
-> [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-merge sort called by **-m** option.  
-[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
-Hybrid sort of quicksort called by **-q** option.
-indirect merge sort is called by **-A M** option.  
-
-The numbers of comparisons in merge_sort() and quick_hybrid() are comparable,
-and the number of copies in quick_hybrid() is the least.  
-The number of copies in merge sort is added number of comparisons and calls as below,
-on the contrary in quicksort is half of comparisons because of probability.  
-<!--The difference of number in comparisons is the difference of algorithm.-->
 
 Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
 As a result, the merged array is sorted.  
-Simple merge sort duplicates source array and use them alternately as below.
+Simple merge sort duplicates source array and uses them alternately as below.
 Thus, space complexity is *O*(*N*).
 
     A : (c, d, b, a)      Source array A.
@@ -80,15 +55,46 @@ Thus, space complexity is *O*(*N*).
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
-An element moves after comparison,
+The following list exhibits the numbers of times.
+
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
+    arguments : -N 10000 -mrqC 3 -D 3 -A M -l 8 -V 1
+    qsort(3)       usec = 8893 call = 0     compare = 120417 copy = 0
+    merge_sort()   usec = 4716 call = 9999  compare = 120417 copy = 130416
+    quick_random() usec = 4648 call = 6247  compare = 139147 copy = 73943
+    quick_hybrid() usec = 4602 call = 10000 compare = 120447 copy = 15032
+> [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+merge sort called by **-m** option.  
+[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
+Hybrid sort of quicksort called by **-q** option.
+indirect merge sort is called by **-A M** option.  
+
+The number of copies in merge_sort() is added number of comparisons and calls
+(9999 + 120417 = 130416),
+because an element moves after comparison,
 and when one of sub-array empties
-remained element(s) are appended to the merged array without comparison.
-Thus the number of copies is added number of comparisons and calls:
-9999 + 120406 = 130405.
+a chunk of remained elements appends to the merged array without comparison in every call.
 The number of calls is N-1,
-because every recursive call insert a gap between 2 sub-arrays,
+because every recursive call inserts a gap between 2 sub-arrays,
 and finally a source array is divided into individual elements
-and N-1 gaps are inserted.
+and N-1 gaps are inserted.  
+
+The number of copies
+In quicksort, probability to copy after comparison is 0.5,
+thus about half of because of.  
+
+
+The numbers of comparisons in merge_sort() and quick_hybrid() are comparable,
+and the number of copies in quick_hybrid() is the least.  
+Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
+and dependency of merge sort to the sequence of data is small,
+however a simple merge sort requires large work space if N is large,
+and the number of copies in merge sort is about 2 times in quicksort as below.
+Disadvantages of merge sort are reduced in
+[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
+and in small N.  
+
+
 
 If a single element is remained in every merging,
 the number of comparisons is maximum.
