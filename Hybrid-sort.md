@@ -1,4 +1,4 @@
-If N is small and a pivot is median of several elements, quicksort decrease efficiency.  
+Quicksort decrease efficiency when N becomes small as below if a pivot is median of several elements.
 The following table exhibits the efficiency in the rate of division.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 8 -D 3 -V 2 |
@@ -22,6 +22,8 @@ The following table exhibits the efficiency in the rate of division.
 > -l 8 option is different from the table in a
 [former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
 
+While N is large, the rate is about 0.5.
+However, when N becomes small, the rate spreads.  
 I suggest to switch quicksort to indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)
 when N becomes small.
