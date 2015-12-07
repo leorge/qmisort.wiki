@@ -134,7 +134,7 @@ X axis is log2(n).
 
 quick_hybrid is the fastest.
 
-quick_hybrid is secure.
+quick_hybrid is .
 
     $ N=100000; for s in random.awk n111.awk n11n.awk n1n1.awk n1nn.awk \
     > nn11.awk nn1n.awk nnn1.awk nnnn.awk sorted.awk reverse.awk median3.awk \
