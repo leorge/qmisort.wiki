@@ -1,3 +1,4 @@
+[**Editing now**]  
 Quicksort decrease efficiency when N becomes small as below if a pivot is median of several elements.
 The following table exhibits the rate of division.
 
@@ -19,12 +20,12 @@ The following table exhibits the rate of division.
     11                       1    1         1              
     12                  1         1                        
     13                                 1                   
-> -l 8 option is different from the table in a
-[former page](https://github.com/leorge/qmisort/wiki/Choice-of-pivot).
+> -C l : Choose the median of log2(N) elements as a pivot.  
+-l 8 : cut-off number to change algorithm for small N.  
 
 While N is large, the rate gathers to the center by the effect of median pivoting.
 However, when N becomes small, the rate spreads.  
-I suggest to switch quicksort to **indirect
+I suggest to switch algorithm from quicksort to **indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
 when N becomes small.
 
@@ -32,7 +33,7 @@ Merge sort divides an array to 2 half sub-array recursively until a sub-array co
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
 As a result, the merged array is sorted.  
 Simple merge sort duplicates source array and uses them alternately as below.
-Thus, space complexity is *O*(*N*).
+Thus, space complexity is ***O*(*N*)**.
 
     A : (c, d, b, a)      Source array A.
 
@@ -65,11 +66,12 @@ The following list exhibits the numbers of times.
     quick_hybrid() usec = 4602 call = 10000 compare = 120447 copy = 15032
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
+-C 3 : Choose median of 3 elements as a pivot.  
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of quicksort called by **-q** option.
 indirect merge sort is called by **-A M** option.  
 
-The number of copies in merge_sort() is added number of comparisons and calls
+The number of copies in merge_sort() is the added number of comparisons and calls
 (9999 + 120417 = 130416),
 because an element moves after comparison,
 and when one of sub-array empties
@@ -81,15 +83,25 @@ and N-1 gaps are inserted.
 In quicksort, probability to copy after comparison is 0.5,
 thus the number of copies is about half of comparisons.  
 Therefore the number of copies in quick_random() is about half of merge_sort().  
+
 This is the reason why quicksort is faster than merge sort usually.
-For example, I have
-[another project written in Java](https://github.com/leorge/JavaSort).
-In the project, QuickMedian is faster than QuickLib.
-QuickMedian corresponds to quick_random(),
-and QuickLib sorts by java.util.Arrays.sort(Object [ ])
-that is a hybrid of merge sort and insertion sort (timsort).
-
-
+For example, my
+[QuickHole](https://github.com/leorge/JavaSort/blob/master/src/com/github/leorge/sort/QuickHole.java)
+and
+[QuickRandom](https://github.com/leorge/JavaSort/blob/master/src/com/github/leorge/sort/QuickRandom.java)
+written in
+[java](https://github.com/leorge/JavaSort)
+is faster than the library
+[java.util.Arrays](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7u40-b43/java/util/Arrays.java?av=f).sort(Object [ ]) called in
+[QuickLib](https://github.com/leorge/JavaSort/blob/master/src/com/github/leorge/sort/QsortLib.java).
+The library is
+[ComparableTimSort](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7u40-b43/java/util/ComparableTimSort.java#ComparableTimSort.sort%28java.lang.Object%5B%5D%29)
+which is hybrid sort of merge sort and insertion sort.  
+The following chart exhibits the relative performances of these algorithms.
+Y axis is normalized ***elapsed time* / *n*log(*n*)**,
+where the elapsed time of QuickHole at N=2^20=1M is 1.  
+![Java](https://github.com/leorge/JavaSort/blob/master/performance.png)  
+> [data](https://github.com/leorge/JavaSort/blob/master/compare.sh)
 
 and the number of copies in quick_hybrid() is the least.  
 Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
