@@ -56,6 +56,7 @@ Simple merge sort duplicates source array and uses them alternately as below.
 
     A : (a, b, c, d)      Discard B.
 Merge sort has 2 advantages over quicksort.
+The number of comparisons in merge sort is less than quicksort.  
 The following list exhibits the numbers of times.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
@@ -70,6 +71,46 @@ merge sort called by **-m** option.
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of quicksort called by **-q** option.
 indirect merge sort is called by **-A M** option.  
+
+The number of comparisons in merge_sort() is the least,
+and about 15% less than quick_random().  
+Another advantage is the time complexity in the worst case:
+merge sort is *O*(*n*log*n*), and quicksort is *O*(*n*^2).
+Thus, dependency to the sequence of data is small in merge sort.
+If a single element is remained in every merging,
+the number of comparisons is maximum.
+
+    $ src/merge.pl 8 | xargs echo
+    7 3 5 1 6 2 4 0
+    $ N=`echo 2^10 | bc`; src/merge.pl $N | Debug/Sort -N $N -mV 1
+    arguments : -N 1024 -mV 1
+    qsort(3)     usec = 470   call = 0    compare = 9217 copy = 0
+    merge_sort() usec = 272   call = 1023 compare = 9217 copy = 10240
+> [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
+perl script to generate data to maximize the number of comparisons.  
+
+The number of copies is *N*log2(*N*): 1024 \* 10 = 10240.
+The number of comparison = 10240 - (N-1) = 9217.  
+
+The number of comparison for random data in average is below.
+
+    $ N=1024; for i in `seq 1 10`; do src/random.awk $N |
+    > Debug/Sort -N $N -mV 1 | tail -1 | tee /dev/stderr
+    > done | awk '{print $10}' | xargs src/esd.awk
+    merge_sort() usec = 482 call = 1023 compare = 8976 copy = 9999
+    merge_sort() usec = 300 call = 1023 compare = 8954 copy = 9977
+    merge_sort() usec = 329 call = 1023 compare = 8948 copy = 9971
+    merge_sort() usec = 288 call = 1023 compare = 8942 copy = 9965
+    merge_sort() usec = 313 call = 1023 compare = 8937 copy = 9960
+    merge_sort() usec = 315 call = 1023 compare = 8954 copy = 9977
+    merge_sort() usec = 346 call = 1023 compare = 8950 copy = 9973
+    merge_sort() usec = 376 call = 1023 compare = 8936 copy = 9959
+    merge_sort() usec = 309 call = 1023 compare = 8971 copy = 9994
+    merge_sort() usec = 345 call = 1023 compare = 8958 copy = 9981
+    mean = 8953	esd = 13	  0 %
+The number of comparisons in the worst case is 3% more than in a random data: 9217/8953=1.03.
+Thus dependency to the sequence of data is small.  
+
 
 
 
@@ -118,40 +159,6 @@ Disadvantages of merge sort are reduced in
 and in small N.  
 
 
-
-If a single element is remained in every merging,
-the number of comparisons is maximum.
-
-    $ src/merge.pl 8 | xargs echo
-    7 3 5 1 6 2 4 0
-    $ N=`echo 2^10 | bc`; src/merge.pl $N | Debug/Sort -N $N -mV 1
-    arguments : -N 1024 -mV 1
-    qsort(3)     usec = 470   call = 0    compare = 9217 copy = 0
-    merge_sort() usec = 272   call = 1023 compare = 9217 copy = 10240
-> [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
-perl script to generate data to maximize the number of comparisons.  
-
-The number of copies is *N*log2(*N*): 1024 \* 10 = 10240.
-The number of comparison = 10240 - (N-1) = 9217.  
-
-The number of comparison for random data in average is below.
-
-    $ N=1024; for i in `seq 1 10`; do src/random.awk $N |
-    > Debug/Sort -N $N -mV 1 | tail -1 | tee /dev/stderr
-    > done | awk '{print $10}' | xargs src/esd.awk
-    merge_sort() usec = 482 call = 1023 compare = 8976 copy = 9999
-    merge_sort() usec = 300 call = 1023 compare = 8954 copy = 9977
-    merge_sort() usec = 329 call = 1023 compare = 8948 copy = 9971
-    merge_sort() usec = 288 call = 1023 compare = 8942 copy = 9965
-    merge_sort() usec = 313 call = 1023 compare = 8937 copy = 9960
-    merge_sort() usec = 315 call = 1023 compare = 8954 copy = 9977
-    merge_sort() usec = 346 call = 1023 compare = 8950 copy = 9973
-    merge_sort() usec = 376 call = 1023 compare = 8936 copy = 9959
-    merge_sort() usec = 309 call = 1023 compare = 8971 copy = 9994
-    merge_sort() usec = 345 call = 1023 compare = 8958 copy = 9981
-    mean = 8953	esd = 13	  0 %
-The number of comparisons in the worst case is 3% more than in a random data: 9217/8953=1.03.
-Thus dependency to the sequence of data is small.  
 
 The following chart exhibits relative performance in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
