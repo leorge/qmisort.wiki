@@ -56,7 +56,9 @@ Simple merge sort duplicates source array and uses them alternately as below.
 
     A : (a, b, c, d)      Discard B.
 Merge sort has 2 advantages over quicksort.
-The number of comparisons in merge sort is less than quicksort.  
+The number of comparisons in merge sort is less than in quicksort,
+and the increase of it against the worst data sequence is small.
+
 The following list exhibits the numbers of times.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
@@ -73,11 +75,28 @@ Hybrid sort of quicksort called by **-q** option.
 indirect merge sort is called by **-A M** option.  
 
 The number of comparisons in merge_sort() is the least,
-and about 15% less than quick_random().  
-Another advantage is the time complexity in the worst case:
-merge sort is *O*(*n*log*n*), and quicksort is *O*(*n*^2).
-Thus, dependency to the sequence of data is small in merge sort.
-If a single element is remained in every merging,
+and about **15%** less than quick_random().  
+
+To evaluate the worst case, evaluate the best case first.
+The sorted data is the best sequence for merge sort.
+
+    $ N=10000; seq -w 0 `echo $N-1 | bc` | Debug/Sort -N $N  -mrqC 3 -D 3 -A M -l 8 -V 1
+    arguments : -N 10000 -mrqC 3 -D 3 -A M -l 8 -V 1
+    qsort(3)       usec = 1693 call = 0     compare = 64608  copy = 0
+    merge_sort()   usec = 2129 call = 9999  compare = 64608  copy = 74607
+    quick_random() usec = 2660 call = 5763  compare = 119673 copy = 21525
+    quick_hybrid() usec = 1732 call = 10000 compare = 70368  copy = 4
+The number of comparisons is roughly half against random data sequence,
+because a sub-array of larger data is merged by block copy
+when another sub-array of smaller data empties.
+
+
+
+
+
+Thus, dependency to the sequence of data is small in merge sort.  
+
+If a single element is left in every merging,
 the number of comparisons is maximum.
 
     $ src/merge.pl 8 | xargs echo
