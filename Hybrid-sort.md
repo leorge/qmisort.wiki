@@ -55,7 +55,7 @@ Simple merge sort duplicates source array and uses them alternately as below.
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
-Merge sort has 2 advantages over quicksort.
+Merge sort has 2 **advantages** over quicksort.
 The number of comparisons in merge sort is less than in quicksort,
 and the increase of it against the worst data sequence is small.
 
@@ -101,13 +101,11 @@ The following list exhibits the worst case for merge sort.
 > [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 perl script to generate data sequence to maximize the number of comparisons.  
 
-The number of comparisons in the worst case is 2% more than a random data: 212993/208591=1.02.
+The number of comparisons in the worst case is **2%** more than a random data: 212993/208591=1.02.
 Thus dependency to the sequence of data is small.  
 
-
-
-
-Thus, space complexity is ***O*(*N*)**.
+However, merge sort has 2 **disadvantages** over quicksort:
+Space Complexity and the number of copies.  
 
 
 The number of copies in merge_sort() is the added number of comparisons and calls
