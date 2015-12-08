@@ -61,12 +61,12 @@ and the increase of it against the worst data sequence is small.
 
 The following list exhibits the numbers of times.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
-    arguments : -N 10000 -mrqC 3 -D 3 -A M -l 8 -V 1
-    qsort(3)       usec = 8893 call = 0     compare = 120417 copy = 0
-    merge_sort()   usec = 4716 call = 9999  compare = 120417 copy = 130416
-    quick_random() usec = 4648 call = 6247  compare = 139147 copy = 73943
-    quick_hybrid() usec = 4602 call = 10000 compare = 120447 copy = 15032
+    $ N=16384; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
+    arguments : -N 16384 -mrqC 3 -D 3 -A M -l 8 -V 1
+    qsort(3)       usec = 16124 call = 0     compare = 208591 copy = 0
+    merge_sort()   usec = 7565  call = 16383 compare = 208591 copy = 224974
+    quick_random() usec = 7295  call = 10163 compare = 245445 copy = 125728
+    quick_hybrid() usec = 10414 call = 16384 compare = 208982 copy = 28508
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
 -C 3 : Choose median of 3 elements as a pivot.  
@@ -80,54 +80,28 @@ and about **15%** less than quick_random().
 To evaluate the worst case, evaluate the best case first.
 The sorted data is the best sequence for merge sort.
 
-    $ N=10000; seq -w 0 `echo $N-1 | bc` | Debug/Sort -N $N  -mrqC 3 -D 3 -A M -l 8 -V 1
-    arguments : -N 10000 -mrqC 3 -D 3 -A M -l 8 -V 1
-    qsort(3)       usec = 1693 call = 0     compare = 64608  copy = 0
-    merge_sort()   usec = 2129 call = 9999  compare = 64608  copy = 74607
-    quick_random() usec = 2660 call = 5763  compare = 119673 copy = 21525
-    quick_hybrid() usec = 1732 call = 10000 compare = 70368  copy = 4
-The number of comparisons is roughly half against random data sequence,
-because a sub-array of larger data is merged by block copy
-when another sub-array of smaller data empties.
-
-
-
-
-
-Thus, dependency to the sequence of data is small in merge sort.  
-
-If a single element is left in every merging,
-the number of comparisons is maximum.
+    $ N=16384; src/sorted.awk $N | Debug/Sort -N $N  -mrqC 3 -D 3 -A M -l 8 -V 1
+    arguments : -N 16384 -mrqC 3 -D 3 -A M -l 8 -V 1
+    qsort(3)       usec = 2851 call = 0     compare = 114688 copy = 0
+    merge_sort()   usec = 3524 call = 16383 compare = 114688 copy = 131071
+    quick_random() usec = 4612 call = 9544  compare = 206332 copy = 35471
+    quick_hybrid() usec = 3336 call = 16384 compare = 125894 copy = 8
+The number of comparisons is roughly half of random data sequence,
+because every comparison moves an element in a sub-array of smaller data,
+and another sub-array is merged by block-copy without comparison.  
+In the worst case, only one element is left in a sub-array when another sub-array empties.  
+The following list exhibits the worst case for merge sort.
 
     $ src/merge.pl 8 | xargs echo
     7 3 5 1 6 2 4 0
-    $ N=`echo 2^10 | bc`; src/merge.pl $N | Debug/Sort -N $N -mV 1
-    arguments : -N 1024 -mV 1
-    qsort(3)     usec = 470   call = 0    compare = 9217 copy = 0
-    merge_sort() usec = 272   call = 1023 compare = 9217 copy = 10240
+    $ N=16384; src/merge.pl $N | Debug/Sort -N $N -mV 1
+    arguments : -N 16384 -mV 1
+    qsort(3)     usec = 9049 call = 0     compare = 212993 copy = 0
+    merge_sort() usec = 6696 call = 16383 compare = 212993 copy = 229376
 > [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
-perl script to generate data to maximize the number of comparisons.  
+perl script to generate data sequence to maximize the number of comparisons.  
 
-The number of copies is *N*log2(*N*): 1024 \* 10 = 10240.
-The number of comparison = 10240 - (N-1) = 9217.  
-
-The number of comparison for random data in average is below.
-
-    $ N=1024; for i in `seq 1 10`; do src/random.awk $N |
-    > Debug/Sort -N $N -mV 1 | tail -1 | tee /dev/stderr
-    > done | awk '{print $10}' | xargs src/esd.awk
-    merge_sort() usec = 482 call = 1023 compare = 8976 copy = 9999
-    merge_sort() usec = 300 call = 1023 compare = 8954 copy = 9977
-    merge_sort() usec = 329 call = 1023 compare = 8948 copy = 9971
-    merge_sort() usec = 288 call = 1023 compare = 8942 copy = 9965
-    merge_sort() usec = 313 call = 1023 compare = 8937 copy = 9960
-    merge_sort() usec = 315 call = 1023 compare = 8954 copy = 9977
-    merge_sort() usec = 346 call = 1023 compare = 8950 copy = 9973
-    merge_sort() usec = 376 call = 1023 compare = 8936 copy = 9959
-    merge_sort() usec = 309 call = 1023 compare = 8971 copy = 9994
-    merge_sort() usec = 345 call = 1023 compare = 8958 copy = 9981
-    mean = 8953	esd = 13	  0 %
-The number of comparisons in the worst case is 3% more than in a random data: 9217/8953=1.03.
+The number of comparisons in the worst case is 2% more than a random data: 212993/208591=1.02.
 Thus dependency to the sequence of data is small.  
 
 
