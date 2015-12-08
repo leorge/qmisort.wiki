@@ -33,7 +33,6 @@ Merge sort divides an array to 2 half sub-array recursively until a sub-array co
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
 As a result, the merged array is sorted.  
 Simple merge sort duplicates source array and uses them alternately as below.
-Thus, space complexity is ***O*(*N*)**.
 
     A : (c, d, b, a)      Source array A.
 
@@ -56,6 +55,7 @@ Thus, space complexity is ***O*(*N*)**.
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
+Merge sort has 2 advantages over quicksort.
 The following list exhibits the numbers of times.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
@@ -70,6 +70,11 @@ merge sort called by **-m** option.
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of quicksort called by **-q** option.
 indirect merge sort is called by **-A M** option.  
+
+
+
+Thus, space complexity is ***O*(*N*)**.
+
 
 The number of copies in merge_sort() is the added number of comparisons and calls
 (9999 + 120417 = 130416),
@@ -97,7 +102,7 @@ is faster than the library
 The library is
 [ComparableTimSort](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7u40-b43/java/util/ComparableTimSort.java#ComparableTimSort.sort%28java.lang.Object%5B%5D%29)
 which is hybrid sort of merge sort and insertion sort.  
-The following chart exhibits the relative performances of these algorithms.
+The following chart exhibits the relative performances of them.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the elapsed time of QuickHole at N=2^20=1M is 1.  
 ![Java](https://github.com/leorge/JavaSort/blob/master/performance.png)  
