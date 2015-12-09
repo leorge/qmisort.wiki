@@ -29,10 +29,10 @@ I suggest to switch algorithm from quicksort to **indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
 when N becomes small.
 
-Merge sort divides an array to 2 half sub-array recursively until a sub-array contains 1 element,
+Simple merge sort divides an array to 2 half sub-arrays recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
 As a result, the merged array is sorted.  
-Simple merge sort duplicates source array and uses them alternately as below.
+Merge sort duplicates source array and uses them alternately as below.
 
     A : (c, d, b, a)      Source array A.
 
@@ -57,9 +57,9 @@ Simple merge sort duplicates source array and uses them alternately as below.
     A : (a, b, c, d)      Discard B.
 Merge sort has 2 **advantages** over quicksort.
 The number of comparisons in merge sort is less than in quicksort,
-and the increase of it against the worst data sequence is small.
+and the fall of performance is small for the worst data.
 
-The following list exhibits the numbers of times.
+The following list exhibits the numbers of times for random data.
 
     $ N=16384; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
     arguments : -N 16384 -mrqC 3 -D 3 -A M -l 8 -V 1
@@ -78,7 +78,7 @@ The number of comparisons in merge_sort() is the least,
 and about **15%** less than quick_random().  
 
 To evaluate the worst case, evaluate the best case first.
-The sorted data is the best sequence for merge sort.
+Sorted data is the best sequence for merge sort.
 
     $ N=16384; src/sorted.awk $N | Debug/Sort -N $N  -mrqC 3 -D 3 -A M -l 8 -V 1
     arguments : -N 16384 -mrqC 3 -D 3 -A M -l 8 -V 1
@@ -86,10 +86,11 @@ The sorted data is the best sequence for merge sort.
     merge_sort()   usec = 3524 call = 16383 compare = 114688 copy = 131071
     quick_random() usec = 4612 call = 9544  compare = 206332 copy = 35471
     quick_hybrid() usec = 3336 call = 16384 compare = 125894 copy = 8
-The number of comparisons is roughly half of random data sequence,
-because every comparison moves an element in a sub-array of smaller data,
+The number of comparisons is roughly half for random data sequence,
+because every comparison moves an element in a sub-array of smaller data side,
 and another sub-array is merged by block-copy without comparison.  
-In the worst case, only one element is left in a sub-array when another sub-array empties.  
+On the contrary in the worst case,
+only one element is left in a sub-array when another sub-array empties.  
 The following list exhibits the worst case for merge sort.
 
     $ src/merge.pl 8 | xargs echo
@@ -104,15 +105,15 @@ perl script to generate data sequence to maximize the number of comparisons.
 The number of comparisons in the worst case is **2%** more than a random data: 212993/208591=1.02.
 Thus dependency to the sequence of data is small.  
 
-However, merge sort has 2 **disadvantages** over quicksort:
+However, simple merge sort has 2 **disadvantages** over quicksort:
 Space Complexity and the number of copies.  
-
+Duplication of source array causes time complexity *O*(*n*).  
 
 The number of copies in merge_sort() is the added number of comparisons and calls
-(9999 + 120417 = 130416),
+(16383 + 208591 = 224974),
 because an element moves after comparison,
 and when one of sub-array empties
-a chunk of remained elements appends to the merged array without comparison in every call.
+a chunk of remained elements appends to the merged array without comparison in every call.  
 The number of calls is N-1,
 because every recursive call inserts a gap between 2 sub-arrays,
 and finally a source array is divided into individual elements
