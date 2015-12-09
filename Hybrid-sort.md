@@ -124,7 +124,8 @@ This is the reason why
 Nevertheless, the number of comparisons in merge sort is reduced by
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort),
 and work-space is not large when N is small.
-Thus, the hybrid of quicksort and merge sort is a good combination:
+Quicksort is efficient when N is large,
+thus quicksort and indirect merge sort are complementary to each other:
 quick_hybrid() is it.
 The number of comparisons in quick_hybrid() is near to the merge_sort(),
 and the number of copies is the least as above.
