@@ -119,7 +119,6 @@ and N-1 gaps are inserted.
 In quicksort, probability to copy after comparison is 0.5,
 thus the number of copies is about half of comparisons.
 Therefore the number of copies in quick_random() is about half of merge_sort().  
-
 This is the reason why quicksort is faster than merge sort usually.
 For example, my
 [QuickHole](https://github.com/leorge/JavaSort/blob/master/src/com/github/leorge/sort/QuickHole.java)
