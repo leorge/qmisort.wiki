@@ -56,7 +56,7 @@ Merge sort duplicates source array and uses them alternately as below.
 
     A : (a, b, c, d)      Discard B.
 Merge sort has 2 **advantages** over quicksort.
-The number of comparisons in merge sort is less than in quicksort,
+The number of comparisons is less than in quicksort,
 and the fall of performance is small for the worst data.
 
 The following list exhibits the numbers of times for random data.
@@ -87,8 +87,7 @@ Sorted data is the best sequence for merge sort.
     quick_random() usec = 4612 call = 9544  compare = 206332 copy = 35471
     quick_hybrid() usec = 3336 call = 16384 compare = 125894 copy = 8
 The number of comparisons is roughly half for random data sequence,
-because every comparison moves an element in a sub-array of smaller data side,
-and another sub-array is merged by block-copy without comparison.  
+because a whole sub-array of larger side is merged by block-copy without comparison.  
 On the contrary in the worst case,
 only one element is left in a sub-array when another sub-array empties.  
 The following list exhibits the worst case for merge sort.
@@ -103,17 +102,16 @@ The following list exhibits the worst case for merge sort.
 perl script to generate data sequence to maximize the number of comparisons.  
 
 The number of comparisons in the worst case is **2%** more than a random data: 212993/208591=1.02.
-Thus dependency to the sequence of data is small.  
+Thus dependency to the data is small in merge sort.  
 
 However, simple merge sort has 2 **disadvantages** over quicksort:
 Space Complexity and the number of copies.  
 Duplication of source array causes time complexity *O*(*n*).  
-
 The number of copies in merge_sort() is the added number of comparisons and calls
 (16383 + 208591 = 224974),
 because an element moves after comparison,
 and when one of sub-array empties
-a chunk of remained elements appends to the merged array without comparison in every call.  
+a chunk of remained elements in another sub-array appends to the merged array without comparison in every call.  
 The number of calls is N-1,
 because every recursive call inserts a gap between 2 sub-arrays,
 and finally a source array is divided into individual elements
@@ -140,6 +138,7 @@ Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the elapsed time of QuickHole at N=2^20=1M is 1.  
 ![Java](https://github.com/leorge/JavaSort/blob/master/performance.png)  
 > [data](https://github.com/leorge/JavaSort/blob/master/compare.sh)
+
 
 and the number of copies in quick_hybrid() is the least.  
 Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
