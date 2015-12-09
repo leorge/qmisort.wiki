@@ -105,19 +105,19 @@ The number of comparisons in the worst case is **2%** more than a random data: 2
 Thus dependency to the data is small in merge sort.  
 
 However, simple merge sort has 2 **disadvantages** over quicksort:
-Space Complexity and the number of copies.  
+Space Complexity and the number of copies.
 Duplication of source array causes time complexity *O*(*n*).  
-The number of copies in merge_sort() is the added number of comparisons and calls
-(16383 + 208591 = 224974),
-because an element moves after comparison,
+
+The number of copies in merge_sort() is the added number of comparisons and calls:
+ 16383 + 208591 = 224974 for random data above.
+Because an element moves after comparison,
 and when one of sub-array empties
-a chunk of remained elements in another sub-array appends to the merged array without comparison in every call.  
-The number of calls is N-1,
+a chunk of remained elements in another sub-array appends to the merged array without comparison in every call. The number of calls is N-1,
 because every recursive call inserts a gap between 2 sub-arrays,
 and finally a source array is divided into individual elements
-and N-1 gaps are inserted.  
+and N-1 gaps are inserted.
 In quicksort, probability to copy after comparison is 0.5,
-thus the number of copies is about half of comparisons.  
+thus the number of copies is about half of comparisons.
 Therefore the number of copies in quick_random() is about half of merge_sort().  
 
 This is the reason why quicksort is faster than merge sort usually.
