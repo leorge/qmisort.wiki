@@ -57,7 +57,7 @@ Merge sort duplicates source array and uses them alternately as below.
     A : (a, b, c, d)      Discard B.
 Merge sort has 2 **advantages** over quicksort.
 The number of comparisons is less than in quicksort,
-and the fall of performance is small for the worst data.
+and the fall of performance is small against the worst data.
 
 The following list exhibits the numbers of times for random data.
 
