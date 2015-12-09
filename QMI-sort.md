@@ -1,5 +1,5 @@
 The number of comparisons in merge sort for random data is
-only 3% less than that of for the worst data,
+a bit less than that of against the worst data,
 and the time complexity is not a problem if N is small.
 Therefore another algorithm may be better for small data set.
 It is worth to examine several algorithms.  
@@ -7,20 +7,21 @@ In this project,
 merge sort in hybrid quicksort sort is indirect sort,
 thus they are compared as a indirect sort as below.
 
-    $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqibLhHBCup -V 1
-    arguments : -N 24 -I mqibLhHBCup -V 1
-    qsort(3)         usec = 11  call = 0   compare = 82  copy = 0
-    merge_pointer(*) usec = 114 call = 23  compare = 82  copy = 24
-    qsort_pointer(*) usec = 17  call = 15  compare = 79  copy = 25
-    insert_linear(*) usec = 15  call = 23  compare = 178 copy = 24
-    insert_binary(*) usec = 13  call = 23  compare = 71  copy = 24
-    shell_sort(*)    usec = 12  call = 101 compare = 128 copy = 24
-    heap_top(*)      usec = 14  call = 47  compare = 145 copy = 23
-    heap_bottom(*)   usec = 12  call = 36  compare = 141 copy = 23
-    bubble_sort(*)   usec = 29  call = 23  compare = 276 copy = 24
-    comb_sort(*)     usec = 15  call = 15  compare = 236 copy = 23
-    stepup_sort(*)   usec = 16  call = 21  compare = 259 copy = 23
-    step_sort(*)     usec = 14  call = 16  compare = 218 copy = 23
+    $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBCup -V 1
+    arguments : -N 24 -I mqiabLhHBCup -V 1
+    qsort(3)         usec = 11 call = 0  compare = 81  copy = 0
+    merge_pointer(*) usec = 9  call = 23 compare = 81  copy = 27
+    quick_pmiddle(*) usec = 7  call = 15 compare = 79  copy = 25
+    insert_linear(*) usec = 6  call = 23 compare = 135 copy = 27
+    ai_sort(*)       usec = 5  call = 23 compare = 110 copy = 27
+    insert_binary(*) usec = 6  call = 23 compare = 77  copy = 25
+    shell_sort(*)    usec = 7  call = 85 compare = 121 copy = 26
+    heap_top(*)      usec = 8  call = 47 compare = 156 copy = 27
+    heap_bottom(*)   usec = 7  call = 36 compare = 151 copy = 26
+    bubble_sort(*)   usec = 10 call = 19 compare = 236 copy = 27
+    comb_sort(*)     usec = 10 call = 15 compare = 239 copy = 28
+    stepup_sort(*)   usec = 10 call = 18 compare = 234 copy = 26
+    step_sort(*)     usec = 9  call = 18 compare = 231 copy = 25
 > -I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
 merge_pointer : merge sort called by **-I m** option.  
@@ -28,9 +29,10 @@ quick_phole : quicksort called by **-I q** option.
 insert_linear : 
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 with linear search called by **-I i** option.  
+ai_sort : accelerated insertion sort called by **-I a** option.  
 insert_binary : insertion sort with binary search called by **-I b** option.  
 shell_sort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
-Gap list is
+Gap size is reduced according to
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
 heap_top : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
 Initial heap is built up by top-down.  
@@ -38,27 +40,21 @@ heap_bottom : heap sort called by **-I H** option.
 Initial heap is built up by bottom-up.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
-stepup_sort : variation of bubble sort called by **-I u** option.
-Loop structure is same to bubble sort.
-When a greater element is found, then a pair of elements are swapped,
-and a key is **stepped up** to the found element.
-Unstable.
-May be published already in another name.  
+stepup_sort : variation of bubble sort called by **-I u** option.  
 step_sort : Bi-directional stepup sort Called by **-I p** option.
-The number of calls and comparisons are reduced.  
 
 The following chart exhibits relative performance of indirect hybrid merge sort
-to examine the cut-off number to switch to another algorithm.
+to examine the cut-off number ***k*** to switch to another algorithm.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where the value of merge_pointer() is 1.0 at X=20.
+where the value of merge_pointer() is 1.0 at *k*=20.
 bubble_sort() and stepup_sort() are omitted.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
 
-N is 4096 times of cut-off number ***k***,
+N is 4096 times of ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
-merge sort divides array to *k* elements and calls pointer sorts 2^n times.
+merge sort divides the array to *k* elements and calls pointer sorts 2^n times.
 For example, *k*=6 and N=6\*2^10=6\*1024 in the following command. 
 
     $ k=6; N=`echo $k*1024 | bc`; src/random.awk $N |
@@ -81,7 +77,21 @@ Note that the elapsed time includes the processing time of merge sort,
 thus the elapsed time is longer than amount of processing time in another algorithm.
 
 In the chart,
-performance of linear insertion sort is the best, especially N\<20.  
+the line of merge_pointer exhibits the case if algorithm is not changed when N is small.
+Under of the line is better performance than merge_pointer,
+and cross point is the cut-off number to switch algorithm.  
+cross point of ai_sort, com_sort or step_sort is 30 up to 40.
+
+
+
+
+Loop structure is same to bubble sort.
+When a greater element is found, then a pair of elements are swapped,
+and a key is **stepped up** to the found element.
+Unstable.
+May be published already in another name.  
+
+Performance of linear insertion sort is the best when N\<14.  
 Performance of merge_pointer() is almost entire merge sort,
 thus the hybrid sort of indirect merge sort and linear insertion sort is better than entire merge sort.
 Therefore, hybrid sort of quicksort,
