@@ -1,10 +1,9 @@
 The number of comparisons in merge sort for random data is
 a bit less than that of against the worst data,
 and the time complexity is not a problem if N is small.
-Therefore another algorithm may be better for small data set.
+Therefore another algorithm may be better than merge sort for small data set.
 It is worth to examine several algorithms.  
-In this project,
-merge sort in hybrid quicksort sort is indirect sort,
+Merge sort is indirect sort in this project,
 thus they are compared as a indirect sort as below.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBCup -V 1
@@ -41,7 +40,19 @@ Initial heap is built up by bottom-up.
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
 stepup_sort : variation of bubble sort called by **-I u** option.  
-step_sort : Bi-directional stepup sort Called by **-I p** option.
+step_sort : Bi-directional stepup_sort Called by **-I p** option.
+
+I invented 2 algorithms:
+step sort and accelerator for linear insertion sort.  
+**Step up sort** is a variant of bubble sort.
+Loop structure is same to bubble sort,
+nevertheless exchange is postponed until a greater element is found,
+then a key is stepped up to the found element.
+And **Step sort** is bi-directional step-up sort.
+However this algorithm might be published already in another name.  
+Accelerator for insertion sort roughly sorts an array like comb sort.
+It has 2 pointers initially to the leftmost and rightmost element.
+The first comparison is between the leftmost element and rightmost element.
 
 The following chart exhibits relative performance of indirect hybrid merge sort
 to examine the cut-off number ***k*** to switch to another algorithm.
@@ -84,12 +95,6 @@ cross point of ai_sort, com_sort or step_sort is 30 up to 40.
 
 
 
-
-Loop structure is same to bubble sort.
-When a greater element is found, then a pair of elements are swapped,
-and a key is **stepped up** to the found element.
-Unstable.
-May be published already in another name.  
 
 Performance of linear insertion sort is the best when N\<14.  
 Performance of merge_pointer() is almost entire merge sort,
