@@ -102,12 +102,11 @@ The following list exhibits the worst case for merge sort.
 perl script to generate data sequence to maximize the number of comparisons.  
 
 The number of comparisons in the worst case is **2%** more than a random data: 212993/208591=1.02.
-Thus dependency to the data is small in merge sort.  
+Thus dependency to the data sequence is small in merge sort.  
 
 However, simple merge sort has 2 **disadvantages** over quicksort:
 Space Complexity and the number of copies.
 Duplication of source array causes time complexity *O*(*n*).  
-
 The number of copies in merge_sort() is the added number of comparisons and calls:
  16383 + 208591 = 224974 for random data above.
 Because an element moves after comparison,
@@ -118,37 +117,17 @@ and finally a source array is divided into individual elements
 and N-1 gaps are inserted.
 In quicksort, probability to copy after comparison is 0.5,
 thus the number of copies is about half of comparisons.
-Therefore the number of copies in quick_random() is about half of merge_sort().  
-This is the reason why quicksort is faster than merge sort usually.
-For example, my
-[QuickHole](https://github.com/leorge/JavaSort/blob/master/src/com/github/leorge/sort/QuickHole.java)
-and
-[QuickRandom](https://github.com/leorge/JavaSort/blob/master/src/com/github/leorge/sort/QuickRandom.java)
-written in
-[java](https://github.com/leorge/JavaSort)
-is faster than the library
-[java.util.Arrays](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7u40-b43/java/util/Arrays.java?av=f).sort(Object [ ]) called in
-[QuickLib](https://github.com/leorge/JavaSort/blob/master/src/com/github/leorge/sort/QsortLib.java).
-The library is
-[ComparableTimSort](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7u40-b43/java/util/ComparableTimSort.java#ComparableTimSort.sort%28java.lang.Object%5B%5D%29)
-which is hybrid sort of merge sort and insertion sort.  
-The following chart exhibits the relative performances of them.
-Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where the elapsed time of QuickHole at N=2^20=1M is 1.  
-![Java](https://github.com/leorge/JavaSort/blob/master/performance.png)  
-> [data](https://github.com/leorge/JavaSort/blob/master/compare.sh)
+Therefore the number of copies in quick_random() is about half of merge_sort().
+This is the reason why
+[quicksort is faster than merge sort usually](https://github.com/leorge/JavaSort).
 
-
-and the number of copies in quick_hybrid() is the least.  
-Because the number of comparisons in merge sort is about 10% less than in quicksort as below,
-and dependency of merge sort to the sequence of data is small,
-however a simple merge sort requires large work space if N is large,
-and the number of copies in merge sort is about 2 times in quicksort as below.
-Disadvantages of merge sort are reduced in
-[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
-and in small N.  
-
-
+Nevertheless, the number of comparisons in merge sort is reduced by
+[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort),
+and work-space is not large when N is small.
+Thus, the hybrid of quicksort and merge sort is a good combination:
+quick_hybrid() is it.
+The number of comparisons in quick_hybrid() is near to the merge_sort(),
+and the number of copies is the least.
 
 The following chart exhibits relative performance in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
@@ -161,9 +140,7 @@ X axis is log2(n).
 quick_hybrid is the fastest.
 Behavior of merge_pointer is a typical pattern of
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort).
-merge_sort is the slowest because of the number of copies.
-Thus, 
-
+merge_sort is the slowest.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
