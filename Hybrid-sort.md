@@ -127,7 +127,7 @@ and work-space is not large when N is small.
 Thus, the hybrid of quicksort and merge sort is a good combination:
 quick_hybrid() is it.
 The number of comparisons in quick_hybrid() is near to the merge_sort(),
-and the number of copies is the least.
+and the number of copies is the least as above.
 
 The following chart exhibits relative performance in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
