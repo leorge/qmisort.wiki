@@ -1,3 +1,4 @@
+[**Editing now**]  
 The number of comparisons in merge sort for random data is
 a bit less than that of against the worst data,
 and the time complexity is not a problem if N is small.
