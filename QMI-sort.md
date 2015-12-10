@@ -9,19 +9,19 @@ thus they are compared as a indirect sort as below.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBCup -V 1
     arguments : -N 24 -I mqiabLhHBCup -V 1
-    qsort(3)         usec = 11 call = 0  compare = 81  copy = 0
-    merge_pointer(*) usec = 9  call = 23 compare = 81  copy = 27
-    quick_pmiddle(*) usec = 7  call = 15 compare = 79  copy = 25
-    insert_linear(*) usec = 6  call = 23 compare = 135 copy = 27
-    ai_sort(*)       usec = 5  call = 23 compare = 110 copy = 27
-    insert_binary(*) usec = 6  call = 23 compare = 77  copy = 25
-    shell_sort(*)    usec = 7  call = 85 compare = 121 copy = 26
-    heap_top(*)      usec = 8  call = 47 compare = 156 copy = 27
-    heap_bottom(*)   usec = 7  call = 36 compare = 151 copy = 26
-    bubble_sort(*)   usec = 10 call = 19 compare = 236 copy = 27
-    comb_sort(*)     usec = 10 call = 15 compare = 239 copy = 28
-    stepup_sort(*)   usec = 10 call = 18 compare = 234 copy = 26
-    step_sort(*)     usec = 9  call = 18 compare = 231 copy = 25
+    qsort(3)         usec = 6  call = 0  compare = 83  copy = 0
+    merge_pointer(*) usec = 10 call = 23 compare = 83  copy = 25
+    quick_pmiddle(*) usec = 7  call = 12 compare = 110 copy = 26
+    insert_linear(*) usec = 5  call = 23 compare = 159 copy = 25
+    ai_sort(*)       usec = 5  call = 23 compare = 116 copy = 24
+    insert_binary(*) usec = 5  call = 23 compare = 74  copy = 24
+    shell_sort(*)    usec = 5  call = 85 compare = 124 copy = 25
+    heap_top(*)      usec = 7  call = 47 compare = 154 copy = 24
+    heap_bottom(*)   usec = 7  call = 36 compare = 151 copy = 25
+    bubble_sort(*)   usec = 9  call = 21 compare = 273 copy = 25
+    comb_sort(*)     usec = 8  call = 16 compare = 239 copy = 24
+    stepup_sort(*)   usec = 9  call = 20 compare = 260 copy = 24
+    step_sort(*)     usec = 8  call = 14 compare = 214 copy = 25
 > -I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
 merge_pointer : merge sort called by **-I m** option.  
@@ -40,17 +40,27 @@ heap_bottom : heap sort called by **-I H** option.
 Initial heap is built up by bottom-up.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
-stepup_sort : variation of bubble sort called by **-I u** option.  
+stepup_sort : variant of bubble sort called by **-I u** option.  
 step_sort : Bi-directional stepup_sort Called by **-I p** option.
 
 I invented 2 algorithms:
 step sort and accelerator for linear insertion sort.  
-**Step up sort** is a variant of bubble sort.
+Step sort is bi-directional step_up sort.
+**Step_up sort** searches a greater element like bubble sort.
+Bubble sort iterates exchange until a greater element is found.
+On the contrary step_up sort exchanges when a greater
+
+
+!!!!!!!!!!!!!!!!
+
+
+
+
+
 Loop structure is same to bubble sort,
 nevertheless exchange is postponed until a greater element is found,
 then a key is stepped up to the found element.
-And **Step sort** is bi-directional step-up sort.
-However this algorithm might be published already in another name.  
+And **Step sort** is bi-directional step-up sort.  
 Accelerator for insertion sort roughly sorts an array like comb sort.
 It has 2 pointers initially to the leftmost and rightmost element.
 The first comparison is between the leftmost element and rightmost element.
