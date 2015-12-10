@@ -45,10 +45,14 @@ step_sort : Bi-directional stepup_sort Called by **-I p** option.
 
 I invented 2 algorithms:
 step sort and accelerator for linear insertion sort.  
-Step sort is bi-directional step_up sort.
+[Step sort](https://github.com/leorge/qmisort/blob/master/step_sort.c)
+is bi-directional step_up sort.
 **Step_up sort** searches a greater element like bubble sort.
 Bubble sort iterates exchange until a greater element is found.
-On the contrary step_up sort exchanges when a greater
+On the contrary step_up sort skip lesser element until a greater or equal element is found.
+A key element is exchanged with an element before the found element.
+Then, 
+
 
 
 !!!!!!!!!!!!!!!!
