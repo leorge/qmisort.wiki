@@ -1,4 +1,3 @@
-[**Editing now**]  
 Quicksort decrease efficiency when N becomes small as below if a pivot is median of several elements.
 The following table exhibits the rate of division.
 
@@ -86,8 +85,9 @@ Sorted data is the best sequence for merge sort.
     merge_sort()   usec = 3524 call = 16383 compare = 114688 copy = 131071
     quick_random() usec = 4612 call = 9544  compare = 206332 copy = 35471
     quick_hybrid() usec = 3336 call = 16384 compare = 125894 copy = 8
-The number of comparisons is roughly half for random data sequence,
-because a whole sub-array of larger side is merged by block-copy without comparison.  
+The number of comparisons is roughly half of random data sequence,
+because when a lesser sub-array empties,
+a greater sub-array appends to lesser sub-array by block-copy without comparison.  
 On the contrary in the worst case,
 only one element is left in a sub-array when another sub-array empties.  
 The following list exhibits the worst case for merge sort.
@@ -115,7 +115,9 @@ a chunk of remained elements in another sub-array appends to the merged array wi
 because every recursive call inserts a gap between 2 sub-arrays,
 and finally a source array is divided into individual elements
 and N-1 gaps are inserted.
-In quicksort, probability to copy after comparison is 0.5,
+In quicksort,
+the number of calls is less than N because every divisions omits a chunk of pivots.
+And probability to copy after comparison is 0.5,
 thus the number of copies is about half of comparisons.
 Therefore the number of copies in quick_random() is about half of merge_sort().
 This is the reason why
