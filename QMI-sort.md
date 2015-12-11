@@ -50,8 +50,8 @@ There are
 in bubble sort.
 A large element continues exchanging until a larger or equal element is found,
 thus it moves the long distance like a rabbit.
-In rabbit sort, a rabbit skips lesser elements until a greater or equal element is found,
-and exchanges with the last small element.
+In rabbit sort, a rabbit skips smaller elements until a larger or equal element is found,
+and exchanges with the last smaller element.
 
 
 
