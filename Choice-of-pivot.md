@@ -258,8 +258,7 @@ and k is reduced to a odd number.
 
 The following chart exhibits relative performance in various -C options.
 Y axis is normalized **elapsed time / *n*log(*n*)**
-where value of quick_hole at N=2^20 is 1.
-X axis is log2(N).  
+where value of quick_hole at N=2^20 is 1.  
 ![pivot16](https://github.com/leorge/qmisort/wiki/images/pivot16.png)  
 > The function name corresponds to the types of -C option.
 quick_mix() means hybrid choice,

@@ -16,7 +16,7 @@ Behavior of the simplest conventional quicksort is below.
     A, B, C, (D)    (A) has only 1 element.
     A, B, C, D      (D) has only 1 element.
 This algorithm requires 3 swaps 9 copies.  
-I devised to use a **hole** instead of swaps.
+I invented to use a **hole** instead of swaps.
 When an element moved away,
 the position is regarded as a empty hole
 like a positive hole in the electric current.
@@ -120,7 +120,6 @@ qsort(3) is not quicksort.
 The following chart exhibits accurate relative performance
 by the **Release Build** program in various N.
 **N** is the number of elements in a partition in this project.
-X axis is log2(N).
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the elapsed time of quick_hole() at N=2^20=1M is 1.  
 
