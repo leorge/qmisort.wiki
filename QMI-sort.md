@@ -41,7 +41,7 @@ bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
 rabbit_sort : variant of bi-directional bubble sort called by **-I r** option.  
 
-I invented 2 algorithms:
+I invented 2 algorithms;
 rabbit_sort and accelerator for linear insertion sort.  
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c)
 is a variant of bi-directional bubble sort.
