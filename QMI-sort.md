@@ -7,21 +7,20 @@ It is worth to examine several algorithms.
 Merge sort is indirect sort in this project,
 thus they are compared as a indirect sort as below.
 
-    $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBCup -V 1
-    arguments : -N 24 -I mqiabLhHBCup -V 1
-    qsort(3)         usec = 6  call = 0  compare = 83  copy = 0
-    merge_pointer(*) usec = 10 call = 23 compare = 83  copy = 25
-    quick_pmiddle(*) usec = 7  call = 12 compare = 110 copy = 26
-    insert_linear(*) usec = 5  call = 23 compare = 159 copy = 25
-    ai_sort(*)       usec = 5  call = 23 compare = 116 copy = 24
-    insert_binary(*) usec = 5  call = 23 compare = 74  copy = 24
-    shell_sort(*)    usec = 5  call = 85 compare = 124 copy = 25
-    heap_top(*)      usec = 7  call = 47 compare = 154 copy = 24
-    heap_bottom(*)   usec = 7  call = 36 compare = 151 copy = 25
-    bubble_sort(*)   usec = 9  call = 21 compare = 273 copy = 25
-    comb_sort(*)     usec = 8  call = 16 compare = 239 copy = 24
-    stepup_sort(*)   usec = 9  call = 20 compare = 260 copy = 24
-    step_sort(*)     usec = 8  call = 14 compare = 214 copy = 25
+    $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBCr -V 1
+    arguments : -N 24 -I mqiabLhHBCr -V 1
+    qsort(3)         usec = 6 call = 0  compare = 81  copy = 0
+    merge_pointer(*) usec = 9 call = 23 compare = 81  copy = 25
+    quick_pmiddle(*) usec = 7 call = 15 compare = 98  copy = 26
+    insert_linear(*) usec = 6 call = 23 compare = 149 copy = 25
+    ai_sort(*)       usec = 5 call = 23 compare = 141 copy = 25
+    insert_binary(*) usec = 4 call = 23 compare = 70  copy = 26
+    shell_sort(*)    usec = 5 call = 85 compare = 116 copy = 26
+    heap_top(*)      usec = 7 call = 47 compare = 152 copy = 25
+    heap_bottom(*)   usec = 6 call = 36 compare = 148 copy = 24
+    bubble_sort(*)   usec = 8 call = 20 compare = 248 copy = 25
+    comb_sort(*)     usec = 8 call = 16 compare = 254 copy = 27
+    rabbit_sort(*)   usec = 8 call = 16 compare = 224 copy = 26
 > -I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
 merge_pointer : merge sort called by **-I m** option.  
@@ -40,18 +39,19 @@ heap_bottom : heap sort called by **-I H** option.
 Initial heap is built up by bottom-up.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
-stepup_sort : variant of bubble sort called by **-I u** option.  
-step_sort : Bi-directional stepup_sort Called by **-I p** option.
+rabbit_sort : variant of bi-directional bubble sort called by **-I r** option.  
 
 I invented 2 algorithms:
-step sort and accelerator for linear insertion sort.  
-[Step sort](https://github.com/leorge/qmisort/blob/master/step_sort.c)
-is bi-directional step_up sort.
-**Step_up sort** searches a greater element like bubble sort.
-Bubble sort iterates exchange until a greater element is found.
-On the contrary step_up sort skip lesser element until a greater or equal element is found.
-A key element is exchanged with an element before the found element.
-Then, 
+rabbit_sort and accelerator for linear insertion sort.  
+[Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c)
+is a variant of bi-directional bubble sort.
+There are
+[rabbits and turtles](https://en.wikipedia.org/wiki/Bubble_sort#Rabbits_and_turtles)
+in bubble sort.
+A large element continues exchanging until a larger or equal element is found,
+thus it moves the long distance like a rabbit.
+In rabbit sort, a rabbit skips lesser elements until a greater or equal element is found,
+and exchanges with the last small element.
 
 
 
