@@ -80,23 +80,35 @@ A rabbit 2 exchanges with 5 just after next rabbit 1.
 A rabbit doesn't exchange,
 thus next array to search is (5, 3).
 
-Insertion sort accelerator roughly sorts an array.
+Accelerator sorts roughly an array before insertion sort.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
 2 elements are compared and exchanged if the right element is greater than the left element,
 then 2 pointers advance toward the last element like comb sort.
-Finally, the largest element goes to the last position.  
+If the right pointer goes over the last position,
+the right pointer is reset to the middle element between the left pointer and the last position.
+Finally, the left pointer stops at just before the last position,
+and the largest element goes to the last position.
+The number of comparisons is N-1.  
+The following list exhibits a sample of accelerator.
+
+    $ src/random.awk 6 | Debug/Sort -I ia -V 2
+                 :
+                 :
+    insert_linear(*) usec = 15 call = 5 compare = 12 copy = 8
+    Start ai_sort(*) : Accelerated linear insertion sort.
+    make_index(0x1cea0a0) at 0x1cea100 nmemb = 6 : 4 1 4 2 3 2
+    ai_sort() start in ../src/insert_sort.c nmemb = 6 : 4 1 4 2 3 2
+    ai_sort() swap 4 <--> 2
+    ai_sort() swap 4 <--> 3
+    insert_sort() start in ../src/insert_sort.c nmemb = 5 : 2 1 3 2 4
+                 :
+                 :
+    ai_sort(*)       usec = 9  call = 5 compare = 10 copy = 8
+accelerator begins comparison with the first element 4 and last element 2,
+then exchanges them.
 
 
 
-
-
-Loop structure is same to bubble sort,
-nevertheless exchange is postponed until a greater element is found,
-then a key is stepped up to the found element.
-And **Step sort** is bi-directional step-up sort.  
-Accelerator for insertion sort roughly sorts an array like comb sort.
-It has 2 pointers initially to the leftmost and rightmost element.
-The first comparison is between the leftmost element and rightmost element.
 
 The following chart exhibits relative performance of indirect hybrid merge sort
 to examine the cut-off number ***k*** to switch to another algorithm.
