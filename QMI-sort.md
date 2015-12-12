@@ -110,8 +110,8 @@ The left pointer advanced to the element 1,
 and the right pointer is reset to point the 4th element 2.
 Next, the 3rd element 4 and the 5th element 3 is compared and exchanged.
 Finally, the array is changed to (2, 1, 3, 2, 4, 4).
-The number of comparisons in the following insertion sort is 5(=10-5).
-The number of comparisons in the following insertion sort is 5(=10-5).
+The number of comparisons in the following insertion sort is 5 (=10-5),
+is reduced from simple insertion sort above (=12).
 
 
 
