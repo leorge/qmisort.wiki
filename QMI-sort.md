@@ -1,6 +1,6 @@
 [**Editing now**]  
 The number of comparisons in merge sort for random data is
-a bit less than that of against the worst data,
+a bit less than for the worst data,
 and the time complexity is not a problem if N is small.
 Therefore another algorithm may be better than merge sort for small data set.
 It is worth to examine several algorithms.  
@@ -41,8 +41,10 @@ bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
 rabbit_sort : variant of bi-directional bubble sort called by **-I r** option.  
 
-I invented 2 algorithms;
-rabbit_sort and accelerator for linear insertion sort.  
+All of the numbers of copies are nearly N.
+
+There is 2 algorithms above I invented;
+rabbit_sort and accelerated linear insertion sort.  
 
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c)
 is a variant of bi-directional bubble sort.
@@ -52,10 +54,9 @@ in bubble sort.
 A large element iterates exchanging until a larger or equal element is found,
 thus it moves sometimes the long distance like a rabbit.
 In rabbit sort,
-there is no turtle,
-and a rabbit skips smaller elements toward the last element until a larger or equal element is found,
-then exchanges with the last smaller element.
-The largest rabbit stop at the last position.
+a rabbit skips smaller elements until a larger or equal element is found,
+and then exchanges for the last smaller element.
+The largest rabbit stops at the last position.
 The reverse direction begins with the element just before the last exchanged element,
 and a rabbit skips larger elements.  
 The following list exhibits a sample of rabbit_sort().
@@ -71,9 +72,9 @@ The following list exhibits a sample of rabbit_sort().
     rabbit_sort() done. nmemb = 6 : 1 1 2 3 5 5
 The first rabbit is 1,
 and soon is changed to the 2nd element 5.
-the 5 exchange with 1 just before the next 5 in the 4th position.
-Then the 5 becomes next rabbit,
-and exchanges with the last element 2.
+It exchange with the 3rd element 1 just before the next 5 in the 4th position.
+Then the 2nd 5 becomes next rabbit,
+and exchanges for the last element 2.
 Finally, the array becomes to (1, 1, 5, 2, 3, 5).
 Next search toward to the first element begins with 3 in the 5th position.
 A rabbit 2 exchanges with 5 just after next rabbit 1.
