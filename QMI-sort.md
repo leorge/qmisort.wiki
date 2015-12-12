@@ -85,7 +85,7 @@ The accelerator has 2 pointers to the leftmost and rightmost elements.
 2 elements are compared and exchanged if the right element is greater than the left element,
 then 2 pointers advance toward the last element like comb sort.
 If the right pointer goes over the last position,
-the right pointer is reset to the middle element between the left pointer and the last position.
+the right pointer is reset to the middle position between the left pointer and the last position.
 Finally, the left pointer stops at just before the last position,
 and the largest element goes to the last position.
 The number of comparisons is N-1.  
