@@ -7,20 +7,21 @@ It is worth to examine several algorithms.
 Merge sort is indirect sort in this project,
 thus they are compared as a indirect sort as below.
 
-    $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBCr -V 1
-    arguments : -N 24 -I mqiabLhHBCr -V 1
-    qsort(3)         usec = 6 call = 0  compare = 81  copy = 0
-    merge_pointer(*) usec = 9 call = 23 compare = 81  copy = 25
-    quick_pmiddle(*) usec = 7 call = 15 compare = 98  copy = 26
-    insert_linear(*) usec = 6 call = 23 compare = 149 copy = 25
-    ai_sort(*)       usec = 5 call = 23 compare = 141 copy = 25
-    insert_binary(*) usec = 4 call = 23 compare = 70  copy = 26
-    shell_sort(*)    usec = 5 call = 85 compare = 116 copy = 26
-    heap_top(*)      usec = 7 call = 47 compare = 152 copy = 25
-    heap_bottom(*)   usec = 6 call = 36 compare = 148 copy = 24
-    bubble_sort(*)   usec = 8 call = 20 compare = 248 copy = 25
-    comb_sort(*)     usec = 8 call = 16 compare = 254 copy = 27
-    rabbit_sort(*)   usec = 8 call = 16 compare = 224 copy = 26
+    $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBTrC -V 1
+    arguments : -N 24 -I mqiabLhHBTrC -V 1
+    qsort(3)         usec = 10 call = 0  compare = 82  copy = 0
+    merge_pointer(*) usec = 7  call = 23 compare = 82  copy = 27
+    quick_pmiddle(*) usec = 7  call = 15 compare = 83  copy = 26
+    insert_linear(*) usec = 5  call = 23 compare = 133 copy = 27
+    ai_sort(*)       usec = 5  call = 23 compare = 117 copy = 27
+    insert_binary(*) usec = 5  call = 23 compare = 75  copy = 26
+    shell_sort(*)    usec = 5  call = 85 compare = 120 copy = 25
+    heap_top(*)      usec = 8  call = 47 compare = 158 copy = 25
+    heap_bottom(*)   usec = 7  call = 36 compare = 154 copy = 25
+    bubble_sort(*)   usec = 10 call = 15 compare = 228 copy = 27
+    cocktail_sort(*) usec = 7  call = 12 compare = 175 copy = 27
+    rabbit_sort(*)   usec = 9  call = 13 compare = 194 copy = 26
+    comb_sort(*)     usec = 8  call = 16 compare = 254 copy = 26
 > -I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
 merge_pointer : merge sort called by **-I m** option.  
@@ -28,7 +29,7 @@ quick_phole : quicksort called by **-I q** option.
 insert_linear : 
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 with linear search called by **-I i** option.  
-ai_sort : accelerated insertion sort called by **-I a** option.  
+ai_sort : accelerated insertion sort as below called by **-I a** option.  
 insert_binary : insertion sort with binary search called by **-I b** option.  
 shell_sort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
 Gap size is reduced according to
@@ -38,8 +39,9 @@ Initial heap is built up by top-down.
 heap_bottom : heap sort called by **-I H** option.
 Initial heap is built up by bottom-up.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
+cocktail_sort : [cockTail sort](https://https://en.wikipedia.org/wiki/Cocktail_sort) called by **-I T** option.  
+rabbit_sort : variant of bi-directional bubble sort as below called by **-I r** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
-rabbit_sort : variant of bi-directional bubble sort called by **-I r** option.  
 
 All of the numbers of copies are nearly N.
 
@@ -61,15 +63,21 @@ The reverse direction begins with the element just before the last exchanged ele
 and a rabbit skips larger elements.  
 The following list exhibits a sample of rabbit_sort().
 
-    $ src/random.awk 6 | Debug/Sort -I r -V 2
+    $ src/random.awk 6 | Debug/Sort -I r -V 3
                  :
                  :
-    rabbit_sort() start in ../src/rabbit_sort.c nmemb = 6 : 1 5 1 5 3 2
-    Search a larger  rabbit. nmemb = 6 : 1 5 1 5 3 2
-    Search a smaller rabbit. nmemb = 5 : 1 1 5 2 3
-    Search a larger  rabbit. nmemb = 2 : 5 3
-    Search a smaller rabbit. nmemb = 1 : 3
-    rabbit_sort() done. nmemb = 6 : 1 1 2 3 5 5
+    rabbit_sort() start in ../src/rabbit_sort.c nmemb = 6 : 1 5 1 0 2 5
+    Search a larger  rabbit. nmemb = 6 : 1 5 1 0 2 5
+    5 <--> 2
+    Search a smaller rabbit. nmemb = 4 : 1 2 1 0
+    0 <--> 1
+    Search a larger  rabbit. nmemb = 3 : 2 1 1
+    2 <--> 1
+    Search a smaller rabbit. nmemb = 2 : 1 1
+    rabbit_sort() done. nmemb = 6 : 0 1 1 2 5 5
+                 :
+                 :
+    rabbit_sort(*)	usec = 32	call = 4	compare = 11	copy = 5
 The first rabbit is 1,
 and soon is changed to the 2nd element 5.
 It exchange with the 3rd element 1 just before the next 5 in the 4th position.
@@ -80,6 +88,9 @@ Next search toward to the first element begins with 3 in the 5th position.
 A rabbit 2 exchanges with 5 just after next rabbit 1.
 A rabbit doesn't exchange,
 thus next array to search is (5, 3).
+The numbers of calls and comparisons are reduced from bubble_sort(),
+however not so different from cocktail_sort().
+
 
 The accelerator sorts roughly an array before insertion sort.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
