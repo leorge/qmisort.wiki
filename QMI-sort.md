@@ -80,7 +80,7 @@ A rabbit 2 exchanges with 5 just after next rabbit 1.
 A rabbit doesn't exchange,
 thus next array to search is (5, 3).
 
-Accelerator sorts roughly an array before insertion sort.
+The accelerator sorts roughly an array before insertion sort.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
 2 elements are compared and exchanged if the right element is greater than the left element,
 then 2 pointers advance toward the last element like comb sort.
@@ -109,11 +109,10 @@ then exchanges them.
 The left pointer advanced to the element 1,
 and the right pointer is reset to point the 4th element 2.
 Next, the 3rd element 4 and the 5th element 3 is compared and exchanged.
-Finally, the array is changed to (2, 1, 3, 2, 4, 4).
-The number of comparisons in the following insertion sort is 5 (=10-5),
-is reduced from simple insertion sort above (=12).
-
-
+Finally, the array is changed to (2, 1, 3, 2, 4, 4) from (4, 1, 4, 2, 3, 2).
+A large element is a turtle,
+and a small element is a rabbit in insertion sort.
+The accelerator make some turtles to rabbits.
 
 The following chart exhibits relative performance of indirect hybrid merge sort
 to examine the cut-off number ***k*** to switch to another algorithm.
