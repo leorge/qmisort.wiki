@@ -59,10 +59,10 @@ The reverse direction begin with the element just before the last exchanged elem
 and a rabbit skips larger elements.
 
 Insertion sort accelerator roughly sorts an array.
-The accelerator has 2 pointers to leftmost and rightmost elements.
-2 elements are compared and exchanged,
+The accelerator has 2 pointers to the leftmost and rightmost elements.
+2 elements are compared and exchanged if the right element is greater than the left element,
 then 2 pointers advance toward the last element like comb sort.
-Finally, the largest element goes to the last element.  
+Finally, the largest element goes to the last position.  
 
 
 
