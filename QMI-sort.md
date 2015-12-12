@@ -52,11 +52,32 @@ in bubble sort.
 A large element iterates exchanging until a larger or equal element is found,
 thus it moves sometimes the long distance like a rabbit.
 In rabbit sort,
-a rabbit skips smaller elements toward the last element until a larger or equal element is found,
+there is no turtle,
+and a rabbit skips smaller elements toward the last element until a larger or equal element is found,
 then exchanges with the last smaller element.
-The largest rabbit stop to the last position.
-The reverse direction begin with the element just before the last exchanged element,
-and a rabbit skips larger elements.
+The largest rabbit stop at the last position.
+The reverse direction begins with the element just before the last exchanged element,
+and a rabbit skips larger elements.  
+The following list exhibits a sample of rabbit_sort().
+
+    $ src/random.awk 6 | Debug/Sort -I r -V 2
+                 :
+                 :
+    rabbit_sort() start in ../src/rabbit_sort.c nmemb = 6 : 1 5 1 5 3 2
+    Search a larger  rabbit. nmemb = 6 : 1 5 1 5 3 2
+    Search a smaller rabbit. nmemb = 5 : 1 1 5 2 3
+    Search a larger  rabbit. nmemb = 2 : 5 3
+    Search a smaller rabbit. nmemb = 1 : 3
+    rabbit_sort() done. nmemb = 6 : 1 1 2 3 5 5
+The first rabbit is 1,
+and soon changes to the 2nd element 5.
+the 5 exchange with 1 just before the next 5 in the 4th position.
+Then the 5 becomes next rabbit,
+and exchange with the last element 2.
+Finally, the array becomes to (1, 1, 5, 2, 3, 5).
+Next search toward to the first element begins with 3 in the 5th position.
+
+
 
 Insertion sort accelerator roughly sorts an array.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
