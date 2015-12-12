@@ -84,9 +84,9 @@ Accelerator sorts roughly an array before insertion sort.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
 2 elements are compared and exchanged if the right element is greater than the left element,
 then 2 pointers advance toward the last element like comb sort.
-If the right pointer goes over the last position,
-the right pointer is reset to the middle position between the left pointer and the last position.
-Finally, the left pointer stops at just before the last position,
+If the right pointer went over the last position,
+the right pointer is reset to the middle position between the left position and the last position.
+Finally, an element just before the last position and the last element are compared,
 and the largest element goes to the last position.
 The number of comparisons is N-1.  
 The following list exhibits a sample of accelerator.
@@ -104,9 +104,14 @@ The following list exhibits a sample of accelerator.
                  :
                  :
     ai_sort(*)       usec = 9  call = 5 compare = 10 copy = 8
-accelerator begins comparison with the first element 4 and last element 2,
+Accelerator begins comparison with the first element 4 and last element 2,
 then exchanges them.
-
+The left pointer advanced to the element 1,
+and the right pointer is reset to point the 4th element 2.
+Next, the 3rd element 4 and the 5th element 3 is compared and exchanged.
+Finally, the array is changed to (2, 1, 3, 2, 4, 4).
+The number of comparisons in the following insertion sort is 5(=10-5).
+The number of comparisons in the following insertion sort is 5(=10-5).
 
 
 
