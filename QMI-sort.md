@@ -70,14 +70,15 @@ The following list exhibits a sample of rabbit_sort().
     Search a smaller rabbit. nmemb = 1 : 3
     rabbit_sort() done. nmemb = 6 : 1 1 2 3 5 5
 The first rabbit is 1,
-and soon changes to the 2nd element 5.
+and soon is changed to the 2nd element 5.
 the 5 exchange with 1 just before the next 5 in the 4th position.
 Then the 5 becomes next rabbit,
-and exchange with the last element 2.
+and exchanges with the last element 2.
 Finally, the array becomes to (1, 1, 5, 2, 3, 5).
 Next search toward to the first element begins with 3 in the 5th position.
-
-
+A rabbit 2 exchanges with 5 just after next rabbit 1.
+A rabbit doesn't exchange,
+thus next array to search is (5, 3).
 
 Insertion sort accelerator roughly sorts an array.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
