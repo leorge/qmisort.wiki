@@ -43,19 +43,26 @@ rabbit_sort : variant of bi-directional bubble sort called by **-I r** option.
 
 I invented 2 algorithms;
 rabbit_sort and accelerator for linear insertion sort.  
+
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c)
 is a variant of bi-directional bubble sort.
 There are
 [rabbits and turtles](https://en.wikipedia.org/wiki/Bubble_sort#Rabbits_and_turtles)
 in bubble sort.
-A large element continues exchanging until a larger or equal element is found,
-thus it moves the long distance like a rabbit.
-In rabbit sort, a rabbit skips smaller elements until a larger or equal element is found,
-and exchanges with the last smaller element.
+A large element iterates exchanging until a larger or equal element is found,
+thus it moves sometimes the long distance like a rabbit.
+In rabbit sort,
+a rabbit skips smaller elements toward the last element until a larger or equal element is found,
+then exchanges with the last smaller element.
+The largest rabbit stop to the last position.
+The reverse direction begin with the element just before the last exchanged element,
+and a rabbit skips larger elements.
 
-
-
-!!!!!!!!!!!!!!!!
+Insertion sort accelerator roughly sorts an array.
+The accelerator has 2 pointers to leftmost and rightmost elements.
+2 elements are compared and exchanged,
+then 2 pointers advance toward the last element like comb sort.
+Finally, the largest element goes to the last element.  
 
 
 
