@@ -53,7 +53,7 @@ is a variant of bi-directional bubble sort.
 There are
 [rabbits and turtles](https://en.wikipedia.org/wiki/Bubble_sort#Rabbits_and_turtles)
 in bubble sort.
-A large element iterates exchanging until a greater or equal element is found,
+A great element iterates exchanging until a greater or equal element is found,
 thus it moves sometimes the long distance like a rabbit.
 In rabbit sort,
 a rabbit skips lesser elements until a greater or equal element is found,
