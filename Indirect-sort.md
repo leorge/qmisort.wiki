@@ -13,7 +13,7 @@ It is calculated in the following formula.
     base_address_of_A + element_size * offset_x.
 Thus memory access with a pointer is faster than indexed array.  
 Size of a pointer does not depend on size of an array element,
-thus indirect sort is suitable for large element array.  
+thus indirect sort is suitable if size of element is large.  
 
 The following test compares indirect sort to array sort.
 
