@@ -96,7 +96,7 @@ then 2 pointers advance toward the last element.
 If the right pointer went over the last position,
 the position is reset to the middle of the left position and the last position.
 Finally, the last 2 elements are compared,
-and the largest element goes to the last position.
+and the greatest element goes to the last position.
 The number of comparisons is N-1.  
 The following list exhibits behavior of the accelerator.
 
