@@ -84,7 +84,7 @@ It exchange with the 5th element 2 just before the next 5 in the last position.
 Then the 2nd 5 becomes next rabbit and the search is done.
 The array becomes to (1, 2, 1, 0, 5, 5).
 Next search begins with 0 in the 4th position toward the first element.
-The rabbit is the smallest, thus exchanges with the first element 1.
+The rabbit 0 is the smallest, thus it exchanges with the first element 1.  
 The numbers of calls and comparisons are reduced from bubble_sort(),
 however not so different from cocktail_sort().
 
@@ -135,26 +135,26 @@ N is 4096 times of ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
 merge sort divides the array to *k* elements and calls pointer sorts 2^n times.
-For example, *k*=6 and N=6\*2^10=6\*1024 in the following command. 
 
-    $ k=6; N=`echo $k*1024 | bc`; src/random.awk $N |
+    $ k=6; N=`echo $k*4096 | bc`; src/random.awk $N |
     > Debug/Sort -N $N -I M -l $k -y L -V 2 |
     > grep 'shell_sort.*start ' | tee tmp$$ | wc; head -3 tmp$$
-       1024   14336   87040
-    shell_sort() start in ../src/insert_sort.c nmemb = 6 : 5347 0397 6131 5485 4222 1603
-    shell_sort() start in ../src/insert_sort.c nmemb = 6 : 5555 4825 5764 0249 0119 2880
-    shell_sort() start in ../src/insert_sort.c nmemb = 6 : 3554 2143 6097 2231 5092 2445
+       4096   57344  372736
+    shell_sort() start in ../src/insert_sort.c nmemb = 6 : 18624 08424 01515 08782 21855 00373
+    shell_sort() start in ../src/insert_sort.c nmemb = 6 : 01325 05845 03015 09121 05656 17278
+    shell_sort() start in ../src/insert_sort.c nmemb = 6 : 21161 15479 11129 09014 05594 05410
+
 > -I M : hybrid Merge sort.  
 -l $k : cut-off number.  
 -y L : sheLL sort like **-I L**.  
 -V 2 : excludes the indexing and reordering time to reduce the processing time of merge sort.  
 wc : linux command to print newline, word, and byte counts for each file
 
-wc  tmp$$ is 1024 lines,
-therefore shell_sort() is called 1024 times,
-and every N are 6.  
-Note that the elapsed time includes the processing time of merge sort,
-thus the elapsed time is longer than amount of processing time in another algorithm.
+wc tells us that the number of lines in tmp$$ is 4096,
+therefore shell_sort() is called 4096 times.
+"nmemb = 6" means that every N for functions for small data set are 6.
+Thus, total elapsed time is the sum of the processing time of merge sort
+and 4096 times of functions for small data set.
 
 In the chart,
 the line of merge_pointer exhibits the case if algorithm is not changed when N is small.
