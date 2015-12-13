@@ -80,28 +80,25 @@ The following list exhibits a sample of rabbit_sort().
     rabbit_sort(*)	usec = 32	call = 4	compare = 11	copy = 5
 The first rabbit is 1,
 and soon is changed to the 2nd element 5.
-It exchange with the 3rd element 1 just before the next 5 in the 4th position.
-Then the 2nd 5 becomes next rabbit,
-and exchanges for the last element 2.
-Finally, the array becomes to (1, 1, 5, 2, 3, 5).
-Next search toward to the first element begins with 3 in the 5th position.
-A rabbit 2 exchanges with 5 just after next rabbit 1.
-A rabbit doesn't exchange,
-thus next array to search is (5, 3).
+It exchange with the 5th element 2 just before the next 5 in the last position.
+Then the 2nd 5 becomes next rabbit and the search is done.
+The array becomes to (1, 2, 1, 0, 5, 5).
+Next search begins with 0 in the 4th position toward the first element.
+The rabbit is the smallest, thus exchanges with the first element 1.
 The numbers of calls and comparisons are reduced from bubble_sort(),
 however not so different from cocktail_sort().
 
 
 The accelerator sorts roughly an array before insertion sort.
-The accelerator has 2 pointers to the leftmost and rightmost elements.
+The accelerator uses 2 pointers to the leftmost and rightmost elements like comb sort.
 2 elements are compared and exchanged if the right element is greater than the left element,
-then 2 pointers advance toward the last element like comb sort.
+then 2 pointers advance toward the last element.
 If the right pointer went over the last position,
-the right pointer is reset to the middle position between the left position and the last position.
-Finally, an element just before the last position and the last element are compared,
+the position is reset to the middle of the left position and the last position.
+Finally, the last 2 elements are compared,
 and the largest element goes to the last position.
 The number of comparisons is N-1.  
-The following list exhibits a sample of accelerator.
+The following list exhibits behavior of the accelerator.
 
     $ src/random.awk 6 | Debug/Sort -I ia -V 2
                  :
@@ -120,7 +117,7 @@ Accelerator begins comparison with the first element 4 and last element 2,
 then exchanges them.
 The left pointer advanced to the element 1,
 and the right pointer is reset to point the 4th element 2.
-Next, the 3rd element 4 and the 5th element 3 is compared and exchanged.
+Next, the 3rd element 4 and the 5th element 3 are exchanged.
 Finally, the array is changed to (2, 1, 3, 2, 4, 4) from (4, 1, 4, 2, 3, 2).
 A large element is a turtle,
 and a small element is a rabbit in insertion sort.
@@ -153,7 +150,7 @@ For example, *k*=6 and N=6\*2^10=6\*1024 in the following command.
 -V 2 : excludes the indexing and reordering time to reduce the processing time of merge sort.  
 wc : linux command to print newline, word, and byte counts for each file
 
-tmp$$ is 1024 lines,
+wc  tmp$$ is 1024 lines,
 therefore shell_sort() is called 1024 times,
 and every N are 6.  
 Note that the elapsed time includes the processing time of merge sort,
