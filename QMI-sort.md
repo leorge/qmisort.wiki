@@ -58,7 +58,7 @@ thus it moves sometimes the long distance like a rabbit.
 In rabbit sort,
 a rabbit skips lesser elements until a greater or equal element is found,
 and then exchanges for the last lesser element.
-The largest rabbit stops at the last position.
+The greatest rabbit stops at the last position.
 The reverse direction begins with the element just before the last exchanged element,
 and a rabbit skips greater elements.  
 The following list exhibits a sample of rabbit_sort().
