@@ -45,8 +45,8 @@ comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I 
 
 All of the numbers of copies are nearly N.
 
-There is 2 algorithms above I invented;
-rabbit_sort and accelerated linear insertion sort.  
+There is 2 algorithms I invented;
+rabbit_sort and ai_sort.  
 
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c)
 is a variant of bi-directional bubble sort.
