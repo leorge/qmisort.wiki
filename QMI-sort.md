@@ -53,27 +53,27 @@ is a variant of bi-directional bubble sort.
 There are
 [rabbits and turtles](https://en.wikipedia.org/wiki/Bubble_sort#Rabbits_and_turtles)
 in bubble sort.
-A large element iterates exchanging until a larger or equal element is found,
+A large element iterates exchanging until a greater or equal element is found,
 thus it moves sometimes the long distance like a rabbit.
 In rabbit sort,
-a rabbit skips smaller elements until a larger or equal element is found,
-and then exchanges for the last smaller element.
+a rabbit skips lesser elements until a greater or equal element is found,
+and then exchanges for the last lesser element.
 The largest rabbit stops at the last position.
 The reverse direction begins with the element just before the last exchanged element,
-and a rabbit skips larger elements.  
+and a rabbit skips greater elements.  
 The following list exhibits a sample of rabbit_sort().
 
     $ src/random.awk 6 | Debug/Sort -I r -V 3
                  :
                  :
     rabbit_sort() start in ../src/rabbit_sort.c nmemb = 6 : 1 5 1 0 2 5
-    Search a larger  rabbit. nmemb = 6 : 1 5 1 0 2 5
+    Search a greater rabbit. nmemb = 6 : 1 5 1 0 2 5
     5 <--> 2
-    Search a smaller rabbit. nmemb = 4 : 1 2 1 0
+    Search a lesser  rabbit. nmemb = 4 : 1 2 1 0
     0 <--> 1
-    Search a larger  rabbit. nmemb = 3 : 2 1 1
+    Search a greater rabbit. nmemb = 3 : 2 1 1
     2 <--> 1
-    Search a smaller rabbit. nmemb = 2 : 1 1
+    Search a lesser  rabbit. nmemb = 2 : 1 1
     rabbit_sort() done. nmemb = 6 : 0 1 1 2 5 5
                  :
                  :
