@@ -119,8 +119,8 @@ The left pointer advanced to the element 1,
 and the right pointer is reset to point the 4th element 2.
 Next, the 3rd element 4 and the 5th element 3 are exchanged.
 Finally, the array is changed to (2, 1, 3, 2, 4, 4) from (4, 1, 4, 2, 3, 2).
-A large element is a turtle,
-and a small element is a rabbit in insertion sort.
+A great element is a turtle,
+and a less element is a rabbit in insertion sort.
 The accelerator make some turtles to rabbits.
 
 The following chart exhibits relative performance of indirect hybrid merge sort
