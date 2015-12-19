@@ -40,16 +40,17 @@ heap_bottom : heap sort called by **-I H** option.
 Initial heap is built up by bottom-up.  
 bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 cocktail_sort : [cockTail sort](https://https://en.wikipedia.org/wiki/Cocktail_sort) called by **-I T** option.  
-rabbit_sort : variant of bi-directional bubble sort as below called by **-I r** option.  
+[Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c) :
+variant of bi-directional bubble sort as below called by **-I r** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
 
-All of the numbers of copies are nearly N.
+All of the numbers of copies are nearly N because of indirect sort.
 
 There is 2 algorithms I invented;
-rabbit_sort and ai_sort.  
+rabbit sort and accelerated sort.  
 
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c)
-is a variant of bi-directional bubble sort.
+is a variant of bi-directional bubble sort (cocktail [shaker] sort).
 There are
 [rabbits and turtles](https://en.wikipedia.org/wiki/Bubble_sort#Rabbits_and_turtles)
 in bubble sort.
@@ -57,10 +58,9 @@ A great element iterates exchanging until a greater or equal element is found,
 thus it moves sometimes the long distance like a rabbit.
 In rabbit sort,
 a rabbit skips lesser elements until a greater or equal element is found,
-and then exchanges for the last lesser element.
-The greatest rabbit stops at the last position.
-The reverse direction begins with the element just before the last exchanged element,
-and a rabbit skips greater elements.  
+and then exchanges with the last lesser element.
+Finally, the greatest rabbit stops at the last position.
+The reverse direction begins with the element just before the last exchanged element.  
 The following list exhibits a sample of rabbit_sort().
 
     $ src/random.awk 6 | Debug/Sort -I r -V 3
@@ -84,20 +84,24 @@ It exchange with the 5th element 2 just before the next 5 in the last position.
 Then the 2nd 5 becomes next rabbit and the search is done.
 The array becomes to (1, 2, 1, 0, 5, 5).
 Next search begins with 0 in the 4th position toward the first element.
-The rabbit 0 is the smallest, thus it exchanges with the first element 1.  
+The rabbit 0 is the least, thus it exchanges with the first element 1.
+And so on.  
 The numbers of calls and comparisons are reduced from bubble_sort(),
 however not so different from cocktail_sort().
 
 
-The accelerator sorts roughly an array before insertion sort.
-The accelerator uses 2 pointers to the leftmost and rightmost elements like comb sort.
-2 elements are compared and exchanged if the right element is greater than the left element,
-then 2 pointers advance toward the last element.
+Accelerated insertion sort reorders an array before linear insertion sort.
+Reordering makes the insertion sort faster,
+thus I named it an accelerator.
+The accelerator has 2 pointers to the leftmost and rightmost elements.
+2 elements are compared and exchanged if the right element is greater than the left element.
+2 pointers advance toward the last element like comb sort.
 If the right pointer went over the last position,
 the position is reset to the middle of the left position and the last position.
 Finally, the last 2 elements are compared,
 and the greatest element goes to the last position.
-The number of comparisons is N-1.  
+The number of comparisons is N-1,
+and the probability to exchange after comparison is 0.5.  
 The following list exhibits behavior of the accelerator.
 
     $ src/random.awk 6 | Debug/Sort -I ia -V 2
@@ -119,15 +123,14 @@ The left pointer advanced to the element 1,
 and the right pointer is reset to point the 4th element 2.
 Next, the 3rd element 4 and the 5th element 3 are exchanged.
 Finally, the array is changed to (2, 1, 3, 2, 4, 4) from (4, 1, 4, 2, 3, 2).
-A great element is a turtle,
-and a less element is a rabbit in insertion sort.
+In insertion sort, a great element is a turtle and a less element is a rabbit.
 The accelerator make some turtles to rabbits.
 
 The following chart exhibits relative performance of indirect hybrid merge sort
 to examine the cut-off number ***k*** to switch to another algorithm.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the value of merge_pointer() is 1.0 at *k*=20.
-bubble_sort() and stepup_sort() are omitted.  
+bubble_sort() is omitted.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
 
