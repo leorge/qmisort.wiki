@@ -158,7 +158,7 @@ wc : linux command to print newline, word, and byte counts for each file
 wc tells us that the number of lines in tmp$$ is 4096,
 therefore shell_sort() is called 4096 times.
 "nmemb = 6" means that every N for functions for small data set are 6.
-Note that the processing time of indirect merge sort is added in the total elapsed time.
+Note that the processing time of indirect merge sort is added to the total elapsed time.
 
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
