@@ -24,21 +24,26 @@ thus they are compared as a indirect sort as below.
     comb_sort(*)     usec = 8  call = 16 compare = 254 copy = 26
 > -I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
-merge_pointer : merge sort called by **-I m** option.  
-quick_phole : quicksort called by **-I q** option.  
-insert_linear : 
+[merge_pointer](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+merge sort called by **-I m** option.  
+[quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
+quicksort called by **-I q** option.  
+[insert_linear](https://github.com/leorge/qmisort/blob/master/insert_sort.c) : 
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 with linear search called by **-I i** option.  
 ai_sort : accelerated insertion sort as below called by **-I a** option.  
 insert_binary : insertion sort with binary search called by **-I b** option.  
-shell_sort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
+shell_sort : 
+[shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
 Gap size is reduced according to
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
-heap_top : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
+[heap_top](https://github.com/leorge/qmisort/blob/master/heap_sort.c) :
+[heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
 Initial heap is built up by top-down.  
 heap_bottom : heap sort called by **-I H** option.
 Initial heap is built up by bottom-up.  
-bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
+[bubble_sort](https://github.com/leorge/qmisort/blob/master/bubble_sort.c) :
+[bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 cocktail_sort : [cockTail sort](https://https://en.wikipedia.org/wiki/Cocktail_sort) called by **-I T** option.  
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c) :
 variant of bi-directional bubble sort as below called by **-I r** option.  
@@ -90,7 +95,8 @@ The numbers of calls and comparisons are reduced from bubble_sort(),
 however not so different from cocktail_sort().
 
 
-Accelerated insertion sort reorders an array before linear insertion sort.
+[Accelerated insertion sort](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
+reorders an array before linear insertion sort.
 Reordering makes the insertion sort faster,
 thus I named it an accelerator.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
