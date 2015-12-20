@@ -129,7 +129,7 @@ The accelerator make some turtles to rabbits.
 The following chart exhibits relative performance of indirect hybrid merge sort
 to examine the cut-off number ***k*** to switch to another algorithm.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where the average of merge_pointer() is 1.0 at *k*=20.  
+where the value of merge_pointer() is 1.0 at *k*=20.  
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
 
