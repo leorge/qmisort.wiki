@@ -24,21 +24,26 @@ thus they are compared as a indirect sort as below.
     comb_sort(*)     usec = 8  call = 16 compare = 254 copy = 26
 > -I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
-merge_pointer : merge sort called by **-I m** option.  
-quick_phole : quicksort called by **-I q** option.  
-insert_linear : 
+[merge_pointer](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
+merge sort called by **-I m** option.  
+[quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
+quicksort called by **-I q** option.  
+[insert_linear](https://github.com/leorge/qmisort/blob/master/insert_sort.c) : 
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 with linear search called by **-I i** option.  
 ai_sort : accelerated insertion sort as below called by **-I a** option.  
 insert_binary : insertion sort with binary search called by **-I b** option.  
-shell_sort : [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
+shell_sort : 
+[shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
 Gap size is reduced according to
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
-heap_top : [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
+[heap_top](https://github.com/leorge/qmisort/blob/master/heap_sort.c) :
+[heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
 Initial heap is built up by top-down.  
 heap_bottom : heap sort called by **-I H** option.
 Initial heap is built up by bottom-up.  
-bubble_sort : [bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
+[bubble_sort](https://github.com/leorge/qmisort/blob/master/bubble_sort.c) :
+[bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
 cocktail_sort : [cockTail sort](https://https://en.wikipedia.org/wiki/Cocktail_sort) called by **-I T** option.  
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c) :
 variant of bi-directional bubble sort as below called by **-I r** option.  
@@ -90,7 +95,8 @@ The numbers of calls and comparisons are reduced from bubble_sort(),
 however not so different from cocktail_sort().
 
 
-Accelerated insertion sort reorders an array before linear insertion sort.
+[Accelerated insertion sort](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
+reorders an array before linear insertion sort.
 Reordering makes the insertion sort faster,
 thus I named it an accelerator.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
@@ -123,17 +129,14 @@ The left pointer advanced to the element 1,
 and the right pointer is reset to point the 4th element 2.
 Next, the 3rd element 4 and the 5th element 3 are exchanged.
 Finally, the array is changed to (2, 1, 3, 2, 4, 4) from (4, 1, 4, 2, 3, 2).
-In insertion sort, a great element is a turtle and a less element is a rabbit.
-The accelerator make some turtles to rabbits.
+In insertion sort, usually a great element is a turtle and a less element is a rabbit.
+The accelerator makes some turtles to rabbits.
 
-The following chart exhibits relative performance of indirect hybrid merge sort
-to examine the cut-off number ***k*** to switch to another algorithm.
+The following **chart** exhibits relative performance
+to examine the cut-off number ***k*** to switch to another algorithm
+from indirect hybrid merge sort.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where the value of merge_pointer() is 1.0 at *k*=20.
-bubble_sort() is omitted.  
-![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
-> [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
-
+where the value of merge_pointer() is 1.0 at *k*=20.  
 N is 4096 times of ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
@@ -154,27 +157,23 @@ merge sort divides the array to *k* elements and calls pointer sorts 2^n times.
 wc : linux command to print newline, word, and byte counts for each file
 
 wc tells us that the number of lines in tmp$$ is 4096,
-therefore shell_sort() is called 4096 times.
-"nmemb = 6" means that every N for functions for small data set are 6.
-Thus, total elapsed time is the sum of the processing time of merge sort
-and 4096 times of functions for small data set.
+thus shell_sort() is called 4096 times.
+"nmemb = 6" means that every N for shell_sort() is 6.
+Therefore, the elapsed time is the processing time of indirect merge sort
+plus 4096 times of each algorithm.
 
-In the chart,
-the line of merge_pointer exhibits the case if algorithm is not changed when N is small.
+![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
+> [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
+
+The line of merge_pointer exhibits the case if algorithm is not changed for small data set.
 Under of the line is better performance than merge_pointer,
 and cross point is the cut-off number to switch algorithm.  
-cross point of ai_sort, com_sort or step_sort is 30 up to 40.
-
-
-
-
-Performance of linear insertion sort is the best when N\<14.  
-Performance of merge_pointer() is almost entire merge sort,
-thus the hybrid sort of indirect merge sort and linear insertion sort is better than entire merge sort.
-Therefore, hybrid sort of quicksort,
-indirect merge sort and linear insertion sort is the best combination for array sort.
-I named it **QMI sort**.
-I determined the cut-off number to 13.
+ai_sort(), bubble_sort() and variants of bubble_sort() are the fastest,
+and all of cross points of them are about 44.
+I choose **ai_sort**() for small data set because the number of comparisons is the least among them,
+and the cut-off number to **44**.
+I named the hybrid sort **QMI sort**
+(**Q**uicksort, indirect **M**erge sort and accelerated **I**nsertion sort).
 
 The following chart exhibits relative performance of QMI sort.
 Y axis is normalized **elapsed time / *n*log(*n*)**
