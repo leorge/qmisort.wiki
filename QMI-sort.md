@@ -129,11 +129,12 @@ The left pointer advanced to the element 1,
 and the right pointer is reset to point the 4th element 2.
 Next, the 3rd element 4 and the 5th element 3 are exchanged.
 Finally, the array is changed to (2, 1, 3, 2, 4, 4) from (4, 1, 4, 2, 3, 2).
-In insertion sort, a great element is a turtle and a less element is a rabbit.
-The accelerator make some turtles to rabbits.
+In insertion sort, usually a great element is a turtle and a less element is a rabbit.
+The accelerator makes some turtles to rabbits.
 
-The following **chart** exhibits relative performance of indirect hybrid merge sort
-to examine the cut-off number ***k*** to switch to another algorithm.
+The following **chart** exhibits relative performance
+to examine the cut-off number ***k*** to switch to another algorithm
+from indirect hybrid merge sort.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the value of merge_pointer() is 1.0 at *k*=20.  
 N is 4096 times of ***k***,
@@ -156,9 +157,10 @@ merge sort divides the array to *k* elements and calls pointer sorts 2^n times.
 wc : linux command to print newline, word, and byte counts for each file
 
 wc tells us that the number of lines in tmp$$ is 4096,
-therefore shell_sort() is called 4096 times.
+thus shell_sort() is called 4096 times.
 "nmemb = 6" means that every N for functions for small data set are 6.
-Note that the processing time of indirect merge sort is added to the total elapsed time.
+Therefore, elapsed time is the processing time of indirect merge sort
+plus 4096 times of each algorithm.
 
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
