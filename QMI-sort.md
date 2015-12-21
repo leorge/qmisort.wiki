@@ -158,28 +158,22 @@ wc : linux command to print newline, word, and byte counts for each file
 
 wc tells us that the number of lines in tmp$$ is 4096,
 thus shell_sort() is called 4096 times.
-"nmemb = 6" means that every N for functions for small data set are 6.
-Therefore, elapsed time is the processing time of indirect merge sort
+"nmemb = 6" means that every N for shell_sort() is 6.
+Therefore, the elapsed time is the processing time of indirect merge sort
 plus 4096 times of each algorithm.
 
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
 
-the line of merge_pointer exhibits the case if algorithm is not changed when N is small.
+The line of merge_pointer exhibits the case if algorithm is not changed for small data set.
 Under of the line is better performance than merge_pointer,
 and cross point is the cut-off number to switch algorithm.  
-cross point of ai_sort, com_sort or step_sort is 30 up to 40.
-
-
-
-
-Performance of linear insertion sort is the best when N\<14.  
-Performance of merge_pointer() is almost entire merge sort,
-thus the hybrid sort of indirect merge sort and linear insertion sort is better than entire merge sort.
-Therefore, hybrid sort of quicksort,
-indirect merge sort and linear insertion sort is the best combination for array sort.
-I named it **QMI sort**.
-I determined the cut-off number to 13.
+ai_sort(), bubble_sort() and variants of bubble_sort() are the fastest,
+and all of cross points of them are about 44.
+I choose **ai_sort**() for small data set because the number of comparisons is the least among them,
+and the cut-off number to **44**.
+I named the hybrid sort **QMI sort**
+(**Q**uicksort, indirect **M**erge sort and accelerated **I**nsertion sort).
 
 The following chart exhibits relative performance of QMI sort.
 Y axis is normalized **elapsed time / *n*log(*n*)**
