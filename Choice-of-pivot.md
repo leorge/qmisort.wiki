@@ -259,11 +259,11 @@ and k is reduced to a odd number.
 The following chart exhibits relative performance in various -C options.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
-![pivot16](https://github.com/leorge/qmisort/wiki/images/pivot16.png)  
+![pivot](https://github.com/leorge/qmisort/wiki/images/pivot.png)  
 > The function name corresponds to the types of -C option.
 quick_mix() means hybrid choice,
 because quick_hybrid() is already exists.  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot16).  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot).  
 
 The median of 3 random elements is the fastest.
 However, lines of quick_log2, quick_various and quick_mix are downward,
