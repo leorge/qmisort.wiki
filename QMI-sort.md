@@ -1,8 +1,6 @@
 [**Editing now**]  
-The number of comparisons in merge sort for random data is
-a bit less than for the worst data,
-and the time complexity is not a problem if N is small.
-Therefore another algorithm may be better than merge sort for small data set.
+The number of comparisons in merge sort for random data is a bit less than for the worst data,
+therefore another algorithm may be better than merge sort for small data set.
 It is worth to examine several algorithms.  
 Merge sort is indirect sort in this project,
 thus they are compared as a indirect sort as below.
@@ -48,8 +46,6 @@ cocktail_sort : [cockTail sort](https://https://en.wikipedia.org/wiki/Cocktail_s
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c) :
 variant of bi-directional bubble sort as below called by **-I r** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
-
-All of the numbers of copies are nearly N because of indirect sort.
 
 There is 2 algorithms I invented;
 rabbit sort and accelerated sort.  
