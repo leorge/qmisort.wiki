@@ -91,18 +91,16 @@ The numbers of calls and comparisons are reduced from bubble_sort(),
 however not so different from cocktail_sort() because of indirect sort.
 
 [Accelerated insertion sort](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
-reorders an array before linear insertion sort.
-Reordering makes the insertion sort faster,
-thus I named it an accelerator.
+reorders an array before linear insertion sort to make the insertion sort faster.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
 2 elements are compared and exchanged if the right element is greater than the left element.
 2 pointers advance toward the last element like comb sort.
 If the right pointer went over the last position,
-the position is reset to the middle of the left position and the last position.
+the position is reset to the middle of the left and last position.
 Finally, the last 2 elements are compared,
 and the greatest element goes to the last position.
 The number of comparisons is N-1,
-and the probability to exchange after comparison is 0.5.  
+and the probability to exchange after comparison is 0.5; efficient enough.  
 The following list exhibits behavior of the accelerator.
 
     $ src/random.awk 6 | Debug/Sort -I ia -V 2
