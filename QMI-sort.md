@@ -47,8 +47,8 @@ cocktail_sort : [cockTail sort](https://https://en.wikipedia.org/wiki/Cocktail_s
 variant of bi-directional bubble sort as below called by **-I r** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
 
-There is 2 algorithms I invented;
-rabbit sort and accelerated sort.  
+I invented 2 algorithms;
+rabbit sort and accelerated insertion sort.  
 
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c)
 is a variant of bi-directional bubble sort (cocktail [shaker] sort).
@@ -81,15 +81,14 @@ The following list exhibits a sample of rabbit_sort().
     rabbit_sort(*)	usec = 32	call = 4	compare = 11	copy = 5
 The first rabbit is 1,
 and soon is changed to the 2nd element 5.
-It exchange with the 5th element 2 just before the next 5 in the last position.
+It exchange with the 5th element 2 just before the next 5 at the last position.
 Then the 2nd 5 becomes next rabbit and the search is done.
 The array becomes to (1, 2, 1, 0, 5, 5).
 Next search begins with 0 in the 4th position toward the first element.
 The rabbit 0 is the least, thus it exchanges with the first element 1.
 And so on.  
 The numbers of calls and comparisons are reduced from bubble_sort(),
-however not so different from cocktail_sort().
-
+however not so different from cocktail_sort() because of indirect sort.
 
 [Accelerated insertion sort](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
 reorders an array before linear insertion sort.
