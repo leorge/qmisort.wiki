@@ -107,4 +107,4 @@ and -D 3 option requires -R 1000000 when N=100.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
-[Next] : [Secure quicksort](https://github.com/leorge/qmisort/wiki/Secure-quicksort)  
+[Next] : [Median](https://github.com/leorge/qmisort/wiki/Median)  
