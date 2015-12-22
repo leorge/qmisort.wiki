@@ -92,7 +92,8 @@ the number of comparisons is about **(N^2)/2m** in the worst case.
 This data sequence is the worst case for quick_hole().
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
-is inefficient for most quicksort algorithms.
+is inefficient for most quicksort
+[algorithms](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
 
     $ src/valley.awk 16 | xargs echo   # sample
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
@@ -114,8 +115,7 @@ awk script to generate a valley data.
 The number of comparisons is increased without quick_random().
 
 If a pivot is chosen from several elements in **fixed positions**,
-it may be possible to make a killer data for the
-[worst case](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
+it may be possible to make a killer data to generate the worst data sequence.
 
 For example,
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
