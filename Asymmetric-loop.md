@@ -85,8 +85,8 @@ For example:
 
     $ src/nnnn.awk 9 | xargs echo
     9 9 9 9 9 9 9 9 9
-    $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -hrV 1
-    arguments : -N 10000 -hrV 1
+    $ N=10000; src/nnnn.awk $N | Debug/Sort -N $N -hrP $N -V 1
+    arguments : -N 10000 -hrP 10000 -V 1
     qsort(3)       usec = 2273   call = 0    compare = 64608    copy = 0
     quick_hole()   usec = 741995 call = 9999 compare = 49995000 copy = 19998
     quick_random() usec = 197    call = 1    compare = 9999     copy = 4
@@ -125,8 +125,8 @@ Therefore, calls for zigzag data is at least 3.
 
     $  src/n1n1.awk 12 | xargs echo    # exsample of zigzag data
     12 01 12 01 12 01 12 01 12 01 12 01
-    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -hrD $N -V 1
-    arguments : -N 10000 -hrD 10000 -V 1
+    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -hrP $N -D $N -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -V 1
     qsort(3)       usec = 4643   call = 0    compare = 96164    copy = 0
     quick_hole()   usec = 557411 call = 7500 compare = 37502499 copy = 17500
     quick_random() usec = 836    call = 6    compare = 49975    copy = 5020
@@ -149,48 +149,48 @@ All of quick_random() is efficient.
 
     $ N=10000; for a in n111 n11n n1nn nn11 nn1n nnn1; do
     > echo "";  echo "$a.awk : `src/$a.awk 12`" | xargs echo
-    > src/$a.awk $N | Debug/Sort -N $N -hrD $N -l 1 -V 1; done
+    > src/$a.awk $N | Debug/Sort -N $N -hrP $N -D $N -l 1 -V 1; done
 
     n111.awk : 12 01 01 01 01 01 01 01 01 01 01 01
-    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
     qsort(3)       usec = 2838   call = 0    compare = 74594    copy = 0
     quick_hole()   usec = 946101 call = 9999 compare = 49995000 copy = 19999
     quick_random() usec = 204    call = 1    compare = 9999     copy = 4
     
     n11n.awk : 12 01 01 01 01 01 01 01 01 01 01 12
-    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
     qsort(3)       usec = 2265   call = 0    compare = 74594    copy = 0
     quick_hole()   usec = 961456 call = 9999 compare = 49995000 copy = 19999
     quick_random() usec = 514    call = 8    compare = 25365    copy = 33
     
     n1nn.awk : 12 01 12 12 12 12 12 12 12 12 12 12
-    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
     qsort(3)       usec = 3125   call = 0    compare = 64608    copy = 0
     quick_hole()   usec = 930886 call = 9999 compare = 49995000 copy = 19999
     quick_random() usec = 424    call = 2    compare = 19996    copy = 9
     
     nn11.awk : 12 12 12 12 12 12 01 01 01 01 01 01
-    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
     qsort(3)       usec = 2638   call = 0    compare = 64608    copy = 0
     quick_hole()   usec = 920091 call = 9999 compare = 49995000 copy = 24998
     quick_random() usec = 674    call = 4    compare = 29993    copy = 10013
     
     nn1n.awk : 12 12 12 12 12 12 12 12 12 12 01 12
-    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
     qsort(3)       usec = 2383   call = 0    compare = 64621    copy = 0
     quick_hole()   usec = 929676 call = 9999 compare = 49995000 copy = 19999
     quick_random() usec = 208    call = 2    compare = 10000    copy = 10
     
     nnn1.awk : 12 12 12 12 12 12 12 12 12 12 12 01
-    arguments : -N 10000 -hrD 10000 -l 1 -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
     qsort(3)       usec = 3190   call = 0    compare = 64621    copy = 0
     quick_hole()   usec = 952491 call = 9999 compare = 49995000 copy = 19999
     quick_random() usec = 392    call = 2    compare = 19705    copy = 10
 
 Shuffled half & half data :  
 
-    $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -hrD $N -V 1
-    arguments : -N 10000 -hrD 10000 -V 1
+    $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -hrP $N -D $N -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -V 1
     qsort(3)       usec = 2784   call = 0    compare = 94717    copy = 0
     quick_hole()   usec = 545316 call = 8731 compare = 37356620 copy = 19971
     quick_random() usec = 1019   call = 5    compare = 39989    copy = 5035
@@ -199,8 +199,8 @@ Shuffled half & half data :
 Shuffled 3 data :  
 
     $ N=10000; for i in `seq 1 $N`; do echo 11111; echo 55555; echo 99999
-    > done | shuf | Debug/Sort -N $N -hrD $N -V 1
-    arguments : -N 10000 -hrD 10000 -V 1
+    > done | shuf | Debug/Sort -N $N -hrP $N -D $N -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -V 1
     qsort(3)       usec = 3158   call = 0    compare = 104212   copy = 0
     quick_hole()   usec = 264371 call = 8846 compare = 18057703 copy = 23278
     quick_random() usec = 702    call = 5    compare = 26724    copy = 7779
@@ -208,13 +208,13 @@ Shuffled 3 data :
 
 100 data 100 times and shuffled :    
 
-    $ for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done
-    > done | shuf | tee data | Debug/Sort -N 10000 -hrD 100 -V 1
-    arguments : -N 10000 -hrD 100 -V 1
+    $ N=10000; for i in `seq 0 99`; do for j in `seq -w 0 99`; do echo $j; done
+    > done | shuf | tee data | Debug/Sort -N $N -hrP $N -D $N -V 1
+    arguments : -N 10000 -hrP 10000 -D 10000 -V 1
     qsort(3)       usec = 4247 call = 0    compare = 120290 copy = 0
     quick_hole()   usec = 8785 call = 8826 compare = 510301 copy = 47138
     quick_random() usec = 2477 call = 257  compare = 106782 copy = 32695
-    $ Debug/Sort -N 10000 -rV 1 -R 15 data |
+    $ Debug/Sort -N $N -rP $N -D $N -V 1 -R 15 data |
     > awk '/random/ {print $7}' | xargs echo  # pickup calls
     253 252 251 250 239 260 248 230 245 246 224 258 234 233 250
 > tee : linux command to read from standard input and write to standard output and files
