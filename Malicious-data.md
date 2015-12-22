@@ -66,11 +66,12 @@ generates a killer data for it.
 
     $ src/middle.pl 12 | xargs echo
     01 07 03 11 05 09 00 02 04 06 08 10
-    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -drP $N -V 1
-    arguments : -N 10000 -drP 10000 -V 1
-    qsort(3)       usec = 3523   call = 0    compare = 95808    copy = 0
-    qsort_middle() usec = 822688 call = 9999 compare = 50014998 copy = 29997
-    quick_random() usec = 3287   call = 6577 compare = 138535   copy = 49709
+    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -dhrP $N -V 1
+    arguments : -N 10000 -dhrP 10000 -V 1
+    qsort(3)       usec = 3511    call = 0    compare = 95808         copy = 0
+    qsort_middle() usec = 811314  call = 9999 compare = 50014998      copy = 29997
+    quick_hole()   usec = 101730  call = 7446 compare = 6870848       copy = 31183
+    quick_random() usec = 6087    call = 6569 compare = 301262        copy = 53326
 
 Also qsort_med3() has a weak point.
 [median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
@@ -79,14 +80,16 @@ generates a killer data for it.
 
     $ src/median3.awk 12 | xargs echo
     01 02 03 04 05 06 07 08 09 10 11 00
-    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3rP $N -V 1
-    arguments : -N 10000 -3rP 10000 -V 1
-    qsort(3)       usec = 2317   call = 0    compare = 64621    copy = 0
-    qsort_med3()   usec = 362372 call = 5001 compare = 25024987 copy = 30009
-    quick_random() usec = 3584   call = 7226 compare = 129781   copy = 26451
-The number of comparisons in qsort_med3() is about **(N^2)/4**. i.e, *O*(*n*^2).  
+    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3hrP $N -l 1 -V 1
+    arguments : -N 10000 -3hrP 10000 -l 1 -V 1
+    qsort(3)       usec = 1773   call = 0    compare = 64621    copy = 0
+    qsort_med3()   usec = 348279 call = 5000 compare = 25025000 copy = 29997
+    quick_hole()   usec = 677237 call = 9999 compare = 49995000 copy = 29997
+    quick_random() usec = 2349   call = 7190 compare = 118094   copy = 26380
+In qsort_med3(), the number of comparisons is about **(N^2)/4**. i.e, *O*(*n*^2).  
 Note that if pivot is median of **2m-1**(m=1,2,..) elements,
 the number of comparisons is about **(N^2)/2m** in the worst case.  
+This data sequence is the worst case for quick_hole().
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
 is inefficient for most quicksort algorithms.
@@ -101,12 +104,14 @@ is inefficient for most quicksort algorithms.
     qsort_med3()   usec = 6974  call = 5679 compare = 350823  copy = 105936
     quick_hole()   usec = 6792  call = 6649 compare = 403154  copy = 67196
     quick_random() usec = 3743  call = 6663 compare = 148604  copy = 75431
-    $ src/random.awk $N | Debug/Sort -N $N -hV 1  # compare to random data
-    arguments : -N 10000 -hV 1
-    qsort(3)       usec = 3739  call = 0    compare = 120498  copy = 0
-    quick_hole()   usec = 4724  call = 6951 compare = 149874  copy = 65124
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -d -V 1 # Compare to above.
+    arguments : -N 10000 -d -V 1
+    qsort(3)       usec = 3994 call = 0    compare = 120424 copy = 0
+    qsort_middle() usec = 4993 call = 6387 compare = 167942 copy = 111690
 > [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
 awk script to generate a valley data.  
+
+The number of comparisons is increased without quick_random().
 
 If a pivot is chosen from several elements in **fixed positions**,
 it may be possible to make a killer data for the
