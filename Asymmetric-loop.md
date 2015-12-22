@@ -137,7 +137,7 @@ Awk script to generate a zigzag data.
 The following command exhibits the number of calls for zigzag data.
 
     $ # pick up the calls in the 7th field.
-    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -rD $N -V 1 -R 20 |
+    $ N=10000; src/n1n1.awk $N | Debug/Sort -N $N -rP $N -D $N -V 1 -R 20 |
     > awk '/random/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
 > -R 20 : Repeat the test 20 times  
