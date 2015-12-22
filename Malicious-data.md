@@ -92,8 +92,7 @@ the number of comparisons is about **(N^2)/2m** in the worst case.
 This data sequence is the worst case for quick_hole().
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
-is inefficient for most quicksort
-[algorithms](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms).
+is inefficient for most quicksort algorithms.
 
     $ src/valley.awk 16 | xargs echo   # sample
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
