@@ -167,5 +167,5 @@ Thus quick_mix would be the fastest if N is huge.
 A further investigation is required with huge main memory.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
+[Prev] : [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)  
 [Next] : [Secure quicksort](https://github.com/leorge/qmisort/wiki/Secure-quicksort)  
