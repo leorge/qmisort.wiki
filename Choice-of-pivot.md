@@ -53,7 +53,7 @@ Thus a random number closed to zero was generated many times.
 The simplest solution is to reset the random number to **0.5** instead of reuse.
 
     $ N=10000; src/sorted.awk $N |
-    > Debug/Sort -N $N -R $N -rC r -l 1 -D 1 -V 1 |
+    > Debug/Sort -N $N -R $N -rP $N -D 1 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     123604 123604 123617 123617 123617 123617 123617
 > -u option is omitted to reset the random number to 0.5.
@@ -62,7 +62,7 @@ The largest number of comparisons 123617 is between the least and median of dept
 
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000' | xargs echo
-    113631 141830
+    113631 142095
 **The issue of sorted data is solved**.  
 
 However, this solution raises another issue.
@@ -74,11 +74,11 @@ in probability 1/N.
     $ src/hole_middle.pl 12 | xargs echo   # sample of killer data
     00 02 04 06 08 10 11 03 07 01 09 05
     $ N=1000; src/hole_middle.pl $N > middle  # generate a killer data
-    $ Debug/Sort -N $N -rC r -l 1 -D 0 -V 1 middle    # -D 0 inhibits rand()
-    arguments : -N 1000 -rC r -l 1 -D 0 -V 1 middle
+    $ Debug/Sort -N $N -rP$N -D 0 -V 1 middle    # -D 0 inhibits rand()
+    arguments : -N 1000 -rP1000 -D 0 -V 1 middle
     qsort(3)       usec = 656  call = 0   compare = 6684   copy = 0
     quick_random() usec = 7030 call = 999 compare = 499500 copy = 2997
-    $ Debug/Sort -N $N -R $N -rC r -l 1 -D 1 -V 1 middle |  # rand() once
+    $ Debug/Sort -N $N -R $N -rP$N -D 1 -V 1 middle |  # rand() once
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     461692 461692 465484 465484 477201 477201 499500
 > [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
