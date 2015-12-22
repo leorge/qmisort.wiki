@@ -18,19 +18,19 @@ and output the largest 7 numbers of comparisons.
     $ src/sorted.awk 12 | xargs echo    # example
     00 01 02 03 04 05 06 07 08 09 10 11
     $ N=10000; src/sorted.awk $N |
-    > Debug/Sort -N $N -R $N -rC r -ul 1 -D 1 -V 1 > depth1; head -5 depth1
-    arguments : -N 10000 -R 10000 -rC r -ul 1 -D 1 -V 1
-    qsort(3)       usec = 1524   call = 0    compare = 64608    copy = 0
-    quick_random() usec = 2961   call = 5978 compare = 115645   copy = 23912
-    quick_random() usec = 1157   call = 6833 compare = 146649   copy = 27332
-    quick_random() usec = 3381   call = 7062 compare = 169128   copy = 28248
+    > Debug/Sort -N $N -R $N -ruP 10000 -D 1 -V 1 > depth1; head -5 depth1
+    arguments : -N 10000 -R 10000 -ruP 10000 -D 1 -V 1
+    qsort(3)       usec = 1797 call = 0    compare = 64608  copy = 0
+    quick_random() usec = 4889 call = 7509 compare = 229743 copy = 30036
+    quick_random() usec = 2818 call = 5593 compare = 122106 copy = 22372
+    quick_random() usec = 3167 call = 6498 compare = 138064 copy = 25992
     $ # Get max. comparisons in the 10th field
     $ awk 'NR>2{print $10}' depth1 | sort -n | tail -7 | xargs echo
-    20398911 20531443 21082578 23116890 29974418 34743762 49995000
+    24623003 26644252 26754123 26971468 27076786 29451966 49995000
 > -R $N : Repeat the test N times  
--C r : pivot is a random element  
+-r : pivot is a random element with hole.  
 -u : reuse a random number in Debug build program.  
--l 1 : inhibit a choice of middle element. Explained later in this page.  
+-P $N : pivot is a random element.  
 -D 1 : Recursive depth is 1, thus a random number is generated once.  
 sort : linux command to sort lines of text files.
 -n option compare according to string numerical value.  
