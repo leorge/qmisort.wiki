@@ -42,7 +42,7 @@ The number of comparisons in quick_hole() is exactly (N-1)+(N-2)+...+1=N(N-1)/2.
 Choice of another element solves the issue.
 For example, middle, median-of-3, random etc.  
 
-    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fd3hrV 1
+    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fd3hrP $N -V 1
     arguments : -N 3000 -fd3hrV 1
     qsort(3)       usec = 1390  call = 0    compare = 16828   copy = 0
     qsort_first()  usec = 69254 call = 2999 compare = 4504498 copy = 0
@@ -66,8 +66,8 @@ generates a killer data for it.
 
     $ src/middle.pl 12 | xargs echo
     01 07 03 11 05 09 00 02 04 06 08 10
-    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -drV 1
-    arguments : -N 10000 -drV 1
+    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -drP $N -V 1
+    arguments : -N 10000 -drP 10000 -V 1
     qsort(3)       usec = 3523   call = 0    compare = 95808    copy = 0
     qsort_middle() usec = 822688 call = 9999 compare = 50014998 copy = 29997
     quick_random() usec = 3287   call = 6577 compare = 138535   copy = 49709
@@ -79,8 +79,8 @@ generates a killer data for it.
 
     $ src/median3.awk 12 | xargs echo
     01 02 03 04 05 06 07 08 09 10 11 00
-    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3rV 1
-    arguments : -N 10000 -3rV 1
+    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3rP $N -V 1
+    arguments : -N 10000 -3rP 10000 -V 1
     qsort(3)       usec = 2317   call = 0    compare = 64621    copy = 0
     qsort_med3()   usec = 362372 call = 5001 compare = 25024987 copy = 30009
     quick_random() usec = 3584   call = 7226 compare = 129781   copy = 26451
@@ -93,8 +93,8 @@ is inefficient for most quicksort algorithms.
 
     $ src/valley.awk 16 | xargs echo   # sample
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hrC r -l 1 -D $N -V 1
-    arguments : -N 10000 -fd3hrC r -l 1 -D 10000 -V 1
+    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hrP $N -D $N -V 1
+    arguments : -N 10000 -fd3hrP 10000 -D 10000 -V 1
     qsort(3)       usec = 1904  call = 0    compare = 71807   copy = 0
     qsort_first()  usec = 8795  call = 6720 compare = 380894  copy = 93984
     qsort_middle() usec = 31194 call = 5696 compare = 1973602 copy = 79428
