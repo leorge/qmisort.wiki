@@ -1,8 +1,8 @@
 There are many malicious data sequence that make time complexity quadratic.
 Time complexity of both qsort_first() and quick_hole() are quadratic
 for sorted data or in reverse order,
-because every time the largest or least element is chosen as a pivot,
-and every partition is divided into a last/first element and others.
+because the largest or least element is chosen as a pivot every time,
+and every partition is divided into the last/first element and others.
 Thus the number of elements decreases by one such as n-1, n-2, n-3....
 Therefore, amount of comparisons is about (N^2)/2 times.
 Quadratic time complexity is represented as *O*(*n*^2) in
