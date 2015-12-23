@@ -1,10 +1,10 @@
 [**rewriting now**]  
-rand(3) function is used to generate a random number on linux.
-However it is
-[about 10 times slower](https://github.com/leorge/CmpFunc/wiki)
+The randomization of choosing pivot makes quicksort invulnerable against malicious data sequence as below.
+However, rand(3) function
+used to generate a random number on linux
+is [about 10 times slower](https://github.com/leorge/CmpFunc/wiki)
 than a fixed point operation.
-Thus, it is expensive to choose a random pivot entirely,
-however it is excess.
+Thus, it is expensive to choose a random pivot entirely.
 I suggest to limit the randomization in 3 recursive depth,
 then rand() is called up to 7 times: 1+2+4=7.
 When the depth exceeds 3,
