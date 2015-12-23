@@ -65,10 +65,10 @@ The largest number of comparisons 123617 is between the least and median of dept
     113631 142095
 **The issue of sorted data is solved**.  
 
-However, this solution raises another issue.
+However, this solution make another issue.
 If the first random number is nearly 0.5,
 the middle element is always chosen as a pivot.
-Thus, a killer data for the choice of the middle element make the worst time complexity
+Thus, a killer data for the choice of the middle element makes the worst time complexity
 in probability 1/N.  
 
     $ src/hole_middle.pl 12 | xargs echo   # sample of killer data
