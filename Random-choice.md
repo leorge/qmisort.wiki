@@ -10,7 +10,7 @@ then rand() is called up to 7 times: 1+2+4=7.
 When the depth exceeds 3,
 the random number should be reset to 0.5 for sorted data.
 
-If the rand() is called **once** and the generated random number is **reused**,
+If the rand() is called once and the generated random number is reused,
 sorted data make the worst time complexity in probability **1/N**.
 The following commands repeats a test N times
 and output the largest 7 numbers of comparisons.
