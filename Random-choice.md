@@ -1,16 +1,16 @@
 [**rewriting now**]  
 The randomization of choosing pivot makes quicksort invulnerable against malicious data sequence as below.
-However, rand(3) function
-used to generate a random number on linux
+However, rand(3) function,
+used to generate a random number,
 is [about 10 times slower](https://github.com/leorge/CmpFunc/wiki)
 than a fixed point operation.
-Thus, it is expensive to choose a random pivot entirely.
+Thus, it is expensive to choose a random pivot in every recursive calls.
 I suggest to limit the randomization in 3 recursive depth,
 then rand() is called up to 7 times: 1+2+4=7.
 When the depth exceeds 3,
 the random number should be reset to 0.5 for sorted data.
 
-If the randomization is **once** and the generated random number is **reused**,
+If the rand() is called **once** and the generated random number is **reused**,
 sorted data make the worst time complexity in probability **1/N**.
 The following commands repeats a test N times
 and output the largest 7 numbers of comparisons.
@@ -18,7 +18,7 @@ and output the largest 7 numbers of comparisons.
     $ src/sorted.awk 12 | xargs echo    # example
     00 01 02 03 04 05 06 07 08 09 10 11
     $ N=10000; src/sorted.awk $N |
-    > Debug/Sort -N $N -R $N -ruP $N -D 1 -V 1 > depth1; head -5 depth1
+    > Debug/Sort -N $N -R $N -ruP $N -D 1 -V 1 | tee depth1 | head -5
     arguments : -N 10000 -R 10000 -ruP 10000 -D 1 -V 1
     qsort(3)       usec = 1797 call = 0    compare = 64608  copy = 0
     quick_random() usec = 4889 call = 7509 compare = 229743 copy = 30036
