@@ -117,7 +117,7 @@ Thus, -D 3 option is enough to make quicksort **invulnerable**.
       1000      320835
 The worst data is not 499500.
 However, 320835 is more than 30 times of 50 percentile.
-Greater than 99 percentile is below.
+More than 99 percentile is below.
 
     $ Debug/Sort -N $N -R $N -rP $N -D 3 -V 1 middle |
     > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
