@@ -1,6 +1,6 @@
 [**rewriting now**]  
 The median of several elements is more efficient than a choice of a single element as a pivot.
-For example, the following list show the number of comparisons
+For example, the following list show the worst numbers of comparisons
 against the malicious data for the choice of a random and middle element.
 The 1st command choose a random and middle element as a pivot,
 and the 2nd command choose the median of 3 random and fixed position elements.
