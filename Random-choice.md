@@ -63,19 +63,17 @@ The largest number of comparisons 123617 is between the least and median of dept
     $ awk 'NR>2{print $10}' depth1 | sort -n |
     > awk 'NR==1 || NR==5000' | xargs echo
     113631 142095
-**The issue of sorted data is solved**.  
-
 However, this solution make another issue.
 If the first random number is nearly 0.5,
 the middle element is always chosen as a pivot.
-Thus, a killer data for the choice of the middle element makes the worst time complexity
+Thus, a killer data to choose the middle element makes the worst time complexity
 in probability 1/N.  
 
     $ src/hole_middle.pl 12 | xargs echo   # sample of killer data
     00 02 04 06 08 10 11 03 07 01 09 05
     $ N=1000; src/hole_middle.pl $N > middle  # generate a killer data
-    $ Debug/Sort -N $N -rP$N -D 0 -V 1 middle    # -D 0 inhibits rand()
-    arguments : -N 1000 -rP1000 -D 0 -V 1 middle
+    $ Debug/Sort -N $N -rP $N -D 0 -V 1 middle    # -D 0 inhibits rand()
+    arguments : -N 1000 -rP 1000 -D 0 -V 1 middle
     qsort(3)       usec = 656  call = 0   compare = 6684   copy = 0
     quick_random() usec = 7030 call = 999 compare = 499500 copy = 2997
     $ Debug/Sort -N $N -R $N -rP$N -D 1 -V 1 middle |  # rand() once
@@ -88,22 +86,20 @@ When **-D 0** option inhibits randomization,
 the number of comparisons is the worst: 499500=N(N-1)/2.
 When a random number is generated once by **-D 1** option,
 499500 appeared once by the probability 1/N.  
-While a single element is chosen as a pivot,
-and the depth of recursion is **d**,
+In general, while a single element is chosen as a pivot,
+and the depth of recursion is **d** to randomize,
 the probability of the worst case is **(1/N)^d**.  
 
     $ N=100; src/hole_middle.pl $N > mid100   # small N
-    $ Debug/Sort -N $N -rC r -l 1 -D 2 -V 1 -R 10000 mid100 |
+    $ Debug/Sort -N $N -rP $N -D 2 -V 1 -R 10000 mid100 |
     > awk 'NR>2{print $10}' | sort -n | tail | xargs echo
     3782 3922 3922 3922 3928 4076 4375 4853 4853 4950
-    $ Debug/Sort -N $N -rC r -l 1 -D 3 -V 1 -R 1000000 mid100 |
+    $ Debug/Sort -N $N -rP $N -D 3 -V 1 -R 1000000 mid100 |
     > awk 'NR>2{print $10}' | sort -n | tail | xargs echo
     4567 4568 4758 4758 4758 4853 4853 4853 4853 4950
 The worst number of comparisons 4950 appeared once as expected:
 -D 2 option requires -R 10000,
 and -D 3 option requires -R 1000000 when N=100.
-
-
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
