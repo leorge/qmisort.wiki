@@ -18,9 +18,9 @@ and the 2nd command choose the median of 3 random and fixed position elements.
 The difference of commands above is -P option.
 The 1st value of -P option is a threshold to choose the middle element as a pivot,
 and the 2nd value is a threshold to choose the median of 3 elements.
-Thus the 1st command entirely chooses a random element at first,
+Thus the 1st command choose a random element at first,
 and the middle element is chosen in sub-arrays.
-The 2nd command chooses the median of 3 elements until N <= 8.
+The 2nd command choose the median of 3 elements until N <= 8.
 At first, the 2nd element is chosen in the range [3N/8, 5N/8),
 and the distances between elements are N/4.
 In sub-partitions, a pivot is the median of elements at N/4, 2N/4, 3N/4.
