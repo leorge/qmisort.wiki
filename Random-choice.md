@@ -138,7 +138,7 @@ thus it is the most expensive.
     quick_random() usec = 4701   call = 6250   compare = 156223   copy = 71857
     quick_random() usec = 607939 call = 628961 compare = 26121386 copy = 10210195
 The number of calls is about 0.6N,
-thus choice of a random pivot in every recursive call is not expensive than the shuffling.
+thus choice of a random pivot in every recursive calls is not expensive than the shuffling.
 
 The solution is to choose the median of several elements as a pivot.
 The purpose of randomization is not the efficiency.  
