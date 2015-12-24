@@ -83,7 +83,7 @@ perl scritp to generate a killer data.
 When **-D 0** option inhibits randomization,
 the number of comparisons is the worst: 499500=N(N-1)/2.
 When a random number is generated once by **-D 1** option,
-499500 appeared once by the probability 1/N.  
+499500 appeared once in probability 1/N.  
 In general, while a single element is chosen as a pivot,
 and the depth of recursion is **d** to randomize,
 the probability of the worst case is **(1/N)^d**.  
