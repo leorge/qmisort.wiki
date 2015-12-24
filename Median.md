@@ -12,7 +12,7 @@ and the 2nd command choose the median of 3 random elements.
     $ Debug/Sort -N $N -R $N -rP 8,$N -D 1 -V 1 middle |
     > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
     11982 11982 11982 12015 12015 12015 12015 12015 12074 12074
-> -R $N : repeat the test N times.
+> -R $N : repeat the test N times.  
 -D 1 : generate a random number once.
 
 The difference of commands above is -P option.
