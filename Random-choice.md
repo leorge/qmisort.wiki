@@ -76,7 +76,7 @@ in probability 1/N.
     arguments : -N 1000 -rP 1000 -D 0 -V 1 middle
     qsort(3)       usec = 656  call = 0   compare = 6684   copy = 0
     quick_random() usec = 7030 call = 999 compare = 499500 copy = 2997
-    $ Debug/Sort -N $N -R $N -rP$N -D 1 -V 1 middle |  # rand() once
+    $ Debug/Sort -N $N -R $N -rP $N -D 1 -V 1 middle |  # rand() once
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     461692 461692 465484 465484 477201 477201 499500
 > [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
@@ -100,6 +100,49 @@ the probability of the worst case is **(1/N)^d**.
 The worst number of comparisons 4950 appeared once as expected:
 -D 2 option requires -R 10000,
 and -D 3 option requires -R 1000000 when N=100.
+Thus, -D 3 option is enough to make quicksort invulnerable.
+
+    $ N=1000; src/hole_middle.pl $N > middle  # generate again
+    $ Debug/Sort -N $N -R $N -rP $N -D 3 -V 1 middle |
+    > awk 'NR>2{print $10}' | sort -n | nl | grep -e '^ *[0-9]00'
+       100      9610
+       200      9837
+       300      9973
+       400      10109
+       500      10266
+       600      10401
+       700      10586
+       800      10848
+       900      11329
+      1000      320835
+The worst data is not 499500.
+However, 320835 is more than 30 times of 50 percentile.
+Greater than 99 percentile is below.
+
+    $ Debug/Sort -N $N -R $N -rP $N -D 3 -V 1 middle |
+    > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
+    53465 53514 71306 95558 95582 126009 143984 159971 188442 203882
+Depth 3 is not enough to shuffle data.
+The following list is a sample of shuffling.
+
+    $ shuf middle | Debug/Sort -N $N -R $N -rP $N -D 3 -V 1 |
+    > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
+    12793 12900 12914 13070 13104 13277 13309 13318 13503 13803
+However, the shuffling pickup a random element N-1 times,
+thus it is the most expensive.
+
+    $ for N in 100 1000 10000 10000 1000000; do src/random.awk $N |
+    > Debug/Sort -N $N -rP $N -D 3 -V 1; done | grep quick_random
+    quick_random() usec = 29     call = 63     compare = 732      copy = 423
+    quick_random() usec = 407    call = 622    compare = 10137    copy = 5690
+    quick_random() usec = 4775   call = 6268   compare = 162020   copy = 71676
+    quick_random() usec = 4701   call = 6250   compare = 156223   copy = 71857
+    quick_random() usec = 607939 call = 628961 compare = 26121386 copy = 10210195
+The number of calls is about 0.6N,
+thus choice of a random pivot in every recursive call is not expensive than the shuffling.
+
+The solution is to choose the median of several elements as a pivot.
+The purpose of randomization is not the efficiency.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
