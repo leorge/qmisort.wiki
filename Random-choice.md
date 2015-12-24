@@ -88,8 +88,8 @@ In general, while a single element is chosen as a pivot,
 and the depth of recursion is **d** to randomize,
 the probability of the worst case is **(1/N)^d**.  
 
-    $ N=100; src/hole_middle.pl $N > mid100   # small N
-    $ Debug/Sort -N $N -rP $N -D 2 -V 1 -R 10000 mid100 |
+    $ N=100; src/hole_middle.pl $N | tee mid100 |   # small N
+    $ Debug/Sort -N $N -rP $N -D 2 -V 1 -R 10000 |
     > awk 'NR>2{print $10}' | sort -n | tail | xargs echo
     3782 3922 3922 3922 3928 4076 4375 4853 4853 4950
     $ Debug/Sort -N $N -rP $N -D 3 -V 1 -R 1000000 mid100 |
