@@ -43,11 +43,10 @@ The worst comparisons 49995000 (=N(N-1)/2) appeared once as expected.
 In the worst case,
 if the generated random number **p** is p\<1/(2N) or p>=1-1/(2N) in range [0, 1),
 the first or last element is always chosen as a pivot.
-And other numbers of comparisons are also large,
-because if a random number **p** is not 0.5,
-the first/last element is chosen when N becomes small.
+And other worse numbers are also large,
+because if a random number **p** is small or large enough,
+the first/last element is chosen when N is decreased.
 For example, p\<0.001 then the first element is chosen when N\<500.
-Thus a random number closed to zero was generated many times.  
 
 The simplest solution is to reset the random number to **0.5** instead of reuse.
 
