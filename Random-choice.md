@@ -139,8 +139,7 @@ Randomization in every recursive calls is not expensive than the shuffling as be
     quick_random() usec = 61216 call = 62941 compare = 2003422 copy = 875990
 The number of calls is about 0.6N.
 
-This issue is resolved by the choice the median of several elements as a pivot.
-The purpose of randomization is not the efficiency.  
+This issue is resolved by the choice of the median of several elements as a pivot.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
