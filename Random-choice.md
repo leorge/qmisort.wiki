@@ -1,4 +1,4 @@
-Randomization of choosing pivot makes quicksort **invulnerable** against malicious data sequence as below.
+Randomization of choosing pivot makes quicksort **invulnerable** against malicious data sequence.
 However the rand(3) function,
 used to generate a random number,
 is [about 10 times slower](https://github.com/leorge/CmpFunc/wiki)
