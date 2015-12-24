@@ -1,26 +1,25 @@
 [**rewriting now**]  
+Choice of the median of several elements is more efficient than an element as a pivot.
 A simple solution against the malicious data is to choose the **median** of several elements.
 
-    $ N=100; src/hole_middle.pl $N | Debug/Sort -N $N -R 1000000 -rP $N -D 3 -V 1 |
+    $ N=1000; src/hole_middle.pl $N | tee middle |
+    > Debug/Sort -N $N -R 1000000 -rP $N -D 3 -V 1 |
     > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
-    4282 4283 4289 4290 4379 4568 4853 4950 4950 4950
-    $ N=100; src/hole_middle.pl $N | Debug/Sort -N $N -R 1000000 -rP 8,$N -D 3 -V 1 |
+    461692 461692 465484 477201 477201 477201 482231 499500 499500 499500
+    $ Debug/Sort -N $N -R 1000000 -rP 8,$N -D 3 -V 1 middle |
     > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
-    732 732 733 734 734 734 734 734 734 734
-> -R 1000000 : Repeat a test N^3 times.
--D 3 : limit the randomization in the depth of recursion to 3.
--r : call quick_random()
+    11982 11982 11982 12015 12015 12015 12015 12015 12074 12074
 
 The difference of commands above is -P option.
 The 1st value of -P option is a threshold to choose the middle element as a pivot,
 and the 2nd value is a threshold to choose the median of 3 elements.
 Thus the 1st command entirely choose a random or middle element,
 and the 2nd command choose the median of 3 elements until N <= 8.
-Until the depth of recursion <= 3,
-the 1st element is chosen in the first N/3 elements at random,
-and distances between elements are N/3.
+Until the depth of recursion exceeds 3,
+the 1st element is chosen at random in the first N/3 elements.
 When the depth exceeds 3,
 the 1st element is chosen at N/6 elements because of the middle of 1st N/3 elements.
+Distances between elements are N/3.
 
 The following tables exhibits rates of division in partitioning for a **single** random element.
 The Rate is left/(left+right) in number of elements.
@@ -53,7 +52,7 @@ Thus, a single random element is inefficient.
 
 The following table is the case of **median of 3** elements.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC 3 -l 1 -D 3 -V 2 |
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rP 8,$N -D 3 -V 2 |
     > src/rate.awk | expand -t 5
     quick_random()
          0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
@@ -74,34 +73,11 @@ The following table is the case of **median of 3** elements.
 The distribution is gathered to the center.
 Thus, the median of 3 elements is more efficient than a single element.
 
-The following table is the case of **median of odd(log2(N))** elements
-where `odd(x) = (x - 1) | 1`.
-If x is an even number then x is decreased one,
-else if x is an odd number then x is not changed.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 1 -D 3 -V 2 |
-    > src/rate.awk | expand -t 5
-    quick_random()
-         0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
-    00   1386                                              404
-    01   573            162       290       168            257
-    02   284  30   82   147  102  147  111  63   185  18   119
-    03   26   53   67   99   110  126  96   65   77   29   
-    04   11   25   42   68   60   57   79   58   42   21   2
-    05        8    17   23   50   48   36   33   18   4    
-    06        5    8    18   24   17   17   12   14   3    
-    07        1    1    14   12   10   18   8    5    1    
-    08                  4    3    11   7    4    1         
-    09             1    1    3    4    3    1              
-    10             1         4         2    1    1         
-    11                            1    1         1         
-    12                                      2              
-    13                       1                             
-> -C l : choose the median of odd(log2(N)) elements as a pivot.
-The first element is chosen in the first N/k elements at random,
-and distances between elements are also N/k.
 
-The shape of distribution becomes sharper like an arrow head.
+
+
+
 Thus, the median of odd(log2(N)) is more efficient than median of 3.  
 log2(N) makes adequate number to pick up;
 when N=2M, 21 elements are not too many,
