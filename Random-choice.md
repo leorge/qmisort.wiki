@@ -127,19 +127,19 @@ The following list is a sample of shuffling.
     > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
     12793 12900 12914 13070 13104 13277 13309 13318 13503 13803
 However, the shuffling pickup a random element N-1 times,
-thus it is the most expensive.
+thus it is the most expensive.  
+Randomization in every recursive calls is not expensive than the shuffling as below.
 
-    $ for N in 100 1000 10000 10000 1000000; do src/random.awk $N |
+    $ for N in 100 1000 10000 10000 100000; do src/random.awk $N |
     > Debug/Sort -N $N -rP $N -D 3 -V 1; done | grep quick_random
-    quick_random() usec = 29     call = 63     compare = 732      copy = 423
-    quick_random() usec = 407    call = 622    compare = 10137    copy = 5690
-    quick_random() usec = 4775   call = 6268   compare = 162020   copy = 71676
-    quick_random() usec = 4701   call = 6250   compare = 156223   copy = 71857
-    quick_random() usec = 607939 call = 628961 compare = 26121386 copy = 10210195
-The number of calls is about 0.6N,
-thus choice of a random pivot in every recursive calls is not expensive than the shuffling.
+    quick_random() usec = 28    call = 58    compare = 618     copy = 397
+    quick_random() usec = 387   call = 625   compare = 11917   copy = 5594
+    quick_random() usec = 4520  call = 6254  compare = 154488  copy = 72000
+    quick_random() usec = 4748  call = 6350  compare = 155022  copy = 72666
+    quick_random() usec = 61216 call = 62941 compare = 2003422 copy = 875990
+The number of calls is about 0.6N.
 
-The solution is to choose the median of several elements as a pivot.
+This issue is resolved by the choice the median of several elements as a pivot.
 The purpose of randomization is not the efficiency.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
