@@ -152,7 +152,8 @@ The following command choose the median of 3 elements as a pivot until N<=8.
 
 The difference of commands above is -P option.
 The 1st value of -P option is a threshold to choose the middle element as a pivot,
-and the 2nd value is a threshold to choose the median of 3 elements.  
+and the 2nd value is a threshold to choose the median of 3 elements.
+The largest number of comparisons is less than the shuffling above.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
