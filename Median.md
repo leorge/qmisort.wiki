@@ -1,6 +1,6 @@
 [**rewriting now**]  
 Choice of the median of several elements as a pivot is more efficient than a choice of a single element.
-The following tables exhibits rates of division in partitioning for a **single** random element.
+The following tables exhibits rates of division in partitioning with **single** element.
 The Rate is left/(left+right) in number of elements.
 Range 0.5 is [0.45, 0.55).
 Left index is log2(N).  
