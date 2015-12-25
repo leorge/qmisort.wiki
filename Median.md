@@ -52,20 +52,13 @@ The following table is the case of **median of 3** elements.
 The distribution is gathered to the center.
 Thus, the median of 3 elements is more efficient than a single element.
 
-
-
-
-
-
-Thus, the median of odd(log2(N)) is more efficient than median of 3.  
-log2(N) makes adequate number to pick up;
-when N=2M, 21 elements are not too many,
-when N=31, 3 elements are not too few.  
-
-An array of
+Median of 5 or median of log2(N) are also available.
+Median of 3 or 5 pick up
 [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s
-is used to search the median of more than 3 elements.
-Partial array is sorted including the middle pointer.  
+and choose the position among them.
+Median of log2(N) pick up odd(log2(N)) pointers and sort a partial array including the middle pointer.
+Where `odd(X) = (x-1) | 1` to make an odd number.  
+The following list exhibit the behavior of sort.
 
     (c, b, d, a, e)     picked up pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
@@ -78,40 +71,18 @@ Partial array is sorted including the middle pointer.
     (a, b, c)           restore b.
     (a), b, (c)         divide to sub-partitions.
             (c)         (c) is the middle element. done.
-However, this operation is expensive.
-On the contrary,
-the median of 3 uses 3 pointers and compares with ternary operator,
-thus median of 3 uses 3 is not expensive.
-Therefore a hybrid choice is effective.
-**-C h** option chooses the median of 3 elements if N\<32 (=2^5),
-and chooses the median of log2(N) elements if N>=32.
-However, the median of 3 is also a bit more expensive than a middle element,
-thus the quick_random() chooses a middle element when N is small despite of -C option.
-The cut-off number is defined by **-l** option,
-and the default value is 8.
+However, this operation may be expensive.
 
-    $ N=10000; src/random.awk $N |
-    > Debug/Sort -N $N -rC h -l 8 -V 2 | tee tmp$$ | tail -1
-    quick_random() usec = 48243 call = 6244 compare = 132296 copy = 75091
-    $ grep "pivot is at middle" tmp$$ | wc
-       4504   27024  126112
-    $ grep "random 3 : distance =" tmp$$ | wc
-       1252   13772   66394
-    $ grep "pivot_array(base, nmemb = " tmp$$ | wc
-        488    6832   41167
-> grep : linux command to print lines matching a pattern  
 
-The middle element is chosen 4505 times,
-the median of 3 random elements is chosen 1252 times,
-and the median of random odd(log2(N)) elements is chosen 488 times.
-4504+1252+488=6244:
-I guess this portion adequate.
 
-**-C v -V k** option is also available to choose a median of various elements with an array of pointers.
-The default value of k is 5,
-and k is reduced to a odd number.
 
-The following chart exhibits relative performance in various -C options.
+
+
+
+
+
+
+The following chart exhibits relative performance in various choice of median.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![pivot](https://github.com/leorge/qmisort/wiki/images/pivot.png)  
