@@ -23,13 +23,13 @@ The following test compares indirect sort to array sort.
     quick_random()   usec = 58448 call = 63043 compare = 1952077 copy = 878141
     quick_pmiddle(*) usec = 64000 call = 63043 compare = 1952077 copy = 100010
 > [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
-Indirect sorting quicksort called by **-I q** option.
+Indirect sorting Quicksort called by **-I q** option.
 Pivot is the middle element.  
 -D 0 option inhibits quick_random() to randomize,
 thus any random numbers are reset to 0.5,
 and entirely the middle elements are chosen as a pivot.
 In this project,
-function **quick_p**xxxx() is a pointer sorting quicksort using a hole.
+function **quick_p**xxxx() is a pointer sorting Quicksort using a hole.
 
 The number of copies in quick_pmiddle() is reduced to nearly N,
 although the number of calls and comparisons are equal each together.

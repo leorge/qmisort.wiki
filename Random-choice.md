@@ -1,4 +1,4 @@
-Random choice of pivot makes quicksort **invulnerable** against malicious data sequence.
+Random choice of pivot makes Quicksort **invulnerable** against malicious data sequence.
 If every pivot is chosen at random,
 it is impossible to make a malicious data.
 However the rand(3) function,
@@ -100,7 +100,7 @@ the probability of the worst case is **(1/N)^d**.
 The worst number of comparisons 4950 appeared once as expected:
 -D 2 option requires -R 10000,
 and -D 3 option requires -R 1000000 when N=100.
-Thus, -D 3 option is enough to make quicksort **invulnerable**.
+Thus, -D 3 option is enough to make Quicksort **invulnerable**.
 
     $ N=1000; src/hole_middle.pl $N > middle  # generate again
     $ Debug/Sort -N $N -R $N -rP $N -D 3 -V 1 middle |

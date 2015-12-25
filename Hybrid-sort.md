@@ -24,7 +24,7 @@ The following table exhibits the rate of division.
 
 While N is large, the rate gathers to the center by choice of median.
 However, when N becomes small, the rate spreads.  
-I suggest to switch algorithm from quicksort to **indirect
+I suggest to switch algorithm from Quicksort to **indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
 when N becomes small.
 
@@ -54,8 +54,8 @@ Merge sort duplicates source array and uses them alternately as below.
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
-Merge sort has 2 **advantages** over quicksort.
-The number of comparisons is less than in quicksort,
+Merge sort has 2 **advantages** over Quicksort.
+The number of comparisons is less than in Quicksort,
 and the fall of performance is small against the worst data.
 
 The following list exhibits the numbers of times for random data.
@@ -70,7 +70,7 @@ The following list exhibits the numbers of times for random data.
 merge sort called by **-m** option.  
 -C 3 : Choose median of 3 elements as a pivot.  
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
-Hybrid sort of quicksort called by **-q** option.
+Hybrid sort of Quicksort called by **-q** option.
 indirect merge sort is called by **-A M** option.  
 
 The number of comparisons in merge_sort() is the least,
@@ -104,7 +104,7 @@ perl script to generate data sequence to maximize the number of comparisons.
 The number of comparisons in the worst case is **2%** more than a random data: 212993/208591=1.02.
 Thus dependency to the data sequence is small in merge sort.  
 
-However, simple merge sort has 2 **disadvantages** over quicksort:
+However, simple merge sort has 2 **disadvantages** over Quicksort:
 Space Complexity and the number of copies.
 Duplication of source array causes time complexity *O*(*n*).  
 The number of copies in merge_sort() is the added number of comparisons and calls:
@@ -115,19 +115,19 @@ a chunk of remained elements in another sub-array appends to the merged array wi
 because every recursive call inserts a gap between 2 sub-arrays,
 and finally a source array is divided into individual elements
 and N-1 gaps are inserted.
-In quicksort,
+In Quicksort,
 the number of calls is less than N because every divisions omits a chunk of pivots.
 And probability to copy after comparison is 0.5,
 thus the number of copies is about half of comparisons.
 Therefore the number of copies in quick_random() is about half of merge_sort().
 This is the reason why
-[quicksort is faster than merge sort usually](https://github.com/leorge/JavaSort).
+[Quicksort is faster than merge sort usually](https://github.com/leorge/JavaSort).
 
 Nevertheless, the number of comparisons in merge sort is reduced by
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort),
 and work-space is not large when N is small.
 Quicksort is efficient when N is large,
-thus quicksort and indirect merge sort are complementary to each other:
+thus Quicksort and indirect merge sort are complementary to each other:
 quick_hybrid() is it.
 The number of comparisons in quick_hybrid() is near to the merge_sort(),
 and the number of copies is the least as above.

@@ -2,14 +2,14 @@ Welcome to the qmisort wiki!
 This
 [project](https://github.com/leorge/qmisort)
 is a laboratory to improve
-[quicksort](https://en.wikipedia.org/wiki/Quicksort)
+[Quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C.  
 The following chart exhibits relative performance in various N.  
 ![abstract](https://github.com/leorge/qmisort//wiki/images/abstract.png)  
 > qsort : linux library qsort(3).  
-qsort_first : the simplest conventional quicksort. pivot is the first element  
-quick_hole : prototype of new quicksort. pivot is the last element.  
-quick_hybrid : hybrid quicksort (QMI sort).  
+qsort_first : the simplest conventional Quicksort. pivot is the first element  
+quick_hole : prototype of new Quicksort. pivot is the last element.  
+quick_hybrid : hybrid Quicksort (QMI sort).  
 [data](https://github.com/leorge/qmisort//wiki/text/abstract)  
 
 Download this project first.  
@@ -35,7 +35,7 @@ Contents:
 1. [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
 1. [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)
 1. [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)
-1. [Secure quicksort](https://github.com/leorge/qmisort/wiki/Secure-quicksort)
+1. [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-quicksort)
 1. [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 1. [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
 1. [Threshold](https://github.com/leorge/qmisort/wiki/Threshold)

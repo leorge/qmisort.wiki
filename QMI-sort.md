@@ -24,7 +24,7 @@ call is loops corresponds to recursive calls.
 [merge_pointer](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-I m** option.  
 [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
-quicksort called by **-I q** option.  
+Quicksort called by **-I q** option.  
 [insert_linear](https://github.com/leorge/qmisort/blob/master/insert_sort.c) : 
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 with linear search called by **-I i** option.  
@@ -173,7 +173,7 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 > [merge_phybrid](https://github.com/leorge/qmisort/blob/master/merge_hybrid.c) :
 indirect hybrid merge sort and linear insertion sort called by **-I M** option.  
 [quick_phybrid](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
-indirect hybrid quicksort and merge sort and linear insertion sort called by **-I Q** option.  
+indirect hybrid Quicksort and merge sort and linear insertion sort called by **-I Q** option.  
 > [data](https://github.com/leorge/qmisort/wiki/text/qmi).  
 
 ![QMI256](https://github.com/leorge/qmisort/wiki/images/qmi256.png)  

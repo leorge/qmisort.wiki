@@ -3,7 +3,7 @@ t <-- a, a <-- b, b <-- t;
 where a and b are elements,
 and t is a temporary space.
 I think this movement redundant.  
-Behavior of the simplest conventional quicksort is below.  
+Behavior of the simplest conventional Quicksort is below.  
 
     (C, A, D, B)    Input array. Pivot is the first element C.
     (C, A, B, D)    Search a greater element from the 2nd position and find D.
@@ -28,7 +28,7 @@ Then a partition is divided into 3 partitions;
 less or equal elements in the left partition,
 greater or equal elements in the right partition,
 and the pivot between them.  
-Behavior of the simplest new quicksort is below.  
+Behavior of the simplest new Quicksort is below.  
 
     (C, A, D, B)      Input array.
     (C, A, D, -)  B   Save the last element B as a pivot. - is a hole.
@@ -94,7 +94,7 @@ Ver.2.19.
 Calls and copies are uncountable.  
 Section number 3 enclosed in parentheses means Library calls.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
-The simplest conventional quicksort using swaps called by **-f** option.  
+The simplest conventional Quicksort using swaps called by **-f** option.  
 Pivot is the first element.
 The loop structure is
 [optimized Quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
@@ -108,14 +108,14 @@ called by **-h** option.
 
 In this project,
 tabs are converted to spaces,
-name of functions **qsort_xxx** is a conventional quicksort using swaps,
-and **quick_xxx** is a new quicksort using a hole.  
+name of functions **qsort_xxx** is a conventional Quicksort using swaps,
+and **quick_xxx** is a new Quicksort using a hole.  
 
 The number of copies in quick_hole() is about **2/3** of qsort_first()
 even though the number of calls and comparisons are not so different.
 Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Program.
 Nevertheless, quick_hole() appears faster than qsort_first().
-qsort(3) is not quicksort.  
+qsort(3) is not Quicksort.  
 
 The following chart exhibits accurate relative performance
 by the **Release Build** program in various N.

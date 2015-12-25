@@ -1,19 +1,19 @@
 [**Writing now**]  
 [**Working on Java**]  
 The probability of quadratic time complexity can not be reduced to **zero** by the depth of recursion.  
-I suggest to **XXXXXXXXXX** to make quicksort secure.
+I suggest to **XXXXXXXXXX** to make Quicksort secure.
 
 
 
 
-The following chart exhibits relative performance of various type of quicksort.
+The following chart exhibits relative performance of various type of Quicksort.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![qsort16](https://github.com/leorge/qmisort/wiki/images/qsort16.png)  
 > Data is [here](https://github.com/leorge/qmisort/wiki/text/qsort16).  
 
 qsort is GNU library.
-qsort_first, qsort_middle, qsort_med3 are conventional quicksort using swaps and slower than qsort.
+qsort_first, qsort_middle, qsort_med3 are conventional Quicksort using swaps and slower than qsort.
 quick_hole and quick_random are using a hole and faster than qsort.
 quick_hole, is the fastest because of simpleness, but unguarded.
 quick_random is the second fastest, and **secure**.  
@@ -44,7 +44,7 @@ The following test examines quick_random() for various data sequences.
     valley.awk     usec = 100456 call = 60088 compare = 5629116 copy = 803424
 
 
-Key points of the new quicksort are below.  
+Key points of the new Quicksort are below.  
 
 1. Use of a hole instead of swaps to reduce copies.
 1. Asymmetric loop and excluding continuous equal elements from partitioning for repeated data.
@@ -53,10 +53,10 @@ to prevent from quadratic time complexity for intentional data.
 1. A pivot is the middle element if N<9.
 1. Randomization is limited by the depth of recursion. Default depth is 3.
 1. Reset the random numbers to 0.5 after the recursive calls reached to the limit.
-1. **XXXXXXXXXXXXX** to make quicksort secure.
+1. **XXXXXXXXXXXXX** to make Quicksort secure.
 
 Next step is the hybrid sort.
-Thus, here is the goal of entire quicksort.
+Thus, here is the goal of entire Quicksort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  

@@ -128,4 +128,4 @@ A further investigation is required with huge main memory.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)  
-[Next] : [Secure quicksort](https://github.com/leorge/qmisort/wiki/Secure-quicksort)  
+[Next] : [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-Quicksort)  

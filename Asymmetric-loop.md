@@ -1,5 +1,5 @@
 [Many repeated elements](https://en.wikipedia.org/wiki/Quicksort#Repeated_elements)
-in input data is an issue of quicksort.
+in input data is an issue of Quicksort.
 Repeated same data is one of them.
 [3-way partitioning](http://algs4.cs.princeton.edu/23quicksort/Quick3way.java.html)
 is a solution that divides a partition to 3 partitions;
@@ -18,10 +18,10 @@ developed by Vladimir Yaroslavskiy is a variant of 3 partitioning.
     quick_hole() usec = 48774 call = 69490 compare = 1983100 copy = 807173
     dual_pivot() usec = 60277 call = 6498  compare = 1989494 copy = 2085706
 [dual_pivot()](https://github.com/leorge/qmisort/blob/master/dual_pivot.c) :
-[dual pivot quicksort](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7-b147/java/util/DualPivotQuicksort.java)
+[dual pivot Quicksort](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7-b147/java/util/DualPivotQuicksort.java)
 called by **-j** opiton.
 
-dual_pivot() is a hybrid sort of dual pivot quicksort, single pivot quicksort and insertion sort.
+dual_pivot() is a hybrid sort of dual pivot Quicksort, single pivot Quicksort and insertion sort.
 Thus, the number of calls is very small.
 However the number of copies is large.
 
@@ -32,7 +32,7 @@ where the elapsed time of quick_hole() at N=2^20=1M is 1.
 ![dual_pivot](https://github.com/leorge/qmisort/wiki/images/dual_pivot.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/dual_pivot)  
 
-Dual pivot quicksort is the slowest,
+Dual pivot Quicksort is the slowest,
 however it is used in
 [Java 7](http://sourceforge.net/projects/jdk7src/)
 to sort primitives because the copy and comparison are very fast for simple numeric array.
@@ -218,7 +218,7 @@ Shuffled 3 data :
     253 252 251 250 239 260 248 230 245 246 224 258 234 233 250
 > tee : linux command to read from standard input and write to standard output and files
 
-The number of calls in 3-way quicksort would be 99.
+The number of calls in 3-way Quicksort would be 99.
 However, about 250 calls in quick_random() is small enough.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
