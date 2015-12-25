@@ -140,6 +140,7 @@ Randomization in every recursive calls is not expensive than the shuffling as be
     quick_random() usec = 59568  call = 62817  compare = 1997775  copy = 877194
     quick_random() usec = 686256 call = 628761 compare = 24816168 copy = 10262942
 The number of calls is about 0.6N.
+This is smaller than the shuffling.
 
 However, we do not need to worry about it,
 because if the precondition is different, the result is different:
