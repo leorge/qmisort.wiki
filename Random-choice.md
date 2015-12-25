@@ -141,37 +141,18 @@ Randomization in every recursive calls is not expensive than the shuffling as be
     quick_random() usec = 686256 call = 628761 compare = 24816168 copy = 10262942
 The number of calls is about 0.6N.
 
+However, we do not need to worry about it,
+because if the precondition is different, the result is different:
+The combination of random choice and choice of median increase the difficulty to make a malicious data.  
+The following command choose the median of 3 elements as a pivot until N<=8.
 
-This issue is resolved by the choice of the median of several elements as a pivot.
-
-
-
-    $ N=1000; src/hole_middle.pl $N | tee middle |
-    > Debug/Sort -N $N -R $N -rP $N -D 1 -V 1 |
-    > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
-    455321 455321 461692 461692 461692 465484 477201 477201 477201 499500
     $ Debug/Sort -N $N -R $N -rP 8,$N -D 1 -V 1 middle |
     > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
     11982 11982 11982 12015 12015 12015 12015 12015 12074 12074
-> -R $N : repeat the test N times.  
--D 1 : generate a random number once.
 
 The difference of commands above is -P option.
-For example, the following list show the worst numbers of comparisons
-against the malicious data for the choice of a random and middle element.
-The 1st command choose a random element once and thereafter middle element.
-The 2nd command choose the median of 3 elements at random once
-and thereafter choose at the position N/4, 2N/4, 3N/4.
 The 1st value of -P option is a threshold to choose the middle element as a pivot,
-and the 2nd value is a threshold to choose the median of 3 elements.
-Thus the 1st command choose a random element at first,
-and the middle element is chosen in sub-arrays.
-The 2nd command choose the median of 3 elements until N <= 8.
-At first, the 2nd element is chosen in the range [3N/8, 5N/8),
-and the distances between elements are N/4.
-In sub-partitions, a pivot is the median of elements at N/4, 2N/4, 3N/4.
-
-
+and the 2nd value is a threshold to choose the median of 3 elements.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
