@@ -130,13 +130,13 @@ However, the shuffling pickup a random element N-1 times,
 thus it is the most expensive.  
 Randomization in every recursive calls is not expensive than the shuffling as below.
 
-    $ for N in 100 1000 10000 10000 100000; do src/random.awk $N |
+    $ for N in 100 1000 10000 100000 1000000; do src/random.awk $N |
     > Debug/Sort -N $N -rP $N -D 3 -V 1; done | grep quick_random
-    quick_random() usec = 28    call = 58    compare = 618     copy = 397
-    quick_random() usec = 387   call = 625   compare = 11917   copy = 5594
-    quick_random() usec = 4520  call = 6254  compare = 154488  copy = 72000
-    quick_random() usec = 4748  call = 6350  compare = 155022  copy = 72666
-    quick_random() usec = 61216 call = 62941 compare = 2003422 copy = 875990
+    quick_random() usec = 34     call = 58     compare = 797      copy = 382
+    quick_random() usec = 374    call = 630    compare = 10913    copy = 5666
+    quick_random() usec = 4879   call = 6280   compare = 160461   copy = 72023
+    quick_random() usec = 59568  call = 62817  compare = 1997775  copy = 877194
+    quick_random() usec = 686256 call = 628761 compare = 24816168 copy = 10262942
 The number of calls is about 0.6N.
 
 This issue is resolved by the choice of the median of several elements as a pivot.
