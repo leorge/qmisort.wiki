@@ -1,9 +1,10 @@
 [**rewriting now**]  
-The median of several elements is more efficient than a choice of a single element as a pivot.
+To chose the median of several elements as a pivot is more efficient than a choice of a single element.
 For example, the following list show the worst numbers of comparisons
 against the malicious data for the choice of a random and middle element.
-The 1st command choose a random and middle element as a pivot,
-and the 2nd command choose the median of 3 elements at random and fixed positions.
+The 1st command choose a random element once and thereafter middle element as a pivot.
+The 2nd command choose the median of 3 elements at random once
+and thereafter at the position N/4, 2N/4, 3N/4.
 
     $ N=1000; src/hole_middle.pl $N | tee middle |
     > Debug/Sort -N $N -R $N -rP $N -D 1 -V 1 |
