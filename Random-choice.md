@@ -144,8 +144,9 @@ This is smaller than the shuffling.
 
 However, we do not need to worry about it,
 because if the precondition is different, the result is different:
-The combination of random choice and choice of median increase the difficulty to make a malicious data.  
-The following command choose the median of 3 elements as a pivot until N<=8.
+The combination of random choice and choice of median
+increase the difficulty to make a malicious data sequence.  
+The following command chooses the median of 3 elements as a pivot until N<=8.
 
     $ Debug/Sort -N $N -R $N -rP 8,$N -D 1 -V 1 middle |
     > awk 'NR>2{print $10}' | sort -n | tail -10 | xargs echo
