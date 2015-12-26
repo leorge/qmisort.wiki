@@ -54,31 +54,28 @@ Thus, the median of 3 elements is more efficient than a single element.
 
 Median of 3 use 3
 [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s p1, p2, p3,
-and distance between elements pointed by pointers is N/4.
+and distance between elements is N/4.
 p1 points an element in the range [N/8, 3N/8)
+and other pointers points in the range [3N/8, 5N/8), [5N/8, 7N/8)
 until the depth of recursion does not reach to 3.
-Thus, other pointers points in the range [3N/8, 5N/8), [5N/8, 7N/8). 
-and if the depth of recursion exceed 3,
-pointers points elements at N/4, 2N/4, 3N/4.  
-An important point is to locate one point around the center
-not placing each point to the equal distance for sorted data.
-
+And if the depth of recursion exceed 3,
+pointers refers elements at N/4, 2N/4, 3N/4.  
+For sorted data, an important point is to refer an element around the center
+not refer each element at the equal distance.
 For example, a function
 [median_of_5()](https://github.com/leorge/qmisort/blob/master/get_pivot.c)
 locate pointers in ranges
 [0, N/4), [5N/16, 7N/16), [7N/16, 9N/16), [9N/16, 11N/16) and [3N/4, N).  
-The following example does not use the random choice.
+The following example does not use a random choice.
 
     $ src/sorted.awk 16 | Debug/Sort -rP 15,0,16 -D 0 -V 2 | grep Median
     Median of 5 in 16 from 02 06 08 10 14 --> 08
 
-
-Median of 5 or median of log2(N) are also available.
-Median of 3 or 5 pick up
-and choose the position among them.
-Median of log2(N) pick up odd(log2(N)) pointers and sort a partial array including the middle pointer.
-Where `odd(X) = (x-1) | 1` to make an odd number.  
-The following list exhibit the behavior of sort.
+Median of log2(N) is also available.
+This makes an array of odd(log2(N)) pointers,
+Where `odd(X) = (x-1) | 1` to make an odd number,
+and reorders it partially including the middle pointer.
+The following list exhibits the behavior.
 
     (c, b, d, a, e)     picked up pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
