@@ -52,21 +52,25 @@ The following table is the case of **median of 3** elements while N\>8.
 The distribution is gathered to the center.
 Thus, the median of 3 elements is more efficient than a single element.
 
-
-
-
-
 Median of 3 use 3
-[pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s p1, p2, p3.
+[pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s p1, p2, p3,
+and distance between elements pointed by pointers is N/4.
 p1 points an element in the range [N/8, 3N/8)
 until the depth of recursion does not reach to 3.
-Distance between elements pointed by pointers is N/4.
 Thus, other pointers points in the range [3N/8, 5N/8), [5N/8, 7N/8). 
 and if the depth of recursion exceed 3,
-pointers points elements at N/4, 2N/4, 3N/4.
+pointers points elements at N/4, 2N/4, 3N/4.  
+An important point is to locate one point around the center
+not placing each point to the equal distance for sorted data.
 
+For example, a function
+[median_of_5()](https://github.com/leorge/qmisort/blob/master/get_pivot.c)
+locate pointers in ranges
+[0, N/4), [5N/16, 7N/16), [7N/16, 9N/16), [9N/16, 11N/16) and [3N/4, N).  
+The following example does not use the random choice.
 
-
+    $ src/sorted.awk 16 | Debug/Sort -rP 15,0,16 -D 0 -V 2 | grep Median
+    Median of 5 in 16 from 02 06 08 10 14 --> 08
 
 
 Median of 5 or median of log2(N) are also available.
