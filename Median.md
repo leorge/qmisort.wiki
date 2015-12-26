@@ -74,8 +74,7 @@ The following example does not use a random choice.
 Median of log2(N) is also available.
 This makes an array of odd(log2(N)) pointers,
 Where `odd(X) = (x-1) | 1` to make an odd number,
-and reorders it partially including the middle pointer.
-The following list exhibits the behavior.
+and reorders it partially including the middle pointer as below.
 
     (c, b, d, a, e)     picked up pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
