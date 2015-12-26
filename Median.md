@@ -29,7 +29,7 @@ expand : linux command to convert tabs to spaces.
 The rate is distributed equally.
 Thus, a single random element is inefficient.  
 
-The following table is the case of **median of 3** elements.
+The following table is the case of **median of 3** elements while N\>8.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rP 8,$N -D 3 -V 2 |
     > src/rate.awk | expand -t 5
@@ -52,9 +52,25 @@ The following table is the case of **median of 3** elements.
 The distribution is gathered to the center.
 Thus, the median of 3 elements is more efficient than a single element.
 
+
+
+
+
+Median of 3 use 3
+[pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s p1, p2, p3.
+p1 points an element in the range [N/8, 3N/8)
+until the depth of recursion does not reach to 3.
+Distance between elements pointed by pointers is N/4.
+Thus, other pointers points in the range [3N/8, 5N/8), [5N/8, 7N/8). 
+and if the depth of recursion exceed 3,
+pointers points elements at N/4, 2N/4, 3N/4.
+
+
+
+
+
 Median of 5 or median of log2(N) are also available.
 Median of 3 or 5 pick up
-[pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s
 and choose the position among them.
 Median of log2(N) pick up odd(log2(N)) pointers and sort a partial array including the middle pointer.
 Where `odd(X) = (x-1) | 1` to make an odd number.  
