@@ -60,7 +60,7 @@ thus other pointers refers elements in the range [3N/8, 5N/8), [5N/8, 7N/8).
 
 Median of 5 uses 5 pointers.
 The 1st pointer refers an element in the range [0, 3N/16),
-and the distance between other pointers are 3N/16,
+and the distance between other pointers is 3N/16,
 thus the last pointer refers an element in the range [12N/16, 15N/16).
 
 Median of log2(N) is also available.
