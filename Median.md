@@ -1,5 +1,5 @@
 [**rewriting now**]  
-Choice of the median of several elements as a pivot is more efficient than a single element.
+Choice of the median of several elements as a pivot is more efficient than a single element.  
 The following tables exhibits rates of division in partitioning with **single** element.
 The Rate is left/(left+right) in number of elements.
 Range 0.5 is [0.45, 0.55).
@@ -54,16 +54,16 @@ Thus, the median of 3 elements is more efficient than a single element.
 
 Median of 3 use 3
 [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s.
-The 1st pointer refers an element in the range [N/8, 3N/8),
-and the distance between elements is N/4.
+In this project, the 1st pointer refers an element in the range [N/8, 3N/8),
+and the distance between elements is N/4,
 thus other pointers refers elements in the range [3N/8, 5N/8), [5N/8, 7N/8).
 
 Median of 5 uses 5 pointers.
-The 1st pointer refers an element in the range [0, 3N/16),
+In this project, the 1st pointer refers an element in the range [0, 3N/16),
 and the distance between other pointers is 3N/16,
 thus the last pointer refers an element in the range [12N/16, 15N/16).
 
-Median of log2(N) is also available.
+Median of log2 is also available.
 This makes an array of odd(log2(N)) pointers,
 Where `odd(X) = (x-1) | 1` to make an odd number,
 and reorders it partially including the middle pointer as below.
@@ -81,28 +81,46 @@ and reorders it partially including the middle pointer as below.
             (c)         (c) is the middle element. done.
 However, this operation may be expensive.
 
+The following chart exhibits relative performance of threshold **k** in various choice of median.
+Y axis is normalized **elapsed time / *n*log(*n*)**
+where the average of quick_hole is 1.  
+![pivot](https://github.com/leorge/qmisort/wiki/images/median.png)  
+> median3 : median of 3.  
+median5 : median of 5.  
+medlog2 : median of log2.  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/median).  
 
-
-
-
-
-
-
-
+If N <= k then a pivot is the middle element,
+thus at the right end of lines, the middle element is chosen as a pivot.  
+The bottom of lines are in the range 2^5 up to 2^10,
+thus I decided the threshold 31 to change from the median of 3 to middle,
+and 255 to change from the median of 5 to median of 3 or the middle
+and 1023 to change from median of log2 to others.  
 
 The following chart exhibits relative performance in various choice of median.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![pivot](https://github.com/leorge/qmisort/wiki/images/pivot.png)  
-> The function name corresponds to the types of -C option.
-quick_mix() means hybrid choice,
-because quick_hybrid() is already exists.  
+> middle : The middle element is chosen as a pivot.  
+med3+5 : middle (N<32), median of 3 (N<256) else median of 5.  
+med3+L : middle (N<32), median of 3 (N<1024) else median of log2.  
+med5+L : middle (N<256), median of 5 (N<1024) else median of log2.  
+med35L : middle (N<32), median of 3 (N<256), median of 5 (N<1024) else median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot).  
 
-The median of 3 random elements is the fastest.
-However, lines of quick_log2, quick_various and quick_mix are downward,
-and line of quick_random3 is upward.
-Thus quick_mix would be the fastest if N is huge.
+Median of log2 has a small problem:
+If N=1024 then `odd(log2(N)) = log2(N) - 1 | 1 = 11`.
+11 is too larger than 5, thus I redefined the odd function to `log2(N) - 6 | 1`,
+then odd(log2(1024)) becomes 5.
+If N is in the range [1024, 4096), the new odd(log2(N)) is 5,
+thus I decided the threshold of median of log2 to 4095.
+
+
+
+
+
+
+
 A further investigation is required with huge main memory.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
