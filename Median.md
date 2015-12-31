@@ -1,5 +1,5 @@
 [**rewriting now**]  
-Choice of the median of several elements as a pivot is more efficient than a choice of a single element.
+Choice of the median of several elements as a pivot is more efficient than a single element.
 The following tables exhibits rates of division in partitioning with **single** element.
 The Rate is left/(left+right) in number of elements.
 Range 0.5 is [0.45, 0.55).
@@ -53,32 +53,20 @@ The distribution is gathered to the center.
 Thus, the median of 3 elements is more efficient than a single element.
 
 Median of 3 use 3
-[pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s p1, p2, p3,
-and distance between elements pointed by pointers is N/4.
-p1 points an element in the range [N/8, 3N/8)
-until the depth of recursion does not reach to 3.
-Thus, other pointers points in the range [3N/8, 5N/8), [5N/8, 7N/8). 
-and if the depth of recursion exceed 3,
-pointers points elements at N/4, 2N/4, 3N/4.  
-An important point is to locate one point around the center
-not placing each point to the equal distance for sorted data.
+[pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s.
+The 1st pointer refers an element in the range [N/8, 3N/8),
+and the distance between elements is N/4.
+thus other pointers refers elements in the range [3N/8, 5N/8), [5N/8, 7N/8).
 
-For example, a function
-[median_of_5()](https://github.com/leorge/qmisort/blob/master/get_pivot.c)
-locate pointers in ranges
-[0, N/4), [5N/16, 7N/16), [7N/16, 9N/16), [9N/16, 11N/16) and [3N/4, N).  
-The following example does not use the random choice.
+Median of 5 uses 5 pointers.
+The 1st pointer refers an element in the range [0, 3N/16),
+and the distance between other pointers is 3N/16,
+thus the last pointer refers an element in the range [12N/16, 15N/16).
 
-    $ src/sorted.awk 16 | Debug/Sort -rP 15,0,16 -D 0 -V 2 | grep Median
-    Median of 5 in 16 from 02 06 08 10 14 --> 08
-
-
-Median of 5 or median of log2(N) are also available.
-Median of 3 or 5 pick up
-and choose the position among them.
-Median of log2(N) pick up odd(log2(N)) pointers and sort a partial array including the middle pointer.
-Where `odd(X) = (x-1) | 1` to make an odd number.  
-The following list exhibit the behavior of sort.
+Median of log2(N) is also available.
+This makes an array of odd(log2(N)) pointers,
+Where `odd(X) = (x-1) | 1` to make an odd number,
+and reorders it partially including the middle pointer as below.
 
     (c, b, d, a, e)     picked up pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
