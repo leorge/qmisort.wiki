@@ -51,7 +51,7 @@ rabbit sort and accelerated insertion sort.
 
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c)
 is a variant of bi-directional bubble sort (cocktail [shaker] sort),
-however this algorithm may have been already published in another name.
+however this algorithm may has been already published in another name.
 There are
 [rabbits and turtles](https://en.wikipedia.org/wiki/Bubble_sort#Rabbits_and_turtles)
 in bubble sort.
