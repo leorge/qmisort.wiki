@@ -88,7 +88,7 @@ Next search begins with 0 in the 4th position toward the first element.
 The rabbit 0 is the least, thus it exchanges with the first element 1.
 And so on.  
 The numbers of calls and comparisons are reduced from bubble_sort(),
-however not so different from cocktail_sort() because of indirect sort.
+however not so different from cocktail_sort().
 
 [Accelerated insertion sort](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
 reorders an array before linear insertion sort to make the insertion sort faster.
