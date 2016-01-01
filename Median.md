@@ -93,9 +93,19 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/median).
 If N <= k then a pivot is the middle element,
 thus at the right end of lines, the middle element is chosen as a pivot.  
 The bottom of lines are in the range 2^5 up to 2^10,
-thus I decided the threshold 31 to change from the median of 3 to middle,
-and 255 to change from the median of 5 to median of 3 or the middle
-and 1023 to change from median of log2 to others.  
+thus I decided the thresholds 31 as below.
+
+    31   - threshold to choose the middle element.
+    255  - threshold to choose the median of 3 elements.
+    1023 - threshold to choose the median of 5 elements.
+However, median of log2 has a small problem:
+If N=1024 then `odd(log2(N)) = log2(N) - 1 | 1 = 11`.
+11 is too larger than 5, thus I redefined the odd function to `log2(N) - 6 | 1`,
+then odd(log2(1024)) becomes 5.
+If N is in the range [1024, 4096), the new odd(log2(N)) is 5.
+Therefore I decided the threshold from median of log2,
+to median of 5 is 4095,
+and to median of 3 or middle is 1023.
 
 The following chart exhibits relative performance in various choice of median.
 Y axis is normalized **elapsed time / *n*log(*n*)**
@@ -108,12 +118,6 @@ med5+L : middle (N<256), median of 5 (N<1024) else median of log2.
 med35L : middle (N<32), median of 3 (N<256), median of 5 (N<1024) else median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot).  
 
-Median of log2 has a small problem:
-If N=1024 then `odd(log2(N)) = log2(N) - 1 | 1 = 11`.
-11 is too larger than 5, thus I redefined the odd function to `log2(N) - 6 | 1`,
-then odd(log2(1024)) becomes 5.
-If N is in the range [1024, 4096), the new odd(log2(N)) is 5,
-thus I decided the threshold of median of log2 to 4095.
 
 
 
