@@ -114,8 +114,8 @@ where value of quick_hole at N=2^20 is 1.
 > middle : The middle element is chosen as a pivot.  
 med3+5 : middle (N<32), median of 3 (N<256) else median of 5.  
 med3+L : middle (N<32), median of 3 (N<1024) else median of log2.  
-med5+L : middle (N<256), median of 5 (N<1024) else median of log2.  
-med35L : middle (N<32), median of 3 (N<256), median of 5 (N<1024) else median of log2.  
+med5+L : middle (N<256), median of 5 (N<4096) else median of log2.  
+med35L : middle (N<32), median of 3 (N<256), median of 5 (N<4096) else median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot).  
 
 
