@@ -123,7 +123,7 @@ med5+L : middle (N<256), median of 5 (N<4096) else median of log2.
 med35L : middle (N<32), median of 3 (N<256), median of 5 (N<4096) else median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot).  
 
-
+Combination of Median of log2(N) and other medians are the fastest if N > 2^20.
 
 
 
