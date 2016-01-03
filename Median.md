@@ -64,9 +64,11 @@ and the distance between other pointers is 3N/16,
 thus the last pointer refers an element in the range [12N/16, 15N/16).
 
 Median of log2 is also available.
-This makes an array of odd(log2(N)) pointers,
-Where `odd(X) = (x-1) | 1` to make an odd number,
-and reorders it partially including the middle pointer as below.
+This method makes an array of odd(log2(N)-1) pointers,
+Where `odd(X) = x | 1` to make an odd number,
+then an even number is decreased 1,
+and an odd number is not changed.
+To get median, the array is reordered partially including the middle pointer as below.
 
     (c, b, d, a, e)     picked up pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
@@ -99,12 +101,15 @@ thus I decided the thresholds 31 as below.
     255  - threshold to choose the median of 3 elements.
     1023 - threshold to choose the median of 5 elements.
 However, median of log2 has a small problem:
-If N=1024 then `odd(log2(N)) = log2(N) - 1 | 1 = 11`.
-11 is too larger than 5, thus I redefined the odd function to `log2(N) - 6 | 1`,
-then odd(log2(1024)) becomes 5.
-If N is in the range [1024, 4096), the new odd(log2(N)) is 5.
-Therefore I decided the threshold from median of log2,
-to median of 5 is 4095,
+If N=1024 then `odd(log2(N) - 1) = (log2(N) - 1) | 1 = 9`.
+9 is jumped up from 5,
+thus I changed the logarithmic selection to odd(log2(N)/2) instead of odd(log2(N)-1).
+That is **odd(log2(sqrt(N)))** where sqrt() is a square root function,
+because *x*log(*y*)=log(*y*^*x*).
+Then `odd(log2(sqrt(1024))) = odd(log2(32)) = odd(5) = 5`.
+If N is in the range [512, 2048), the odd(log2(sqrt(N))) is 5.
+Therefore I decided the threshold to change from median of log2,
+to median of 5 is 2047,
 and to median of 3 or middle is 1023.
 
 The following chart exhibits relative performance in various choice of median.
