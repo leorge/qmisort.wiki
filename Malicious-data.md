@@ -55,7 +55,7 @@ Conventional Quicksort using swaps called by **-d** option.
 Pivot is the middle element.  
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
 Conventional Quicksort using swaps called by **-3** option.
-Pivot is median of the first, middle and last elements.  
+Pivot is the median of the first, middle and last elements.  
 
 The number of comparisons are reduced in qsort_middle(), qsort_med3() and quick_random().
 
@@ -87,7 +87,7 @@ generates a killer data for it.
     quick_hole()   usec = 677237 call = 9999 compare = 49995000 copy = 29997
     quick_random() usec = 2349   call = 7190 compare = 118094   copy = 26380
 In qsort_med3(), the number of comparisons is about **(N^2)/4**. i.e, *O*(*n*^2).  
-Note that if pivot is median of **2m-1**(m=1,2,..) elements,
+Note that if pivot is the median of **2m-1**(m=1,2,..) elements,
 the number of comparisons is about **(N^2)/2m** in the worst case.  
 This data sequence is the worst case for quick_hole().
 
@@ -122,7 +122,7 @@ is an optimized version of Quicksort
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
-Pivot is median of 3 median of 3.
+Pivot is the median of 3 median of 3.
 Positions of 9 elements are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
 
     // use Tukey ninther as partitioning element

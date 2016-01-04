@@ -1,4 +1,4 @@
-Quicksort decrease efficiency when N becomes small as below if a pivot is median of several elements.
+Quicksort decrease efficiency when N becomes small as below if a pivot is the median of several elements.
 The following table exhibits the rate of division.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 8 -D 3 -V 2 |
@@ -68,7 +68,7 @@ The following list exhibits the numbers of times for random data.
     quick_hybrid() usec = 10414 call = 16384 compare = 208982 copy = 28508
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
--C 3 : Choose median of 3 elements as a pivot.  
+-C 3 : Choose the median of 3 elements as a pivot.  
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of Quicksort called by **-q** option.
 indirect merge sort is called by **-A M** option.  
