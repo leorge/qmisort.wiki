@@ -82,6 +82,7 @@ To get median, the array is reordered partially including the middle pointer as 
     (a, b, c)           restore b.
     (a), b, (c)         divide to sub-partitions.
             (c)         (c) is the middle element. done.
+However, this operation is more expensive than the median of 5.
 
 The following chart exhibits relative performance in various **k**,
 where k is the number to turn the choice of pivot from several elements to the middle element.
@@ -102,22 +103,19 @@ thus I decided the pivoting as below.
     less than 256  - the median of 3 elements.
     less than 1024 - the median of 5 elements.
     else           - the median of log2 elements.
-If the number of elements in a sub-array is in the range [1024, 4095),
-then odd(log2(N)/2) = 5.
-Therefore the median of 5 is better while the number of elements in a sub-array is less than 4096.
-
-
-However, median of log2 has a small problem.
+However, the median of log2 has a small problem.
 When N=1024 then `odd(log2(N) - 1) = (log2(N) - 1) | 1 = 9`.
-There is a large gap from the median of 5,
-thus I changed the median of log2 to odd(log2(N)/2),
-then odd(log2(1024)/2)=odd(10/2)=5.
-
-That is **odd(log2(sqrt(N)))** where sqrt() is a square root function,
-
-because *x*log(*y*)=log(*y*^*x*).
-Then `odd(log2(sqrt(1024))) = odd(log2(32)) = odd(5) = 5`,
-and `odd(log2(sqrt(4096))) = odd(log2(64)) = odd(6) = 7`.
+It is too large from 5,
+the median of 5 or 7 is better.
+Thus I redefined the median of log2 to odd(log2(N)/2),
+then odd(log2(1024)/2)=odd(10/2)=5.  
+If N is in the range [1024, 4096),
+`odd(log2(N)/2) = 5`,
+thus if the pivoting is changed from the median of log2,
+the median of 5 should be used when the number of elements in a sub-array is less than 4096.  
+odd(log2(N)/2) is **odd(log2(sqrt(N)))**
+because *x*log(*y*)=log(*y*^*x*);
+where sqrt() is a square root function.
 
 The following chart exhibits relative performance in various choice of median.
 Y axis is normalized **elapsed time / *n*log(*n*)**
