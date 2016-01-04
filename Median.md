@@ -26,7 +26,7 @@ and left index is log2(N).
 > rate.awk : awk script to make a table above from the debugging information level 2.  
 expand : linux command to convert tabs to spaces.
 
-The rate is distributed equally,
+The distribution is almost flat,
 thus single random pivoting is inefficient.  
 
 The following table is the case of **median of 3** elements while N\>8.
@@ -50,7 +50,7 @@ The following table is the case of **median of 3** elements while N\>8.
     12                  1                   1              
     13                  1                                  
 The distribution is gathered to the center,
-thus the median of 3 elements is more efficient than a single element.
+thus the median of 3 elements is more efficient than a single pivoting.
 
 Median of 3 elements uses 3
 [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s.
@@ -96,25 +96,28 @@ medlog2 : median of log2.
 Data is [here](https://github.com/leorge/qmisort/wiki/text/median).  
 
 The bottom of lines are in the range 2^5 up to 2^10,
-thus I decided the thresholds as below.
+thus I decided the pivoting as below.
 
     less than 32   - the middle element.
     less than 256  - the median of 3 elements.
     less than 1024 - the median of 5 elements.
     else           - the median of log2 elements.
+If the number of elements in a sub-array is in the range [1024, 4095),
+then odd(log2(N)/2) = 5.
+Therefore the median of 5 is better while the number of elements in a sub-array is less than 4096.
+
+
 However, median of log2 has a small problem.
 When N=1024 then `odd(log2(N) - 1) = (log2(N) - 1) | 1 = 9`.
 There is a large gap from the median of 5,
 thus I changed the median of log2 to odd(log2(N)/2),
 then odd(log2(1024)/2)=odd(10/2)=5.
+
 That is **odd(log2(sqrt(N)))** where sqrt() is a square root function,
 
 because *x*log(*y*)=log(*y*^*x*).
 Then `odd(log2(sqrt(1024))) = odd(log2(32)) = odd(5) = 5`,
 and `odd(log2(sqrt(4096))) = odd(log2(64)) = odd(6) = 7`.
-If N is in the range [1024, 4095), odd(log2(sqrt(N))) = 5,
-therefore the threshold number to change to median of 5 is 4095,
-and to median of 3 or middle is 1023.
 
 The following chart exhibits relative performance in various choice of median.
 Y axis is normalized **elapsed time / *n*log(*n*)**
