@@ -1,9 +1,9 @@
 [**rewriting now**]  
-Choice of the median of several elements as a pivot is more efficient than a single element.  
-The following tables exhibits rates of division in partitioning with **single** element.
-The Rate is left/(left+right) in number of elements.
-Range 0.5 is [0.45, 0.55).
-Left index is log2(N).  
+The median of several elements as a pivot is more efficient than single pivoting.  
+The following tables exhibits the rates of division in partitioning with **single** random pivoting.
+Where the rate is left/(left+right) in number of elements,
+range 0.5 is [0.45, 0.55),
+and left index is log2(N).  
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rP $N -D 3 -V 2 |
     > src/rate.awk | expand -t 5
@@ -26,8 +26,8 @@ Left index is log2(N).
 > rate.awk : awk script to make a table above from the debugging information level 2.  
 expand : linux command to convert tabs to spaces.
 
-The rate is distributed equally.
-Thus, a single random element is inefficient.  
+The rate is distributed equally,
+thus single random pivoting is inefficient.  
 
 The following table is the case of **median of 3** elements while N\>8.
 
@@ -49,24 +49,25 @@ The following table is the case of **median of 3** elements while N\>8.
     11                  1    1    1              1         
     12                  1                   1              
     13                  1                                  
-The distribution is gathered to the center.
-Thus, the median of 3 elements is more efficient than a single element.
+The distribution is gathered to the center,
+thus the median of 3 elements is more efficient than a single element.
 
-Median of 3 use 3
+Median of 3 elements uses 3
 [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s.
 In this project, the 1st pointer refers an element in the range [N/8, 3N/8),
 and the distance between elements is N/4,
-thus other pointers refers elements in the range [3N/8, 5N/8), [5N/8, 7N/8).
+thus other pointer refers elements in the range [3N/8, 5N/8), [5N/8, 7N/8).
 
-Median of 5 uses 5 pointers.
+Median of 5 elements uses 5 pointers.
 In this project, the 1st pointer refers an element in the range [0, 3N/16),
 and the distance between other pointers is 3N/16,
-thus the last pointer refers an element in the range [12N/16, 15N/16).
+thus other pointers refers elements in the range [3N/16, 6N/16),
+[6N/16, 9N/16), [9N/16, 12N/16) and [12N/16, 15N/16).
 
 Median of log2 is also available.
-This method makes an array of odd(log2(N)-1) pointers,
+This median makes an array of odd(log2(N)-1) pointers,
 Where `odd(X) = x | 1` to make an odd number,
-then an even number is decreased 1,
+thus an even number is decreased 1,
 and an odd number is not changed.
 To get median, the array is reordered partially including the middle pointer as below.
 
@@ -81,9 +82,11 @@ To get median, the array is reordered partially including the middle pointer as 
     (a, b, c)           restore b.
     (a), b, (c)         divide to sub-partitions.
             (c)         (c) is the middle element. done.
-However, this operation may be expensive.
 
-The following chart exhibits relative performance of threshold **k** in various choice of median.
+The following chart exhibits relative performance in various **k**,
+where k is the number to turn the choice of pivot from several elements to the middle element.
+Thus at the left end of lines, every pivot is chosen from several elements,
+and at the right end, every pivot is the middle element.  
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where the average of quick_hole is 1.  
 ![pivot](https://github.com/leorge/qmisort/wiki/images/median.png)  
@@ -92,19 +95,20 @@ median5 : median of 5.
 medlog2 : median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/median).  
 
-If N <= k then a pivot is the middle element,
-thus at the right end of lines, the middle element is chosen as a pivot.  
 The bottom of lines are in the range 2^5 up to 2^10,
-thus I decided the thresholds 31 as below.
+thus I decided the thresholds as below.
 
-    31   - threshold to choose the middle element.
-    255  - threshold to choose the median of 3 elements.
-    1023 - threshold to choose the median of 5 elements.
-However, median of log2 has a small problem:
-If N=1024 then `odd(log2(N) - 1) = (log2(N) - 1) | 1 = 9`.
-9 is jumped up from 5,
-thus I changed the logarithmic selection to odd(log2(N)/2) instead of odd(log2(N)-1).
+    less than 32   - the middle element.
+    less than 256  - the median of 3 elements.
+    less than 1024 - the median of 5 elements.
+    else           - the median of log2 elements.
+However, median of log2 has a small problem.
+When N=1024 then `odd(log2(N) - 1) = (log2(N) - 1) | 1 = 9`.
+There is a large gap from the median of 5,
+thus I changed the median of log2 to odd(log2(N)/2),
+then odd(log2(1024)/2)=odd(10/2)=5.
 That is **odd(log2(sqrt(N)))** where sqrt() is a square root function,
+
 because *x*log(*y*)=log(*y*^*x*).
 Then `odd(log2(sqrt(1024))) = odd(log2(32)) = odd(5) = 5`,
 and `odd(log2(sqrt(4096))) = odd(log2(64)) = odd(6) = 7`.
