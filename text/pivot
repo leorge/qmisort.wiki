@@ -1,4 +1,7 @@
 #!/bin/sh
+
+# data is at the bottom of this file.
+
 sed -i -e '1,/^@/!d' $0     # Delete data part
 LANG=C; date -u >> $0       # add date
 uname -norpv >> $0
