@@ -98,7 +98,7 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/median).
 
 The bottom of line is the best threshold to change pivoting from median to middle.
 However, they are not so clearly in the range 2^5 up to 2^10.
-I decided the range and pivoting as below.
+I decided the range for pivoting as below.
 
      range of N   pivot
     ------------  ----------------------------
@@ -114,11 +114,11 @@ then odd(log2(1024)/2)=odd(10/2)=5.
 If N is in the range [256, 4096),
 `odd(log2(N)/2) = 5`,
 thus the range of N for median of 5 can be expand to 4095.
-Odd(log2(N)/2) is **odd(log2(sqrt(N)))**
+Odd(log2(N)/2) can be rewritten to **odd(log2(sqrt(N)))**
 because *x*log(*y*)=log(*y*^*x*);
 where sqrt() is a square root function.
 
-The following chart exhibits relative performance in various choice of median.
+The following chart exhibits relative performance in various medians.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![pivot](https://github.com/leorge/qmisort/wiki/images/pivot.png)  
@@ -127,10 +127,16 @@ med3+5 : middle (N<32), median of 3 (N<256) else median of 5.
 med3+L : middle (N<32), median of 3 (N<1024) else median of log2.  
 med5+L : middle (N<256), median of 5 (N<4096) else median of log2.  
 med35L : middle (N<32), median of 3 (N<256), median of 5 (N<4096) else median of log2.  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/pivot).  
+**Function names are modified in the
+[test script](https://github.com/leorge/qmisort/wiki/text/pivot)**.  
 
-Combination of Median of log2(N) and other medians are the fastest if N > 2^20.
+med3+L(), med5+L() and med35L() are the fastest if N > 2^20.
+median3() is not so fast.
 
+The following chart exhibits relative performance for valley data sequence.
+Y axis is normalized **elapsed time / *n*log(*n*)**
+where value of quick_hole at N=2^20 is 1.  
+![valley](https://github.com/leorge/qmisort/wiki/images/valley.png)  
 
 
 
