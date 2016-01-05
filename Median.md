@@ -96,8 +96,9 @@ median5 : median of 5.
 medlog2 : median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/median).  
 
-The bottom of lines are in the range 2^5 up to 2^10,
-thus I decided the pivoting as below.
+The bottom of line is the best threshold to change pivoting from median to middle.
+However, they are not so clearly in the range 2^5 up to 2^10.
+I decided them as below.
 
     less than 32   - the middle element.
     less than 256  - the median of 3 elements.
@@ -105,15 +106,13 @@ thus I decided the pivoting as below.
     else           - the median of log2 elements.
 However, the median of log2 has a small problem.
 When N=1024 then `odd(log2(N) - 1) = (log2(N) - 1) | 1 = 9`.
-It is too large from 5,
-the median of 5 or 7 is better.
+There is unexpected gap from 5.
 Thus I redefined the median of log2 to odd(log2(N)/2),
 then odd(log2(1024)/2)=odd(10/2)=5.  
-If N is in the range [1024, 4096),
+If N is in the range [256, 4096),
 `odd(log2(N)/2) = 5`,
-thus if the pivoting is changed from the median of log2,
-the median of 5 should be used when the number of elements in a sub-array is less than 4096.  
-odd(log2(N)/2) is **odd(log2(sqrt(N)))**
+thus the threshold of pivoting from the median of log2 to median of 5 becomes to be 4096
+Odd(log2(N)/2) is **odd(log2(sqrt(N)))**
 because *x*log(*y*)=log(*y*^*x*);
 where sqrt() is a square root function.
 
