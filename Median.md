@@ -135,6 +135,7 @@ The following chart exhibits relative performance for valley data sequence.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![valley](https://github.com/leorge/qmisort/wiki/images/valley.png)  
+> [data](https://github.com/leorge/qmisort/wiki/text/valley)
 
 medlog2() and median5() is slower than median3().
 Therefore, a single median is inadequate.
