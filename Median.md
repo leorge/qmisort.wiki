@@ -1,4 +1,3 @@
-[**rewriting now**]  
 The median of several elements as a pivot is more efficient than a single pivoting.  
 The following table exhibits the rates of division in partitioning with **single** random pivoting.
 Where the rate is left/(left+right) in number of elements,
@@ -26,9 +25,7 @@ and left index is log2(N).
 > rate.awk : awk script to make a table above from the debugging information level 2.  
 expand : linux command to convert tabs to spaces.
 
-The distribution is almost flat,
-thus single random pivoting is inefficient.  
-
+The distribution is almost flat.  
 The following table is the case of **median of 3** elements while N\>8.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rP 8,$N -D 3 -V 2 |
@@ -56,14 +53,12 @@ Median of 3 elements uses 3
 [pointer](https://en.wikipedia.org/wiki/Pointer_(computer_programming))s.
 In this project, the 1st pointer refers an element in the range [N/8, 3N/8),
 and the distance between elements is N/4,
-thus other pointer refers elements in the range [3N/8, 5N/8), [5N/8, 7N/8).
-
+thus other pointer refers elements in the range [3N/8, 5N/8), [5N/8, 7N/8).  
 Median of 5 elements uses 5 pointers.
 In this project, the 1st pointer refers an element in the range [0, 3N/16),
 and the distance between other pointers is 3N/16,
 thus other pointers refers elements in the range [3N/16, 6N/16),
-[6N/16, 9N/16), [9N/16, 12N/16) and [12N/16, 15N/16).
-
+[6N/16, 9N/16), [9N/16, 12N/16) and [12N/16, 15N/16).  
 Median of log2 is also available.
 This median makes an array of odd(log2(N)-1) pointers,
 where `odd(X) = x | 1` to make an odd number,
@@ -82,10 +77,10 @@ To get median, the array is reordered partially including the middle pointer as 
     (a, b, c)           restore b.
     (a), b, (c)         divide to sub-partitions.
             (c)         (c) is the middle element. done.
-However, this operation is more expensive than the median of 5.
+However, this operation is more expensive than median of 5.
 
 The following chart exhibits relative performance in various **k**,
-where k is the number to turn the choice of pivot from several elements to the middle element.
+where k is a threshold number of pivoting to change from the median of several elements to the middle element.
 Thus at the left end of lines, every pivot is chosen from several elements,
 and at the right end, every pivot is the middle element.  
 Y axis is normalized **elapsed time / *n*log(*n*)**
@@ -96,9 +91,9 @@ median5 : median of 5.
 medlog2 : median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/median).  
 
-The bottom of line is the best threshold to change pivoting from median to middle.
-However, they are not so clearly in the range 2^5 up to 2^10.
-I decided the range for pivoting as below.
+The bottom of line is the best threshold number.
+However, they are not so clearly,
+Thus I decided the range for pivoting as below.
 
      range of N   pivot
     ------------  ----------------------------
@@ -118,7 +113,7 @@ Odd(log2(N)/2) can be rewritten to **odd(log2(sqrt(N)))**
 because *x*log(*y*)=log(*y*^*x*);
 where sqrt() is a square root function.
 
-The following chart exhibits relative performance in various medians.
+The following chart exhibits relative performance in various medians for random data sequence.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![pivot](https://github.com/leorge/qmisort/wiki/images/pivot.png)  
@@ -128,7 +123,8 @@ med3+L : middle (N<32), median of 3 (N<1024) else median of log2.
 med5+L : middle (N<256), median of 5 (N<4096) else median of log2.  
 med35L : middle (N<32), median of 3 (N<256), median of 5 (N<4096) else median of log2.  
 **Function names are modified in the
-[test script](https://github.com/leorge/qmisort/wiki/text/pivot)**.  
+[test script](https://github.com/leorge/qmisort/wiki/text/pivot)**,
+and the data is stored at the bottom of the file.  
 
 med3+L(), med5+L() and med35L() are the fastest if N > 2^20.
 median3() is not so fast.
