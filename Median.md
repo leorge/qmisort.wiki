@@ -126,8 +126,10 @@ med35L : middle (N<32), median of 3 (N<256), median of 5 (N<4096) else median of
 [test script](https://github.com/leorge/qmisort/wiki/text/pivot)**,
 and the data is stored at the bottom of the file.  
 
-med3+L(), med5+L() and med35L() are the fastest if N > 2^20.
 median3() is not so fast.
+If N > 2^20,
+med3+L(), med5+L() and med35L() are the fastest,
+thus the median of log2 elements is efficient.
 
 The following chart exhibits relative performance for valley data sequence.
 Y axis is normalized **elapsed time / *n*log(*n*)**
