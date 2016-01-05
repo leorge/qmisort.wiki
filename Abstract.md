@@ -1,5 +1,6 @@
 I improved
-[Quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and secure.
+[Quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and
+[secure](https://github.com/leorge/qmisort/wiki/Secure-quicksort).
 [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
 reduces the number of copies about 1/3,
 then the simplest new Quicksort becomes faster than the linux library qsort(3).
