@@ -1,6 +1,6 @@
 [**rewriting now**]  
-The median of several elements as a pivot is more efficient than single pivoting.  
-The following tables exhibits the rates of division in partitioning with **single** random pivoting.
+The median of several elements as a pivot is more efficient than a single pivoting.  
+The following table exhibits the rates of division in partitioning with **single** random pivoting.
 Where the rate is left/(left+right) in number of elements,
 range 0.5 is [0.45, 0.55),
 and left index is log2(N).  
@@ -66,7 +66,7 @@ thus other pointers refers elements in the range [3N/16, 6N/16),
 
 Median of log2 is also available.
 This median makes an array of odd(log2(N)-1) pointers,
-Where `odd(X) = x | 1` to make an odd number,
+where `odd(X) = x | 1` to make an odd number,
 thus an even number is decreased 1,
 and an odd number is not changed.
 To get median, the array is reordered partially including the middle pointer as below.
@@ -138,11 +138,9 @@ Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![valley](https://github.com/leorge/qmisort/wiki/images/valley.png)  
 
-
-
-
-
-A further investigation is required with huge main memory.  
+medlog2() and median5() is slower than median3().
+Therefore, a single median is inadequate.
+We should use at least 2 different medians while Quicksort is not a hybrid sort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)  
