@@ -98,12 +98,14 @@ Data is [here](https://github.com/leorge/qmisort/wiki/text/median).
 
 The bottom of line is the best threshold to change pivoting from median to middle.
 However, they are not so clearly in the range 2^5 up to 2^10.
-I decided them as below.
+I decided the range and pivoting as below.
 
-    less than 32   - the middle element.
-    less than 256  - the median of 3 elements.
-    less than 1024 - the median of 5 elements.
-    else           - the median of log2 elements.
+     range of N   pivot
+    ------------  ----------------------------
+       2 .. 31    middle element
+      32 .. 255   median of 3 elements
+     256 .. 1023  median of 5 elements
+    1024 ..       median of log2 elements
 However, the median of log2 has a small problem.
 When N=1024 then `odd(log2(N) - 1) = (log2(N) - 1) | 1 = 9`.
 There is unexpected gap from 5.
