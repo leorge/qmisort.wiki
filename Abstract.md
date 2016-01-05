@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 I improved
 [Quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and secure.
 [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
