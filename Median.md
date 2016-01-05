@@ -111,7 +111,7 @@ Thus I redefined the median of log2 to odd(log2(N)/2),
 then odd(log2(1024)/2)=odd(10/2)=5.  
 If N is in the range [256, 4096),
 `odd(log2(N)/2) = 5`,
-thus the threshold of pivoting from the median of log2 to median of 5 becomes to be 4096
+thus the range of N for median of 5 can be expand to 4095.
 Odd(log2(N)/2) is **odd(log2(sqrt(N)))**
 because *x*log(*y*)=log(*y*^*x*);
 where sqrt() is a square root function.
