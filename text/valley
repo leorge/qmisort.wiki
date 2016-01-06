@@ -28,12 +28,13 @@ fi
 #             median of 5 is faster than median of log2(N)
 #
 
+# constants
+from=17
+
 # parameters
 depth=$1; shift         # depth of recursion to randomize
 log2N=$1; shift
-
-# constants
-from=16
+if [ $log2N -le $from ]; then log2N=$from; fi
 
 # create data files
 for N in `seq $from $log2N`; do
@@ -44,7 +45,7 @@ done
 
 # measure
 for i in `seq 1 10`; do
-    date > /dev/stderr
+    date +%H:%M:%S > /dev/stderr
     src/random.awk `echo 2^$log2N | bc` > rand
     for j in `seq $from $log2N`; do N=`echo 2^$j | bc`; echo "$i:$j" | tee /dev/stderr
         Release/Sort -N $N -hZ 16 rand
@@ -59,7 +60,7 @@ for i in `seq 1 10`; do
 done > tmp$$
 
 OUT=tmp.`basename $0`
-src/et.awk -v 'x=N' tmp$$ > $OUT
+src/et.awk -v 'x="N"' tmp$$ > $OUT
 expand -t `src/col.awk $OUT` $OUT | tee -a $0
 echo "Raw data is in a file tmp$$"
 
@@ -179,4 +180,3 @@ medlog2()    37187 75235 153263 323594 638959 1305310 2655925 5353330 10871840 2
 med3+5()     10892 23662 48951  105994 217475 458356  961886  2028745 4228974  8789708  18220215
 med5+L()     11228 23450 49235  102392 221002 454423  954341  1987496 4154217  8650426  17982422
 med35L()     11072 23499 49859  105403 217495 453372  963881  1991587 4154737  8627080  18077319
-
