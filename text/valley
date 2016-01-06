@@ -29,7 +29,7 @@ fi
 #
 
 # constants
-from=17
+from=16
 
 # parameters
 depth=$1; shift         # depth of recursion to randomize
