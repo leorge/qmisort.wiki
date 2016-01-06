@@ -85,11 +85,11 @@ Thus at the left end of lines, every pivot is chosen from several elements,
 and at the right end, every pivot is the middle element.  
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where the average of quick_hole is 1.  
-![pivot](https://github.com/leorge/qmisort/wiki/images/median.png)  
+![pivot](https://github.com/leorge/qmisort/wiki/images/middle.png)  
 > median3 : median of 3.  
 median5 : median of 5.  
 medlog2 : median of log2.  
-Data is [here](https://github.com/leorge/qmisort/wiki/text/median).  
+Data is [here](https://github.com/leorge/qmisort/wiki/text/middle).  
 
 The bottom of line is the best threshold number.
 However, they are not so clearly,
