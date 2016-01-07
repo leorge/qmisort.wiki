@@ -120,7 +120,7 @@ and they are faster than quick_hole() for random data sequence.
 medlog2() is slower than them,
 thus median of 5 elements is the best.
 
-However, combination with other medians are more efficient.
+However, combination with other medians may be more efficient.
 !!!!!!!!!!!!!!
 
 
