@@ -79,10 +79,8 @@ To get median, the array is reordered partially including the middle pointer as 
             (c)         (c) is the middle element. done.
 However, this operation is more expensive than median of 5.
 
-The following chart exhibits relative performance in various **k**,
+The following chart exhibits relative elapsed time in various **k**,
 where k is a threshold number of pivoting to change from the median of several elements to the middle element.
-Thus at the left end of lines, every pivot is chosen from several elements,
-and at the right end, every pivot is the middle element.  
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where the average of quick_hole is 1.  
 ![pivot](https://github.com/leorge/qmisort/wiki/images/middle.png)  
@@ -91,7 +89,15 @@ median5 : median of 5.
 medlog2 : median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/middle).  
 
-The bottom of line is the best threshold number.
+At the left end of lines, every pivot is chosen from several elements,
+and at the right end, every pivot is the middle element.
+The bottom of line is the best **k**.
+In the right of the bottom, the efficiency decreases,
+and in the left of the bottom, amount of operation increases.
+
+
+
+
 However, they are not so clearly,
 Thus I decided the range for pivoting as below.
 
