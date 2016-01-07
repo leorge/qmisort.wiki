@@ -30,10 +30,10 @@ for i in `seq 1 $repeat`; do
     date "+%H:%M now" > /dev/stderr
     src/random.awk `echo 2^$log2N | bc` > data
     for j in `seq 12 $log2N`; do N=`echo 2^$j | bc`; echo "$i:$j" | tee /dev/stderr
-        Release/Sort -N $N -Z 16 -hr -D 3 -P $N        data | sed "s/quick_random/middle/"
-        Release/Sort -N $N -Z 16  -r -D 3 -P 63,$N     data | sed "s/quick_random/median3/"
-        Release/Sort -N $N -Z 16  -r -D 3 -P 63,0,$N   data | sed "s/quick_random/median5/"
-        Release/Sort -N $N -Z 16  -r -D 3 -P 255,0,0,0 data | sed "s/quick_random/medlog2/"
+        Release/Sort -N $N -Z 16 -hr -D 3 -P $N         data | sed "s/quick_random/middle/"
+        Release/Sort -N $N -Z 16  -r -D 3 -P 63,$N      data | sed "s/quick_random/median3/"
+        Release/Sort -N $N -Z 16  -r -D 3 -P 63,0,$N    data | sed "s/quick_random/median5/"
+        Release/Sort -N $N -Z 16  -r -D 3 -P 255,0,0,$N data | sed "s/quick_random/medlog2/"
     done
 done > tmp$$
 
