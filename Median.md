@@ -60,12 +60,15 @@ In this project, the 1st pointer refers an element in the range [0, 3N/16),
 and the distance between other pointers is 3N/16,
 thus other pointers refers elements in the range [3N/16, 6N/16),
 [6N/16, 9N/16), [9N/16, 12N/16) and [12N/16, 15N/16).  
-Median of log2 is also available.
-This median makes an array of odd(log2(N)-1) pointers,
+Median of log2 is also available,
+defined as median of odd((int)log2(N)-1) elements,
 where `odd(X) = x | 1` to make an odd number,
 thus an even number is decreased 1,
 and an odd number is not changed.
-To get median, the array is reordered partially including the middle pointer as below.
+Note that **(int)log2(N)** return the highest bit position of N.
+For example, from 128 up to 255 returns 7.
+
+To get median of log2, the array is reordered partially including the middle pointer as below.
 
     (c, b, d, a, e)     picked up pointers. pivot is the middle pointer d.
     (c, b, e, a, -) {d} save d, move e to the middle, hole is the last.
@@ -81,35 +84,50 @@ To get median, the array is reordered partially including the middle pointer as 
 However, this operation is more expensive than median of 5.
 
 The following chart exhibits relative processing time in various **k**,
-where k is a threshold number of pivoting to change from the median of several elements to the middle element.
+where k is a threshold number to change from the median of several elements to the middle element.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where the average of quick_hole is 1.  
-![pivot](https://github.com/leorge/qmisort/wiki/images/middle.png)  
+![middle](https://github.com/leorge/qmisort/wiki/images/middle.png)  
 > median3 : median of 3.  
 median5 : median of 5.  
 medlog2 : median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/middle).  
 
-At the right end, every pivot is the middle element,
-therefore the efficiency decreases.
-At the left end of lines, every pivot is chosen from several elements,
-therefore the most expensive medlog2() is the slowest,
-and the inexpensive median3() is the fastest.
-The bottom of line is the best **k**.
-The bottom of median3() appears 2^5=32,
-median5() 2^7=128,
-and medlog2() appears 2^9=512.  
+At the right end, the middle element is chosen as a pivot in every median lines,
+thus the efficiency decreases.
+At the left end of the lines, the median of several elements is chosen as a pivot,
+thus the most expensive medlog2() is the slowest,
+and the most inexpensive median3() is the fastest.
+The bottom of line is the best **k**,
+and they appears as below.
 
+    median3() : 2^5
+    median5() : 2^6 ~ 2^8
+    medlog2() : 2^9
+Therefore, the combination of them is available.
+However, the median of log2 has a small problem.
+When N=512 then odd((int)log2(N) - 1) = 9.
+There is unexpected gap from 5.
+Thus I redefined the median of log2 to odd((int)(log2(N)/2))=**odd((int)log2(sqrt(N)))**
+where sqrt() is a square root function.
+then odd(log2(512)/2)=5.
+If N is in the range [256, 4096),
+odd(log2(N)/2) = 5,
+thus median of 5 can be used instead of median of log2.  
+I determined the ranges for pivoting as below.
+
+         N       pivoting
+    -----------  --------------
+       2 ~ 31    middle
+      32 ~ 127   median of 3
+     128 ~ 4095  median of 5
+    4096 ~       median of log2
 The following chart exhibits relative processing time in various medians for random data sequence.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![medians](https://github.com/leorge/qmisort/wiki/images/medians.png)  
 > **k**=64 (median3), **k**=63 (median5), **k**=255 (medlog2).  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/medians).  
-
-At the right end of the chart,
-medlog2() and median5() is the fastest,
-and median3() is a bit slow.
 
 The following chart exhibits relative processing time of medians for valley data sequence.
 Y axis is normalized **elapsed time / *n*log(*n*)**
@@ -130,18 +148,6 @@ However, combination with other medians may be more efficient.
 
 
 
-
-However, the median of log2 has a small problem.
-When N=1024 then `odd(log2(N) - 1) = (log2(N) - 1) | 1 = 9`.
-There is unexpected gap from 5.
-Thus I redefined the median of log2 to odd(log2(N)/2),
-then odd(log2(1024)/2)=odd(10/2)=5.  
-If N is in the range [256, 4096),
-`odd(log2(N)/2) = 5`,
-thus the range of N for median of 5 can be expand to 4095.
-Odd(log2(N)/2) can be rewritten to **odd(log2(sqrt(N)))**
-because *x*log(*y*)=log(*y*^*x*);
-where sqrt() is a square root function.
 
 The following chart exhibits relative performance in various medians for random data sequence.
 Y axis is normalized **elapsed time / *n*log(*n*)**
