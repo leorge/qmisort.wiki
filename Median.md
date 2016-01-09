@@ -90,13 +90,15 @@ median5 : median of 5.
 medlog2 : median of log2.  
 Data is [here](https://github.com/leorge/qmisort/wiki/text/middle).  
 
-At the left end of lines, every pivot is chosen from several elements,
-therefore medlog2() is the slowest and median3() is the fastest.
 At the right end, every pivot is the middle element,
 therefore the efficiency decreases.
+At the left end of lines, every pivot is chosen from several elements,
+therefore the most expensive medlog2() is the slowest,
+and the inexpensive median3() is the fastest.
 The bottom of line is the best **k**.
-The bottom of median3() and median5() appears 2^6=64,
-and medlog2() appears 2^7 or 2^8.  
+The bottom of median3() appears 2^5=32,
+median5() 2^7=128,
+and medlog2() appears 2^9=512.  
 
 The following chart exhibits relative processing time in various medians for random data sequence.
 Y axis is normalized **elapsed time / *n*log(*n*)**
