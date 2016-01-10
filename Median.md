@@ -103,7 +103,7 @@ and they appears as below.
     median3() : 2^5
     median5() : 2^6 ~ 2^8
     medlog2() : 2^9
-Therefore, the combination of them is available.
+The combination of them is available.
 However, the median of log2 has a small problem.
 When N=2^9=512 then odd((int)log2(N) - 1) = 9.
 There is unexpected gap from 5.
