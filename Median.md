@@ -125,7 +125,7 @@ The following chart exhibits relative processing time in various medians for ran
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![medians](https://github.com/leorge/qmisort/wiki/images/medians.png)  
-> med35L : 3 step median of 3, 5 and log2.  
+> med35L : median of 3, 5 and log2 (3 step medians).  
 [Data](https://github.com/leorge/qmisort/wiki/text/medians).  
 
 When N>2^20(=1Mega), the medians of several elements are faster than the simplest quick_hole().
