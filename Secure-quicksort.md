@@ -59,5 +59,5 @@ Next step is the hybrid sort.
 Thus, here is the goal of entire Quicksort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Choice of pivot](https://github.com/leorge/qmisort/wiki/Choice-of-pivot)  
+[Prev] : [Median](https://github.com/leorge/qmisort/wiki/Median)  
 [Next] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
