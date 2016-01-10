@@ -1,4 +1,3 @@
-[**Editing now**]  
 The median of several elements as a pivot is more efficient than a single pivoting.  
 The following table exhibits the rates of division in partitioning with **single** random pivoting.
 Where the rate is left/(left+right) in number of elements,
@@ -126,10 +125,10 @@ The following chart exhibits relative processing time in various medians for ran
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![medians](https://github.com/leorge/qmisort/wiki/images/medians.png)  
-> med35L : median of 3, 5 and log2.  
+> med35L : combined median of 3, 5 and log2.  
 [Data](https://github.com/leorge/qmisort/wiki/text/medians).  
 
-When N>2^20(=1Mega), the median of several elements are faster than the simplest quick_hole().
+When N>2^20(=1Mega), the medians of several elements are faster than the simplest quick_hole().
 The median of 3 is slower than other medians,
 and the combined medians is the fastest.
 
@@ -139,38 +138,7 @@ where value of quick_hole() at N=2^20 is 1 for random data sequence.
 ![valley](https://github.com/leorge/qmisort/wiki/images/valley.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/valley)
 
-median3() is behind median5(),
-and they are faster than quick_hole() for random data sequence.
-medlog2() is slower than them,
-thus median of 5 elements is the best.
-
-However, combination with other medians may be more efficient.
-!!!!!!!!!!!!!!
-
-
-
-
-
-
-
-The following chart exhibits relative performance in various medians for random data sequence.
-Y axis is normalized **elapsed time / *n*log(*n*)**
-where value of quick_hole at N=2^20 is 1.  
-![medians](https://github.com/leorge/qmisort/wiki/images/medians.png)  
-> middle : The middle element is chosen as a pivot.  
-med3+5 : middle (N<32), median of 3 (N<256) else median of 5.  
-med3+L : middle (N<32), median of 3 (N<1024) else median of log2.  
-med5+L : middle (N<256), median of 5 (N<4096) else median of log2.  
-med35L : middle (N<32), median of 3 (N<256), median of 5 (N<4096) else median of log2.  
-**Function names are modified in the
-[test script](https://github.com/leorge/qmisort/wiki/text/pivot)**,
-and the data is stored at the bottom of the file.  
-
-median3() is not so fast.
-If N > 2^20,
-med3+L(), med5+L() and med35L() are the fastest,
-thus the median of log2 elements is efficient.
-
+medlog2() is slow for valley data sequence.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)  
