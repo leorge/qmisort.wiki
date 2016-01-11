@@ -17,8 +17,8 @@ thus indirect sort is suitable if size of element is large.
 
 The following test compares indirect sort to array sort.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -rC r -D 0 -I q -V 1
-    arguments : -N 100000 -rC r -D 0 -I q -V 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -rP $N -D 0 -I q -V 1
+    arguments : -N 100000 -rP 100000 -D 0 -I q -V 1
     qsort(3)         usec = 54928 call = 0     compare = 1536288 copy = 0
     quick_random()   usec = 58448 call = 63043 compare = 1952077 copy = 878141
     quick_pmiddle(*) usec = 64000 call = 63043 compare = 1952077 copy = 100010
