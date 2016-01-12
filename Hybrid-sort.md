@@ -60,17 +60,19 @@ and the fall of performance is small against the worst data.
 
 The following list exhibits the numbers of times for random data.
 
-    $ N=16384; src/random.awk $N | Debug/Sort -N $N -mrqP 31,127,4095,0 -D 3 -A M -V 1
-    arguments : -N 16384 -mrqP 31,127,4095,0 -D 3 -A M -V 1
-    qsort(3)       usec = 11228 call = 0     compare = 208643 copy = 0
-    merge_sort()   usec = 7848  call = 16383 compare = 208643 copy = 225026
-    quick_random() usec = 10404 call = 10262 compare = 231620 copy = 127296
-    quick_hybrid() usec = 7211  call = 16381 compare = 210246 copy = 29290
+    $ N=100000; src/random.awk $N |
+    > Debug/Sort -N $N -mrqP 31,127,4095,0 -D 3 -L 8192 -A M -V 1
+    arguments : -N 100000 -mrqP 31,127,4095,0 -D 3 -L 8192 -A M -V 1
+    qsort(3)       usec = 58767 call = 0     compare = 1536591 copy = 0
+    merge_sort()   usec = 61281 call = 99999 compare = 1536591 copy = 1636590
+    quick_random() usec = 57347 call = 62778 compare = 1716069 copy = 902500
+    quick_hybrid() usec = 56519 call = 99980 compare = 1558309 copy = 309007
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of Quicksort called by **-q** option.
-indirect merge sort is called by **-A M** option.  
+Indirect merge sort is called by **-A M** option,
+when N\<=8192 by -L option.  
 
 The number of comparisons in merge_sort() is the least,
 and about **15%** less than quick_random().  
