@@ -60,15 +60,14 @@ and the fall of performance is small against the worst data.
 
 The following list exhibits the numbers of times for random data.
 
-    $ N=16384; src/random.awk $N | Debug/Sort -N $N -mrqC 3 -D 3 -A M -l 8 -V 1
-    arguments : -N 16384 -mrqC 3 -D 3 -A M -l 8 -V 1
-    qsort(3)       usec = 16124 call = 0     compare = 208591 copy = 0
-    merge_sort()   usec = 7565  call = 16383 compare = 208591 copy = 224974
-    quick_random() usec = 7295  call = 10163 compare = 245445 copy = 125728
-    quick_hybrid() usec = 10414 call = 16384 compare = 208982 copy = 28508
+    $ N=16384; src/random.awk $N | Debug/Sort -N $N -mrqP 31,127,4095,0 -D 3 -A M -V 1
+    arguments : -N 16384 -mrqP 31,127,4095,0 -D 3 -A M -V 1
+    qsort(3)       usec = 11228 call = 0     compare = 208643 copy = 0
+    merge_sort()   usec = 7848  call = 16383 compare = 208643 copy = 225026
+    quick_random() usec = 10404 call = 10262 compare = 231620 copy = 127296
+    quick_hybrid() usec = 7211  call = 16381 compare = 210246 copy = 29290
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
--C 3 : Choose the median of 3 elements as a pivot.  
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of Quicksort called by **-q** option.
 indirect merge sort is called by **-A M** option.  
