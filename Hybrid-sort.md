@@ -1,24 +1,24 @@
 Quicksort decrease efficiency when N becomes small as below if a pivot is the median of several elements.
 The following table exhibits the rate of division.
 
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rC l -l 8 -D 3 -V 2 |
+    $ N=10000; src/random.awk $N | Debug/Sort -N $N -rP 31,127,4095,0 -D 3 -V 2 |
     > src/rate.awk | expand -t 5
     quick_random()
          0.0  0.1  0.2  0.3  0.4  0.5  0.6  0.7  0.8  0.9  1
-    00   1353                                              361
-    01   527            155       305       158            284
-    02   309  23   95   164  95   126  91   57   224  29   119
-    03   27   58   63   119  110  112  102  61   64   25   
-    04   11   20   47   79   57   61   77   49   52   22   2
-    05   1    6    14   29   32   53   47   31   17   5    1
-    06        1    8    12   23   31   23   18   7    1    
-    07             5    8    11   15   10   5    6    1    
-    08             2    2    6    6    8    3    1         
-    09                  1    5    1    5    3              
-    10                  2         2    1    2    1         
-    11                       1    1         1              
-    12                  1         1                        
-    13                                 1                   
+    00   1349                                              345
+    01   554            137       276       158            235
+    02   328  26   91   126  91   117  99   73   174  27   119
+    03   127  72   72   99   70   91   88   57   92   97   50
+    04   56   57   40   48   59   58   54   48   56   47   30
+    05   2    15   25   29   35   38   39   27   24   16   2
+    06   2    3    11   15   23   24   16   21   11   5    2
+    07        3    4    9    9    15   12   6    4    2    
+    08                  4    5    7    5    2    2    1    
+    09             1    2    2    4    4    2    2         
+    10        1         3    1    1         2              
+    11                  2    1    1                        
+    12                                 1    1              
+    13                            1                               
 > -C l : Choose the median of log2(N) elements as a pivot.  
 -l 8 : cut-off number to change algorithm for small N.  
 
