@@ -25,11 +25,11 @@ However, when N becomes small, the rate spreads.
 I suggest to switch algorithm from Quicksort to **indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
 when N becomes small.
-Merge sort has 2 **advantages** over Quicksort:
+Merge sort takes 2 **advantages** over Quicksort:
 The number of comparison is less than Quicksort,
 and the time complexity against the worst data *O*(*n*log(*n*)) is less than *O*(*n*^2) of Quicksort,
 thus the fall of performance against the worst data is small.
-On the contrary, merge sort has 2 **disadvantages** over Quicksort:
+On the contrary, merge sort takes 2 **disadvantages** over Quicksort:
 The number of copies is more than quicksort,
 and the space complexity *O*(*n*) is larger than *O*(log(*n*)) of Quicksort,
 thus merge sort requires more memory than Quicksort.
