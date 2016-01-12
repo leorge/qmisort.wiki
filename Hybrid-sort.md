@@ -32,12 +32,12 @@ Merge sort has 2 **advantages** over Quicksort:
 The number of comparison is less than Quicksort,
 and the time complexity against the worst data *O*(*n*log(*n*)) is less than *O*(*n*^2) of Quicksort,
 thus the fall of performance against the worst data is small.
-On the contrary, Merge sort has 2 **disadvantages** over Quicksort:
+On the contrary, merge sort has 2 **disadvantages** over Quicksort:
 The number of copies is more than quicksort,
 and the space complexity *O*(*n*) is larger than *O*(log(*n*)) of Quicksort,
-thus Merge sort requires more memory than Quicksort.
-However, these disadvantages are reduced by indirect Merge sort when N is small.
-Quicksort and Indirect Merge sort are complementary to each other.
+thus merge sort requires more memory than Quicksort.
+However, these disadvantages are reduced by indirect merge sort when N is small.
+They are complementary to each other.
 
 Simple merge sort divides an array to 2 half sub-arrays recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
