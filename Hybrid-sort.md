@@ -20,9 +20,6 @@ The following table exhibits the rate of division in partitioning.
     11                  2    1    1                        
     12                                 1    1              
     13                            1                               
-> -C l : Choose the median of log2(N) elements as a pivot.  
--l 8 : cut-off number to change algorithm for small N.  
-
 While N is large, the rate gathers to the center by the choice of median.
 However, when N becomes small, the rate spreads.  
 I suggest to switch algorithm from Quicksort to **indirect
