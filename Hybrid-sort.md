@@ -22,7 +22,7 @@ The following table exhibits the rate of division.
 > -C l : Choose the median of log2(N) elements as a pivot.  
 -l 8 : cut-off number to change algorithm for small N.  
 
-While N is large, the rate gathers to the center by choice of median.
+While N is large, the rate gathers to the center by the choice of median.
 However, when N becomes small, the rate spreads.  
 I suggest to switch algorithm from Quicksort to **indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
@@ -60,23 +60,14 @@ and the fall of performance is small against the worst data.
 
 The following list exhibits the numbers of times for random data.
 
-    $ N=100000; src/random.awk $N |
-    > Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -L 8192 -qA M -V 1
-    arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -L 8192 -qA M -V 1
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -V 1
+    arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -V 1
     qsort(3)       usec = 58767 call = 0     compare = 1536591 copy = 0
     merge_sort()   usec = 61281 call = 99999 compare = 1536591 copy = 1636590
     quick_random() usec = 57347 call = 62778 compare = 1716069 copy = 902500
-    quick_hybrid() usec = 56519 call = 99980 compare = 1558309 copy = 309007
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
-[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
-Hybrid sort of Quicksort called by **-q** option.
-Indirect merge sort is called by **-A M** option,
-when N\<=8192 by -L option.  
 
-quick_hybrid() begins with Quicksort and when N\<8192 the algorithm is changed to indirect merge sort,
-therefore the number of comparisons decreases from quick_random().
-The median of log2 elements is chosen as a pivot in quick_hybrid().
 
 To evaluate the worst case, evaluate the best case first.
 Sorted data is the best sequence for merge sort.
@@ -150,3 +141,11 @@ merge_sort is the slowest.
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
 [Next] : [Threshold](https://github.com/leorge/qmisort/wiki/Threshold)  
+
+[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
+Hybrid sort of Quicksort called by **-q** option.
+Indirect merge sort is called by **-A M** option,
+when N\<=8192 by -L option.  
+quick_hybrid() begins with Quicksort and when N\<8192 the algorithm is changed to indirect merge sort,
+therefore the number of comparisons decreases from quick_random().
+The median of log2 elements is chosen as a pivot in quick_hybrid().
