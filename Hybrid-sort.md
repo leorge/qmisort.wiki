@@ -1,3 +1,4 @@
+[**Rewriting now**]  
 Quicksort decrease efficiency when N becomes small as below if a pivot is the median of several elements.
 The following table exhibits the rate of division.
 
@@ -27,6 +28,16 @@ However, when N becomes small, the rate spreads.
 I suggest to switch algorithm from Quicksort to **indirect
 [merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
 when N becomes small.
+Merge sort has 2 **advantages** over Quicksort:
+The number of comparison is less than Quicksort,
+and the time complexity against the worst data *O*(*n*log(*n*)) is less than *O*(*n*^2) of Quicksort.
+Thus the fall of performance against the worst data is small.
+On the contrary, Merge sort has 2 **disadvantages** over Quicksort:
+The number of copies is more than quicksort,
+and the space complexity *O*(*n*) is larger than *O*(log(*n*)) of Quicksort.
+Thus Merge sort requires more memory than Quicksort.
+However, these disadvantages are reduced by indirect Merge sort when N is small.
+Quicksort and Indirect Merge sort are complementary to each other.
 
 Simple merge sort divides an array to 2 half sub-arrays recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
@@ -54,11 +65,8 @@ Merge sort duplicates source array and uses them alternately as below.
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
-Merge sort has 2 **advantages** over Quicksort.
-The number of comparisons is less than in Quicksort,
-and the fall of performance is small against the worst input data.
-
-The following list exhibits the numbers of times for random input data.
+[Editing below]  
+The following list exhibits the numbers of times for random data.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -V 1
     arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -V 1
