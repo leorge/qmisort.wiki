@@ -56,9 +56,9 @@ Merge sort duplicates source array and uses them alternately as below.
     A : (a, b, c, d)      Discard B.
 Merge sort has 2 **advantages** over Quicksort.
 The number of comparisons is less than in Quicksort,
-and the fall of performance is small against the worst data.
+and the fall of performance is small against the worst input data.
 
-The following list exhibits the numbers of times for random data.
+The following list exhibits the numbers of times for random input data.
 
     $ N=100000; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -V 1
     arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -V 1
@@ -67,6 +67,8 @@ The following list exhibits the numbers of times for random data.
     quick_random() usec = 57347 call = 62778 compare = 1716069 copy = 902500
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
+
+The number of comparisons in merge sort is less than Quicksort.
 
 
 To evaluate the worst case, evaluate the best case first.
