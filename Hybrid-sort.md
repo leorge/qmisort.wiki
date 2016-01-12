@@ -1,6 +1,6 @@
 [**Rewriting now**]  
 Quicksort decrease efficiency when N becomes small as below.
-The following table exhibits the rate of division.
+The following table exhibits the rate of division in partitioning.
 
     $ N=10000; src/random.awk $N | Debug/Sort -N $N -rP 31,127,4095,0 -D 3 -V 2 |
     > src/rate.awk | expand -t 5
