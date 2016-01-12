@@ -27,19 +27,17 @@ I suggest to switch algorithm from Quicksort to **indirect
 when N becomes small.
 Merge sort takes 2 **advantages** over Quicksort:
 The number of comparison is less than Quicksort,
-and the time complexity against the worst data *O*(*n*log(*n*)) is less than *O*(*n*^2) of Quicksort,
-thus the fall of performance against the worst data is small.
+and the fall of performance against the worst data is small.
 On the contrary, merge sort takes 2 **disadvantages** over Quicksort:
 The number of copies is more than quicksort,
-and the space complexity *O*(*n*) is larger than *O*(log(*n*)) of Quicksort,
-thus merge sort requires more memory than Quicksort.
+and simple merge sort requires more memory than Quicksort.
 However, these disadvantages are reduced by indirect merge sort when N is small.
-They are complementary to each other.
 
 Simple merge sort divides an array to 2 half sub-arrays recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
 As a result, the merged array is sorted.  
 Merge sort duplicates source array and uses them alternately as below.
+Duplication causes space complexity.
 
     A : (c, d, b, a)      Source array A.
 
@@ -62,32 +60,29 @@ Merge sort duplicates source array and uses them alternately as below.
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
-[Editing below]  
-The following list exhibits the numbers of times for random data.
+The numbers of times are computable for the best data and worst data in merge sort.  
+Sorted data is the best data for merge sort.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -V 1
-    arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -V 1
-    qsort(3)       usec = 58767 call = 0     compare = 1536591 copy = 0
-    merge_sort()   usec = 61281 call = 99999 compare = 1536591 copy = 1636590
-    quick_random() usec = 57347 call = 62778 compare = 1716069 copy = 902500
+    N=16384; src/sorted.awk $N | Debug/Sort -N $N -mV 1
+    arguments : -N 16384 -mV 1
+    qsort(3)     usec = 5311 call = 0     compare = 114688 copy = 0
+    merge_sort() usec = 3524 call = 16383 compare = 114688 copy = 131071
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 merge sort called by **-m** option.  
 
-The number of comparisons in merge sort is less than Quicksort.
-
-
-To evaluate the worst case, evaluate the best case first.
-Sorted data is the best sequence for merge sort.
-
-    $ N=16384; src/sorted.awk $N | Debug/Sort -N $N  -mrqC 3 -D 3 -A M -l 8 -V 1
-    arguments : -N 16384 -mrqC 3 -D 3 -A M -l 8 -V 1
-    qsort(3)       usec = 2851 call = 0     compare = 114688 copy = 0
-    merge_sort()   usec = 3524 call = 16383 compare = 114688 copy = 131071
-    quick_random() usec = 4612 call = 9544  compare = 206332 copy = 35471
-    quick_hybrid() usec = 3336 call = 16384 compare = 125894 copy = 8
-The number of comparisons is roughly half of random data sequence,
+If N=2^k then the depth of call is k,
+and N/2 elements are compared in each depth,
+thus the number of comparison is *N*log2(*N*)/2:
+16384\*14/2=16384\*7=114688.  
+The number of calls is N-1,
+because every recursive call inserts a gap between 2 sub-arrays,
+and finally a source array is divided into individual elements
+and N-1 gaps are inserted.  
+The number of copies is added number of calls and comparisons,
 because when a lesser sub-array empties,
-a greater sub-array appends to lesser sub-array by block-copy without comparison.  
+a greater sub-array appends to the lesser sub-array by block-copy without comparison:
+16383+114688=131071.  
+
 On the contrary in the worst case,
 only one element is left in a sub-array when another sub-array empties.  
 The following list exhibits the worst case for merge sort.
@@ -101,6 +96,49 @@ The following list exhibits the worst case for merge sort.
 > [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
 perl script to generate data sequence to maximize the number of comparisons.  
 
+N elements are copied in each depth,
+thus the number of copies is *N*log2(*N*): 16384\*14=229376.
+The number of comparisons is attracted calls from copies:229376-16383=212993.
+
+The following list exhibits the numbers for random data.
+
+    $ N=16384; src/random.awk $N | Debug/Sort -N $N -mV 1
+    arguments : -N 16384 -mV 1
+    qsort(3)     usec = 8524 call = 0     compare = 208669 copy = 0
+    merge_sort() usec = 8030 call = 16383 compare = 208669 copy = 225052
+The number of comparisons and copies are not so different from the worst case.
+Therefore in the worst case, the fall of performance is small from random data.  
+
+
+[Editing here]  
+
+quick_hybrid() begins with Quicksort and when N\<8192 the algorithm is changed to indirect merge sort,
+therefore the number of comparisons decreases from quick_random().
+The median of log2 elements is chosen as a pivot in quick_hybrid().
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -V 1
+    arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -V 1
+    qsort(3)       usec = 58767 call = 0     compare = 1536591 copy = 0
+    merge_sort()   usec = 61281 call = 99999 compare = 1536591 copy = 1636590
+    quick_random() usec = 57347 call = 62778 compare = 1716069 copy = 902500
+The number of comparisons in merge sort is less than Quicksort.
+
+
+To evaluate the worst case, evaluate the best case first.
+Sorted data is the best sequence for merge sort.
+
+    $ N=16384; src/sorted.awk $N | Debug/Sort -N $N  -mrqC 3 -D 3 -A M -l 8 -V 1
+    arguments : -N 16384 -mrqC 3 -D 3 -A M -l 8 -V 1
+    qsort(3)       usec = 2851 call = 0     compare = 114688 copy = 0
+    merge_sort()   usec = 3524 call = 16383 compare = 114688 copy = 131071
+    quick_random() usec = 4612 call = 9544  compare = 206332 copy = 35471
+    quick_hybrid() usec = 3336 call = 16384 compare = 125894 copy = 8
+[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
+Hybrid sort of Quicksort called by **-q** option.
+Indirect merge sort is called by **-A M** option,
+when N\<=8192 by -L option.  
+
+The number of comparisons is roughly half of random data sequence,
 The number of comparisons in the worst case is **2%** more than a random data: 212993/208591=1.02.
 Thus dependency to the data sequence is small in merge sort.  
 
@@ -111,11 +149,7 @@ The number of copies in merge_sort() is the added number of comparisons and call
  16383 + 208591 = 224974 for random data above.
 Because an element moves after comparison,
 and when one of sub-array empties
-a chunk of remained elements in another sub-array appends to the merged array without comparison in every call. The number of calls is N-1,
-because every recursive call inserts a gap between 2 sub-arrays,
-and finally a source array is divided into individual elements
-and N-1 gaps are inserted.
-In Quicksort,
+a chunk of remained elements in another sub-array appends to the merged array without comparison in every call. In Quicksort,
 the number of calls is less than N because every divisions omits a chunk of pivots.
 And probability to copy after comparison is 0.5,
 thus the number of copies is about half of comparisons.
@@ -144,15 +178,8 @@ quick_hybrid is the fastest.
 Behavior of merge_pointer is a typical pattern of
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort).
 merge_sort is the slowest.  
+<!-- Quicksort and merge sort are complementary to each other.  -->
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
 [Next] : [Threshold](https://github.com/leorge/qmisort/wiki/Threshold)  
-
-[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
-Hybrid sort of Quicksort called by **-q** option.
-Indirect merge sort is called by **-A M** option,
-when N\<=8192 by -L option.  
-quick_hybrid() begins with Quicksort and when N\<8192 the algorithm is changed to indirect merge sort,
-therefore the number of comparisons decreases from quick_random().
-The median of log2 elements is chosen as a pivot in quick_hybrid().
