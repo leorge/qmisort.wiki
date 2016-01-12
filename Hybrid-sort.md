@@ -30,12 +30,12 @@ I suggest to switch algorithm from Quicksort to **indirect
 when N becomes small.
 Merge sort has 2 **advantages** over Quicksort:
 The number of comparison is less than Quicksort,
-and the time complexity against the worst data *O*(*n*log(*n*)) is less than *O*(*n*^2) of Quicksort.
-Thus the fall of performance against the worst data is small.
+and the time complexity against the worst data *O*(*n*log(*n*)) is less than *O*(*n*^2) of Quicksort,
+thus the fall of performance against the worst data is small.
 On the contrary, Merge sort has 2 **disadvantages** over Quicksort:
 The number of copies is more than quicksort,
-and the space complexity *O*(*n*) is larger than *O*(log(*n*)) of Quicksort.
-Thus Merge sort requires more memory than Quicksort.
+and the space complexity *O*(*n*) is larger than *O*(log(*n*)) of Quicksort,
+thus Merge sort requires more memory than Quicksort.
 However, these disadvantages are reduced by indirect Merge sort when N is small.
 Quicksort and Indirect Merge sort are complementary to each other.
 
