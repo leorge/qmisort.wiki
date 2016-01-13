@@ -137,7 +137,7 @@ thus a hybrid sort of Quicksort and indirect Mergesort complements to each other
     merge_sort()   usec = 62229 call = 99999 compare = 1536146 copy = 1636145
     quick_random() usec = 58650 call = 62867 compare = 1704679 copy = 904521
     quick_hybrid() usec = 56812 call = 99981 compare = 1547814 copy = 306777
-[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
+> [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of Quicksort called by **-q** option.  
 Indirect Mergesort is called by **-A M** option,
 when N\<=8192 by **-L** option.  
