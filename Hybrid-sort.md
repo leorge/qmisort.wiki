@@ -102,11 +102,13 @@ The number of comparisons is attracted calls from copies:229376-16383=212993.
 
 The following list exhibits the numbers for random data.
 
-    $ N=16384; src/random.awk $N | Debug/Sort -N $N -mV 1
-    arguments : -N 16384 -mV 1
-    qsort(3)     usec = 8524 call = 0     compare = 208669 copy = 0
-    merge_sort() usec = 8030 call = 16383 compare = 208669 copy = 225052
-The number of comparisons and copies are not so different from the worst case.
+    $ N=16384; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -V 1
+    arguments : -N 16384 -mrP 31,127,4095,0 -V 1
+    qsort(3)       usec = 14136 call = 0     compare = 208792 copy = 0
+    merge_sort()   usec = 7948  call = 16383 compare = 208792 copy = 225175
+    quick_random() usec = 8485  call = 10267 compare = 232310 copy = 127709
+In merge_sort(),
+the number of comparisons and copies are not so different from the worst case.
 Therefore in the worst case, the fall of performance is small from random data.  
 
 
