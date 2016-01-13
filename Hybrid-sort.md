@@ -122,6 +122,20 @@ thus it is not so different from the number of comparisons in quick_random().
 On the contrary in Quicksort,
 the probability of copy after comparison is 0.5.
 Therefore the number of copies in Mergesort is about 2 times of it in Quicksort.  
+This is the reason why Quicksort is faster than Mergesort usually.
+
+Nevertheless, the number of copies in Mergesort is reduced by
+[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort),
+and work-space is not large when N is small.
+Quicksort is efficient when N is large,
+thus a hybrid sort of Quicksort and indirect Mergesort complements to each other.
+
+    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -L 8192 -qA M -V 1
+    arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -L 8192 -qA M -V 1
+    qsort(3)       usec = 60100 call = 0     compare = 1536146 copy = 0
+    merge_sort()   usec = 62229 call = 99999 compare = 1536146 copy = 1636145
+    quick_random() usec = 58650 call = 62867 compare = 1704679 copy = 904521
+    quick_hybrid() usec = 56812 call = 99981 compare = 1547814 copy = 306777
 
 [Editing here]  
 
@@ -167,14 +181,6 @@ the number of calls is less than N because every divisions omits a chunk of pivo
 And probability to copy after comparison is 0.5,
 thus the number of copies is about half of comparisons.
 Therefore the number of copies in quick_random() is about half of merge_sort().
-This is the reason why
-[Quicksort is faster than Mergesort usually](https://github.com/leorge/JavaSort).
-
-Nevertheless, the number of comparisons in Mergesort is reduced by
-[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort),
-and work-space is not large when N is small.
-Quicksort is efficient when N is large,
-thus Quicksort and indirect Mergesort are complementary to each other:
 quick_hybrid() is it.
 The number of comparisons in quick_hybrid() is near to the merge_sort(),
 and the number of copies is the least as above.
