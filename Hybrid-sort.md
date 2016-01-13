@@ -128,7 +128,7 @@ The number of comparisons in Mergesort is less than Quicksort.
 
 
 To evaluate the worst case, evaluate the best case first.
-Sorted data is the best sequence for merge sort.
+Sorted data is the best sequence for Mergesort.
 
     $ N=16384; src/sorted.awk $N | Debug/Sort -N $N  -mrqC 3 -D 3 -A M -l 8 -V 1
     arguments : -N 16384 -mrqC 3 -D 3 -A M -l 8 -V 1
@@ -138,14 +138,14 @@ Sorted data is the best sequence for merge sort.
     quick_hybrid() usec = 3336 call = 16384 compare = 125894 copy = 8
 [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of Quicksort called by **-q** option.
-Indirect merge sort is called by **-A M** option,
+Indirect Mergesort is called by **-A M** option,
 when N\<=8192 by -L option.  
 
 The number of comparisons is roughly half of random data sequence,
 The number of comparisons in the worst case is **2%** more than a random data: 212993/208591=1.02.
-Thus dependency to the data sequence is small in merge sort.  
+Thus dependency to the data sequence is small in Mergesort.  
 
-However, simple merge sort has 2 **disadvantages** over Quicksort:
+However, simple Mergesort has 2 **disadvantages** over Quicksort:
 Space Complexity and the number of copies.
 Duplication of source array causes time complexity *O*(*n*).  
 The number of copies in merge_sort() is the added number of comparisons and calls:
@@ -158,13 +158,13 @@ And probability to copy after comparison is 0.5,
 thus the number of copies is about half of comparisons.
 Therefore the number of copies in quick_random() is about half of merge_sort().
 This is the reason why
-[Quicksort is faster than merge sort usually](https://github.com/leorge/JavaSort).
+[Quicksort is faster than Mergesort usually](https://github.com/leorge/JavaSort).
 
-Nevertheless, the number of comparisons in merge sort is reduced by
+Nevertheless, the number of comparisons in Mergesort is reduced by
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort),
 and work-space is not large when N is small.
 Quicksort is efficient when N is large,
-thus Quicksort and indirect merge sort are complementary to each other:
+thus Quicksort and indirect Mergesort are complementary to each other:
 quick_hybrid() is it.
 The number of comparisons in quick_hybrid() is near to the merge_sort(),
 and the number of copies is the least as above.
@@ -174,14 +174,14 @@ Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
 X axis is log2(n).  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort16.png)  
-> merge_pointer : Indirect merge sort called by **-I m** option.  
+> merge_pointer : Indirect Mergesort called by **-I m** option.  
 [Data](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
 
 quick_hybrid is the fastest.
 Behavior of merge_pointer is a typical pattern of
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort).
 merge_sort is the slowest.  
-<!-- Quicksort and merge sort are complementary to each other.  -->
+<!-- Quicksort and Mergesort are complementary to each other.  -->
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
