@@ -143,9 +143,10 @@ Indirect Mergesort is called by **-A M** option,
 when N\<=8192 by **-L** option.  
 
 quick_hybrid() begins with Quicksort and changed to indirect Mergesort when N\<=8192.
-The number of comparisons decreases from quick_random().
-The number of copies in quick_hybrid() is the least.
-The median of log2 elements is chosen as a pivot in quick_hybrid().
+In quick_hybrid(),
+the median of log2 elements is chosen as a pivot,
+the number of comparisons decreases from quick_random(),
+and the number of copies is the least,
 
 
 [Editing here]  
