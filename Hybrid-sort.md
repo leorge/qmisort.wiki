@@ -137,54 +137,18 @@ thus a hybrid sort of Quicksort and indirect Mergesort complements to each other
     merge_sort()   usec = 62229 call = 99999 compare = 1536146 copy = 1636145
     quick_random() usec = 58650 call = 62867 compare = 1704679 copy = 904521
     quick_hybrid() usec = 56812 call = 99981 compare = 1547814 copy = 306777
+[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
+Hybrid sort of Quicksort called by **-q** option.  
+Indirect Mergesort is called by **-A M** option,
+when N\<=8192 by **-L** option.  
 
-[Editing here]  
-
-quick_hybrid() begins with Quicksort and when N\<8192 the algorithm is changed to indirect Mergesort,
-therefore the number of comparisons decreases from quick_random().
+quick_hybrid() begins with Quicksort and changed to indirect Mergesort when N\<=8192.
+The number of comparisons decreases from quick_random().
+The number of copies in quick_hybrid() is the least.
 The median of log2 elements is chosen as a pivot in quick_hybrid().
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -V 1
-    arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -V 1
-    qsort(3)       usec = 58767 call = 0     compare = 1536591 copy = 0
-    merge_sort()   usec = 61281 call = 99999 compare = 1536591 copy = 1636590
-    quick_random() usec = 57347 call = 62778 compare = 1716069 copy = 902500
-The number of comparisons in Mergesort is less than Quicksort.
 
-
-To evaluate the worst case, evaluate the best case first.
-Sorted data is the best sequence for Mergesort.
-
-    $ N=16384; src/sorted.awk $N | Debug/Sort -N $N  -mrqC 3 -D 3 -A M -l 8 -V 1
-    arguments : -N 16384 -mrqC 3 -D 3 -A M -l 8 -V 1
-    qsort(3)       usec = 2851 call = 0     compare = 114688 copy = 0
-    merge_sort()   usec = 3524 call = 16383 compare = 114688 copy = 131071
-    quick_random() usec = 4612 call = 9544  compare = 206332 copy = 35471
-    quick_hybrid() usec = 3336 call = 16384 compare = 125894 copy = 8
-[quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
-Hybrid sort of Quicksort called by **-q** option.
-Indirect Mergesort is called by **-A M** option,
-when N\<=8192 by -L option.  
-
-The number of comparisons is roughly half of random data sequence,
-The number of comparisons in the worst case is **2%** more than a random data: 212993/208591=1.02.
-Thus dependency to the data sequence is small in Mergesort.  
-
-However, simple Mergesort has 2 **disadvantages** over Quicksort:
-Space Complexity and the number of copies.
-Duplication of source array causes time complexity *O*(*n*).  
-The number of copies in merge_sort() is the added number of comparisons and calls:
- 16383 + 208591 = 224974 for random data above.
-Because an element moves after comparison,
-and when one of sub-array empties
-a chunk of remained elements in another sub-array appends to the merged array without comparison in every call. In Quicksort,
-the number of calls is less than N because every divisions omits a chunk of pivots.
-And probability to copy after comparison is 0.5,
-thus the number of copies is about half of comparisons.
-Therefore the number of copies in quick_random() is about half of merge_sort().
-quick_hybrid() is it.
-The number of comparisons in quick_hybrid() is near to the merge_sort(),
-and the number of copies is the least as above.
+[Editing here]  
 
 The following chart exhibits relative performance in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
