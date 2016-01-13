@@ -23,20 +23,21 @@ The following table exhibits the rate of division in partitioning.
 While N is large, the rate gathers to the center by the choice of median.
 However, when N becomes small, the rate spreads.  
 I suggest to switch algorithm from Quicksort to **indirect
-[merge sort](https://en.wikipedia.org/wiki/Merge_sort)**
+[Mergesort](https://en.wikipedia.org/wiki/Merge_sort)**
 when N becomes small.
-Merge sort takes 2 **advantages** over Quicksort:
+Mergesort takes 2 **advantages** over Quicksort:
 The number of comparison is less than Quicksort,
 and the fall of performance against the worst data is small.
-On the contrary, merge sort takes 2 **disadvantages** over Quicksort:
+On the contrary, Mergesort takes 2 **disadvantages** over Quicksort:
 The number of copies is more than quicksort,
-and simple merge sort requires more memory than Quicksort.
-However, these disadvantages are reduced by indirect merge sort when N is small.
+and simple Mergesort requires more memory than Quicksort.
+However, these disadvantages are reduced by indirect Mergesort when N is small.
 
-Simple merge sort divides an array to 2 half sub-arrays recursively until a sub-array contains 1 element,
+Simple Mergesort divides an array to 2 half sub-arrays recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
 As a result, the merged array is sorted.  
-Merge sort duplicates source array and uses them alternately as below.
+[Mergesort](http://algs4.cs.princeton.edu/22mergesort/)
+duplicates source array and uses them alternately as below.
 Duplication causes space complexity.
 
     A : (c, d, b, a)      Source array A.
@@ -60,15 +61,15 @@ Duplication causes space complexity.
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
-The numbers of times are computable for the best data and worst data in merge sort.  
-Sorted data is the best data for merge sort.
+The numbers of times are computable for the best data and worst data in Mergesort.  
+Sorted data is the best data for Mergesort.
 
     N=16384; src/sorted.awk $N | Debug/Sort -N $N -mV 1
     arguments : -N 16384 -mV 1
     qsort(3)     usec = 5311 call = 0     compare = 114688 copy = 0
     merge_sort() usec = 3524 call = 16383 compare = 114688 copy = 131071
 > [merge_sort](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-merge sort called by **-m** option.  
+Mergesort called by **-m** option.  
 
 If N=2^k then the depth of call is k,
 and N/2 elements are compared in each depth,
@@ -85,7 +86,7 @@ a greater sub-array appends to the lesser sub-array by block-copy without compar
 
 On the contrary in the worst case,
 only one element is left in a sub-array when another sub-array empties.  
-The following list exhibits the worst case for merge sort.
+The following list exhibits the worst case for Mergesort.
 
     $ src/merge.pl 8 | xargs echo
     7 3 5 1 6 2 4 0
@@ -114,7 +115,7 @@ Therefore in the worst case, the fall of performance is small from random data.
 
 [Editing here]  
 
-quick_hybrid() begins with Quicksort and when N\<8192 the algorithm is changed to indirect merge sort,
+quick_hybrid() begins with Quicksort and when N\<8192 the algorithm is changed to indirect Mergesort,
 therefore the number of comparisons decreases from quick_random().
 The median of log2 elements is chosen as a pivot in quick_hybrid().
 
@@ -123,7 +124,7 @@ The median of log2 elements is chosen as a pivot in quick_hybrid().
     qsort(3)       usec = 58767 call = 0     compare = 1536591 copy = 0
     merge_sort()   usec = 61281 call = 99999 compare = 1536591 copy = 1636590
     quick_random() usec = 57347 call = 62778 compare = 1716069 copy = 902500
-The number of comparisons in merge sort is less than Quicksort.
+The number of comparisons in Mergesort is less than Quicksort.
 
 
 To evaluate the worst case, evaluate the best case first.
