@@ -36,8 +36,8 @@ However, these disadvantages are reduced by indirect Mergesort when N is small.
 Simple Mergesort divides an array to 2 half sub-arrays recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
 As a result, the merged array is sorted.  
-[Mergesort](http://algs4.cs.princeton.edu/22mergesort/)
-duplicates source array and uses them alternately as below.
+[Mergesort duplicates](http://algs4.cs.princeton.edu/22mergesort/)
+source array and uses them alternately as below.
 Duplication causes space complexity.
 
     A : (c, d, b, a)      Source array A.
