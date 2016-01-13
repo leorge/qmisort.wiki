@@ -63,8 +63,10 @@ Duplication causes space complexity *O*(*N*).
     A : (a, b, c, d)      Discard B.
 The numbers of times are computable for the best data and worst data in Mergesort.  
 Sorted data is the best data for Mergesort,
-because when a lesser sub-array empties,
-another greater sub-array appends to the copied array without comparison.
+because in merging,
+when a lesser sub-array empties,
+another greater sub-array appends to the copied array without comparison,
+thus the number of comparison is the least.
 
     $ N=16384; src/sorted.awk $N | Debug/Sort -N $N -mV 1
     arguments : -N 16384 -mV 1
@@ -90,7 +92,7 @@ On the contrary in the worst case,
 only one element is left in a sub-array when another sub-array empties.  
 The following list exhibits the worst case for Mergesort.
 
-    $ src/merge.pl 8 | xargs echo
+    $ src/merge.pl 8 | xargs echo   # example
     7 3 5 1 6 2 4 0
     $ N=16384; src/merge.pl $N | Debug/Sort -N $N -mV 1
     arguments : -N 16384 -mV 1
