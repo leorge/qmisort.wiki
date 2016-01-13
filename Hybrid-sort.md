@@ -130,7 +130,8 @@ and work-space is not large when N is small.
 Quicksort is efficient when N is large,
 thus a hybrid sort of Quicksort and indirect Mergesort complements to each other.
 
-    $ N=100000; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -L 8192 -qA M -V 1
+    $ N=100000; src/random.awk $N |
+    > Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -L 8192 -qA M -V 1
     arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -L 8192 -qA M -V 1
     qsort(3)       usec = 60100 call = 0     compare = 1536146 copy = 0
     merge_sort()   usec = 62229 call = 99999 compare = 1536146 copy = 1636145
