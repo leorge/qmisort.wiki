@@ -38,7 +38,7 @@ then merges back divided two sub-arrays choosing lesser element of them iterativ
 As a result, the merged array is sorted.  
 [Mergesort duplicates](http://algs4.cs.princeton.edu/22mergesort/)
 source array and uses them alternately as below.
-Duplication causes space complexity.
+Duplication causes space complexity *O*(*N*).
 
     A : (c, d, b, a)      Source array A.
 
@@ -62,9 +62,11 @@ Duplication causes space complexity.
 
     A : (a, b, c, d)      Discard B.
 The numbers of times are computable for the best data and worst data in Mergesort.  
-Sorted data is the best data for Mergesort.
+Sorted data is the best data for Mergesort,
+because when a lesser sub-array empties,
+another greater sub-array appends to the copied array without comparison.
 
-    N=16384; src/sorted.awk $N | Debug/Sort -N $N -mV 1
+    $ N=16384; src/sorted.awk $N | Debug/Sort -N $N -mV 1
     arguments : -N 16384 -mV 1
     qsort(3)     usec = 5311 call = 0     compare = 114688 copy = 0
     merge_sort() usec = 3524 call = 16383 compare = 114688 copy = 131071
