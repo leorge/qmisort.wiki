@@ -1,4 +1,3 @@
-There is a need to examine the threshold to switch algorithm from Quicksort to merge sort.
 The following charts exhibit relative performance of hybrid Quicksort.
 Line of quick_hybrid() shows the effect of hybrid sort.
 Y axis is relative elapsed time

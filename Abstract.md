@@ -22,7 +22,7 @@ and accelerated linear
 ([QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort))
 is the fastest in practical element size.  
 <!-- In addition, [stable Quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort) is slower
-than indirect merge sort.  -->
+than indirect Mergesort.  -->
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Next] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  

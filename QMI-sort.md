@@ -1,7 +1,7 @@
-The number of comparisons in merge sort for random data is a bit less than for the worst data,
-therefore another algorithm may be better than merge sort for small data set.
+The number of comparisons in Mergesort for random data is a bit less than for the worst data,
+therefore another algorithm may be better than Mergesort for small data set.
 It is worth to examine several algorithms.  
-Merge sort is indirect sort in this project,
+Mergesort is indirect sort in this project,
 thus they are compared as a indirect sort as below.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBTrC -V 1
@@ -22,7 +22,7 @@ thus they are compared as a indirect sort as below.
 > -I : Indirect sort. Thus, copies are near to N.
 call is loops corresponds to recursive calls.  
 [merge_pointer](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
-merge sort called by **-I m** option.  
+Mergesort called by **-I m** option.  
 [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
 Quicksort called by **-I q** option.  
 [insert_linear](https://github.com/leorge/qmisort/blob/master/insert_sort.c) : 
@@ -126,13 +126,13 @@ In insertion sort, usually a great element is a turtle and a less element is a r
 The accelerator makes some turtles to rabbits.
 
 The following **chart** exhibits relative performance of several algorithms,
-and examines the cut-off number ***k*** to switch from indirect hybrid merge sort.
+and examines the cut-off number ***k*** to switch from indirect hybrid Mergesort.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the value of merge_pointer() is 1.0 at *k*=20.  
 N is 4096 times of ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
-merge sort divides the array to *k* elements and calls pointer sorts 2^n times.
+Mergesort divides the array to *k* elements and calls pointer sorts 2^n times.
 
     $ k=6; N=`echo $k*4096 | bc`; src/random.awk $N |
     > Debug/Sort -N $N -I M -l $k -y L -V 2 |
@@ -142,7 +142,7 @@ merge sort divides the array to *k* elements and calls pointer sorts 2^n times.
     shell_sort() start in ../src/insert_sort.c nmemb = 6 : 01325 05845 03015 09121 05656 17278
     shell_sort() start in ../src/insert_sort.c nmemb = 6 : 21161 15479 11129 09014 05594 05410
 
-> -I M : hybrid Merge sort.  
+> -I M : hybrid Mergesort.  
 -l $k : cut-off number.  
 -y L : sheLL sort like **-I L**.  
 wc : linux command to print newline, word, and byte counts for each file
@@ -150,7 +150,7 @@ wc : linux command to print newline, word, and byte counts for each file
 wc tells us that the number of lines in tmp$$ is 4096,
 thus shell_sort() is called 4096 times.
 "nmemb = 6" means that every N for shell_sort() is 6.
-Therefore, the total elapsed time is the processing time of indirect merge sort
+Therefore, the total elapsed time is the processing time of indirect Mergesort
 plus 4096 times of each algorithm.
 
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
@@ -172,9 +172,9 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 
 ![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
 > [merge_phybrid](https://github.com/leorge/qmisort/blob/master/merge_hybrid.c) :
-indirect hybrid merge sort and linear insertion sort called by **-I M** option.  
+indirect hybrid Mergesort and linear insertion sort called by **-I M** option.  
 [quick_phybrid](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
-indirect hybrid Quicksort and merge sort and linear insertion sort called by **-I Q** option.  
+indirect hybrid Quicksort and Mergesort and linear insertion sort called by **-I Q** option.  
 > [data](https://github.com/leorge/qmisort/wiki/text/qmi).  
 
 ![QMI256](https://github.com/leorge/qmisort/wiki/images/qmi256.png)  
