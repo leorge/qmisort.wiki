@@ -36,9 +36,9 @@ However, these disadvantages are reduced by indirect Mergesort when N is small.
 Simple Mergesort divides an array to 2 half sub-arrays recursively until a sub-array contains 1 element,
 then merges back divided two sub-arrays choosing lesser element of them iteratively.
 As a result, the merged array is sorted.  
-[Mergesort duplicates](http://algs4.cs.princeton.edu/22mergesort/)
-source array and uses them alternately as below.
-Duplication causes space complexity *O*(*N*).
+Simple [Mergesort duplicates](http://algs4.cs.princeton.edu/22mergesort/)
+source array and uses them alternately as below,
+thus Mergesort requires large memory if N or a size of element is large.
 
     A : (c, d, b, a)      Source array A.
 
@@ -61,8 +61,8 @@ Duplication causes space complexity *O*(*N*).
     B : (c, d), (a, b)    append (b), (c, d) in B to A.
 
     A : (a, b, c, d)      Discard B.
-The numbers of times are computable for the best data and worst data in Mergesort.  
-Sorted data is the best data for Mergesort,
+The numbers of times are computable for the both best and worst case in Mergesort.  
+Sorted data is the best case for Mergesort,
 because in merging,
 when a lesser sub-array empties,
 another greater sub-array appends to the copied array without comparison,
@@ -99,13 +99,13 @@ The following list exhibits the worst case for Mergesort.
     qsort(3)     usec = 9049 call = 0     compare = 212993 copy = 0
     merge_sort() usec = 6696 call = 16383 compare = 212993 copy = 229376
 > [merge.pl](https://github.com/leorge/qmisort/blob/master/merge.pl) :
-perl script to generate data sequence to maximize the number of comparisons.  
+perl script to generate data sequence to maximize the number of comparisons for Mergesort.  
 
 N elements are copied in each depth,
 thus the number of copies is *N*log2(*N*): 16384\*14=229376.
 The number of comparisons is attracted calls from copies:229376-16383=212993.
 
-The following list exhibits the numbers for random data.
+The following list exhibits the case of random data.
 
     $ N=16384; src/random.awk $N | Debug/Sort -N $N -mrP 31,127,4095,0 -V 1
     arguments : -N 16384 -mrP 31,127,4095,0 -V 1
@@ -115,7 +115,13 @@ The following list exhibits the numbers for random data.
 In merge_sort(),
 the number of comparisons and copies are not so different from the worst case.
 Therefore in the worst case, the fall of performance is small from random data.  
-
+The number of comparison in merge_sort() is about 10% less than in quick_random().
+However the number of copies in merge_sort() is more than in quick_random(),
+because it is greater than the number of comparison in Mergesort,
+thus it is not so different from the number of comparisons in quick_random().
+On the contrary in Quicksort,
+the probability of copy after comparison is 0.5.
+Therefore the number of copies in Mergesort is about 2 times of it in Quicksort.  
 
 [Editing here]  
 
