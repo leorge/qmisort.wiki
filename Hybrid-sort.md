@@ -155,7 +155,7 @@ The following chart exhibits relative performance in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
 X axis is log2(n).  
-![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort16.png)  
+![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort.png)  
 > merge_pointer : Indirect Mergesort called by **-I m** option.  
 [Data](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
 
