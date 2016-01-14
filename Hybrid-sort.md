@@ -1,4 +1,3 @@
-[**Rewriting now**]  
 Quicksort decrease efficiency when N becomes small as below.
 The following table exhibits the rate of division in partitioning.
 
@@ -145,25 +144,16 @@ when N\<=8192 by **-L** option.
 quick_hybrid() begins with Quicksort and changed to indirect Mergesort when N\<=8192.
 In quick_hybrid(),
 the median of log2 elements is chosen as a pivot,
-the number of comparisons decreases from quick_random(),
-and the number of copies is the least,
-
-
-[Editing here]  
+the number of comparisons decreases from quick_random() to nearly merge_sort(),
+and the number of copies is the least.
 
 The following chart exhibits relative performance in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
-X axis is log2(n).  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort.png)  
-> merge_pointer : Indirect Mergesort called by **-I m** option.  
-[Data](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
+> [Data](https://github.com/leorge/qmisort/wiki/text/hybrid_sort).  
 
-quick_hybrid is the fastest.
-Behavior of merge_pointer is a typical pattern of
-[indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort).
-merge_sort is the slowest.  
-<!-- Quicksort and Mergesort are complementary to each other.  -->
+quick_hybrid() is not different from quick_random().
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
