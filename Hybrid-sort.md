@@ -157,4 +157,4 @@ quick_hybrid() is not different from quick_random().
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
-[Next] : [Threshold](https://github.com/leorge/qmisort/wiki/Threshold)  
+[Next] : [QMI-sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  
