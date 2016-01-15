@@ -188,5 +188,5 @@ and it depends on library or lower level.
 Thus, here is the goal of this project.  
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Threshold](https://github.com/leorge/qmisort/wiki/Threshold)  
+[Prev] : [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)  
 [Next] : [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)  
