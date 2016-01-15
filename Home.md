@@ -38,7 +38,6 @@ Contents:
 1. [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-quicksort)
 1. [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 1. [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
-1. [Threshold](https://github.com/leorge/qmisort/wiki/Threshold)
 1. [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
 1. [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)
 
