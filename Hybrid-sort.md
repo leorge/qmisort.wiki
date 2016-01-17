@@ -130,24 +130,29 @@ Quicksort is efficient when N is large,
 thus a hybrid sort of Quicksort and indirect Mergesort complements to each other.
 
     $ N=100000; src/random.awk $N |
-    > Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -L 8192 -qA M -V 1
-    arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -L 8192 -qA M -V 1
-    qsort(3)       usec = 60100 call = 0     compare = 1536146 copy = 0
-    merge_sort()   usec = 62229 call = 99999 compare = 1536146 copy = 1636145
-    quick_random() usec = 58650 call = 62867 compare = 1704679 copy = 904521
-    quick_hybrid() usec = 56812 call = 99981 compare = 1547814 copy = 306777
+    > Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -L 1024 -qA M -V 1
+    arguments : -N 100000 -mrP 31,127,4095,0 -D 3 -L 1024 -qA M -V 1
+    qsort(3)       usec = 54578 call = 0     compare = 1536283 copy = 0
+    merge_sort()   usec = 62532 call = 99999 compare = 1536283 copy = 1636282
+    quick_random() usec = 56981 call = 62920 compare = 1693133 copy = 907247
+    quick_hybrid() usec = 53483 call = 99846 compare = 1604344 copy = 448759
 > [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of Quicksort called by **-q** option.  
-Indirect Mergesort is called by **-A M** option,
-when N\<=8192 by **-L** option.  
+Indirect Mergesort is called by **-A M** option.
 
-quick_hybrid() begins with Quicksort and changed to indirect Mergesort when N\<=8192.
-In quick_hybrid(),
-the median of log2 elements is chosen as a pivot,
-the number of comparisons decreases from quick_random() to nearly merge_sort(),
-and the number of copies is the least.
+quick_hybrid() begins with Quicksort and changed to indirect Mergesort when N\<=8192 by -L option.  
+The number of comparisons in quick_hybrid() is less than quick_random() and more than merge_sort().
+The number of copies in quick_hybrid() is the least.
 
-The following chart exhibits relative performance in various N.
+The following chart exhibits the relative elapsed time in various threshold to change algorithm.
+Y axis is normalized ***elapsed time* / *n*log(*n*)**,
+where the average of qsort_hole() is 1.  
+![Lopt](https://github.com/leorge/qmisort/wiki/images/Lopt.png)  
+> [Data](https://github.com/leorge/qmisort/wiki/text/Lopt).  
+
+I determined the threshold to 1024.
+
+The following chart exhibits the relative elapsed time in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where elapsed time of qsort_hole() at N=2^20=1M is 1.  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid_sort.png)  
