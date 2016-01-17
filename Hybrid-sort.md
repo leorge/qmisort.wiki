@@ -127,7 +127,7 @@ Nevertheless, the number of copies in Mergesort is reduced by
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort),
 and work-space is not large when N is small.
 Quicksort is efficient when N is large,
-thus a hybrid sort of Quicksort and indirect Mergesort complements to each other.
+thus Quicksort and indirect Mergesort are complemental to each other.
 
     $ N=100000; src/random.awk $N |
     > Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -L 1024 -qA M -V 1
@@ -138,9 +138,9 @@ thus a hybrid sort of Quicksort and indirect Mergesort complements to each other
     quick_hybrid() usec = 53483 call = 99846 compare = 1604344 copy = 448759
 > [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
 Hybrid sort of Quicksort called by **-q** option.  
-Indirect Mergesort is called by **-A M** option.
+Indirect Mergesort is called by **-A M** option when N becomes small.
 
-quick_hybrid() begins with Quicksort and changed to indirect Mergesort when N\<=8192 by -L option.  
+quick_hybrid() begins with Quicksort and changed to indirect Mergesort when N\<=1024 by -L option.  
 The number of comparisons in quick_hybrid() is less than quick_random() and more than merge_sort().
 The number of copies in quick_hybrid() is the least.
 
