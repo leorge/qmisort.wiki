@@ -158,7 +158,7 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/hybrid).  
 
-quick_hybrid() is not different from quick_random().
+quick_hybrid() is the fastest.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
