@@ -2,7 +2,7 @@ The number of comparisons in Mergesort for random data is a bit less than for th
 therefore another algorithm may be better than Mergesort for small data set.
 It is worth to examine several algorithms.  
 Mergesort is indirect sort in this project,
-thus they are compared as a indirect sort as below.
+thus they are compared in a indirect sort as below.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBTrC -V 1
     arguments : -N 24 -I mqiabLhHBTrC -V 1
