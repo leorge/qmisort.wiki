@@ -123,7 +123,7 @@ then exchanges them.
 The left pointer advanced to the element 1,
 and the right pointer is reset to point the 4th element 2.
 Next, the 3rd element 4 and the 5th element 3 are exchanged.
-Finally, the array is changed to (2, 1, 3, 2, 4, 4) from (4, 1, 4, 2, 3, 2).
+Finally, the array is changed to (2, 1, 3, 2, 4, 4).
 In insertion sort, usually a great element is a turtle and a less element is a rabbit.
 The accelerator makes some turtles to rabbits.
 
