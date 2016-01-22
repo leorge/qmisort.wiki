@@ -127,14 +127,14 @@ Finally, the array is changed to (2, 1, 3, 2, 4, 4).
 In insertion sort, usually a great element is a turtle and a less element is a rabbit.
 The accelerator makes some turtles to rabbits.
 
-The following **chart** exhibits relative performance of several algorithms,
-and examines the cut-off number ***k*** to switch from indirect hybrid Mergesort.
+The following **chart** exhibits relative elapsed time
+to examines the number ***k*** to switch from indirect hybrid Mergesort to several algorithms.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the value of merge_pointer() is 1.0 at *k*=20.  
 N is 4096 times of ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
-Mergesort divides the array to *k* elements and calls pointer sorts 2^n times.
+Mergesort divides the array to *k* elements and calls pointer sorts 2^n times as below.
 
     $ k=6; N=`echo $k*4096 | bc`; src/random.awk $N |
     > Debug/Sort -N $N -I M -l $k -y L -V 2 |
@@ -149,11 +149,11 @@ Mergesort divides the array to *k* elements and calls pointer sorts 2^n times.
 -y L : sheLL sort like **-I L**.  
 wc : linux command to print newline, word, and byte counts for each file
 
-wc tells us that the number of lines in tmp$$ is 4096,
+wc evaluate that the number of lines is 4096 in a file tmp$$,
 thus shell_sort() is called 4096 times.
-"nmemb = 6" means that every N for shell_sort() is 6.
-Therefore, the total elapsed time is the processing time of indirect Mergesort
-plus 4096 times of each algorithm.
+"nmemb = 6" means that every N in shell_sort() is 6.
+Therefore, the total elapsed time is 4096 times of each algorithm
+and the processing time of indirect Mergesort in the chart below.
 
 ![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
@@ -161,28 +161,24 @@ plus 4096 times of each algorithm.
 The line of merge_pointer exhibits the case if algorithm is not changed for small data set.
 Under of the line is better performance than merge_pointer,
 and cross point is the cut-off number to switch algorithm.  
-ai_sort(), bubble_sort() and variants of bubble_sort() are the fastest,
-and all of cross points of them are about 44.
-I choose **ai_sort**() for small data set because the number of comparisons is the least among them,
-and the cut-off number to **44**.
-I named the hybrid sort **QMI sort**
-(**Q**uicksort, indirect **M**erge sort and accelerated **I**nsertion sort).
+ai_sort(), bubble_sort() and variants of bubble_sort() are the fastest.
+
+![small](https://github.com/leorge/qmisort/wiki/images/small.png)  
+
+
+
+
 
 The following chart exhibits relative performance of QMI sort.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where elapsed time of qsort_hole() at N=2^20=1M is 1.
 
-![QMI16](https://github.com/leorge/qmisort/wiki/images/qmi16.png)  
+![qmi](https://github.com/leorge/qmisort/wiki/images/qmi.png)  
 > [merge_phybrid](https://github.com/leorge/qmisort/blob/master/merge_hybrid.c) :
 indirect hybrid Mergesort and linear insertion sort called by **-I M** option.  
 [quick_phybrid](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
 indirect hybrid Quicksort and Mergesort and linear insertion sort called by **-I Q** option.  
 > [data](https://github.com/leorge/qmisort/wiki/text/qmi).  
-
-![QMI256](https://github.com/leorge/qmisort/wiki/images/qmi256.png)  
-QMI sort is the fastest in practical element size.
-If 512 bytes/element merge_phybrid() is the fastest.  
-![QMI512](https://github.com/leorge/qmisort/wiki/images/qmi512.png)  
 
 Parallelization is the next step,
 however C language doesn't support it,
