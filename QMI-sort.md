@@ -1,8 +1,9 @@
-The number of comparisons in Mergesort for random data is a bit less than for the worst data,
-therefore another algorithm may be better than Mergesort for small data set.
-It is worth to examine several algorithms.  
+[**Editing now**]  
+For small data set,
+there may be faster algorithm than Mergesort.
+Therefore, it is worth to examine several algorithms.  
 Mergesort is indirect sort in this project,
-thus they are compared in a indirect sort as below.
+thus they should be compared in a indirect sort.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBTrC -V 1
     arguments : -N 24 -I mqiabLhHBTrC -V 1
@@ -24,7 +25,8 @@ call is loops corresponds to recursive calls.
 [merge_pointer](https://github.com/leorge/qmisort/blob/master/merge_sort.c) :
 Mergesort called by **-I m** option.  
 [quick_pmiddle](https://github.com/leorge/qmisort/blob/master/quick_middle.c) :
-Quicksort called by **-I q** option.  
+Quicksort called by **-I q** option.
+Pivot is the middle element.  
 [insert_linear](https://github.com/leorge/qmisort/blob/master/insert_sort.c) : 
 [insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 with linear search called by **-I i** option.  
@@ -32,7 +34,7 @@ ai_sort : accelerated insertion sort as below called by **-I a** option.
 insert_binary : insertion sort with binary search called by **-I b** option.  
 shell_sort : 
 [shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
-Gap size is reduced according to
+Gap size
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
 [heap_top](https://github.com/leorge/qmisort/blob/master/heap_sort.c) :
 [heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
@@ -52,10 +54,11 @@ rabbit sort and accelerated insertion sort.
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c)
 is a variant of bi-directional bubble sort (cocktail [shaker] sort),
 however this algorithm may has been already published in another name.
-There are
-[rabbits and turtles](https://en.wikipedia.org/wiki/Bubble_sort#Rabbits_and_turtles)
-in bubble sort.
-A great element iterates exchanging until a greater or equal element is found,
+In bubble sort,
+there are
+[rabbits and turtles](https://en.wikipedia.org/wiki/Bubble_sort#Rabbits_and_turtles):
+A great element iterates exchanging with lesser elements
+until a greater or equal element is found,
 thus it moves sometimes the long distance like a rabbit.
 In rabbit sort,
 a rabbit skips lesser elements until a greater or equal element is found,
@@ -80,18 +83,18 @@ The following list exhibits a sample of rabbit_sort().
                  :
     rabbit_sort(*)	usec = 32	call = 4	compare = 11	copy = 5
 The first rabbit is 1,
-and soon is changed to the 2nd element 5.
-It exchange with the 5th element 2 just before the next 5 at the last position.
+and soon it is changed to the 2nd element 5.
+It exchange with an element 2 just before the next 5 at the last position.
 Then the 2nd 5 becomes next rabbit and the search is done.
 The array becomes to (1, 2, 1, 0, 5, 5).
-Next search begins with 0 in the 4th position toward the first element.
+Next search begins with 0 toward the first element.
 The rabbit 0 is the least, thus it exchanges with the first element 1.
 And so on.  
 The numbers of calls and comparisons are reduced from bubble_sort(),
 however not so different from cocktail_sort().
 
 [Accelerated insertion sort](https://github.com/leorge/qmisort/blob/master/insert_sort.c)
-reorders an array before linear insertion sort to make the insertion sort faster.
+reorders an array before linear insertion sort to make it faster.
 The accelerator has 2 pointers to the leftmost and rightmost elements.
 2 elements are compared and exchanged if the right element is greater than the left element.
 2 pointers advance toward the last element like comb sort.
@@ -99,8 +102,7 @@ If the right pointer went over the last position,
 the position is reset to the middle of the left and last position.
 Finally, the last 2 elements are compared,
 and the greatest element goes to the last position.
-The number of comparisons is N-1,
-and the probability to exchange after comparison is 0.5; efficient enough.  
+The number of comparisons is N-1.  
 The following list exhibits behavior of the accelerator.
 
     $ src/random.awk 6 | Debug/Sort -I ia -V 2
