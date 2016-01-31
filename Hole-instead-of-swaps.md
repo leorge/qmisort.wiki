@@ -123,9 +123,9 @@ by the **Release Build** program in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the elapsed time of quick_hole() at N=2^20=1M is 1.  
 
-![hole16](https://github.com/leorge/qmisort/wiki/images/hole16.png)  
+![hole](https://github.com/leorge/qmisort/wiki/images/hole.png)  
 quick_hole() is the fastest.  
-[Data](https://github.com/leorge/qmisort/wiki/text/hole16)
+[Data](https://github.com/leorge/qmisort/wiki/text/hole)
 is average of 10 random data, sampled by the following command.  
 
     $ for i in `seq 1 10`; do echo $i; src/evaluate.sh 4 26 -fh; done
