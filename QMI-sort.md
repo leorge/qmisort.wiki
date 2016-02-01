@@ -1,9 +1,7 @@
 [**Editing now**]  
 For small data set,
-there may be faster algorithm than Mergesort.
-Therefore, it is worth to examine several algorithms.  
-Mergesort is indirect sort in this project,
-thus they should be compared in a indirect sort.
+there are faster algorithms than Mergesort in indirect sort.
+The following list exhibits some numbers of times.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBTrC -V 1
     arguments : -N 24 -I mqiabLhHBTrC -V 1
