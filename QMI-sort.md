@@ -156,13 +156,13 @@ wc evaluate that the number of lines is 4096 in a file tmp$$,
 thus shell_sort() is called 4096 times.
 "nmemb = 6" means that every N in shell_sort() is 6.
 Therefore, the total elapsed time is 4096 times of each algorithm.  
-
 The line of merge_pointer() exhibits the case if algorithm is not changed for small data set.
 Under of the line is better performance than merge_pointer().  
-The fastest lines are insert_linear() when k\<16,
+**The fastest lines** are insert_linear() when k\<16,
 ai_sort(), bubble_sort() and variants of Bubblesort when k\<42
 else quick_pmiddle().
 However, quick_pmiddle() is not so different from merge_pointer().  
+
 The following chart exhibits the relative elapsed time in various threshold to change algorithm.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the average of qsort_hole() is 1.  
@@ -170,20 +170,18 @@ where the average of qsort_hole() is 1.
 ![small](https://github.com/leorge/qmisort/wiki/images/small.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/small).  
 
+The bottom of lines are 15 for insert_linear(),
+24 for ai_sort() and rabbit_sort().
 
-
-
-
-The following chart exhibits relative performance of QMI sort.
+The following chart exhibits relative performance of hybrid Quicksort.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where elapsed time of qsort_hole() at N=2^20=1M is 1.
 
 ![qmi](https://github.com/leorge/qmisort/wiki/images/qmi.png)  
-> [merge_phybrid](https://github.com/leorge/qmisort/blob/master/merge_hybrid.c) :
-indirect hybrid Mergesort and linear insertion sort called by **-I M** option.  
-[quick_phybrid](https://github.com/leorge/qmisort/blob/master/index_sort.c) :
-indirect hybrid Quicksort and Mergesort and linear insertion sort called by **-I Q** option.  
 > [data](https://github.com/leorge/qmisort/wiki/text/qmi).  
+
+insert_linear() is the fastest.
+Therefore, I named the hybrid sort of Quicksort, Mergesort and linear Insertion sort to **QMI sort**.  
 
 Parallelization is the next step,
 however C language doesn't support it,
