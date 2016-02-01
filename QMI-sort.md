@@ -158,7 +158,7 @@ thus shell_sort() is called 4096 times.
 Therefore, the total elapsed time is 4096 times of each algorithm.  
 
 The line of merge_pointer() exhibits the case if algorithm is not changed for small data set.
-Under of the line is better performance than merge_pointer().  
+Under of the line is better performance than merge_pointer().
 **The fastest lines** are insert_linear() when k\<16,
 ai_sort(), bubble_sort() and variants of Bubblesort when k\<42
 else quick_pmiddle().
