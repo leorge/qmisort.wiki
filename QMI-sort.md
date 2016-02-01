@@ -1,4 +1,3 @@
-[**Editing now**]  
 For small data set,
 there are faster algorithms than Mergesort in indirect sort.
 The following list exhibits the numbers of comparisons:
@@ -182,7 +181,8 @@ where elapsed time of qsort_hole() at N=2^20=1M is 1.
 > [data](https://github.com/leorge/qmisort/wiki/text/qmi).  
 
 insert_linear() is the fastest.
-Therefore, I named the hybrid sort of Quicksort, Mergesort and linear Insertion sort to **QMI sort**.  
+Therefore, I named the hybrid sort of **Q**uicksort,
+indirect **M**ergesort and linear **I**nsertion sort to **QMI sort**.  
 
 Parallelization is the next step,
 however C language doesn't support it,
