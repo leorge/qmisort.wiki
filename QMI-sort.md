@@ -1,7 +1,8 @@
 [**Editing now**]  
 For small data set,
 there are faster algorithms than Mergesort in indirect sort.
-The following list exhibits some numbers of times.
+The following list exhibits the numbers of comparisons:
+Other numbers are not important.
 
     $ N=24; src/random.awk $N | Debug/Sort -N $N -I mqiabLhHBTrC -V 1
     arguments : -N 24 -I mqiabLhHBTrC -V 1
@@ -129,6 +130,10 @@ The following **chart** exhibits relative elapsed time
 to examines the number ***k*** to switch from indirect hybrid Mergesort to several algorithms.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the value of merge_pointer() is 1.0 at *k*=20.  
+![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
+> [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
+
+In the chart above,
 N is 4096 times of ***k***,
 because it is difficult to sum up short processing times exactly.
 If N=*k*\*2^n,
@@ -150,18 +155,20 @@ wc : linux command to print newline, word, and byte counts for each file
 wc evaluate that the number of lines is 4096 in a file tmp$$,
 thus shell_sort() is called 4096 times.
 "nmemb = 6" means that every N in shell_sort() is 6.
-Therefore, the total elapsed time is 4096 times of each algorithm
-and the processing time of indirect Mergesort in the chart below.
+Therefore, the total elapsed time is 4096 times of each algorithm.  
 
-![merge_hybrid](https://github.com/leorge/qmisort/wiki/images/merge_hybrid.png)  
-> [data](https://github.com/leorge/qmisort/wiki/text/merge_hybrid).
-
-The line of merge_pointer exhibits the case if algorithm is not changed for small data set.
-Under of the line is better performance than merge_pointer,
-and cross point is the cut-off number to switch algorithm.  
-ai_sort(), bubble_sort() and variants of bubble_sort() are the fastest.
+The line of merge_pointer() exhibits the case if algorithm is not changed for small data set.
+Under of the line is better performance than merge_pointer().  
+The fastest lines are insert_linear() when k\<16,
+ai_sort(), bubble_sort() and variants of Bubblesort when k\<42
+else quick_pmiddle().
+However, quick_pmiddle() is not so different from merge_pointer().  
+The following chart exhibits the relative elapsed time in various threshold to change algorithm.
+Y axis is normalized ***elapsed time* / *n*log(*n*)**,
+where the average of qsort_hole() is 1.  
 
 ![small](https://github.com/leorge/qmisort/wiki/images/small.png)  
+> [data](https://github.com/leorge/qmisort/wiki/text/small).  
 
 
 
