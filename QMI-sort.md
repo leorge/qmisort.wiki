@@ -156,6 +156,7 @@ wc evaluate that the number of lines is 4096 in a file tmp$$,
 thus shell_sort() is called 4096 times.
 "nmemb = 6" means that every N in shell_sort() is 6.
 Therefore, the total elapsed time is 4096 times of each algorithm.  
+
 The line of merge_pointer() exhibits the case if algorithm is not changed for small data set.
 Under of the line is better performance than merge_pointer().  
 **The fastest lines** are insert_linear() when k\<16,
