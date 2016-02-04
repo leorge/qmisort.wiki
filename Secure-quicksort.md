@@ -9,6 +9,9 @@ It is possible to make Quicksort secure as below.
     arguments : -N 100000 -h -V 1 data
     qsort(3)       usec = 19971    call = 0     compare = 815024     copy = 0
     Segmentation fault (core dumped)
+    $
+> quick_secure() : secure version of quick_hole() called by **-S** option.
+
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Median](https://github.com/leorge/qmisort/wiki/Median)  
