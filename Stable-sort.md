@@ -41,8 +41,7 @@ Stable Quicksort for an array of pointers.
 indirect hybrid Mergesort and linear insertion sort. Stable.  
 [Data](https://github.com/leorge/qmisort/wiki/text/stable)  
 
-QMI sort (quick_hybrid) is unstable sort.
-Thus, **merge_phybrid(\*)** is the fastest stable sort.
+**merge_phybrid(\*)** is the fastest stable sort.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)  
