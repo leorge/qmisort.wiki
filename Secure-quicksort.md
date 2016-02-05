@@ -1,5 +1,5 @@
 [**Writing now**]  
-If N is large, quick_hole() encounters stack-overflow for sorted data.  
+If N is large, quick_hole() encounters stack-overflow in the case of sorted data.  
 
     $ src/sorted.awk 12 | xargs echo   # sample of sorted data
     00 01 02 03 04 05 06 07 08 09 10 11
