@@ -165,7 +165,7 @@ However, quick_pmiddle() is not so different from merge_pointer().
 
 The following chart exhibits the relative elapsed time in various threshold to change algorithm.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where the average of qsort_hole() is 1.  
+where the average of quick_hole() is 1.  
 
 ![small](https://github.com/leorge/qmisort/wiki/images/small.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/small).  
@@ -175,7 +175,7 @@ The bottom of lines are 15 for insert_linear(),
 
 The following chart exhibits relative performance of hybrid Quicksort.
 Y axis is normalized **elapsed time / *n*log(*n*)**
-where elapsed time of qsort_hole() at N=2^20=1M is 1.
+where elapsed time of quick_hole() at N=2^20=1M is 1.
 
 ![qmi](https://github.com/leorge/qmisort/wiki/images/qmi.png)  
 > [data](https://github.com/leorge/qmisort/wiki/text/qmi).  

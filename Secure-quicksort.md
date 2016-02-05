@@ -14,5 +14,6 @@ It is possible to make Quicksort secure as below.
 
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Median](https://github.com/leorge/qmisort/wiki/Median)  
-[Next] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
+[Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
+[Next] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
+

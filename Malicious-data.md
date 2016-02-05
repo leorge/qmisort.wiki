@@ -187,4 +187,4 @@ A pivot should be chosen from random position.
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
 [Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
-[Next] : [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)
+[Next] : [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)  

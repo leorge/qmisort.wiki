@@ -29,7 +29,7 @@ The 2nd type requires an array of the following structure.
 1. Discard the array of struct
 
 The following charts exhibits relative performance in various element size and N
-where elapsed time of qsort_hole() at N=2^20=1M is 1.
+where elapsed time of quick_hole() at N=2^20=1M is 1.
 ![stable16](https://github.com/leorge/qmisort/wiki/images/stable16.png)  
 ![stable256](https://github.com/leorge/qmisort/wiki/images/stable256.png)  
 ![stable1024](https://github.com/leorge/qmisort/wiki/images/stable1024.png)  

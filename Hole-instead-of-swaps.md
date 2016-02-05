@@ -199,4 +199,4 @@ Measurement Good Practice Guide No. 11 (Issue 2)
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Next] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
+[Next] : [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-Quicksort)  

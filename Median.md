@@ -134,4 +134,5 @@ and the 3 step medians is the fastest.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)  
-[Next] : [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-Quicksort)  
+[Next] : [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)  
+

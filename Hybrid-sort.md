@@ -146,7 +146,7 @@ The number of copies in quick_hybrid() is the least.
 
 The following chart exhibits the relative elapsed time in various threshold to change algorithm.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where the average of qsort_hole() is 1.  
+where the average of quick_hole() is 1.  
 ![Lopt](https://github.com/leorge/qmisort/wiki/images/Lopt.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/Lopt).  
 
@@ -154,7 +154,7 @@ I determined the threshold to 1024.
 
 The following chart exhibits the relative elapsed time in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of qsort_hole() at N=2^20=1M is 1.  
+where elapsed time of quick_hole() at N=2^20=1M is 1.  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/hybrid).  
 

@@ -222,5 +222,6 @@ The number of calls in 3-way Quicksort would be 99.
 However, about 250 calls in quick_random() is small enough.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
-[Next] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)
+[Prev] : [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-Quicksort)  
+[Next] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
+
