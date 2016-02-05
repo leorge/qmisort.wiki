@@ -21,6 +21,16 @@ and accelerated linear
 [**I**nsertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 ([QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort))
 is the fastest in practical element size.  
+
+The following chart exhibits relative elapsed time in various N.
+Y axis is normalized **elapsed time / *n*log(*n*)** 
+where quick_hole() at N=2^20 is 1.  
+![abstract](https://github.com/leorge/qmisort//wiki/images/abstract.png)  
+> qsort : linux library qsort(3).  
+quick_hole : the simplest new Quicksort.  
+quick_hybrid : hybrid Quicksort (QMI sort).  
+[data](https://github.com/leorge/qmisort//wiki/text/abstract)  
+
 <!-- In addition, [stable Quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort) is slower
 than indirect Mergesort.  -->
 ***
