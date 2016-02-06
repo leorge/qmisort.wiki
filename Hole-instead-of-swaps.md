@@ -159,7 +159,7 @@ For example, calculate the first line of qsort(3) as below.
     mean = 461	esd = 119	 26 %
 Release Build Program runs on a console
 launched by Ctrl+Alt+F1-F6 after GUI logout
-to reduce noised of active processes.
+to reduce noises of active processes.
 Press Ctrl+Alt+F7 to return to GUI login screen.
 
 Reference :  
