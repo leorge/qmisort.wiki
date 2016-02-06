@@ -117,7 +117,7 @@ Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Pr
 
 The following chart exhibits accurate relative performance
 measured by the **Release Build** program in various N.
-**N** is the number of elements in a partition in this project.
+**N** is the number of elements in this project.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the elapsed time of quick_hole() at N=2^20=1M is 1.  
 
