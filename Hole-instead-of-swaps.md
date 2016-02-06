@@ -115,7 +115,7 @@ The number of copies in quick_hole() is about **2/3** of qsort_first()
 even though the number of calls and comparisons are not so different.
 Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Program.  
 
-The following chart exhibits accurate relative performance
+The following chart exhibits accurate elapsed time
 measured by the **Release Build** program in various N.
 **N** is the number of elements in this project.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
@@ -126,13 +126,8 @@ where the elapsed time of quick_hole() at N=2^20=1M is 1.
 
 quick_hole() is the fastest.  
 
-!!!!!!!!!!!!!!!!
-Each lines are average of 10 elapsed time in the case of random data.  
-Random data sequence consist of 2^26 elements are generated 10 times.
-!!!!!!!!!!!!!!!!
-
-
-
+Every series in the chart is the average for 10 random data sequences to reduce data dependency.  
+Each plot data is the mean of 10 elapsed time to reduce measurement error as below.  
 
 A sample output of the Release Build Program is below.  
 
@@ -141,12 +136,12 @@ A sample output of the Release Build Program is below.
     qsort(3)      usec = 358 spread = 5     1 % [373] 365 364 362 (376) 362 357 354 354 354 353 352
     qsort_first() usec = 221 spread = 0     0 % [238] (224) 222 222 221 221 221 222 221 221 221 221
 The first field is a function name.
-The 4th field is an average of the processing times of function shown in the last 12 fields.
-The First data enclosed by the square bracket is omitted from the calculation
-because it is a bit greater each time.
-Perhaps it takes a short time to load a program code into a cache memory,
+The 4th field is the average of elapsed times shown in the following continuous 12 values.
+The first value enclosed by the square bracket is omitted from the calculation
+because it is a bit larger in every time.
+Perhaps it takes a short time to load a program code into a cache memory:
 therefore the first processing time of qsort(3) is the largest.
-The largest value is omitted in the last 11 fields
+The largest value is omitted in the 11 remained values
 because it may be sometimes huge in probability,
 and the value is enclosed in parentheses.
 The 7th field is a estimated standard deviation (Stdev) in percentage:
