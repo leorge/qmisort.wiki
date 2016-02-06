@@ -157,31 +157,6 @@ For example, calculate the first line of qsort(3) as below.
 
     $ src/esd.awk 595 593 590 593 476 354 353 353 352 352
     mean = 461	esd = 119	 26 %
-The processing time is the difference of time-stamps gotten by **gettimeofday(3)**.
-There is another way to get the processing time by **getrusage(3)**
-which obtain user CPU time as below.
-<!-- Executable program is compiled with a symbol RUSAGE -->
-    $ N=100000;  src/random.awk $N | Release/Sort -N $N 
-    getrusage() : 54671 - 6636 = 48035
-    getrusage() : 92003 - 54671 = 37332
-    getrusage() : 129119 - 92003 = 37116
-    getrusage() : 165865 - 129119 = 36746
-    getrusage() : 202106 - 165865 = 36241
-    getrusage() : 239479 - 202106 = 37373
-    getrusage() : 276448 - 239479 = 36969
-    getrusage() : 312805 - 276448 = 36357
-    getrusage() : 349072 - 312805 = 36267
-    getrusage() : 385775 - 349072 = 36703
-    getrusage() : 422248 - 385775 = 36473
-    getrusage() : 459343 - 422248 = 37095
-    qsort(3) usec = 36569 spread = 326 1 % [43948] 36909 36620 36642 36130 (37333) 36920 36264 36183 36540 36413 37067
-    $ src/esd.awk 37332 37116 36746 36241 36969 36357 36267 36703 36473 37095
-    mean = 36730	esd = 389	  1 %
-All of the elapsed user CPU time is larger than that of time-stamp.
-This result is unexpected because the difference of time-stamps contains system CPU time
-and a pair of gettimeofday() is outside of a pair of getrusage().
-However it is difficult to measure CPU time **exactly**.
-In this project, elapsed time is the difference of time-stamps.  
 Release Build Program runs on a console
 launched by Ctrl+Alt+F1-F6 after GUI logout
 to reduce active processes.
