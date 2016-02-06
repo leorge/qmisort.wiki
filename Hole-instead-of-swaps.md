@@ -145,7 +145,7 @@ The largest value enclosed in parentheses is also omitted
 because it may be sometimes huge in probability.
 Thus the mean is the average of 10 elapsed times.  
 The 7th field is a estimated standard deviation (Stdev),
-and the 9th filed is the percentage:
+and the 8th filed is the percentage:
 Stdev / mean * 100.
 
     Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))    (i=1,2,..,n)
