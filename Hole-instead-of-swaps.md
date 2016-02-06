@@ -116,23 +116,23 @@ even though the number of calls and comparisons are not so different.
 Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Program.  
 
 The following chart exhibits accurate relative performance
-by the **Release Build** program in various N.
+measured by the **Release Build** program in various N.
 **N** is the number of elements in a partition in this project.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the elapsed time of quick_hole() at N=2^20=1M is 1.  
 
 ![hole](https://github.com/leorge/qmisort/wiki/images/hole.png)  
+> [Data](https://github.com/leorge/qmisort/wiki/text/hole)
+
+Each lines are average of 10 elapsed time in the case of random data.  
+Random data sequence consist of 2^26 elements are generated 10 times.
+
+
+
+
+
 quick_hole() is the fastest.  
-[Data](https://github.com/leorge/qmisort/wiki/text/hole)
-is average of 10 random data, sampled by the following command.  
 
-    $ for i in `seq 1 10`; do echo $i; src/evaluate.sh 4 26 -fh; done
-
-[evaluate.sh](https://github.com/leorge/qmisort/blob/master/evaluate.sh)
-is a shell script that generates a random data file and
-launches the Release Build Program in various size of element and various N.
-In this case, size is 2^4 to 2^4 (=16),
-and N is 2^12 to 2^26.  
 A sample output of the Release Build Program is below.  
 
     $ N=1000; src/random.awk $N | Release/Sort -N $N -f
