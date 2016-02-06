@@ -124,14 +124,15 @@ where the elapsed time of quick_hole() at N=2^20=1M is 1.
 ![hole](https://github.com/leorge/qmisort/wiki/images/hole.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/hole)
 
+quick_hole() is the fastest.  
+
+!!!!!!!!!!!!!!!!
 Each lines are average of 10 elapsed time in the case of random data.  
 Random data sequence consist of 2^26 elements are generated 10 times.
+!!!!!!!!!!!!!!!!
 
 
 
-
-
-quick_hole() is the fastest.  
 
 A sample output of the Release Build Program is below.  
 
