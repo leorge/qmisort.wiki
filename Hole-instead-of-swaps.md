@@ -115,7 +115,7 @@ The number of copies in quick_hole() is about **2/3** of qsort_first()
 even though the number of calls and comparisons are not so different.
 Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Program.  
 
-The following chart exhibits accurate elapsed time
+The following chart exhibits accurate relative elapsed time
 measured by the **Release Build** program in various N.
 **N** is the number of elements in this project.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
@@ -127,28 +127,30 @@ where the elapsed time of quick_hole() at N=2^20=1M is 1.
 quick_hole() is the fastest.  
 
 Every series in the chart is the average for 10 random data sequences to reduce data dependency.  
-Each plot data is the mean of 10 elapsed time to reduce measurement error as below.  
+Each data is the mean of 10 elapsed time to reduce measurement error as below.  
 
-A sample output of the Release Build Program is below.  
+The following list is a sample output of the Release Build Program.  
 
     $ N=1000; src/random.awk $N | Release/Sort -N $N -f
     qsort(3)      usec = 461 spread = 119  26 % [1467] (599) 595 593 590 593 476 354 353 353 352 352
     qsort(3)      usec = 358 spread = 5     1 % [373] 365 364 362 (376) 362 357 354 354 354 353 352
     qsort_first() usec = 221 spread = 0     0 % [238] (224) 222 222 221 221 221 222 221 221 221 221
-The first field is a function name.
-The 4th field is the average of elapsed times shown in the following continuous 12 values.
-The first value enclosed by the square bracket is omitted from the calculation
+The first field is a function name.  
+The 4th field is the mean of elapsed times in the following continuous 12 values.
+The first value enclosed by the square bracket is omitted from calculation
 because it is a bit larger in every time.
 Perhaps it takes a short time to load a program code into a cache memory:
-therefore the first processing time of qsort(3) is the largest.
-The largest value is omitted in the 11 remained values
-because it may be sometimes huge in probability,
-and the value is enclosed in parentheses.
-The 7th field is a estimated standard deviation (Stdev) in percentage:
+therefore the first value in qsort(3) is the largest.
+The largest value enclosed in parentheses is also omitted
+because it may be sometimes huge in probability.
+Thus the mean is the average of 10 elapsed times.  
+The 7th field is a estimated standard deviation (Stdev),
+and the 9th filed is the percentage:
 Stdev / mean * 100.
 
     Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))    (i=1,2,..,n)
-Each function repeats test until stdev becomes less than 3%: Stdev / mean < 0.025.  
+Each function repeats test until stdev becomes less than 3%: Stdev / mean < 0.025.
+<!-- Thus a plot data is measured 120 times at least.  -->
 Stdev can be examined in another way by an awk script
 [esd.awk](https://github.com/leorge/qmisort/blob/master/esd.awk).
 For example, calculate the first line of qsort(3) as below.
