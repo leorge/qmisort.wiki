@@ -97,7 +97,7 @@ implemented improved pseudo code above called by **-r** option, pivot is a rando
 The number of calls is 1,
 thus a issue of the same data is solved.
 
-Note that the outer loop stops at an equal element, but inner loop doesn't stop.
+Note that the outer loop stops at an equal element, but inner loop doesn't stop.  
 If the outer loop watches continuous equal elements like the inner loop,
 and input array is **zigzag**(n, 1, n, 1, ..., n, 1) data,
 [time complexity](https://en.wikipedia.org/wiki/Time_complexity)
@@ -112,7 +112,7 @@ the outer loop stops at the first element,
 and the inner loop reaches to the second element and sets eq to lo+1,
 then partition() returns lo and lo+1.
 Thus, the second recursive call is Quicksort(a, lo+2, hi):
-number of element decreases 2.
+number of element decreases 2.  
 I found **asymmetric loop** to solve this issue.
 When a pivot is 1, behavior is same to above.
 However when a pivot is n,
