@@ -1,5 +1,5 @@
 [**Writing now**]  
-If N is large, quick_hole() encounters stack-overflow in the case of sorted data.  
+If N is large, quick_hole() encounters stack overflow in the case of sorted data.  
 
     $ src/sorted.awk 12 | xargs echo   # sample of sorted data
     00 01 02 03 04 05 06 07 08 09 10 11
@@ -32,6 +32,7 @@ However, it is possible to prevent from stack-overflow.
 
 The difference between quick_hole() and quick_secure() is small.  
 [**coffee time now**]  
+The stack overflow does not occur even if quick_hole() input malicious data.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
