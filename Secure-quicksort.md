@@ -19,7 +19,9 @@ print a sequence of numbers [0, N).
 
 The number of calls is N-1
 because the largest element is chosen as a pivot,
-thus N is decreased one in every recursive call while N\>1.  
+thus N is decreased one in every recursive call while N\>1.
+Parameters are passed via stack area to a function.
+Thus too deep recursive call exceeds the limit of stack size.  
 However, it is possible to prevent from stack-overflow.  
 
     $ N=100000; src/sorted.awk $N | Debug/Sort -N $N -SV 1
