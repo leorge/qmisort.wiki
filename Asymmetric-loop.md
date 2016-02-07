@@ -221,7 +221,7 @@ Shuffled 3 data :
 The number of calls in 3-way Quicksort would be 99.
 However, about 250 calls in quick_random() is small enough.  
 
-A issue of repeated data is solved.  
+The issue of repeated data is solved.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-Quicksort)  
