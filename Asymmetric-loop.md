@@ -94,7 +94,8 @@ awk script to generate same data.
 [quick_random()](https://github.com/leorge/qmisort/blob/master/quick_random.c) :
 implemented improved pseudo code above called by **-r** option, pivot is a random element.  
 
-The number of calls is 1 and the number of comparisons is N-1 in quick_random().
+The number of calls is 1,
+thus a issue of the same data is solved.
 
 Note that the outer loop stops at an equal element, but inner loop doesn't stop.
 If the outer loop watches continuous equal elements like the inner loop,
