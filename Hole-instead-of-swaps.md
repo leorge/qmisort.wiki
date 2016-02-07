@@ -126,8 +126,9 @@ where the elapsed time of quick_hole() at N=2^20=1M is 1.
 
 quick_hole() is the fastest.  
 
-Every series in the chart is the average for 10 random sequences to reduce data dependency.  
-Each data is the mean of 10 elapsed time to reduce measurement error as below.  
+A series in the chart is the average for 10 random sequences to reduce data dependency.  
+Every data for a sequence is the mean of 10 elapsed time to reduce measurement error as below.
+Therefore any plot is measured 100 times at least.
 
 The following list is a sample output of the Release Build Program.  
 
