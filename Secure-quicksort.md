@@ -17,7 +17,7 @@ If N is large, quick_hole() encounters stack-overflow in the case of sorted data
 > [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
 print a sequence of numbers [0, N).  
 
-The number of calls is N-1
+The number of calls is N-1 as above
 because the largest element is chosen as a pivot,
 thus N is decreased one in every recursive call while N\>1.
 Parameters are passed via stack area to a function.
