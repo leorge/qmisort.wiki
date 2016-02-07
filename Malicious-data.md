@@ -8,8 +8,6 @@ Therefore, amount of comparisons is about (N^2)/2 times.
 Quadratic time complexity is represented as *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
-    $ src/sorted.awk 12 | xargs echo   # sample of sorted data
-    00 01 02 03 04 05 06 07 08 09 10 11
     $ for N in 1000 2000 3000; do src/sorted.awk $N |
     > Debug/Sort -N $N -fhV 1; done
     arguments : -N 1000 -fhV 1
