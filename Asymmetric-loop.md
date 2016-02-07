@@ -145,7 +145,7 @@ The following command exhibits the number of calls for zigzag data.
 awk : pattern scanning and processing language in lunux.
 
 The followings are several samples of repeated data.
-All of quick_random() is efficient.  
+quick_random() is efficient because the number of calls are very small.  
 
     $ N=10000; for a in n111 n11n n1nn nn11 nn1n nnn1; do
     > echo "";  echo "$a.awk : `src/$a.awk 12`" | xargs echo
@@ -153,40 +153,39 @@ All of quick_random() is efficient.
 
     n111.awk : 12 01 01 01 01 01 01 01 01 01 01 01
     arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
-    qsort(3)       usec = 2797    call = 0   compare = 74594 copy = 0
-    quick_hole()   usec = 707957  call = 9999     compare = 49995000  copy = 19999
-    quick_random() usec = 142     call = 1   compare = 9999  copy = 4
+    qsort(3)       usec = 2194   call = 0    compare = 74594    copy = 0
+    quick_hole()   usec = 715742 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 179    call = 1    compare = 9999     copy = 4
     
     n11n.awk : 12 01 01 01 01 01 01 01 01 01 01 12
     arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
-    qsort(3)       usec = 3954    call = 0   compare = 74594 copy = 0
-    quick_hole()   usec = 735869  call = 9999     compare = 49995000  copy = 19999
-    quick_random() usec = 466     call = 9   compare = 25726 copy = 37
+    qsort(3)       usec = 2224   call = 0    compare = 74594    copy = 0
+    quick_hole()   usec = 754081 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 240    call = 7    compare = 13132    copy = 29
     
     n1nn.awk : 12 01 12 12 12 12 12 12 12 12 12 12
     arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
-    qsort(3)       usec = 2545    call = 0   compare = 64608 copy = 0
-    quick_hole()   usec = 733604  call = 9999     compare = 49995000  copy = 19999
-    quick_random() usec = 352     call = 2   compare = 19996 copy = 9
+    qsort(3)       usec = 3103   call = 0    compare = 64608    copy = 0
+    quick_hole()   usec = 740593 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 441    call = 2    compare = 19996    copy = 9
     
     nn11.awk : 12 12 12 12 12 12 01 01 01 01 01 01
     arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
-    qsort(3)       usec = 3078    call = 0   compare = 64608 copy = 0
-    quick_hole()   usec = 731397  call = 9999     compare = 49995000  copy = 24998
-    quick_random() usec = 458     call = 3   compare = 19996 copy = 10009
+    qsort(3)       usec = 1972   call = 0    compare = 64608    copy = 0
+    quick_hole()   usec = 772866 call = 9999 compare = 49995000 copy = 24998
+    quick_random() usec = 513    call = 3    compare = 19996    copy = 10009
     
     nn1n.awk : 12 12 12 12 12 12 12 12 12 12 01 12
     arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
-    qsort(3)       usec = 2509    call = 0   compare = 64621 copy = 0
-    quick_hole()   usec = 721478  call = 9999     compare = 49995000  copy = 19999
-    quick_random() usec = 179     call = 2   compare = 10000 copy = 10
+    qsort(3)       usec = 3177   call = 0    compare = 64621    copy = 0
+    quick_hole()   usec = 739272 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 170    call = 2    compare = 10000    copy = 10
     
     nnn1.awk : 12 12 12 12 12 12 12 12 12 12 12 01
     arguments : -N 10000 -hrP 10000 -D 10000 -l 1 -V 1
-    qsort(3)       usec = 1703    call = 0   compare = 64621 copy = 0
-    quick_hole()   usec = 736824  call = 9999     compare = 49995000  copy = 19999
-    quick_random() usec = 311     call = 2   compare = 17330 copy = 10
-
+    qsort(3)       usec = 2502   call = 0    compare = 64621    copy = 0
+    quick_hole()   usec = 759903 call = 9999 compare = 49995000 copy = 19999
+    quick_random() usec = 262    call = 2    compare = 16702    copy = 10
 Shuffled half & half data :  
 
     $ N=10000; src/nn11.awk $N | shuf | Debug/Sort -N $N -hrP $N -D $N -V 1
@@ -221,6 +220,8 @@ Shuffled 3 data :
 
 The number of calls in 3-way Quicksort would be 99.
 However, about 250 calls in quick_random() is small enough.  
+
+A issue of repeated data is solved.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-Quicksort)  
