@@ -29,9 +29,7 @@ Quadratic time complexity is represented as *O*(*n*^2) in
     qsort(3)      usec = 1052  call = 0    compare = 18076   copy = 0
     qsort_first() usec = 70917 call = 2999 compare = 4502998 copy = 4500
     quick_hole()  usec = 61432 call = 2999 compare = 4498500 copy = 7498
-> [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
-print a sequence of numbers (0..$N-1).  
-[reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
+> [reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
 print a sequence of numbers in reverse order($N-1..0).  
 
 The number of comparisons in quick_hole() is exactly (N-1)+(N-2)+...+1=N(N-1)/2.  
