@@ -22,8 +22,8 @@ developed by Vladimir Yaroslavskiy is a variant of 3 partitioning.
 called by **-j** opiton.
 
 dual_pivot() is a hybrid sort of dual pivot Quicksort, single pivot Quicksort and insertion sort.
-Thus, the number of calls is very small.
-However the number of copies is large.
+The number of calls is very small,
+but the number of copies is large.
 
 The following chart exhibits the relative performances of dual_pivot().
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
