@@ -1,4 +1,4 @@
-There are many malicious data sequence that make time complexity quadratic.
+There are many malicious data sequence that make time complexity of Quicksort quadratic.
 Time complexity of both qsort_first() and quick_hole() are quadratic
 for sorted data or in reverse order,
 because the largest or least element is chosen as a pivot every time,
