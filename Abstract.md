@@ -31,7 +31,7 @@ where quick_hole() at N=2^20 is 1.
 > qsort : linux library qsort(3).  
 qsort_med3 : conventional Quicksort. Pivot is the median of 3 elemnets.  
 quick_hole : the simplest new Quicksort.  
-quick_random : new Quicksort. Pivot is the median of several elements.
+quick_random : new Quicksort. Pivot is the median of several elements.  
 quick_hybrid : hybrid Quicksort (QMI sort).  
 [data](https://github.com/leorge/qmisort//wiki/text/abstract)  
 
