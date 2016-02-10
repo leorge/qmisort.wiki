@@ -74,7 +74,7 @@ The following code is improved pseudo code.
         RETURN hole, eq < 0 ? hole : eq
 This pseudo code divide a partition to 3 sub-partitions;
 less, equal, and greater **or equal** elements.  
-For the **same** data, outer loop stops at the first element,
+In the case of **same** data, outer loop stops at the first element,
 then a hole moves to lo.
 In inner loop, eq stays at the initial hi,
 and hi reaches to lo: the hole doesn't move.
