@@ -35,7 +35,7 @@ where the elapsed time of quick_hole() at N=2^20=1M is 1.
 Dual pivot Quicksort is the slowest,
 however it is used in
 [Java 7](http://sourceforge.net/projects/jdk7src/)
-to sort primitives because the copy and comparison are very fast for simple numeric array.
+to sort primitives because the copy and comparison are very fast in the case of simple numeric array.
 
 I devised another way to solve the issue.
 **Exclusion of continuous equal elements** in partitioning is easy and effective enough,
