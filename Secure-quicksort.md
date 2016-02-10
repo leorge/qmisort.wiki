@@ -22,7 +22,7 @@ because the largest element is chosen as a pivot,
 thus N is decreased by one in every recursive call while N\>1.
 Parameters are passed via stack area to a function.
 Thus too deep recursive call exceeds the limit of stack size.  
-However, it is possible to prevent from stack-overflow.  
+However, it is possible to prevent from stack-overflow as below.  
 
     $ N=100000; src/sorted.awk $N | Debug/Sort -N $N -SV 1
     arguments : -N 100000 -SV 1 data
@@ -32,7 +32,6 @@ However, it is possible to prevent from stack-overflow.
 
 The difference between quick_hole() and quick_secure() is small.  
 [**coffee time now**]  
-The stack overflow does not occur even if quick_hole() input malicious data.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
