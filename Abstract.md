@@ -8,7 +8,7 @@ reduces the number of copies about 1/3,
 then the simplest new Quicksort become faster than the linux library qsort(3).
 The issue of repeated elements is solved by 
 [asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
-and excluding continuous equal elements in partitioning.
+and exclusion of continuous equal elements from sub-partitions.
 [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)
 of pivot avoids other
 [malicious input](https://github.com/leorge/qmisort/wiki/Malicious-input) data.
