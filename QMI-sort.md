@@ -173,7 +173,7 @@ where the average of quick_hole() is 1.
 The bottom of lines are 15 for insert_linear(),
 24 for ai_sort() and rabbit_sort().
 
-The following chart exhibits relative performance of hybrid Quicksort.
+The following chart exhibits relative performance of hybrid quicksort.
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where elapsed time of quick_hole() at N=2^20=1M is 1.
 
