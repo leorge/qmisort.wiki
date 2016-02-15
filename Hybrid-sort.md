@@ -21,15 +21,15 @@ The following table exhibits the rate of division in partitioning.
     13                            1                               
 While N is large, the rate gathers to the center by the choice of median.
 However, when N becomes small, the rate spreads.  
-I suggest to switch algorithm from Quicksort to **indirect
-[Mergesort](https://en.wikipedia.org/wiki/Merge_sort)**
+I suggest to switch algorithm from quicksort to **indirect
+[mergesort](https://en.wikipedia.org/wiki/Merge_sort)**
 when N becomes small.
-Mergesort takes 2 **advantages** over Quicksort:
-The number of comparison is less than Quicksort,
+Mergesort takes 2 **advantages** over quicksort:
+The number of comparison is less than quicksort,
 and the fall of performance against the worst data is small.
-On the contrary, Mergesort takes 2 **disadvantages** over Quicksort:
+On the contrary, Mergesort takes 2 **disadvantages** over quicksort:
 The number of copies is more than quicksort,
-and simple Mergesort requires more memory than Quicksort.
+and simple Mergesort requires more memory than quicksort.
 However, these disadvantages are reduced by indirect Mergesort when N is small.
 
 Simple Mergesort divides an array to 2 half sub-arrays recursively until a sub-array contains 1 element,
@@ -118,16 +118,16 @@ The number of comparison in merge_sort() is about 10% less than in quick_random(
 However the number of copies in merge_sort() is more than in quick_random(),
 because it is greater than the number of comparison in Mergesort,
 thus it is not so different from the number of comparisons in quick_random().
-On the contrary in Quicksort,
+On the contrary in quicksort,
 the probability of copy after comparison is 0.5.
-Therefore the number of copies in Mergesort is about 2 times of it in Quicksort.  
-This is the reason why Quicksort is faster than Mergesort usually.
+Therefore the number of copies in Mergesort is about 2 times of it in quicksort.  
+This is the reason why quicksort is faster than Mergesort usually.
 
 Nevertheless, the number of copies in Mergesort is reduced by
 [indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort),
 and work-space is not large when N is small.
 Quicksort is efficient when N is large,
-thus Quicksort and indirect Mergesort are complemental to each other.
+thus quicksort and indirect mergesort are complemental to each other.
 
     $ N=100000; src/random.awk $N |
     > Debug/Sort -N $N -mrP 31,127,4095,0 -D 3 -L 1024 -qA M -V 1
@@ -137,10 +137,10 @@ thus Quicksort and indirect Mergesort are complemental to each other.
     quick_random() usec = 56981 call = 62920 compare = 1693133 copy = 907247
     quick_hybrid() usec = 53483 call = 99846 compare = 1604344 copy = 448759
 > [quick_hybrid](https://github.com/leorge/qmisort/blob/master/quick_hybrid.c) : 
-Hybrid sort of Quicksort called by **-q** option.  
+Hybrid sort of quicksort called by **-q** option.  
 Indirect Mergesort is called by **-A M** option when N becomes small.
 
-quick_hybrid() begins with Quicksort and changed to indirect Mergesort when N\<=1024 by -L option.  
+quick_hybrid() begins with quicksort and changed to indirect Mergesort when N\<=1024 by -L option.  
 The number of comparisons in quick_hybrid() is less than quick_random() and more than merge_sort().
 The number of copies in quick_hybrid() is the least.
 
