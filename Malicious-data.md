@@ -1,4 +1,4 @@
-There are many malicious data sequence that make time complexity of Quicksort quadratic.
+There are many malicious data sequence that make time complexity of quicksort quadratic.
 Time complexity of both qsort_first() and quick_hole() are quadratic
 for sorted data or in reverse order,
 because the largest or least element is chosen as a pivot every time,
@@ -47,10 +47,10 @@ For example, middle, median-of-3, random etc.
     quick_hole()   usec = 57965 call = 2999 compare = 4498500 copy = 5998
     quick_random() usec = 631   call = 1857 compare = 32665   copy = 6713
 > [qsort_middle()](https://github.com/leorge/qmisort/blob/master/qsort_middle.c) :
-Conventional Quicksort using swaps called by **-d** option.
+Conventional quicksort using swaps called by **-d** option.
 Pivot is the middle element.  
 [qsort_med3()](https://github.com/leorge/qmisort/blob/master/qsort_med3.c) :
-Conventional Quicksort using swaps called by **-3** option.
+Conventional quicksort using swaps called by **-3** option.
 Pivot is the median of the first, middle and last elements.  
 
 The number of comparisons are reduced in qsort_middle(), qsort_med3() and quick_random().
@@ -88,7 +88,7 @@ the number of comparisons is about **(N^2)/2m** in the worst case.
 This data sequence is the worst case for quick_hole().
 
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
-is inefficient for most Quicksort algorithms.
+is inefficient for most quicksort algorithms.
 
     $ src/valley.awk 16 | xargs echo   # sample
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
@@ -114,7 +114,7 @@ it may be possible to make a killer data to generate the worst data sequence.
 
 For example,
 [QuickX.java](http://algs4.cs.princeton.edu/23quicksort/QuickX.java)
-is an optimized version of Quicksort
+is an optimized version of quicksort
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
