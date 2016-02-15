@@ -23,7 +23,7 @@ of them is more faster.
 When N is very small, linear insertion sort is the fastest.
 Thus a hybrid sort of **Q**uicksort and indirect **M**erge sort and linear **I**nsertion sort
 ([QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort))
-is the fastest in practical element sizes.  
+is the fastest in practical element size.  
 
 The following chart exhibits relative elapsed time in various number of elements **N**.
 Y axis is normalized **elapsed time / *n*log(*n*)** 
