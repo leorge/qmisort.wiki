@@ -224,6 +224,6 @@ However, about 250 calls in quick_random() is small enough.
 The issue of repeated data is solved.  
 ***
 [up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Prev] : [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-Quicksort)  
+[Prev] : [Secure quicksort](https://github.com/leorge/qmisort/wiki/Secure-Quicksort)  
 [Next] : [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)  
 
