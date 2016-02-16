@@ -1,7 +1,7 @@
 I improved
-[Quicksort](https://en.wikipedia.org/wiki/Quicksort) fast and
+[Quicksort](https://en.wikipedia.org/wiki/Quicksort)
 [secure](https://github.com/leorge/qmisort/wiki/Secure-quicksort)
-in C language.  
+and faster in C language.  
 
 [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
 reduces the number of copies about 1/3,
