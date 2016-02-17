@@ -17,7 +17,7 @@ The [median](https://github.com/leorge/qmisort/wiki/Median)
 of several elements make quicksort faster than the simplest new quicksort.
 Quicksort and
 [indirect](https://github.com/leorge/qmisort/wiki/Indirect-sort)
-Mergesort are complemental to each other, thus a
+Mergesort are complementary to each other, thus a
 [hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
 of them is more faster.
 When N is very small, linear insertion sort is the fastest,
