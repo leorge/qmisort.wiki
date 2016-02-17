@@ -7,7 +7,7 @@ and faster in C language.
 instead of swaps reduces the number of copies about 1/3,
 then the simplest new quicksort is faster than the linux library qsort(3).
 An issue of repeated elements is solved by 
-[asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
+[asymmetric loops](https://github.com/leorge/qmisort/wiki/Asymmetric-loops)
 and exclusion of continuous equal elements from sub-partitions.
 [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)
 of pivot avoids other
