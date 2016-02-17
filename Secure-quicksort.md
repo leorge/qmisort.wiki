@@ -35,5 +35,4 @@ The difference between quick_hole() and quick_secure() is small.
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
 [Prev] : [Pivot hole](https://github.com/leorge/qmisort/wiki/Pivot-hole)  
-[Next] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
-
+[Next] : [Asymmetric loops](https://github.com/leorge/qmisort/wiki/Asymmetric-loops)  
