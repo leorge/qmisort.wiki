@@ -5,23 +5,23 @@ and faster in C language.
 
 [Pivot hole](https://github.com/leorge/qmisort/wiki/Pivot-hole)
 instead of swaps reduces the number of copies about 1/3,
-then the simplest new quicksort become faster than the linux library qsort(3).
+then the simplest new quicksort is faster than the linux library qsort(3).
 The issue of repeated elements is solved by 
 [asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
 and exclusion of continuous equal elements from sub-partitions.
 [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)
 of pivot avoids other
 [malicious input](https://github.com/leorge/qmisort/wiki/Malicious-input) data.
-The randomization is limited by the depth of recursion to reduce the cost.
+Tandomization is limited by the depth of recursion to reduce the cost.
 The [median](https://github.com/leorge/qmisort/wiki/Median)
-of several elements make quicksort faster than the simplest new quicksort because of efficiency.
+of several elements make quicksort faster than the simplest new quicksort.
 Quicksort and
 [indirect](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 Mergesort are complemental to each other, thus a
 [hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
 of them is more faster.
-When N is very small, linear insertion sort is the fastest.
-Thus a hybrid sort of **Q**uicksort and indirect **M**erge sort and linear **I**nsertion sort
+When N is very small, linear insertion sort is the fastest,
+thus a hybrid sort of **Q**uicksort and indirect **M**ergesort and linear **I**nsertion sort
 ([QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort))
 is the fastest in practical element size.  
 
