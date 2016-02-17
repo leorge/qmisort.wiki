@@ -41,4 +41,4 @@ QMI_sort : QMI sort.
 than indirect Mergesort.  -->
 ***
 [Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Next] : [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)  
+[Next] : [Pivot hole](https://github.com/leorge/qmisort/wiki/Pivot-hole)  
