@@ -182,5 +182,5 @@ for java.util.Arrays.sort() which sorts primitives in Java 7.
 A pivot should be chosen from random position.  
 ***
 [up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)  
+[Prev] : [Asymmetric loops](https://github.com/leorge/qmisort/wiki/Asymmetric-loops)  
 [Next] : [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)  
