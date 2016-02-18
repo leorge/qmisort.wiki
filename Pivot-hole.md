@@ -44,7 +44,7 @@ Behavior of the simplest new quicksort is below.
     A, B, (C, D)      Restore the pivot C.
     A, B, C, (D)      Divide the partition (C, D) to C and (D).
     A, B, C, D        (D) has only 1 element.
-The number of copies is decreased to 7.  
+The number of copies is reduced to 7.  
 
 The simplest pseudo code is below.
 
@@ -104,7 +104,7 @@ by [Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
 [quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
 Implemented pseudo code above,
 called by **-h** option.  
--V 1 : Tracing level in Debug program.
+-V 1 : Tracing level in Debug build program.
 
 In this project,
 tabs are converted to spaces,
