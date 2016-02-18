@@ -21,7 +21,7 @@ When an element moved away,
 the position is regarded as a empty hole
 like a positive hole in the electric current.
 A greater or lesser element moves to a hole alternately,
-then the hole appears moving.
+then the hole appears moving to search a pivot.
 The first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.
 Then a partition is divided into 3 partitions;
