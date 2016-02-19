@@ -153,7 +153,7 @@ Stdev / mean * 100.
     Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))    (i=1,2,..,n)
 Each function repeats test until stdev becomes less than 3%: Stdev / mean < 0.025.
 <!-- Thus a plot data is measured 120 times at least.  -->
-Stdev can be examined in another way by an awk script
+Stdev can be examined by an awk script
 [esd.awk](https://github.com/leorge/qmisort/blob/master/esd.awk).
 For example, calculate the first line of qsort(3) as below.
 
