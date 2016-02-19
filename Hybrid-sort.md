@@ -154,7 +154,7 @@ I determined the threshold to 1024.
 
 The following chart exhibits the relative elapsed time in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where elapsed time of quick_hole() at N=2^20=1M is 1.  
+where the value of quick_hole() at N=2^20=1M is 1.  
 ![QMsort](https://github.com/leorge/qmisort/wiki/images/hybrid.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/hybrid).  
 

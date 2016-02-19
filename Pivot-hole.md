@@ -120,7 +120,7 @@ Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Pr
 The following chart exhibits accurate relative elapsed time
 measured by the **Release Build** program in various N.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
-where the elapsed time of quick_hole() at N=2^20=1M is 1.  
+where the value of quick_hole() at N=2^20=1M is 1.  
 
 ![hole](https://github.com/leorge/qmisort/wiki/images/hole.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/hole)
