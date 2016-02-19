@@ -73,7 +73,7 @@ A test program is written in
 [**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
-Eclipse generates 2 executable programs; Debug Build and Release Build.  
+Eclipse generates 2 executable programs, Debug Build and Release Build.  
 The following list is a sample of terminal console operation with the Debug Build Program. 
 
     $ src/random.awk 15 | xargs echo  # Sample of random data
