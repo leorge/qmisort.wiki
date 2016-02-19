@@ -84,7 +84,7 @@ The following list is a sample of terminal console operation with the Debug Buil
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
     quick_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
 > src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
-: awk script in the src sub-directory to generate a random data.  
+: awk script in the src sub-directory to generate random data.  
 xargs : linux command to build and execute command lines from standard input  
 echo : linux command to display a line of text  
 Debug/Sort : Test program of the **Debug Build**.
@@ -106,10 +106,12 @@ Implemented pseudo code above,
 called by **-h** option.  
 -V 1 : Tracing level in Debug build program.
 
+Note :
 In this project,
-tabs are converted to spaces,
-name of functions **qsort_xxx** is a conventional quicksort using swaps,
-and **quick_xxx** is a new quicksort using a hole.  
+tabs are converted to spaces.
+Name of functions **qsort_xxx** is a conventional quicksort using swaps,
+and **quick_xxx** is a new quicksort using a hole.
+**N** is the number of elements.  
 
 The number of copies in quick_hole() is about **2/3** of qsort_first()
 even though the number of calls and comparisons are not so different.
@@ -117,7 +119,6 @@ Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Pr
 
 The following chart exhibits accurate relative elapsed time
 measured by the **Release Build** program in various N.
-**N** is the number of elements in this project.
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the elapsed time of quick_hole() at N=2^20=1M is 1.  
 
