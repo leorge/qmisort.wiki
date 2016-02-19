@@ -27,7 +27,7 @@ is the fastest in practical element size.
 
 The following chart exhibits relative elapsed time in various number of elements **N**.
 Y axis is normalized **elapsed time / *n*log(*n*)** 
-where quick_hole() at N=2^20 is 1.  
+where the value of quick_hole() at N=2^20 is 1.  
 ![abstract](https://github.com/leorge/qmisort//wiki/images/abstract.png)  
 > qsort : linux library qsort(3).  
 qsort_med3 : conventional quicksort. Pivot is the median of 3 elemnets.  
