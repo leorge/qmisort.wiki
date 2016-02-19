@@ -74,7 +74,8 @@ A test program is written in
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
 Eclipse generates 2 executable programs, Debug Build and Release Build.  
-The following list is a sample of terminal console operation with the Debug Build Program. 
+The following list is a sample of terminal console operation
+with the Debug Build Program to evaluate the number of times. 
 
     $ src/random.awk 15 | xargs echo  # Sample of random data
     07 01 10 14 14 05 12 01 09 00 06 13 11 08 09
@@ -87,7 +88,7 @@ The following list is a sample of terminal console operation with the Debug Buil
 : awk script in the src sub-directory to generate random data.  
 xargs : linux command to build and execute command lines from standard input  
 echo : linux command to display a line of text  
-Debug/Sort : Test program of the **Debug Build**.
+Debug/Sort : Test program of **Debug Build**.
 Sort -? shows command options.  
 qsort(3) : GNU C library.
 Ver.2.19.
@@ -106,11 +107,10 @@ Implemented pseudo code above,
 called by **-h** option.  
 -V 1 : Tracing level in Debug build program.
 
-Note :
-In this project,
-tabs are converted to spaces.
+*Note in this project*:
+the output tabs are converted to spaces.
 Name of functions **qsort_xxx** is a conventional quicksort using swaps,
-and **quick_xxx** is a new quicksort using a hole.
+and **quick_xxx** is a new quicksort using a pivot hole.
 **N** is the number of elements.  
 
 The number of copies in quick_hole() is about **2/3** of qsort_first()
@@ -127,9 +127,9 @@ where the value of quick_hole() at N=2^20=1M is 1.
 
 quick_hole() is the fastest.  
 
-A series in the chart is the average for 10 random sequences to reduce data dependency.  
-Every data for a sequence is the mean of 10 elapsed time to reduce measurement error as below.
-Therefore any plot is measured 100 times at least.
+A series in the chart is the average for 10 random data sequences to reduce data dependency,
+and a plot is the mean of 10 elapsed time to reduce measurement error as below.
+Thus, any plot is measured 100 times at least.
 
 The following list is a sample output of the Release Build Program.  
 
