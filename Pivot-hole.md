@@ -16,7 +16,7 @@ Behavior of the simplest conventional quicksort is below.
     A, B, C, (D)    (A) has only 1 element.
     A, B, C, D      (D) has only 1 element.
 This algorithm requires 3 swaps 9 copies.  
-I invented to use a **pivot hole** instead of swaps.
+I devised to use a **pivot hole** instead of swaps.
 When an element moved away,
 the position is regarded as a empty hole
 like a positive hole in the electric current.
