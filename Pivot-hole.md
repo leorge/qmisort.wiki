@@ -96,15 +96,8 @@ Calls and copies are uncountable.
 Section number 3 enclosed in parentheses means Library calls.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
 The simplest conventional quicksort using swaps called by **-f** option.  
-Pivot is the first element.
-The loop structure is
-[optimized quicksort](http://algs4.cs.princeton.edu/23quicksort/QuickX.java.html)
-style written  
-by [Robert Sedgewick](http://www.cs.princeton.edu/~rs) and
-[Kevin Wayne](http://www.cs.princeton.edu/~wayne).  
 [quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
-Implemented pseudo code above,
-called by **-h** option.  
+New quicksort called by **-h** option.  
 -V 1 : Tracing level in Debug build program.
 
 *Note in this project*:
