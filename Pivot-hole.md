@@ -21,8 +21,8 @@ When an element moved away,
 the position is regarded as a empty hole
 like a positive hole in the electric current.
 A greater or lesser element moves to a hole alternately,
-then the hole appears moving to search a pivot.
-The first hole is dug at a pivot element,
+then the hole appears moving to search a pivot
+because the first hole is dug at a pivot element,
 and the final hole is filled with the saved pivot.
 Then a partition is divided into 3 partitions;
 less or equal elements in the left partition,
@@ -69,11 +69,11 @@ The simplest pseudo code is below.
             lo++
         a[hole] = pivot
         RETURN hole
-A test program is written in
+Performances are measured by a test program written in
 [**C** language](http://en.wikipedia.org/wiki/C_(programming_language))
 with [Eclipse](https://sites.google.com/site/qmisort/qmisort/ubuntu/install-eclipse)
 on [ubuntu 14.04 LTS](https://sites.google.com/site/qmisort/qmisort/ubuntu).
-Eclipse generates 2 executable programs, Debug Build and Release Build.  
+Eclipse generates 2 executable programs, Debug Build and Release Build.
 The following list is a sample of terminal console operation
 with the Debug Build Program to evaluate the number of times. 
 
@@ -97,7 +97,7 @@ Section number 3 enclosed in parentheses means Library calls.
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
 The simplest conventional quicksort using swaps called by **-f** option.  
 [quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
-New quicksort called by **-h** option.  
+The simplest new quicksort called by **-h** option.  
 -V 1 : Tracing level in Debug build program.
 
 *Note in this project*:
@@ -106,8 +106,8 @@ Name of functions **qsort_xxx** is a conventional quicksort using swaps,
 and **quick_xxx** is a new quicksort using a pivot hole.
 **N** is the number of elements.  
 
-The number of copies in quick_hole() is about **2/3** of qsort_first()
-even though the number of calls and comparisons are not so different.
+The number of copies in quick_hole() is about **2/3** of qsort_first(),
+nevertheless the number of calls and comparisons are not so different.
 Processing time in microseconds (usec = xxx) is inaccurate in the Debug Build Program.  
 
 The following chart exhibits accurate relative elapsed time
@@ -138,7 +138,7 @@ The following list is a sample output of the Release Build Program.
 First field is a function name.  
 4th field is the mean of elapsed times in the last 12 fields.
 The first value enclosed by the square bracket is omitted from calculation
-because it is a bit larger every time.
+because it is a bit larger in every time.
 Perhaps it takes a short time to load a program code into a cache memory:
 therefore the first value in qsort(3) is the largest.
 The largest value enclosed in parentheses is also omitted
