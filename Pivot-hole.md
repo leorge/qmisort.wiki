@@ -127,7 +127,7 @@ and also faster then the linux library qsort(3).
 
 A series in the chart is the average of 10 random data sequences to reduce data dependency,
 and source data is the mean of 10 elapsed time to reduce measurement error as below.
-Thus, any plot is measured 100 times at least.
+Thus, any plot data is average of 100 data.
 
 The following list is a sample output of the Release Build Program.  
 
