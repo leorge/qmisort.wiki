@@ -126,7 +126,7 @@ quick_hole(), implemented pseudo code above, is 10% faster than qsort_first(),
 and also faster then the linux library qsort(3).  
 
 A series in the chart is the average of 10 random data sequences to reduce data dependency,
-and a plot is the mean of 10 elapsed time to reduce measurement error as below.
+and source data is the mean of 10 elapsed time to reduce measurement error as below.
 Thus, any plot is measured 100 times at least.
 
 The following list is a sample output of the Release Build Program.  
