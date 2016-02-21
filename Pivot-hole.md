@@ -122,7 +122,8 @@ qsort_first() is the simplest quicksort that chooses the first element as a pivo
 and exchanges elements with swaps conventionally.
 The loop structure is optimized quicksort style written
 by Robert Sedgewick and Kevin Wayne.
-quick_hole(), implemented pseudo code above, is 10% faster than qsort_first().  
+quick_hole(), implemented pseudo code above, is 10% faster than qsort_first(),
+and also faster then the linux library qsort(3).  
 
 A series in the chart is the average for 10 random data sequences to reduce data dependency,
 and a plot is the mean of 10 elapsed time to reduce measurement error as below.
