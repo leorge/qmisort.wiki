@@ -136,7 +136,7 @@ The following list is a sample output of the Release Build Program.
     qsort(3)      usec = 358 spread = 5     1 % [373] 365 364 362 (376) 362 357 354 354 354 353 352
     qsort_first() usec = 221 spread = 0     0 % [238] (224) 222 222 221 221 221 222 221 221 221 221
 First field is a function name.  
-4th field is the mean of elapsed times in the following continuous 12 values.
+4th field is the mean of elapsed times in the last 12 fields.
 The first value enclosed by the square bracket is omitted from calculation
 because it is a bit larger in every time.
 Perhaps it takes a short time to load a program code into a cache memory:
