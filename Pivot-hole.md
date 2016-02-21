@@ -125,7 +125,11 @@ where the value of quick_hole() at N=2^20=1M is 1.
 ![hole](https://github.com/leorge/qmisort/wiki/images/hole.png)  
 > [Data](https://github.com/leorge/qmisort/wiki/text/hole)
 
-quick_hole() is the fastest.  
+qsort_first() is the simplest quicksort that chooses the first element as a pivot,
+and exchanges elements with swaps conventionally.
+The loop structure is optimized quicksort style written
+by Robert Sedgewick and Kevin Wayne.
+quick_hole(), implemented pseudo code above, is 10% faster than qsort_first().  
 
 A series in the chart is the average for 10 random data sequences to reduce data dependency,
 and a plot is the mean of 10 elapsed time to reduce measurement error as below.
