@@ -30,7 +30,7 @@ Quadratic time complexity is represented as *O*(*n*^2) in
     qsort_first() usec = 70917 call = 2999 compare = 4502998 copy = 4500
     quick_hole()  usec = 61432 call = 2999 compare = 4498500 copy = 7498
 > [reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
-print a sequence of numbers in reverse order($N-1..0).  
+Print a sequence of numbers in reverse order($N-1..0).  
 
 The number of comparisons in quick_hole() is exactly (N-1)+(N-2)+...+1=N(N-1)/2.  
 <!-- Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1. -->
@@ -105,7 +105,7 @@ is inefficient for most quicksort algorithms.
     qsort(3)       usec = 3994 call = 0    compare = 120424 copy = 0
     qsort_middle() usec = 4993 call = 6387 compare = 167942 copy = 111690
 > [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
-awk script to generate a valley data.  
+Awk script to generate a valley data.  
 
 The number of comparisons is increased without quick_random().
 
@@ -150,7 +150,7 @@ is a perl script which generates a killer data for QuickX.java as below.
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
             at QuickX.sort(QuickX.java:92)
-> head : linux command to output the first part of files
+> head : Linux command to output the first part of files
 
 Time complexity is quadratic as exhibited while N < 40000.
 If N is 40000 this QuickX **crashed!**  

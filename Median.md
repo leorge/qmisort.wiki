@@ -22,8 +22,8 @@ and left index is log2(N).
     11        2    1    1                   1    1         
     12   1                             1              1    
     13                       1                             
-> rate.awk : awk script to make a table above from the debugging information level 2.  
-expand : linux command to convert tabs to spaces.
+> rate.awk : Awk script to make a table above from the debugging information level 2.  
+expand : Linux command to convert tabs to spaces.
 
 The distribution is almost flat.  
 The following table is the case of **median of 3** elements while N\>8.
@@ -87,9 +87,9 @@ where k is a threshold number to change from the median of several elements to t
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where the average of quick_hole is 1.  
 ![middle](https://github.com/leorge/qmisort/wiki/images/middle.png)  
-> median3 : change median of 3 to middle.  
-median5 : change median of 5 to middle.  
-medlog2 : change median of log2 to middle.  
+> median3 : Change median of 3 to middle.  
+median5 : Change median of 5 to middle.  
+medlog2 : Change median of log2 to middle.  
 [Data](https://github.com/leorge/qmisort/wiki/text/middle).  
 
 At the right end, the middle element is chosen as a pivot in every median lines,
@@ -125,7 +125,7 @@ The following chart exhibits relative processing time in various medians for ran
 Y axis is normalized **elapsed time / *n*log(*n*)**
 where value of quick_hole at N=2^20 is 1.  
 ![medians](https://github.com/leorge/qmisort/wiki/images/medians.png)  
-> med35L : median of 3, 5 and log2 (3 step medians).  
+> med35L : Median of 3, 5 and log2 (3 step medians).  
 [Data](https://github.com/leorge/qmisort/wiki/text/medians).  
 
 When N>2^20(=1Mega), the medians of several elements are faster than the simplest quick_hole().

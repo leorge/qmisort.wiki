@@ -26,24 +26,24 @@ Mergesort called by **-I m** option.
 Quicksort called by **-I q** option.
 Pivot is the middle element.  
 [insert_linear](https://github.com/leorge/qmisort/blob/master/insert_sort.c) : 
-[insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
+[Insertion sort](https://en.wikipedia.org/wiki/Insertion_sort)
 with linear search called by **-I i** option.  
 ai_sort : accelerated insertion sort as below called by **-I a** option.  
-insert_binary : insertion sort with binary search called by **-I b** option.  
+insert_binary : Insertion sort with binary search called by **-I b** option.  
 shell_sort : 
-[shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
+[Shell sort](https://en.wikipedia.org/wiki/Shell_sort) called by **-I L** option.
 Gap size
 [fibonacci sequence](https://en.wikipedia.org/wiki/Fibonacci_number).  
 [heap_top](https://github.com/leorge/qmisort/blob/master/heap_sort.c) :
-[heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
+[Heap sort](https://en.wikipedia.org/wiki/Heapsort) called by **-I h** option.
 Initial heap is built up by top-down.  
 heap_bottom : heap sort called by **-I H** option.
 Initial heap is built up by bottom-up.  
 [bubble_sort](https://github.com/leorge/qmisort/blob/master/bubble_sort.c) :
-[bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
-cocktail_sort : [cockTail sort](https://https://en.wikipedia.org/wiki/Cocktail_sort) called by **-I T** option.  
+[Bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) called by **-I B** option.  
+cocktail_sort : [CockTail sort](https://https://en.wikipedia.org/wiki/Cocktail_sort) called by **-I T** option.  
 [Rabbit sort](https://github.com/leorge/qmisort/blob/master/rabbit_sort.c) :
-variant of bi-directional bubble sort as below called by **-I r** option.  
+Variant of bi-directional bubble sort as below called by **-I r** option.  
 comb_sort : [Comb sort](https://en.wikipedia.org/wiki/Comb_sort) called by **-I C** option.  
 
 I invented 2 algorithms;
@@ -146,10 +146,10 @@ Mergesort divides the array to *k* elements and calls pointer sorts 2^n times as
     shell_sort() start in ../src/insert_sort.c nmemb = 6 : 01325 05845 03015 09121 05656 17278
     shell_sort() start in ../src/insert_sort.c nmemb = 6 : 21161 15479 11129 09014 05594 05410
 
-> -I M : hybrid Mergesort.  
--l $k : cut-off number.  
--y L : sheLL sort like **-I L**.  
-wc : linux command to print newline, word, and byte counts for each file
+> -I M : Hybrid Mergesort.  
+-l $k : Cut-off number.  
+-y L : SheLL sort like **-I L**.  
+wc : Linux command to print newline, word, and byte counts for each file
 
 wc evaluate that the number of lines is 4096 in a file tmp$$,
 thus shell_sort() is called 4096 times.

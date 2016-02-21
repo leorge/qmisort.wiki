@@ -38,7 +38,7 @@ Stable Quicksort for an array of continuous elements.
 [stable_pointer(*)](https://github.com/leorge/qmisort/blob/master/array_sort.c) :
 Stable Quicksort for an array of pointers.  
 [merge_phybrid(\*)](https://github.com/leorge/qmisort/blob/master/merge_hybrid.c) :
-indirect hybrid Mergesort and linear insertion sort. Stable.  
+Indirect hybrid Mergesort and linear insertion sort. Stable.  
 [Data](https://github.com/leorge/qmisort/wiki/text/stable)  
 
 **merge_phybrid(\*)** is the fastest stable sort.

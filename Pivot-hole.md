@@ -85,9 +85,9 @@ with the Debug Build Program to evaluate the number of times.
     qsort_first() usec = 58694 call = 64360 compare = 2099403 copy = 1163697
     quick_hole()  usec = 50152 call = 69505 compare = 2071997 copy = 796515
 > src/[random.awk](https://github.com/leorge/qmisort/blob/master/random.awk)
-: awk script in the src sub-directory to generate random data.  
-xargs : linux command to build and execute command lines from standard input  
-echo : linux command to display a line of text  
+: Awk script in the src sub-directory to generate random data.  
+xargs : Linux command to build and execute command lines from standard input  
+echo : Linux command to display a line of text  
 Debug/Sort : Test program of **Debug Build**.
 Sort -? shows command options.  
 qsort(3) : GNU C library.

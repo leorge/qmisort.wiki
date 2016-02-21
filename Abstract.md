@@ -29,11 +29,9 @@ The following chart exhibits relative elapsed time in various number of elements
 Y axis is normalized **elapsed time / *n*log(*n*)** 
 where the value of quick_hole() at N=2^20 is 1.  
 ![abstract](https://github.com/leorge/qmisort//wiki/images/abstract.png)  
-> qsort : linux library qsort(3).  
-qsort_med3 : conventional quicksort. Pivot is the median of 3 elemnets.  
-quick_hole : the simplest new quicksort.  
-quick_random : new quicksort. Pivot is the median of several elements.  
-quick_hybrid : hybrid sort of quicksort and indirect Mergesort.  
+> qsort_med3 : Conventional quicksort. Pivot is the median of 3 elemnets.  
+quick_random : New quicksort. Pivot is the median of several elements.  
+quick_hybrid : Hybrid sort of quicksort and indirect Mergesort.  
 QMI_sort : QMI sort.  
 [data](https://github.com/leorge/qmisort//wiki/text/abstract)  
 

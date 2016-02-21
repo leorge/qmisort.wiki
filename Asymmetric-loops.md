@@ -132,7 +132,7 @@ Therefore, calls for zigzag data is at least 3.
     quick_random() usec = 836    call = 6    compare = 49975    copy = 5020
 > [n1n1.awk](https://github.com/leorge/qmisort/blob/master/n1n1.awk) :
 Awk script to generate a zigzag data.  
--D : depth of recursion to generate a random number to choose a pivot.
+-D : Depth of recursion to generate a random number to choose a pivot.
 -D $N is too deep to quit randomization.  
 
 The following command exhibits the number of calls for zigzag data.
@@ -142,7 +142,7 @@ The following command exhibits the number of calls for zigzag data.
     > awk '/random/{print $7}' | xargs echo
     3 6 3 4 4 3 6 4 3 3 5 3 5 3 8 3 3 4 5 3
 > -R 20 : Repeat the test 20 times  
-awk : pattern scanning and processing language in lunux.
+awk : Pattern scanning and processing language in lunux.
 
 The followings are several samples of repeated data.
 quick_random() is efficient because the number of calls are very small.  
@@ -193,7 +193,7 @@ Shuffled half & half data :
     qsort(3)       usec = 2784   call = 0    compare = 94717    copy = 0
     quick_hole()   usec = 545316 call = 8731 compare = 37356620 copy = 19971
     quick_random() usec = 1019   call = 5    compare = 39989    copy = 5035
-> shuf : linux command to generate random permutations  
+> shuf : Linux command to generate random permutations  
 
 Shuffled 3 data :  
 
@@ -203,7 +203,7 @@ Shuffled 3 data :
     qsort(3)       usec = 4637   call = 0    compare = 94766    copy = 0
     quick_hole()   usec = 569027 call = 8742 compare = 37255208 copy = 19946
     quick_random() usec = 422    call = 3    compare = 19996    copy = 4935
-> seq : linux command to print a sequence of numbers.
+> seq : Linux command to print a sequence of numbers.
 
 100 data 100 times and shuffled :    
 
@@ -216,7 +216,7 @@ Shuffled 3 data :
     $ Debug/Sort -N $N -rP $N -D $N -V 1 -R 15 data |
     > awk '/random/ {print $7}' | xargs echo  # pickup calls
     253 252 251 250 239 260 248 230 245 246 224 258 234 233 250
-> tee : linux command to read from standard input and write to standard output and files
+> tee : Linux command to read from standard input and write to standard output and files
 
 The number of calls in 3-way quicksort would be 99.
 However, about 250 calls in quick_random() is small enough.  

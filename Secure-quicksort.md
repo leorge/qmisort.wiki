@@ -15,7 +15,7 @@ If N is large, quick_hole() encounters stack overflow in the case of sorted data
     qsort(3)     usec = 11468     call = 0     compare = 382512    copy = 0
     Segmentation fault (core dumped)
 > [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
-print a sequence of numbers [0, N).  
+Print a sequence of numbers [0, N).  
 
 The number of calls is N-1 as above
 because the largest element is chosen as a pivot,
@@ -28,7 +28,7 @@ However, it is possible to prevent from stack-overflow as below.
     arguments : -N 100000 -SV 1 data
     qsort(3)       usec = 20815    call = 0     compare = 815024     copy = 0
     quick_secure() usec = 69800280 call = 99999 compare = 4999950000 copy = 199998
-> quick_secure() : secure version of quick_hole() called by **-S** option.
+> quick_secure() : Secure version of quick_hole() called by **-S** option.
 
 The difference between quick_hole() and quick_secure() is small.  
 [**coffee time now**]  

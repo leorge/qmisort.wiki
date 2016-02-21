@@ -30,12 +30,12 @@ and output the largest 7 numbers of comparisons.
     24623003 26644252 26754123 26971468 27076786 29451966 49995000
 > -R $N : Repeat the test N times  
 -r : pivot is a random element with hole.  
--u : reuse a random number in Debug build program.  
+-u : Reuse a random number in Debug build program.  
 -P $N : pivot is a random element.  
 -D 1 : Recursive depth is 1, thus a random number is generated once.  
-sort : linux command to sort lines of text files.
+sort : Linux command to sort lines of text files.
 -n option compare according to string numerical value.  
-tail : linux command to output the last part of files  
+tail : Linux command to output the last part of files  
 Awk script output the number of comparisons in quick_random()
 at the 10th filed ($10) after the 2nd line (NR>2).
 And the following commands output the largest 7 comparisons.  
@@ -80,7 +80,7 @@ in probability 1/N.
     > awk 'NR>2{print $10}' | sort -n | tail -7 | xargs echo
     461692 461692 465484 465484 477201 477201 499500
 > [hole_middle.pl](https://github.com/leorge/qmisort/blob/master/hole_middle.pl) :
-perl scritp to generate a killer data.
+Perl scritp to generate a killer data.
 
 When **-D 0** option inhibits randomization,
 the number of comparisons is the worst: 499500=N(N-1)/2.
