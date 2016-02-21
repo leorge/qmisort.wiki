@@ -138,14 +138,14 @@ The following list is a sample output of the Release Build Program.
 First field is a function name.  
 4th field is the mean of elapsed times in the last 12 fields.
 The first value enclosed by the square bracket is omitted from calculation
-because it is a bit larger in every time.
+because it is a bit larger every time.
 Perhaps it takes a short time to load a program code into a cache memory:
 therefore the first value in qsort(3) is the largest.
 The largest value enclosed in parentheses is also omitted
 because it may be sometimes huge in probability.
-Thus the mean is the average of 10 elapsed times.  
+Thus the mean is the average of 10 elapsed time.  
 7th field is a estimated standard deviation (Stdev),
-and the following value is the percentage to the mean:
+and the next field is the percentage to the mean:
 Stdev / mean * 100.
 
     Stdev = sqrt(sum((x(i) - mean) ^ 2) / (n - 1))    (i=1,2,..,n)
