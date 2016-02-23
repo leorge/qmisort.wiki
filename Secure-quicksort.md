@@ -1,6 +1,8 @@
 [**Writing now**]  
 If N is large, both qsort_first() and quick_hole() encounters stack-overflow in the case of sorted data.  
 
+    $ src/sorted.awk 12 | xargs echo   # sample of sorted data
+    00 01 02 03 04 05 06 07 08 09 10 11
     $ src/sorted.awk 100000 > data
     $ for N in `seq 40000 10000 100000`; do Debug/Sort -N $N -fhV 1 data; done
     arguments : -N 40000 -fhV 1 data
