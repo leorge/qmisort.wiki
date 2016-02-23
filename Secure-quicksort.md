@@ -1,18 +1,33 @@
 [**Writing now**]  
-If N is large, quick_hole() encounters stack overflow in the case of sorted data.  
+If N is large, both qsort_first() and quick_hole() encounters stack-overflow in the case of sorted data.  
 
-    $ src/sorted.awk 12 | xargs echo   # sample of sorted data
-    00 01 02 03 04 05 06 07 08 09 10 11
-    $ N=50000; src/sorted.awk $N > data
-    $ for N in 30000 40000 50000; do Debug/Sort -N $N -hV 1 data; done
-    arguments : -N 30000 -hV 1 data
-    qsort(3)     usec = 7900      call = 0     compare = 219504    copy = 0
-    quick_hole() usec = 6581317   call = 29999 compare = 449985000 copy = 59998
-    arguments : -N 40000 -hV 1 data
-    qsort(3)     usec = 7786      call = 0     compare = 298432    copy = 0
-    quick_hole() usec = 11566259  call = 39999 compare = 799980000 copy = 79998
-    arguments : -N 50000 -hV 1 data
-    qsort(3)     usec = 11468     call = 0     compare = 382512    copy = 0
+    $ src/sorted.awk 100000 > data
+    $ for N in `seq 40000 10000 100000`; do Debug/Sort -N $N -fhV 1 data; done
+    arguments : -N 40000 -fhV 1 data
+    qsort(3)      usec = 8776     call = 0     compare = 298432     copy = 0
+    qsort_first() usec = 13581996 call = 39999 compare = 800059998  copy = 0
+    quick_hole()  usec = 11062354 call = 39999 compare = 799980000  copy = 79998
+    arguments : -N 50000 -fhV 1 data
+    qsort(3)      usec = 9799     call = 0     compare = 382512     copy = 0
+    qsort_first() usec = 21149308 call = 49999 compare = 1250074998 copy = 0
+    Segmentation fault (core dumped)
+    arguments : -N 60000 -fhV 1 data
+    qsort(3)      usec = 11746    call = 0     compare = 469008     copy = 0
+    qsort_first() usec = 30380979 call = 59999 compare = 1800089998 copy = 0
+    Segmentation fault (core dumped)
+    arguments : -N 70000 -fhV 1 data
+    qsort(3)      usec = 15002    call = 0     compare = 555200     copy = 0
+    qsort_first() usec = 41633101 call = 69999 compare = 2450104998 copy = 0
+    Segmentation fault (core dumped)
+    arguments : -N 80000 -fhV 1 data
+    qsort(3)      usec = 15597    call = 0     compare = 636864     copy = 0
+    qsort_first() usec = 53678405 call = 79999 compare = 3200119998 copy = 0
+    Segmentation fault (core dumped)
+    arguments : -N 90000 -fhV 1 data
+    qsort(3)      usec = 19712    call = 0     compare = 723680     copy = 0
+    Segmentation fault (core dumped)
+    arguments : -N 100000 -fhV 1 data
+    qsort(3)      usec = 19864    call = 0     compare = 815024     copy = 0
     Segmentation fault (core dumped)
 > [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
 Print a sequence of numbers [0, N).  
