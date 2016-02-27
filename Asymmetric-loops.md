@@ -25,7 +25,7 @@ dual_pivot() is a hybrid sort of dual pivot quicksort, single pivot quicksort an
 The number of calls is very small,
 but the number of copies is large.
 
-The following chart exhibits the relative performances of dual_pivot().
+The following chart exhibits the relative elapsed time of dual_pivot().
 Y axis is normalized ***elapsed time* / *n*log(*n*)**,
 where the value of quick_hole() at N=2^20=1M is 1.
 
