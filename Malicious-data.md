@@ -1,9 +1,11 @@
-There are many malicious data sequence that make time complexity of quicksort quadratic.
-Time complexity of both qsort_first() and quick_hole() are quadratic
-for sorted data or in reverse order,
+There are many malicious data sequence that make time complexity of
+[quicksort](https://en.wikipedia.org/wiki/Quicksort) quadratic.
+If the first/last element is chosen as a pivot,
+time [complexity](https://en.wikipedia.org/wiki/Best,_worst_and_average_case)
+is quadratic for sorted data or in reverse order,
 because the largest or least element is chosen as a pivot every time,
 and every partition is divided into the last/first element and others.
-Thus the number of elements decreases by one such as n-1, n-2, n-3....
+Thus the number of elements decreases by one such as n-1, n-2, n-3, ..., 1.
 Therefore, amount of comparisons is about (N^2)/2 times.
 Quadratic time complexity is represented as *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
@@ -29,8 +31,15 @@ Quadratic time complexity is represented as *O*(*n*^2) in
     qsort(3)      usec = 1052  call = 0    compare = 18076   copy = 0
     qsort_first() usec = 70917 call = 2999 compare = 4502998 copy = 4500
     quick_hole()  usec = 61432 call = 2999 compare = 4498500 copy = 7498
-> [reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
+> [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
+Print a sequence of numbers [0, N).  
+[reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
 Print a sequence of numbers in reverse order($N-1..0).  
+[qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
+The simplest conventional quicksort using swaps called by **-f** option.  
+[quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
+The simplest new quicksort called by **-h** option.  
+-V 1 : Tracing level in Debug build program.  
 
 The number of comparisons in quick_hole() is exactly (N-1)+(N-2)+...+1=N(N-1)/2.  
 <!-- Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1. -->
@@ -118,8 +127,10 @@ is an optimized version of quicksort
 written in java
 by [Robert Sedgewick](http://www.cs.princeton.edu/~rs)
 and [Kevin Wayne](http://www.cs.princeton.edu/~wayne).
-Pivot is the median of 3 median of 3.
-Positions of 9 elements are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
+Pivot is the
+[pseudomedian of nine](https://en.wikipedia.org/wiki/Quicksort#History);
+the median of three median-of-3.
+Positions are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.  
 
     // use Tukey ninther as partitioning element
     else  {
@@ -131,53 +142,41 @@ Positions of 9 elements are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.
         int ninther = median3(a, m1, m2, m3);
         exch(a, ninther, lo);
     }
+
 [KillQuickX.pl](https://github.com/leorge/QuickJava/blob/master/KillQuickX.pl)
-is a perl script which generates a killer data for QuickX.java as below.
-
-    $ for N in 10000 20000 30000 40000; do
-    > ./KillQuickX.pl $N | java -cp :. QuickX 2> tmp$$; done |
-    > awk 'NF>1'; head tmp$$
-    QuickX sec. = 0.15
-    QuickX sec. = 0.439
-    QuickX sec. = 0.814
-    Exception in thread "main" java.lang.StackOverflowError
-            at QuickX.sort(QuickX.java:60)
-            at QuickX.sort(QuickX.java:92)
-            at QuickX.sort(QuickX.java:92)
-            at QuickX.sort(QuickX.java:92)
-            at QuickX.sort(QuickX.java:92)
-            at QuickX.sort(QuickX.java:92)
-            at QuickX.sort(QuickX.java:92)
-            at QuickX.sort(QuickX.java:92)
-            at QuickX.sort(QuickX.java:92)
-> head : Linux command to output the first part of files
-
-Time complexity is quadratic as exhibited while N < 40000.
-If N is 40000 this QuickX **crashed!**  
-QuickX is a bit modified to output elapsed time.
-[CrashX.sh](https://github.com/leorge/qmisort/blob/master/CrashX.sh)
-is a shell script to download files,
-build QuickX and launch it.
-Caution : Try it in a temporary directory.  
+is a perl script which
+[generates a killer data](https://github.com/leorge/QuickX)
+for QuickX.java.
 
 Another example,
 [dual-pivot Quicksort](http://iaroslavski.narod.ru/quicksort/DualPivotQuicksort.pdf)
 chooses 2 pivots in 5 elements at 3N/14, 5N/14, 7N/14, 9N/14, 11N/14 in an array.
+Nevertheless, a perl script KillDualPivot.pl makes a malicious data as below.
 
-    $ for N in 10000 20000 30000 40000; do
-    > KillDualPivot.pl $N | java SortInt; done 2>&1 | head
-    Sort int[10003] = 0.08 sec.
-    Sort int[20003] = 0.176 sec.
-    Sort int[30003] = 0.257 sec.
-    Exception in thread "main" java.lang.StackOverflowError
-    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
-    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
-    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
-    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
-    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
-    	at java.util.DualPivotQuicksort.sort(DualPivotQuicksort.java:386)
-KillDualPivot.pl is a perl script which generates a killer data
-for java.util.Arrays.sort() which sorts primitives in Java 7. 
+    $ for N in 10000 20000 40000 80000; do KillDualPivot.pl $N |
+    > Debug/Sort -N 99999 -jV 1; done 
+    arguments : -N 99999 -jV 1 
+    qsort(3)     usec = 5918    call = 0     compare = 105819    copy = 0 
+    dual_pivot() usec = 453095  call = 7370  compare = 12200255  copy = 18254102 
+    arguments : -N 99999 -jV 1 
+    qsort(3)     usec = 7609    call = 0     compare = 227603    copy = 0 
+    dual_pivot() usec = 1720286 call = 14870 compare = 49397755  copy = 74004102 
+    arguments : -N 99999 -jV 1 
+    qsort(3)     usec = 23531   call = 0     compare = 486702    copy = 0 
+    dual_pivot() usec = 6935722 call = 29870 compare = 198792755 copy = 298004102 
+    arguments : -N 99999 -jV 1 
+    qsort(3)     usec = 38958   call = 0     compare = 1035696   copy = 0 
+    Segmentation fault (core dumped)
+
+> KillDualPivot.pl is a perl script which generates a killer data
+for java.util.Arrays.sort() which sorts primitives in Java 7.  
+[dual_pivot()](https://github.com/leorge/qmisort/blob/master/dual_pivot.c) :
+[dual pivot quicksort](http://grepcode.com/file/repository.grepcode.com/java/root/jdk/openjdk/7-b147/java/util/DualPivotQuicksort.java)
+called by **-j** opiton.
+
+
+
+The number of calls in dual_pivot() are quadratic about (N^2)/8, and encounters stack-overflow if N is large.
 
 A pivot should be chosen from random position.  
 ***
