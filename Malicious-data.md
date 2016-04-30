@@ -1,15 +1,17 @@
-There are many malicious data sequence that make time complexity of
-[quicksort](https://en.wikipedia.org/wiki/Quicksort) quadratic.
+There are many malicious data sequence that make time
+[complexity](https://en.wikipedia.org/wiki/Best,_worst_and_average_case)
+of [quicksort](https://en.wikipedia.org/wiki/Quicksort) quadratic.
 If the first/last element is chosen as a pivot,
-time [complexity](https://en.wikipedia.org/wiki/Best,_worst_and_average_case)
-is quadratic for sorted data or in reverse order,
+sorted data or in reverse order make time complexity quadratic,
 because the largest or least element is chosen as a pivot every time,
 and every partition is divided into the last/first element and others.
-Thus the number of elements decreases by one such as n-1, n-2, n-3, ..., 1.
+Thus the number of elements are decreased by one such as n-1, n-2, n-3, ..., 1.
 Therefore, amount of comparisons is about (N^2)/2 times.
 Quadratic time complexity is represented as *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
+    $ src/sorted.awk 12 | xargs echo
+    00 01 02 03 04 05 06 07 08 09 10 11
     $ for N in 1000 2000 3000; do src/sorted.awk $N |
     > Debug/Sort -N $N -fhV 1; done
     arguments : -N 1000 -fhV 1
@@ -33,18 +35,18 @@ Quadratic time complexity is represented as *O*(*n*^2) in
     quick_hole()  usec = 61432 call = 2999 compare = 4498500 copy = 7498
 > [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
 Print a sequence of numbers [0, N).  
-[reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
-Print a sequence of numbers in reverse order($N-1..0).  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
 The simplest conventional quicksort using swaps called by **-f** option.  
 [quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
 The simplest new quicksort called by **-h** option.  
 -V 1 : Tracing level in Debug build program.  
+[reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
+Print a sequence of numbers in reverse order ($N..0].  
 
 The number of comparisons in quick_hole() is exactly (N-1)+(N-2)+...+1=N(N-1)/2.  
 <!-- Comparisons of qsort_first() is (N+1)+N+(N-1)+...+3=(N+2)(N+1)/2-2-1. -->
 
-Choice of another element solves the issue.
+Choice of another element resolves the issue.
 For example, middle, median-of-3, random etc.  
 
     $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fd3hrP $N -V 1
@@ -179,7 +181,3 @@ called by **-j** opiton.
 The number of calls in dual_pivot() are quadratic about (N^2)/8, and encounters stack-overflow if N is large.
 
 A pivot should be chosen from random position.  
-***
-[up] : [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-[Prev] : [Asymmetric loops](https://github.com/leorge/qmisort/wiki/Asymmetric-loops)  
-[Next] : [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)  
