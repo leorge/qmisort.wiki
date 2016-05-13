@@ -1,4 +1,5 @@
 Welcome to the qmisort wiki!  
+[**Rewriting now**]  
 This
 [project](https://github.com/leorge/qmisort)
 is a laboratory to improve
