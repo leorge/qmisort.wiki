@@ -7,7 +7,7 @@ written in C.
 
 Download this project first.  
 
-    $ git clone https://github.com/leorge/qmisort
+    $ git clone https://github.com/leorge/qmisort.wiki.git
     $ cd qmisort
 or  
 
