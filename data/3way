@@ -1,22 +1,21 @@
 #!/bin/sh
+LANG=C
 if [ $# -lt 1 ]; then
     echo "usage : $0  log2(N)  [repeat]"
     exit
 fi
+log2N=$1; shift     # log2(N)
+if [ $log2N -lt 12 ]; then log2N=12; fi
+if [ $# -gt 0 ]; then
+    repeat=$1; shift
+    if [ $repeat -le 0 ]; then repeat=1; fi
+fi
 
-sed -i -e '1,/^@/!d' $0     # delete data part
-LANG=C;
+sed -i -e '1,/^@/!d' $0     # Delete data part
 echo "start    : `date -u`" >> $0       # add date
 echo "computer : `uname -norpv`" >> $0
 echo "operator : `id -un`" >> $0
-
-log2N=$1; shift     # log2(N)
-if [ $log2N -lt 12 ]; then log2N=12; fi
-repeat=1;           # default repeat count
-if [ $# -gt 0 ]; then repeat=$1; shift; 
-    if [ $repeat -le 0 ]; then repeat=1; fi
-fi
-echo "option   : $log2N $repeat" >> $0
+echo "option   : $log2N ${repeat:=1}" >> $0
 
 #
 # Compare 3-way Partitioning Quicksort and new Quicksort.
