@@ -1,4 +1,5 @@
 Welcome to the qmisort wiki!  
+[**Rewriting now**]  
 This
 [project](https://github.com/leorge/qmisort)
 is a laboratory to improve
@@ -7,7 +8,7 @@ written in C.
 
 Download this project first.  
 
-    $ git clone https://github.com/leorge/qmisort
+    $ git clone git@github.com:leorge/qmisort.git
     $ cd qmisort
 or  
 
