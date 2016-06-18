@@ -183,7 +183,7 @@ where the value of quick_hole() at N=2^20=1M is 1.
 insert_linear() is the fastest.
 Therefore, I named the hybrid sort of **Q**uicksort,
 indirect **M**ergesort and linear **I**nsertion sort to **QMI sort**.
-But I am not satisfied with QMI sort because the series in the chart are upward when N increases.  
+But I am not satisfied with QMI sort because the series in the chart is upward when N increases.  
 
 Parallelization is the next step,
 however C language doesn't support it,
