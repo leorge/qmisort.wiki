@@ -22,24 +22,25 @@ because it is easy to update files by the following command.
 
     $ git pull
 
-Contents:
+**Papers:**
 
-1. [Abstract](https://github.com/leorge/qmisort/wiki/Abstract)
-1. [Hole instead of swaps](https://github.com/leorge/qmisort/wiki/Hole-instead-of-swaps)
-1. [Secure Quicksort](https://github.com/leorge/qmisort/wiki/Secure-quicksort)
-1. [Asymmetric loop](https://github.com/leorge/qmisort/wiki/Asymmetric-loop)
+
+**Topics:**
+
 1. [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)
-1. [Random choice](https://github.com/leorge/qmisort/wiki/Random-choice)  
-1. [Median](https://github.com/leorge/qmisort/wiki/Median)
+
+**How to:**
+
+1. How to install [ubuntu](https://sites.google.com/site/qmisort/qmisort/ubuntu),
+[Eclipse](https://sites.google.com/site/qmisort/qmisort/eclipse),
+and [other applications](https://sites.google.com/site/qmisort/qmisort/ubuntu/applications)  
+1. [How to build](https://sites.google.com/site/qmisort/qmisort/eclipse)  
+
+**Pendings:**
+
 1. [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
 1. [Hybrid sort](https://github.com/leorge/qmisort/wiki/Hybrid-sort)
 1. [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
+1. [Java version](https://github.com/leorge/QuickJava/wiki)  
 1. [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)
 
-***
-[Abstract](https://github.com/leorge/qmisort/wiki/Abstract)  
-How to install [ubuntu](https://sites.google.com/site/qmisort/qmisort/ubuntu),
-[Eclipse](https://sites.google.com/site/qmisort/qmisort/eclipse),
-and [other applications](https://sites.google.com/site/qmisort/qmisort/ubuntu/applications)  
-[How to build](https://sites.google.com/site/qmisort/qmisort/eclipse)  
-[Java version](https://github.com/leorge/QuickJava/wiki)  
