@@ -9,13 +9,11 @@ written in C.
 Download this project first.  
 
     $ git clone git@github.com:leorge/qmisort.git
-    $ mv qmisort Sort
-    $ cd Sort
+    $ cd qmisort
 or  
 
     $ svn co https://github.com/leorge/qmisort
-    $ mv qmisort Sort
-    $ cd Sort/trunk
+    $ cd qmisort
 If you have not installed **git** or **subversion**,
 click **`<> Code`** button on the top tab in this page,
 and click **Download ZIP** button.
