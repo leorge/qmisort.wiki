@@ -15,7 +15,7 @@ because it is easy to update files by the following command.
 
     $ git pull
 
-If you want to evaluate these algorithms,
+If you want to evaluate these algorithms with a text editor,
 [build](https://sites.google.com/site/qmisort/qmisort/eclipse)
 this project on eclipse.
 
