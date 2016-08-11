@@ -6,24 +6,22 @@ is a laboratory to improve
 [Quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C.  
 
-Download this project first.  
+If you want to read source codes, download this project.  
 
     $ git clone git@github.com:leorge/qmisort.git
     $ cd qmisort
-or  
-
-    $ svn co https://github.com/leorge/qmisort
-    $ cd qmisort
-If you have not installed **git** or **subversion**,
-click **`<> Code`** button on the top tab in this page,
-and click **Download ZIP** button.
-But, I recommend to install git,
+I recommend to install git,
 because it is easy to update files by the following command.  
 
     $ git pull
 
+If you want to evaluate these algorithms,
+[build](https://sites.google.com/site/qmisort/qmisort/eclipse)
+this project on eclipse.
+
 **Papers:**
 
+1. [Asymmetric Quicksort](http://vixra.org/abs/1608.0098)
 
 **Topics:**
 
