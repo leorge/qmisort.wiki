@@ -1,5 +1,5 @@
 Welcome to the qmisort wiki!  
-[**Rewriting now**]  
+
 This
 [project](https://github.com/leorge/qmisort)
 is a laboratory to improve
@@ -30,6 +30,7 @@ this project on eclipse.
 
 1. [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)
 
+[**Rewriting below**]  
 ## Pendings
 
 1. [Indirect sort](https://github.com/leorge/qmisort/wiki/Indirect-sort)
