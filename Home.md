@@ -4,7 +4,7 @@ This
 [project](https://github.com/leorge/qmisort)
 is a laboratory to improve
 [Quicksort](https://en.wikipedia.org/wiki/Quicksort)
-written in C.  
+written in C language.  
 
 I recommend to install **git**,
 because it is easy to update files by the following command.  
@@ -29,13 +29,6 @@ this project on eclipse.
 ## Topics
 
 1. [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)
-
-## How to
-
-1. How to install [ubuntu](https://sites.google.com/site/qmisort/qmisort/ubuntu),
-[Eclipse](https://sites.google.com/site/qmisort/qmisort/eclipse),
-and [other applications](https://sites.google.com/site/qmisort/qmisort/ubuntu/applications)  
-1. [How to build](https://sites.google.com/site/qmisort/qmisort/eclipse)  
 
 ## Pendings
 
