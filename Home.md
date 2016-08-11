@@ -6,7 +6,8 @@ is a laboratory to improve
 [Quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C.  
 
-If you want to read source codes, download this project.  
+If you want to read source codes with a text editor,
+download this project.  
 
     $ git clone git@github.com:leorge/qmisort.git
     $ cd qmisort
@@ -15,7 +16,7 @@ because it is easy to update files by the following command.
 
     $ git pull
 
-If you want to evaluate these algorithms with a text editor,
+If you want to evaluate these algorithms,
 [build](https://sites.google.com/site/qmisort/qmisort/eclipse)
 this project on eclipse.
 
