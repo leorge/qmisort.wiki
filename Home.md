@@ -28,7 +28,7 @@ this project on eclipse.
 
 ## Topics
 
-1. [Malicious data](https://github.com/leorge/qmisort/wiki/Malicious-data)
+1. Example of [malicious data sequences](https://github.com/leorge/qmisort/wiki/Malicious-data)
 
 [**Rewriting below**]  
 ## Pendings
