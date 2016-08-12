@@ -153,7 +153,7 @@ for QuickX.java.
 Another example,
 [dual-pivot Quicksort](http://codeblab.com/wp-content/uploads/2009/09/DualPivotQuicksort.pdf)
 chooses 2 pivots from 5 elements at 3N/14, 5N/14, 7N/14, 9N/14, 11N/14 in an array.
-Nevertheless, a perl script KillDualPivot.pl makes a malicious data as below.
+Nevertheless, a perl script KillDualPivot.pl makes a malicious data sequence as below.
 
     $ for N in 10000 20000 40000 80000; do KillDualPivot.pl $N |
     > Debug/Sort -N 99999 -jV 1; done 
