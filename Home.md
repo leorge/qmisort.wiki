@@ -23,7 +23,7 @@ this project on eclipse.
 ## Papers
 
 1. [Asymmetric Quicksort](http://vixra.org/abs/1608.0098) : 2016-08-09
-1. QM sort : Hybrid of Asymmetric **Q**uicksort and Indirect **M**ergesort. -- preparing to write.
+1. QM sort : Hybrid of Asymmetric **Q**uicksort and Indirect **M**ergesort. -- preparing to write a paper.
 1. QMx sort : Hybrid of **QM** sort and another. -- Investigating.
 
 ## Topics
