@@ -16,9 +16,7 @@ download this project.
     $ git clone git@github.com:leorge/qmisort.git
     $ cd qmisort
 If you want to **evaluate** algorithms,
-[install applications](https://sites.google.com/site/qmisort/applications)
-and [build](https://sites.google.com/site/qmisort/eclipse)
-this project on eclipse.  
+visit [here](ttps://sites.google.com/site/qmisort/qmisort).
 
 ## Papers
 
