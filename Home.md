@@ -12,7 +12,7 @@ because it is easy to update files by the following command.
     $ git pull
 
 
-If you want to **read** source codes with a web browser,
+If you want to **read** source codes with this web browser,
 click the "**<> Code**" tab in this page.  
 
 If you want to **read** source codes with a text editor,
