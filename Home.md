@@ -10,6 +10,11 @@ I recommend to install **git**,
 because it is easy to update files by the following command.  
 
     $ git pull
+
+
+If you want to **read** source codes with a web browser,
+click the **<> Code** button in this page.  
+
 If you want to **read** source codes with a text editor,
 download this project.  
 
