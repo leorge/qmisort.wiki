@@ -1,0 +1,486 @@
+fx8300
+    description: Desktop Computer
+    product: GA-78LMT-USB3 ()
+    vendor: Gigabyte Technology Co., Ltd.
+    width: 64 bits
+    capabilities: smbios-2.4 dmi-2.4 vsyscall32
+    configuration: boot=normal chassis=desktop uuid=37344434-3335-3937-3142-4646FFFFFFFF
+  *-core
+       description: Motherboard
+       product: GA-78LMT-USB3
+       vendor: Gigabyte Technology Co., Ltd.
+       physical id: 0
+       version: x.x
+     *-firmware
+          description: BIOS
+          vendor: Award Software International, Inc.
+          physical id: 0
+          version: FA
+          date: 04/23/2013
+          size: 128KiB
+          capacity: 4032KiB
+          capabilities: isa pci pnp apm upgrade shadowing cdboot bootselect socketedrom edd int13floppy360 int13floppy1200 int13floppy720 int13floppy2880 int5printscreen int9keyboard int14serial int17printer int10video acpi usb agp ls120boot zipboot biosbootspecification
+     *-cpu
+          description: CPU
+          product: AMD FX(tm)-8300 Eight-Core Processor
+          vendor: Advanced Micro Devices [AMD]
+          physical id: 4
+          bus info: cpu@0
+          version: AMD FX(tm)-8300 Eight-Core Processor
+          slot: Socket M2
+          size: 1400MHz
+          capacity: 1400MHz
+          width: 64 bits
+          clock: 200MHz
+          capabilities: fpu fpu_exception wp vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp x86-64 constant_tsc rep_good nopl nonstop_tsc extd_apicid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 popcnt aes xsave avx f16c lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs xop skinit wdt lwp fma4 tce nodeid_msr tbm topoext perfctr_core perfctr_nb arat cpb hw_pstate npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold vmmcall bmi1 cpufreq
+        *-cache:0
+             description: L1 cache
+             physical id: a
+             slot: Internal Cache
+             size: 128KiB
+             capacity: 128KiB
+             capabilities: synchronous internal write-back
+        *-cache:1
+             description: L3 cache
+             physical id: c
+             slot: External Cache
+             size: 2MiB
+             capacity: 2MiB
+             capabilities: synchronous internal write-back
+     *-cache
+          description: L1 cache
+          physical id: b
+          slot: Internal Cache
+          size: 128KiB
+          capacity: 128KiB
+          capabilities: synchronous internal write-back
+     *-memory
+          description: System Memory
+          physical id: 23
+          slot: System board or motherboard
+          size: 16GiB
+        *-bank:0
+             description: DIMM 1333 MHz (0.8 ns) [empty]
+             product: None
+             vendor: None
+             physical id: 0
+             serial: None
+             slot: A0
+             width: 64 bits
+             clock: 1333MHz (0.8ns)
+        *-bank:1
+             description: DIMM 1333 MHz (0.8 ns) [empty]
+             product: None
+             vendor: None
+             physical id: 1
+             serial: None
+             slot: A1
+             width: 64 bits
+             clock: 1333MHz (0.8ns)
+        *-bank:2
+             description: DIMM 1333 MHz (0.8 ns)
+             product: None
+             vendor: None
+             physical id: 2
+             serial: None
+             slot: A2
+             size: 8GiB
+             width: 64 bits
+             clock: 1333MHz (0.8ns)
+        *-bank:3
+             description: DIMM 1333 MHz (0.8 ns)
+             product: None
+             vendor: None
+             physical id: 3
+             serial: None
+             slot: A3
+             size: 8GiB
+             width: 64 bits
+             clock: 1333MHz (0.8ns)
+     *-pci:0
+          description: Host bridge
+          product: RS780 Host Bridge
+          vendor: Advanced Micro Devices, Inc. [AMD]
+          physical id: 100
+          bus info: pci@0000:00:00.0
+          version: 00
+          width: 64 bits
+          clock: 66MHz
+          configuration: latency=32
+        *-pci:0
+             description: PCI bridge
+             product: RS780/RS880 PCI to PCI bridge (int gfx)
+             vendor: Advanced Micro Devices, Inc. [AMD]
+             physical id: 1
+             bus info: pci@0000:00:01.0
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: pci ht normal_decode bus_master cap_list
+             resources: ioport:e000(size=4096) memory:fdd00000-fdefffff ioport:d0000000(size=268435456)
+           *-display
+                description: VGA compatible controller
+                product: RS780L [Radeon 3000]
+                vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+                physical id: 5
+                bus info: pci@0000:01:05.0
+                version: 00
+                width: 32 bits
+                clock: 33MHz
+                capabilities: pm msi vga_controller bus_master cap_list rom
+                configuration: driver=radeon latency=0
+                resources: irq:18 memory:d0000000-dfffffff ioport:ee00(size=256) memory:fdee0000-fdeeffff memory:fdd00000-fddfffff
+           *-multimedia
+                description: Audio device
+                product: RS780 HDMI Audio [Radeon (HD) 3000 Series]
+                vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+                physical id: 5.1
+                bus info: pci@0000:01:05.1
+                version: 00
+                width: 32 bits
+                clock: 33MHz
+                capabilities: pm msi bus_master cap_list
+                configuration: driver=snd_hda_intel latency=0
+                resources: irq:19 memory:fdefc000-fdefffff
+        *-pci:1
+             description: PCI bridge
+             product: RS780/RS880 PCI to PCI bridge (PCIE port 0)
+             vendor: Advanced Micro Devices, Inc. [AMD]
+             physical id: 4
+             bus info: pci@0000:00:04.0
+             version: 00
+             width: 32 bits
+             clock: 33MHz
+             capabilities: pci pm pciexpress msi ht normal_decode bus_master cap_list
+             configuration: driver=pcieport
+             resources: irq:40 ioport:d000(size=4096) memory:fdc00000-fdcfffff ioport:fdb00000(size=1048576)
+           *-usb
+                description: USB controller
+                product: VL805 USB 3.0 Host Controller
+                vendor: VIA Technologies, Inc.
+                physical id: 0
+                bus info: pci@0000:02:00.0
+                version: 01
+                width: 64 bits
+                clock: 33MHz
+                capabilities: pm msi pciexpress xhci bus_master cap_list
+                configuration: driver=xhci_hcd latency=0
+                resources: irq:42 memory:fdcff000-fdcfffff
+        *-pci:2
+             description: PCI bridge
+             product: RS780 PCI to PCI bridge (PCIE port 2)
+             vendor: Advanced Micro Devices, Inc. [AMD]
+             physical id: 6
+             bus info: pci@0000:00:06.0
+             version: 00
+             width: 32 bits
+             clock: 33MHz
+             capabilities: pci pm pciexpress msi ht normal_decode bus_master cap_list
+             configuration: driver=pcieport
+             resources: irq:41 ioport:c000(size=4096) memory:fd800000-fd8fffff ioport:fdf00000(size=1048576)
+           *-network
+                description: Ethernet interface
+                product: RTL8111/8168/8411 PCI Express Gigabit Ethernet Controller
+                vendor: Realtek Semiconductor Co., Ltd.
+                physical id: 0
+                bus info: pci@0000:03:00.0
+                logical name: eth1
+                version: 06
+                serial: 74:d4:35:97:1b:ff
+                size: 10Mbit/s
+                capacity: 1Gbit/s
+                width: 64 bits
+                clock: 33MHz
+                capabilities: pm msi pciexpress msix vpd bus_master cap_list ethernet physical tp mii 10bt 10bt-fd 100bt 100bt-fd 1000bt 1000bt-fd autonegotiation
+                configuration: autonegotiation=on broadcast=yes driver=r8169 driverversion=2.3LK-NAPI duplex=half firmware=rtl8168e-3_0.0.4 03/27/12 latency=0 link=no multicast=yes port=MII speed=10Mbit/s
+                resources: irq:43 ioport:ce00(size=256) memory:fdfff000-fdffffff memory:fdff8000-fdffbfff
+        *-storage
+             description: SATA controller
+             product: SB7x0/SB8x0/SB9x0 SATA Controller [IDE mode]
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 11
+             bus info: pci@0000:00:11.0
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: storage pm ahci_1.0 bus_master cap_list
+             configuration: driver=ahci latency=32
+             resources: irq:22 ioport:ff00(size=8) ioport:fe00(size=4) ioport:fd00(size=8) ioport:fc00(size=4) ioport:fb00(size=16) memory:fe02f000-fe02f3ff
+        *-usb:0
+             description: USB controller
+             product: SB7x0/SB8x0/SB9x0 USB OHCI0 Controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 12
+             bus info: pci@0000:00:12.0
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: ohci bus_master
+             configuration: driver=ohci-pci latency=32
+             resources: irq:16 memory:fe02e000-fe02efff
+        *-usb:1
+             description: USB controller
+             product: SB7x0 USB OHCI1 Controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 12.1
+             bus info: pci@0000:00:12.1
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: ohci bus_master
+             configuration: driver=ohci-pci latency=32
+             resources: irq:16 memory:fe02d000-fe02dfff
+        *-usb:2
+             description: USB controller
+             product: SB7x0/SB8x0/SB9x0 USB EHCI Controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 12.2
+             bus info: pci@0000:00:12.2
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: pm debug ehci bus_master cap_list
+             configuration: driver=ehci-pci latency=32
+             resources: irq:17 memory:fe02c000-fe02c0ff
+        *-usb:3
+             description: USB controller
+             product: SB7x0/SB8x0/SB9x0 USB OHCI0 Controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 13
+             bus info: pci@0000:00:13.0
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: ohci bus_master
+             configuration: driver=ohci-pci latency=32
+             resources: irq:18 memory:fe02b000-fe02bfff
+        *-usb:4
+             description: USB controller
+             product: SB7x0 USB OHCI1 Controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 13.1
+             bus info: pci@0000:00:13.1
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: ohci bus_master
+             configuration: driver=ohci-pci latency=32
+             resources: irq:18 memory:fe02a000-fe02afff
+        *-usb:5
+             description: USB controller
+             product: SB7x0/SB8x0/SB9x0 USB EHCI Controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 13.2
+             bus info: pci@0000:00:13.2
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: pm debug ehci bus_master cap_list
+             configuration: driver=ehci-pci latency=32
+             resources: irq:19 memory:fe029000-fe0290ff
+        *-serial UNCLAIMED
+             description: SMBus
+             product: SBx00 SMBus Controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 14
+             bus info: pci@0000:00:14.0
+             version: 3c
+             width: 32 bits
+             clock: 66MHz
+             capabilities: ht cap_list
+             configuration: latency=0
+        *-ide
+             description: IDE interface
+             product: SB7x0/SB8x0/SB9x0 IDE Controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 14.1
+             bus info: pci@0000:00:14.1
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: ide msi bus_master cap_list
+             configuration: driver=pata_atiixp latency=32
+             resources: irq:16 ioport:1f0(size=8) ioport:3f6 ioport:170(size=8) ioport:376 ioport:fa00(size=16)
+        *-multimedia
+             description: Audio device
+             product: SBx00 Azalia (Intel HDA)
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 14.2
+             bus info: pci@0000:00:14.2
+             version: 00
+             width: 64 bits
+             clock: 33MHz
+             capabilities: pm bus_master cap_list
+             configuration: driver=snd_hda_intel latency=32
+             resources: irq:16 memory:fe024000-fe027fff
+        *-isa
+             description: ISA bridge
+             product: SB7x0/SB8x0/SB9x0 LPC host controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 14.3
+             bus info: pci@0000:00:14.3
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: isa bus_master
+             configuration: latency=0
+        *-pci:3
+             description: PCI bridge
+             product: SBx00 PCI to PCI Bridge
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 14.4
+             bus info: pci@0000:00:14.4
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: pci subtractive_decode bus_master vga_palette
+             resources: ioport:b000(size=4096) memory:fda00000-fdafffff memory:fd900000-fd9fffff
+        *-usb:6
+             description: USB controller
+             product: SB7x0/SB8x0/SB9x0 USB OHCI2 Controller
+             vendor: Advanced Micro Devices, Inc. [AMD/ATI]
+             physical id: 14.5
+             bus info: pci@0000:00:14.5
+             version: 00
+             width: 32 bits
+             clock: 66MHz
+             capabilities: ohci bus_master
+             configuration: driver=ohci-pci latency=32
+             resources: irq:18 memory:fe028000-fe028fff
+     *-pci:1
+          description: Host bridge
+          product: Family 15h Processor Function 0
+          vendor: Advanced Micro Devices, Inc. [AMD]
+          physical id: 101
+          bus info: pci@0000:00:18.0
+          version: 00
+          width: 32 bits
+          clock: 33MHz
+     *-pci:2
+          description: Host bridge
+          product: Family 15h Processor Function 1
+          vendor: Advanced Micro Devices, Inc. [AMD]
+          physical id: 102
+          bus info: pci@0000:00:18.1
+          version: 00
+          width: 32 bits
+          clock: 33MHz
+     *-pci:3
+          description: Host bridge
+          product: Family 15h Processor Function 2
+          vendor: Advanced Micro Devices, Inc. [AMD]
+          physical id: 103
+          bus info: pci@0000:00:18.2
+          version: 00
+          width: 32 bits
+          clock: 33MHz
+     *-pci:4
+          description: Host bridge
+          product: Family 15h Processor Function 3
+          vendor: Advanced Micro Devices, Inc. [AMD]
+          physical id: 104
+          bus info: pci@0000:00:18.3
+          version: 00
+          width: 32 bits
+          clock: 33MHz
+          configuration: driver=k10temp
+          resources: irq:0
+     *-pci:5
+          description: Host bridge
+          product: Family 15h Processor Function 4
+          vendor: Advanced Micro Devices, Inc. [AMD]
+          physical id: 105
+          bus info: pci@0000:00:18.4
+          version: 00
+          width: 32 bits
+          clock: 33MHz
+          configuration: driver=fam15h_power
+          resources: irq:0
+     *-pci:6
+          description: Host bridge
+          product: Family 15h Processor Function 5
+          vendor: Advanced Micro Devices, Inc. [AMD]
+          physical id: 106
+          bus info: pci@0000:00:18.5
+          version: 00
+          width: 32 bits
+          clock: 33MHz
+     *-scsi:0
+          physical id: 1
+          logical name: scsi2
+          capabilities: emulated
+        *-disk
+             description: ATA Disk
+             product: INTEL SSDSA2M040
+             physical id: 0.0.0
+             bus info: scsi@2:0.0.0
+             logical name: /dev/sda
+             version: 2CV1
+             serial: CVGB002200Y6040GGN
+             size: 37GiB (40GB)
+             capabilities: partitioned partitioned:dos
+             configuration: ansiversion=5 sectorsize=512 signature=000f396a
+           *-volume:0
+                description: EXT4 volume
+                vendor: Linux
+                physical id: 1
+                bus info: scsi@2:0.0.0,1
+                logical name: /dev/sda1
+                logical name: /
+                version: 1.0
+                serial: 6270e42a-268c-4004-af62-1666459cd894
+                size: 31GiB
+                capacity: 31GiB
+                capabilities: primary bootable journaled extended_attributes large_files huge_files dir_nlink extents ext4 ext2 initialized
+                configuration: created=2014-07-21 05:08:21 filesystem=ext4 lastmountpoint=/ modified=2016-08-09 15:33:42 mount.fstype=ext4 mount.options=rw,relatime,errors=remount-ro,data=ordered mounted=2016-08-09 15:33:43 state=mounted
+           *-volume:1
+                description: Extended partition
+                physical id: 2
+                bus info: scsi@2:0.0.0,2
+                logical name: /dev/sda2
+                size: 5886MiB
+                capacity: 5886MiB
+                capabilities: primary extended partitioned partitioned:extended
+              *-logicalvolume
+                   description: Linux swap / Solaris partition
+                   physical id: 5
+                   logical name: /dev/sda5
+                   capacity: 5886MiB
+                   capabilities: nofs
+     *-scsi:1
+          physical id: 2
+          logical name: scsi3
+          capabilities: emulated
+        *-disk
+             description: ATA Disk
+             product: ST2000DM001-1CH1
+             vendor: Seagate
+             physical id: 0.0.0
+             bus info: scsi@3:0.0.0
+             logical name: /dev/sdb
+             version: CC27
+             serial: Z1E9BRAK
+             size: 1863GiB (2TB)
+             capabilities: partitioned partitioned:dos
+             configuration: ansiversion=5 sectorsize=4096 signature=00093b8a
+           *-volume
+                description: EXT4 volume
+                vendor: Linux
+                physical id: 1
+                bus info: scsi@3:0.0.0,1
+                logical name: /dev/sdb1
+                logical name: /mnt/data
+                version: 1.0
+                serial: 0affc5d2-b4db-4966-87fa-695d20f2062d
+                size: 1863GiB
+                capacity: 1863GiB
+                capabilities: primary journaled extended_attributes large_files huge_files dir_nlink recover extents ext4 ext2 initialized
+                configuration: created=2015-04-19 13:36:08 filesystem=ext4 lastmountpoint=/mnt/data modified=2016-08-19 22:17:35 mount.fstype=ext4 mount.options=rw,relatime,data=ordered mounted=2016-08-19 22:17:35 state=mounted
+  *-network
+       description: Wireless interface
+       physical id: 1
+       bus info: usb@1:2
+       logical name: wlan1
+       serial: b0:c7:45:ab:9e:b6
+       capabilities: ethernet physical wireless
+       configuration: broadcast=yes driver=rt2800usb driverversion=3.13.0-92-generic firmware=0.29 ip=192.168.104.19 link=yes multicast=yes wireless=IEEE 802.11bgn
