@@ -10,15 +10,18 @@ I recommend to install **git**,
 because it is easy to update files by the following command.  
 
     $ git pull
+
+
+If you want to **read** source codes with this web browser,
+click the "**<> Code**" tab in this page.  
+
 If you want to **read** source codes with a text editor,
 download this project.  
 
     $ git clone git@github.com:leorge/qmisort.git
     $ cd qmisort
 If you want to **evaluate** algorithms,
-[install applications](https://sites.google.com/site/qmisort/applications)
-and [build](https://sites.google.com/site/qmisort/eclipse)
-this project on eclipse.  
+visit [here](https://sites.google.com/site/qmisort/qmisort).
 
 ## Papers
 
