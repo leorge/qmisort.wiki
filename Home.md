@@ -25,7 +25,7 @@ visit [here](https://sites.google.com/site/qmisort/qmisort).
 
 ## Papers
 
-1. [Asymmetric Quicksort](http://vixra.org/abs/1608.0098) : 2016-08-09
+1. [Asymmetric Quicksort](http://vixra.org/abs/1608.0098) : 2016-08-09 : [summary](https://sites.google.com/site/qmisort/qmisort/asymmetric-quicksort)
 1. QM sort : Hybrid of Asymmetric **Q**uicksort and Indirect **M**ergesort. -- preparing to write a paper.
 1. QMx sort : Hybrid of **QM** sort and another. -- Investigating.
 
