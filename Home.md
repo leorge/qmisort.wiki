@@ -4,7 +4,8 @@ This
 [project](https://github.com/leorge/qmisort)
 is a laboratory to improve
 [Quicksort](https://en.wikipedia.org/wiki/Quicksort)
-written in C language.  
+written in C language
+on [Ubuntu](https://sites.google.com/site/qmisort/ubuntu).  
 
 I recommend to install **git**,
 because it is easy to update files by the following command.  
