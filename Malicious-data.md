@@ -35,6 +35,11 @@ Quadratic time complexity is represented as *O*(*n*^2) in
     quick_hole()  usec = 61432 call = 2999 compare = 4498500 copy = 7498
 > [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
 Print a sequence of numbers [0, N).  
+[qsort(3)](http://man7.org/linux/man-pages/man3/qsort.3.html) : 
+[GNU C library](https://en.wikipedia.org/wiki/GNU_C_Library).
+Ver.2.19.
+Calls and copies are uncountable.  
+Section number 3 enclosed in parentheses means Library calls.  
 [qsort_first()](https://github.com/leorge/qmisort/blob/master/qsort_first.c) :
 The simplest conventional quicksort using swaps called by **-f** option.  
 [quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
