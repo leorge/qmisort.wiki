@@ -38,5 +38,4 @@ QMI_sort : QMI sort.
 <!-- In addition, [stable quicksort](https://github.com/leorge/qmisort/wiki/Stable-sort) is slower
 than indirect Mergesort.  -->
 ***
-[Up] : [Home](https://github.com/leorge/qmisort/wiki)  
-[Next] : [Pivot hole](https://github.com/leorge/qmisort/wiki/Pivot-hole)  
+[Up] : [Home](https://github.com/leorge/qmisort/wiki)
