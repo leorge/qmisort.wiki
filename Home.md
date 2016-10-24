@@ -19,7 +19,7 @@ click the "**<> Code**" tab in this page.
 If you want to **read** source codes with a text editor,
 download this project.  
 
-    $ git clone https://github.com/leorge/qmisort.wiki.git
+    $ git clone https://github.com/leorge/qmisort.git
     $ cd qmisort
 If you want to **evaluate** algorithms,
 visit [here](https://sites.google.com/site/qmisort/qmisort).
