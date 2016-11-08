@@ -1,24 +1,70 @@
-#!/bin/sh
+#!/bin/bash
 
-# Search a packager
+echo "Search a packager."
 
-p=xapt; which $p > /dev/null || \
-p=xapt-get; which $p > /dev/null || \
+p=apt; which $p > /dev/null || \
+p=apt-get; which $p > /dev/null || \
 p=yum; which $p > /dev/null || exit
+packager=$p; echo "Packager = $packager"
 
-echo "packager = $p"
-packager=$p
+#-------------------------------------------------------------
+echo "Install application programs."
+p=bc;   which $p > /dev/null || sudo $packager install -y $p
+p=gawk; which $p > /dev/null || sudo $packager install -y $p
+p=git;  which $p > /dev/null || sudo $packager install -y $p
 
-# Install application programs
+#-------------------------------------------------------------
+echo "Download executable programs"
+p=Debug;   wget -nc -P $p https://github.com/leorge/qmisort/wiki/programs/$p/Sort
+p=Release; wget -nc -P $p https://github.com/leorge/qmisort/wiki/programs/$p/Sort
+chmod +x */Sort
 
-p=bc;   which $p > /dev/null || sudo $packager install $p
-p=gawk; which $p > /dev/null || sudo $packager install $p
-p=git;  which $p > /dev/null || sudo $packager install $p
+#-------------------------------------------------------------
+echo "Download test scripts used in the AsymmetricQuicksort.pdf"
+wget -nc https://github.com/leorge/qmisort/wiki/data/3way
+wget -nc https://github.com/leorge/qmisort/wiki/data/asymmetric
+wget -nc https://github.com/leorge/qmisort/wiki/data/hole
+wget -nc https://github.com/leorge/qmisort/wiki/data/hole2
+wget -nc https://github.com/leorge/qmisort/wiki/data/medians
+wget -nc https://github.com/leorge/qmisort/wiki/data/random
+wget -nc https://github.com/leorge/qmisort/wiki/data/secure
+wget -nc https://github.com/leorge/qmisort/wiki/data/threshold
+wget -nc https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
+wget -nc https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.pdf
+chmod +x *
 
-# download executable programs
+#-------------------------------------------------------------
+echo "Download scripts used in the scripts above"
+p=src
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/col.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/et.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nmemb.awk
 
-wget https://
+#-------------------------------------------------------------
+echo "Download scripts to generate a data sequence"
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/median3.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/n111.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/n11n.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/n1n1.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/n1nn.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nn11.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nn1n.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nnn1.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nnnn.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/random.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/reverse.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/sorted.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/valley.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/KillQuickX.pl
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/hole_middle.pl
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/merge.pl
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/middle.pl
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/quick_hole.pl
 
-# download test scripts
-# download scripts used in the test scripts
-# download scripts to generate a data sequence
+#-------------------------------------------------------------
+echo "Download other scripts"
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/esd.awk
+wget -nc -P $p https://github.com/leorge/qmisort/raw/master/exp.awk
+
+#-------------------------------------------------------------
+chmod +x $p/*\.{awk,pl}
