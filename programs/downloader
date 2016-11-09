@@ -8,65 +8,52 @@ p=yum; which $p > /dev/null || \
 p=slackpkg; which $p > /dev/null || exit
 packager=$p; echo "Packager = $packager"
 
-#-------------------------------------------------------------
 echo "Install application programs."
-p=bc;   which $p > /dev/null || sudo $packager install -y $p
-p=gawk; which $p > /dev/null || sudo $packager install -y $p
-p=git;  which $p > /dev/null || sudo $packager install -y $p
+for p in bc gawk git; do
+    which $p > /dev/null || sudo $packager install -y $p
+done
 
-#-------------------------------------------------------------
 echo "Download executable programs"
-p=Debug;   wget -nc -P $p https://github.com/leorge/qmisort/wiki/programs/$p/Sort
-p=Release; wget -nc -P $p https://github.com/leorge/qmisort/wiki/programs/$p/Sort
-chmod +x */Sort
+for p in Debug Release; do
+    wget -nc -P $p https://github.com/leorge/qmisort/wiki/programs/$p/Sort
+    chmod +x $p/Sort
+done
 
-#-------------------------------------------------------------
 echo "Download test scripts"
-wget -nc https://github.com/leorge/qmisort/wiki/data/3way
-wget -nc https://github.com/leorge/qmisort/wiki/data/asymmetric
-wget -nc https://github.com/leorge/qmisort/wiki/data/hole
-wget -nc https://github.com/leorge/qmisort/wiki/data/hole2
-wget -nc https://github.com/leorge/qmisort/wiki/data/medians
-wget -nc https://github.com/leorge/qmisort/wiki/data/random
-wget -nc https://github.com/leorge/qmisort/wiki/data/secure
-wget -nc https://github.com/leorge/qmisort/wiki/data/threshold
-wget -nc https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
-wget -nc https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.pdf
-wget -nc https://github.com/leorge/qmisort/wiki/data/compareOS
-chmod +x *
+for p in 3way asymmetric hole2 random medians secure hole threshold; do
+    wget -nc https://github.com/leorge/qmisort/wiki/data/$p
+    chmod +x $p
+done;
 
-#-------------------------------------------------------------
 echo "Download scripts used in the scripts above"
 p=src
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/col.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/et.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nmemb.awk
+for i in col et nmemb; do
+    wget -nc -P $p https://github.com/leorge/qmisort/raw/master/$i.awk
+	chmod +x $p/$i.awk
+done;
 
-#-------------------------------------------------------------
 echo "Download scripts to generate a data sequence"
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/median3.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/n111.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/n11n.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/n1n1.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/n1nn.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nn11.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nn1n.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nnn1.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/nnnn.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/random.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/reverse.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/sorted.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/valley.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/KillQuickX.pl
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/hole_middle.pl
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/merge.pl
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/middle.pl
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/quick_hole.pl
+for i in median3 n111 n11n n1n1 n1nn nn11 nn1n nnnn random reverse sorted valley; do
+    wget -nc -P $p https://github.com/leorge/qmisort/raw/master/$i.awk
+	chmod +x $p/$i.awk
+done
+for i in KillQuickX hole_middle merge middle quick_hole; do
+    wget -nc -P $p https://github.com/leorge/qmisort/raw/master/$i.pl
+	chmod +x $p/$i.pl
+done
 
-#-------------------------------------------------------------
-echo "Download other scripts"
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/esd.awk
-wget -nc -P $p https://github.com/leorge/qmisort/raw/master/exp.awk
+echo "Download other usefull scripts"
+for i in esd exp; do
+    wget -nc https://github.com/leorge/qmisort/raw/master/$i.awk
+    chmod +x $i.awk
+done
 
-#-------------------------------------------------------------
-chmod +x $p/*\.{awk,pl}
+echo "Download script to compare performance on many Operating Systems"
+p=compareOS
+wget -nc https://github.com/leorge/qmisort/wiki/programs/$p
+chmod +x $p
+
+echo "Download documents of Asymmetric Quicksort"
+wget -nc https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
+wget -nc http://vixra.org/pdf/1608.0098v2.pdf -O AsymmeetricQuicksort.pdf
+exit
