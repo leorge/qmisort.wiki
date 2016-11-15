@@ -1,10 +1,5 @@
 #!/bin/bash
 
-if [ `getconf LONG_BIT` != "64" ]; then
-	echo "Not a 64-bit CPU"
-	return
-fi
-
 echo "Search a packager."
 
 p=apt; which $p > /dev/null || \
@@ -14,9 +9,16 @@ p=slackpkg; which $p > /dev/null || return
 packager=$p; echo "Packager = $packager"
 
 echo "Install application programs."
-for p in bc gawk git; do
-    which $p > /dev/null || sudo $packager install -y $p
+for p in getconf bc gawk git; do
+    which $p > /dev/null || sudo $packager install -y $p || return
 done
+
+echo "Check CPU type"
+
+if [ `getconf LONG_BIT` != "64" ]; then
+	echo "Not a 64-bit CPU"
+	return
+fi
 
 echo "Download executable programs"
 for p in Debug Release; do
