@@ -56,4 +56,3 @@ chmod +x $p
 echo "Download documents of Asymmetric Quicksort"
 wget -nc https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
 wget -nc http://vixra.org/pdf/1608.0098v2.pdf -O AsymmeetricQuicksort.pdf
-exit
