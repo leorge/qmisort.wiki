@@ -1,7 +1,7 @@
 #!/bin/bash
 
 if [ `getconf LONG_BIT` != "64" ]; then
-	echo "Not 64-bit CPU"
+	echo "Not a 64-bit CPU"
 	return
 fi
 
