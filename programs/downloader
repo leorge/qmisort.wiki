@@ -2,7 +2,7 @@
 
 if [ `getconf LONG_BIT` != "64" ]; then
 	echo "Not 64-bit CPU"
-	exit
+	return
 fi
 
 echo "Search a packager."
@@ -10,7 +10,7 @@ echo "Search a packager."
 p=apt; which $p > /dev/null || \
 p=apt-get; which $p > /dev/null || \
 p=yum; which $p > /dev/null || \
-p=slackpkg; which $p > /dev/null || exit
+p=slackpkg; which $p > /dev/null || return
 packager=$p; echo "Packager = $packager"
 
 echo "Install application programs."
