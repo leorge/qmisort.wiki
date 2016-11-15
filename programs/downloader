@@ -1,5 +1,10 @@
 #!/bin/bash
 
+if [ `getconf LONG_BIT` != "64" ]; then
+	echo "Not 64-bit CPU"
+	exit
+fi
+
 echo "Search a packager."
 
 p=apt; which $p > /dev/null || \
