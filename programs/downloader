@@ -1,16 +1,26 @@
-#!/bin/bash
-
+#
+# To evaluate, install minimal commands and download scripts.
+#
 echo "Search a packager."
 
-p=apt; which $p > /dev/null || \
-p=apt-get; which $p > /dev/null || \
-p=yum; which $p > /dev/null || \
-p=slackpkg; which $p > /dev/null || return
-packager=$p; echo "Packager = $packager"
+packager=apt; which $p > /dev/null || \
+packager=apt-get; which $p > /dev/null || \
+packager=slackpkg; which $p > /dev/null || \
+packager=tce-load; which $p > /dev/null || \
+packager=yum; which $p > /dev/null || \
+echo "Packager = $packager"
+
+case packager
+tce-load)
+	install=-wis;;
+*)
+	install=install
+	yes="-y"
+esac
 
 echo "Install application programs."
-for p in getconf bc gawk git; do
-    which $p > /dev/null || sudo $packager install -y $p || return
+for app in bash bc gawk getconf uname; do
+    which $app > /dev/null || sudo $packager $install $yes $app || return
 done
 
 echo "Check CPU type"
@@ -21,32 +31,32 @@ if [ `getconf LONG_BIT` != "64" ]; then
 fi
 
 echo "Download executable programs"
-for p in Debug Release; do
-    wget -nc -P $p https://github.com/leorge/qmisort/wiki/programs/$p/Sort
-    chmod +x $p/Sort
+for subdir in Debug Release; do
+    wget -nc -P $subdir https://github.com/leorge/qmisort/wiki/programs/$subdir/Sort
+    chmod +x $subdir/Sort
 done
 
 echo "Download test scripts"
-for p in 3way asymmetric hole2 random medians secure hole threshold; do
-    wget -nc https://github.com/leorge/qmisort/wiki/data/$p
-    chmod +x $p
+for scrpt in 3way asymmetric hole2 random medians secure hole threshold; do
+    wget -nc https://github.com/leorge/qmisort/wiki/data/$scrpt
+    chmod +x $scrpt
 done;
 
 echo "Download scripts used in the scripts above"
-p=src
+path=src	# sub-directory
 for i in col et nmemb; do
-    wget -nc -P $p https://github.com/leorge/qmisort/raw/master/$i.awk
-	chmod +x $p/$i.awk
+    wget -nc -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
+	chmod +x $path/$i.awk
 done;
 
 echo "Download scripts to generate a data sequence"
 for i in median3 n111 n11n n1n1 n1nn nn11 nn1n nnnn random reverse sorted valley; do
-    wget -nc -P $p https://github.com/leorge/qmisort/raw/master/$i.awk
-	chmod +x $p/$i.awk
+    wget -nc -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
+	chmod +x $path/$i.awk
 done
 for i in KillQuickX hole_middle merge middle quick_hole; do
-    wget -nc -P $p https://github.com/leorge/qmisort/raw/master/$i.pl
-	chmod +x $p/$i.pl
+    wget -nc -P $path https://github.com/leorge/qmisort/raw/master/$i.pl
+	chmod +x $path/$i.pl
 done
 
 echo "Download other usefull scripts"
@@ -56,9 +66,9 @@ for i in esd exp; do
 done
 
 echo "Download script to compare performance on many Operating Systems"
-p=compareOS
-wget -nc https://github.com/leorge/qmisort/wiki/programs/$p
-chmod +x $p
+tester=compareOS
+wget -nc https://github.com/leorge/qmisort/wiki/programs/$tester
+chmod +x $tester
 
 echo "Download documents of Asymmetric Quicksort"
 wget -nc https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
