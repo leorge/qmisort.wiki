@@ -12,7 +12,7 @@ p=yum; which $p > /dev/null || \
 
 echo "Packager = $p"
 
-case p
+case $p in
 tce-load)
 	packager=$p
 	install=-wis;;
