@@ -36,44 +36,44 @@ fi
 
 echo "Download executable programs"
 for subdir in Debug Release; do
-    wget -nc -P $subdir https://github.com/leorge/qmisort/wiki/programs/$subdir/Sort
+    wget -P $subdir https://github.com/leorge/qmisort/wiki/programs/$subdir/Sort
     chmod +x $subdir/Sort
 done
 
 echo "Download test scripts"
 for scrpt in 3way asymmetric hole2 random medians secure hole threshold; do
-    wget -nc https://github.com/leorge/qmisort/wiki/data/$scrpt
+    wget https://github.com/leorge/qmisort/wiki/data/$scrpt
     chmod +x $scrpt
 done;
 
 echo "Download scripts used in the scripts above"
 path=src	# sub-directory
 for i in col et nmemb; do
-    wget -nc -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
+    wget -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
 	chmod +x $path/$i.awk
 done;
 
 echo "Download scripts to generate a data sequence"
 for i in median3 n111 n11n n1n1 n1nn nn11 nn1n nnnn random reverse sorted valley; do
-    wget -nc -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
+    wget -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
 	chmod +x $path/$i.awk
 done
 for i in KillQuickX hole_middle merge middle quick_hole; do
-    wget -nc -P $path https://github.com/leorge/qmisort/raw/master/$i.pl
+    wget -P $path https://github.com/leorge/qmisort/raw/master/$i.pl
 	chmod +x $path/$i.pl
 done
 
 echo "Download other usefull scripts"
 for i in esd exp; do
-    wget -nc https://github.com/leorge/qmisort/raw/master/$i.awk
+    wget https://github.com/leorge/qmisort/raw/master/$i.awk
     chmod +x $i.awk
 done
 
 echo "Download script to compare performance on many Operating Systems"
 tester=compareOS
-wget -nc https://github.com/leorge/qmisort/wiki/programs/$tester
+wget https://github.com/leorge/qmisort/wiki/programs/$tester
 chmod +x $tester
 
 echo "Download documents of Asymmetric Quicksort"
-wget -nc https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
-wget -nc http://vixra.org/pdf/1608.0098v2.pdf -O AsymmeetricQuicksort.pdf
+wget https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
+wget http://vixra.org/pdf/1608.0098v2.pdf -O AsymmeetricQuicksort.pdf
