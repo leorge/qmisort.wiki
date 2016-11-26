@@ -48,6 +48,7 @@ done;
 
 echo "Download scripts used in the scripts above"
 path=src	# sub-directory
+mkdir $path
 for i in col et nmemb; do
     wget -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
 	chmod +x $path/$i.awk
