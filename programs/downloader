@@ -36,6 +36,7 @@ fi
 
 echo "Download executable programs"
 for subdir in Debug Release; do
+	mkdir -p $subdir
     wget -P $subdir https://github.com/leorge/qmisort/wiki/programs/$subdir/Sort
     chmod +x $subdir/Sort
 done
@@ -48,7 +49,7 @@ done;
 
 echo "Download scripts used in the scripts above"
 path=src	# sub-directory
-mkdir $path
+mkdir -p $path
 for i in col et nmemb; do
     wget -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
 	chmod +x $path/$i.awk
