@@ -3,11 +3,13 @@
 #
 echo "Search a packager."
 
-packager=apt; which $p > /dev/null || \
-packager=apt-get; which $p > /dev/null || \
-packager=slackpkg; which $p > /dev/null || \
-packager=tce-load; which $p > /dev/null || \
-packager=yum; which $p > /dev/null || \
+p=apt; which $p > /dev/null || \
+p=apt-get; which $p > /dev/null || \
+p=slackpkg; which $p > /dev/null || \
+p=tce-load; which $p > /dev/null || \
+p=yum; which $p > /dev/null || \
+p=""
+[ p = "" ] ? return : packeger=p
 echo "Packager = $packager"
 
 case packager
