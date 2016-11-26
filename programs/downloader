@@ -8,21 +8,23 @@ p=apt-get; which $p > /dev/null || \
 p=slackpkg; which $p > /dev/null || \
 p=tce-load; which $p > /dev/null || \
 p=yum; which $p > /dev/null || \
-p=""
-[ p = "" ] ? return : packeger=p
-echo "Packager = $packager"
+(echo "Unknown pakager"; return)
 
-case packager
+echo "Packager = $p"
+
+case p
 tce-load)
+	packager=$p
 	install=-wis;;
 *)
+	packager="sudo $p"
 	install=install
 	yes="-y"
 esac
 
 echo "Install application programs."
 for app in bash bc gawk getconf uname; do
-    which $app > /dev/null || sudo $packager $install $yes $app || return
+    which $app > /dev/null || $packager $install $yes $app || return
 done
 
 echo "Check CPU type"
