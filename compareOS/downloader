@@ -37,7 +37,7 @@ fi
 echo "Download executable programs"
 for subdir in Debug Release; do
 	mkdir -p $subdir
-    wget -P $subdir https://github.com/leorge/qmisort/wiki/programs/$subdir/Sort
+    wget -P $subdir https://github.com/leorge/qmisort/wiki/compareOS/$subdir/Sort
     chmod +x $subdir/Sort
 done
 
@@ -73,7 +73,7 @@ done
 
 echo "Download script to compare performance on many Operating Systems"
 tester=compareOS
-wget https://github.com/leorge/qmisort/wiki/programs/$tester
+wget https://github.com/leorge/qmisort/wiki/compareOS/$tester
 chmod +x $tester
 
 echo "Download documents of Asymmetric Quicksort"
