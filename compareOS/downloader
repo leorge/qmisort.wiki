@@ -1,39 +1,6 @@
 #
 # To evaluate, install minimal commands and download scripts.
 #
-echo "Search a packager."
-
-p=apt; which $p > /dev/null || \
-p=apt-get; which $p > /dev/null || \
-p=slackpkg; which $p > /dev/null || \
-p=tce-load; which $p > /dev/null || \
-p=yum; which $p > /dev/null || \
-(echo "Unknown pakager"; return)
-
-echo "Packager = $p"
-
-case $p in
-tce-load)
-	packager=$p
-	install=-wis;;
-*)
-	packager="sudo $p"
-	install=install
-	yes="-y"
-esac
-
-echo "Install application programs."
-for app in bash bc gawk getconf uname; do
-    which $app > /dev/null || $packager $install $yes $app || return
-done
-
-echo "Check CPU type"
-
-if [ `getconf LONG_BIT` != "64" ]; then
-	echo "Not a 64-bit CPU"
-	return
-fi
-
 echo "Download executable programs"
 for subdir in Debug Release; do
 	mkdir -p $subdir
@@ -78,4 +45,3 @@ chmod +x $tester
 
 echo "Download documents of Asymmetric Quicksort"
 wget https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
-wget http://vixra.org/pdf/1608.0098v2.pdf -O AsymmeetricQuicksort.pdf
