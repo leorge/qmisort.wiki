@@ -23,8 +23,9 @@ echo "operator : `id -un`" >> $0
 echo "option   : $log2N ${repeat:=1}" >> $0
 
 #
-# compare medians
+# compare qsort(3)
 #
+rm -f tmp* || return
 
 for i in `seq 1 $repeat`; do
     date > /dev/stderr
