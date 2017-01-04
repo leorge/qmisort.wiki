@@ -1,19 +1,24 @@
 #
 # To evaluate, install minimal commands and download scripts.
 #
+echo "Download documents of Asymmetric Quicksort"
+wget https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
+
 echo "Download executable programs"
 for subdir in Debug Release; do
 	mkdir -p $subdir
-    wget -P $subdir https://github.com/leorge/qmisort/wiki/compareOS/$subdir/Sort
+    wget -P $subdir https://github.com/leorge/qmisort/wiki/evaluate/$subdir/Sort
     chmod +x $subdir/Sort
 done
 
-echo "Download test scripts"
-for scrpt in 3way asymmetric hole2 random medians secure hole threshold; do
-    wget https://github.com/leorge/qmisort/wiki/data/$scrpt
+#---------------------------------
+echo "Download new test scripts"
+for scrpt in hole hole2 secure 3way random threshold medians asymmetric ; do
+    wget https://github.com/leorge/qmisort/wiki/evaluate/$scrpt
     chmod +x $scrpt
 done;
 
+#---------------------------------
 echo "Download scripts used in the scripts above"
 path=src	# sub-directory
 mkdir -p $path
@@ -22,6 +27,7 @@ for i in col et nmemb; do
 	chmod +x $path/$i.awk
 done;
 
+#---------------------------------
 echo "Download scripts to generate a data sequence"
 for i in median3 n111 n11n n1n1 n1nn nn11 nn1n nnnn random reverse sorted valley; do
     wget -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
@@ -32,16 +38,21 @@ for i in KillQuickX hole_middle merge middle quick_hole; do
 	chmod +x $path/$i.pl
 done
 
-echo "Download other usefull scripts"
+#---------------------------------
+echo "Download other usefull scripts used above"
 for i in esd exp; do
     wget https://github.com/leorge/qmisort/raw/master/$i.awk
     chmod +x $i.awk
 done
 
-echo "Download script to compare performance on many Operating Systems"
+#---------------------------------
+echo "Download other scripts to compare performance"
 tester=compareOS
-wget https://github.com/leorge/qmisort/wiki/compareOS/$tester
+wget https://github.com/leorge/qmisort/wiki/evaluate/$tester
 chmod +x $tester
 
-echo "Download documents of Asymmetric Quicksort"
-wget https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
+#---------------------------------
+echo "Download other SpreadSheets"
+for i in compareOS memsize; do
+    wget https://github.com/leorge/qmisort/wiki/evaluate/$i.ods
+done
