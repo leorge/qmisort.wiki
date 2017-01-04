@@ -1,7 +1,8 @@
 #!/bin/bash
 LANG=C
-if [ `uname -m` == "amd64" ]; then
-    echo "You should run this script on amd64 architecture."
+cat /proc/cpuinfo | egrep ' lm( |$)' > /dev/null || [ `getconf LONG_BIT` == 64 ]
+if [ ! $? ]; then
+    echo "You should run this script on x86_64 architecture."
     exit
 fi
 if [ $# -lt 2 ]; then
