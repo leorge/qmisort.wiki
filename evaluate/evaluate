@@ -49,16 +49,3 @@ echo "Raw data is in a file tmp$$"
 
 exit
 @
-start    : Thu Jan  5 19:00:47 UTC 2017
-computer : ubuLTS 4.4.0-57-generic #78-Ubuntu SMP Fri Dec 9 23:50:32 UTC 2016 x86_64 GNU/Linux
-operator : leo
-option   : 15 2
-stop     : Thu Jan  5 19:00:49 UTC 2017
-1
-log2(N)      12  13   14   15
-quick_hole() 900 2053 4542 9775
-
-2
-log2(N)      12  13   14   15
-quick_hole() 953 2132 4654 9467
-
