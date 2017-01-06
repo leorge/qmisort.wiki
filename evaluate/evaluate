@@ -35,17 +35,28 @@ for i in `seq 1 $repeat`; do
     date > /dev/stderr
     src/random.awk `echo 2^$log2N | bc` > data
     for j in `seq 12 $log2N`; do N=`echo 2^$j | bc`; echo "$i:$j" | tee /dev/stderr
-        Release/Sort -N $N -hZ 16 data
+        Release/Sort -N $N -hZ 16 data | sed -e '/qsort(3)/d' -e "s/quick_hole()/$identifier/"
     done
 done > tmp$$
 echo "stop     : `LANG=en date -u`" >> $0       # add date
 trap $SIGINT
 
-#sed -ie '/^qsort/d' tmp$$
 OUT=tmp.`basename $0`
 src/et.awk -v 'x=log2(N)' tmp$$ > $OUT
-expand -t `src/col.awk $OUT` $OUT | tee -a $0
+expand -t `src/col.awk $OUT` $OUT > tmp.$$
+grep 'log2(N)' tmp.$$ |  tail -1 >> $0
+grep $identifier tmp.$$ | tail -$repeat >> $0
+rm tmp.$$
 echo "Raw data is in a file tmp$$"
 
 exit
+
 @
+start    : Fri Jan  6 18:46:06 UTC 2017
+computer : ubuLTS 4.4.0-57-generic #78-Ubuntu SMP Fri Dec 9 23:50:32 UTC 2016 x86_64 GNU/Linux
+operator : leo
+option   : 15 2
+stop     : Fri Jan  6 18:46:08 UTC 2017
+log2(N) 12  13   14   15
+test    933 2013 4498 9766
+test    893 2071 4418 9547
