@@ -1,8 +1,11 @@
 #
 # To evaluate, install minimal commands and download scripts.
 #
-echo "Download documents of Asymmetric Quicksort"
-wget https://github.com/leorge/qmisort/wiki/data/AsymmetricQuicksort.ods
+echo "Download documents"
+for doc in AsymmetricQuicksort; do
+    wget https://github.com/leorge/qmisort/wiki/data/$doc.ods
+    chmod +x $doc
+done
 
 echo "Download executable programs"
 for subdir in Debug Release; do
