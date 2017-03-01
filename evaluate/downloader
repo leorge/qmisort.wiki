@@ -13,8 +13,8 @@ done
 
 #---------------------------------
 echo "Download new test scripts"
-for scrpt in hole hole2 secure 3way random threshold medians asymmetric ; do
-    wget https://github.com/leorge/qmisort/wiki/evaluate/$scrpt
+for scrpt in hole secure 3way random threshold medians asymmetric ; do
+    wget https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
     chmod +x $scrpt
 done;
 
@@ -46,13 +46,8 @@ for i in esd exp; do
 done
 
 #---------------------------------
-echo "Download other scripts to compare performance"
-tester=compareOS
-wget https://github.com/leorge/qmisort/wiki/evaluate/$tester
-chmod +x $tester
-
-#---------------------------------
-echo "Download other SpreadSheets"
-for i in compareOS memsize; do
-    wget https://github.com/leorge/qmisort/wiki/evaluate/$i.ods
+echo "Download other files"
+for i in evaluate evaluate.ods memsize; do
+    wget https://github.com/leorge/qmisort/wiki/evaluate/$i
+    chmod +x $i
 done
