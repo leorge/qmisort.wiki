@@ -1,0 +1,51 @@
+#!/bin/sh
+#
+#  src/random.awk `echo 2\^30 | bc`   # 1 Giga lines
+#  x=27; Release/Sort -N `echo 2\^$x|bc` -Z 16 data &
+#  ./$0 $x; killall Sort
+#
+LANG=C
+if [ $# -lt 1 ]; then
+	hostname >> $0
+	free >> $0
+	tail -4 $0
+    echo "\nusage : $0  log2(N)\n"
+    exit
+fi
+log2N=$1; shift     # log2(N)
+
+SIGINT=2	# Ctrl-C
+trap break $SIGINT
+while true; do
+    free | tee -a tmp$$ | awk '/Mem/{printf " %d", $3}'
+    sleep 1
+done
+trap $SIGINT
+echo "$log2N	`awk '/Mem/ && $3>used {used=$3}END{print used}' tmp$$`" >> $0
+echo "done."
+
+exit
+
+[fx8300]      total        used        free      shared  buff/cache   available
+Mem:       15902792      126496    12778160       56196     2998136    15455384
+Swap:             0           0           0
+
+22	324096
+23	458264
+24	785332
+25	1703584
+26	2830660
+27	6430992
+28	8532472
+
+[phenom]      total        used        free      shared  buff/cache   available
+Mem:        5857312       92500     5517104       56180      247708     5486760
+Swap:       6028284           0     6028284
+
+22	356248
+23	423756
+24	751736
+25	1669712
+26	2720508
+27	4296392
+
