@@ -4,7 +4,7 @@
 echo "Download documents"
 for doc in AsymmetricQuicksort; do
     wget https://github.com/leorge/qmisort/wiki/data/$doc.ods
-    chmod +x $doc
+    chmod +x $doc.ods
 done
 
 echo "Download executable programs"
