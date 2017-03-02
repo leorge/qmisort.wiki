@@ -32,8 +32,8 @@ done;
 
 #---------------------------------
 echo "Download scripts to generate a data sequence"
-for i in median3 n111 n11n n1n1 n1nn nn11 nn1n nnnn random reverse sorted valley; do
-    wget -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
+for i in median3 n111 n11n n1n1 n1nn nn11 nn1n nnn1 nnnn random reverse sorted valley; do
+    wget -P $path https://github.com/leorge/scripts/raw/master/$i.awk
     chmod +x $path/$i.awk
 done
 for i in KillQuickX hole_middle merge middle quick_hole; do
