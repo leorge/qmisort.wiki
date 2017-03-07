@@ -110,7 +110,7 @@ dir=stock
 for i in `seq 1 $repeat`; do
     file="$dir/$i"
     if [ ! -f $file ]; then
-        src/random.awk `echo 2^$log2N | bc` > $file
+        random.awk `echo 2^$log2N | bc` > $file
     fi
 done
 
@@ -131,8 +131,8 @@ echo "stop     : `LANG=en date -u`" >> $0       # add date
 trap $SIGINT
 
 OUT=tmp.`basename $0`
-src/et.awk -v 'x=log2(N)' tmp$$ > $OUT
-expand -t `src/col.awk $OUT` $OUT > tmp.$$
+et.awk -v 'x=log2(N)' tmp$$ > $OUT
+expand -t `col.awk $OUT` $OUT > tmp.$$
 grep 'log2(N)' tmp.$$ |  tail -1 >> $0
 grep $identifier tmp.$$ | tail -$repeat >> $0
 tail -10 $0
