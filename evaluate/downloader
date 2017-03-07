@@ -7,6 +7,12 @@ for doc in AsymmetricQuicksort; do
     chmod +x $doc.ods
 done
 
+echo "Download other files to evaluate in evaluate/"
+for i in evaluate evaluate.ods memsize; do
+    wget https://github.com/leorge/qmisort/wiki/evaluate/$i
+    chmod +x $i
+done
+
 echo "Download executable programs"
 for subdir in Debug Release; do
     mkdir -p $subdir
@@ -14,43 +20,23 @@ for subdir in Debug Release; do
     chmod +x $subdir/Sort
 done
 
-#---------------------------------
-echo "Download new test scripts"
+echo "Download files into src/"
+mkdir -p src
+for i in nmemb.awk rate.awk; do
+    wget -P src https://github.com/leorge/qmisort/raw/master/$i
+    chmod +x $path/$i
+done
+
+echo "Download new test script files"
 for scrpt in hole secure 3way random threshold medians asymmetric ; do
     wget https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
     chmod +x $scrpt
 done;
 
-#---------------------------------
-echo "Download scripts used in the scripts above"
-path=src    # sub-directory
-mkdir -p $path
-for i in col et nmemb; do
-    wget -P $path https://github.com/leorge/qmisort/raw/master/$i.awk
-    chmod +x $path/$i.awk
-done;
-
-#---------------------------------
-echo "Download scripts to generate a data sequence"
-for i in median3 n111 n11n n1n1 n1nn nn11 nn1n nnn1 nnnn random reverse sorted valley; do
-    wget -P $path https://github.com/leorge/scripts/raw/master/$i.awk
-    chmod +x $path/$i.awk
-done
-for i in KillQuickX hole_middle merge middle quick_hole; do
-    wget -P $path https://github.com/leorge/qmisort/raw/master/$i.pl
-    chmod +x $path/$i.pl
-done
-
-#---------------------------------
-echo "Download other usefull scripts used above"
-for i in esd exp; do
-    wget https://github.com/leorge/qmisort/raw/master/$i.awk
-    chmod +x $i.awk
-done
-
-#---------------------------------
-echo "Download other files"
-for i in evaluate evaluate.ods memsize; do
-    wget https://github.com/leorge/qmisort/wiki/evaluate/$i
-    chmod +x $i
-done
+echo "Download and install script files"
+mkdir -p ~/bin; pushd ~/bin
+    wget -P $path https://github.com/leorge/qmisort/script/raw/master/install
+    bash install
+    wget -P $path https://github.com/leorge/qmisort/data/raw/master/install
+    bash install && rm install
+popd
