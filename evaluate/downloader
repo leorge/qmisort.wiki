@@ -36,8 +36,8 @@ done;
 echo "Download and install script files"
 path=~/bin; mkdir -p $path
 pushd $path
-    wget -P $path https://github.com/leorge/scripts/raw/master/install
-    bash install
-    wget -P $path https://github.com/leorge/data/raw/master/install
-    bash install
+    wget -P $path https://github.com/leorge/scripts/raw/master/downloader
+    bash downloader
+    wget -P $path https://github.com/leorge/data/raw/master/downloader
+    bash downloader
 popd
