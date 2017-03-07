@@ -24,7 +24,7 @@ echo "option   : $log2N ${repeat:=1}" >> $0
 #   -h : quicksort - prototype with Hole.
 #
 for i in `seq 1 $repeat`; do echo "$0 $i `date`" > /dev/stderr
-    src/random.awk `echo 2^$log2N | bc` > data
+    random.awk `echo 2^$log2N | bc` > data
     for j in `seq 12 $log2N`; do N=`echo 2^$j | bc`; echo "$i:$j" | tee /dev/stderr
         Release/Sort -N $N -Z 16 -fh data
     done
@@ -32,8 +32,8 @@ done > tmp$$
 echo "stop     : `date -u`" >> $0       # add date
 
 OUT=tmp.`basename $0`
-src/et.awk -v 'x=log2(N)' tmp$$ > $OUT
-expand -t `src/col.awk $OUT` $OUT | tee -a $0
+et.awk -v 'x=log2(N)' tmp$$ > $OUT
+expand -t `col.awk $OUT` $OUT | tee -a $0
 echo "Raw data is in a file tmp$$"
 
 exit

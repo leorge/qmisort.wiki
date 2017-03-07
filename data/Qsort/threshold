@@ -22,7 +22,7 @@ echo "option   : $log2N ${repeat:=1}" >> $0
 # search boundary between middle and median of several elements
 #
 #  How to confirm the behavior of median: 
-#    $ N=xxx; src/random.awk $N > data
+#    $ N=xxx; random.awk $N > data
 #    $ Debug/Sort -N $N -tP l,m,n,s,t -V 2 data | grep Median | sort -rnk 5 | less
 #
 #       -t         : chose the median of several elements as a pivoT.
@@ -37,7 +37,7 @@ echo "option   : $log2N ${repeat:=1}" >> $0
 
 N=`echo 2^$log2N | bc`
 for i in `seq 1 $repeat`; do echo "$0 $i `date`" > /dev/stderr
-    src/random.awk $N > data
+    random.awk $N > data
     for j in `seq 1 20`; do echo "$i:$j"  | tee /dev/stderr
         k=`echo 2^$j | bc`
         Release/Sort -N $N -Z 16 -ht -P $k,0,$N       data | sed 's/quick_pivot()/median-of-3/'
@@ -48,8 +48,8 @@ done > tmp$$
 echo "stop     : `date -u`" >> $0       # add date
 
 OUT=tmp.`basename $0`
-src/et.awk -v 'x=log2(threshold)' tmp$$ > $OUT
-expand -t `src/col.awk $OUT` $OUT | tee -a $0
+et.awk -v 'x=log2(threshold)' tmp$$ > $OUT
+expand -t `col.awk $OUT` $OUT | tee -a $0
 echo "Raw data is in a file tmp$$"
 
 exit

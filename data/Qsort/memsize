@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-#  src/random.awk `echo 2\^30 | bc`   # 1 Giga lines
+#  random.awk `echo 2\^30 | bc`   # 1 Giga lines
 #  x=27; Release/Sort -N `echo 2\^$x|bc` -Z 16 data &
 #  ./$0 $x; killall Sort
 #
