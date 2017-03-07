@@ -35,8 +35,8 @@ done;
 
 echo "Download and install script files"
 mkdir -p ~/bin; pushd ~/bin
-    wget -P $path https://github.com/leorge/qmisort/script/raw/master/install
+    wget -P $path https://github.com/leorge/scripts/raw/master/install
     bash install
-    wget -P $path https://github.com/leorge/qmisort/data/raw/master/install
+    wget -P $path https://github.com/leorge/data/raw/master/install
     bash install && rm install
 popd
