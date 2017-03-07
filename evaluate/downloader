@@ -39,5 +39,5 @@ pushd $path
     wget -P $path https://github.com/leorge/scripts/raw/master/install
     bash install
     wget -P $path https://github.com/leorge/data/raw/master/install
-    bash install && rm install
+    bash install
 popd
