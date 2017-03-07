@@ -34,7 +34,8 @@ for scrpt in hole secure 3way random threshold medians asymmetric ; do
 done;
 
 echo "Download and install script files"
-mkdir -p ~/bin; pushd ~/bin
+path=~/bin; mkdir -p $path
+pushd $path
     wget -P $path https://github.com/leorge/scripts/raw/master/install
     bash install
     wget -P $path https://github.com/leorge/data/raw/master/install
