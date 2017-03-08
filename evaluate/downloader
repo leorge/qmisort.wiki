@@ -3,33 +3,33 @@
 #
 echo "Download documents"
 for doc in AsymmetricQuicksort; do
-    wget https://github.com/leorge/qmisort/wiki/data/$doc.ods
+    wget -nc https://github.com/leorge/qmisort/wiki/data/$doc.ods
     chmod +x $doc.ods
 done
 
 echo "Download other files to evaluate in evaluate/"
 for i in evaluate evaluate.ods memsize; do
-    wget https://github.com/leorge/qmisort/wiki/evaluate/$i
+    wget -nc https://github.com/leorge/qmisort/wiki/evaluate/$i
     chmod +x $i
 done
 
 echo "Download executable programs"
 for subdir in Debug Release; do
     mkdir -p $subdir
-    wget -P $subdir https://github.com/leorge/qmisort/wiki/evaluate/$subdir/Sort
+    wget -nc -P $subdir https://github.com/leorge/qmisort/wiki/evaluate/$subdir/Sort
     chmod +x $subdir/Sort
 done
 
 echo "Download files into src/"
 mkdir -p src
 for i in nmemb.awk rate.awk; do
-    wget -P src https://github.com/leorge/qmisort/raw/master/$i
+    wget -nc -P src https://github.com/leorge/qmisort/raw/master/$i
     chmod +x $path/$i
 done
 
 echo "Download new test script files"
 for scrpt in hole secure 3way random threshold medians asymmetric ; do
-    wget https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
+    wget -nc https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
     chmod +x $scrpt
 done;
 
