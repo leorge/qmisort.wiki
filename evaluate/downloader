@@ -33,11 +33,11 @@ for scrpt in hole secure 3way random threshold medians asymmetric ; do
     chmod +x $scrpt
 done;
 
-echo "Download and install script files"
-path=~/bin; mkdir -p $path
-pushd $path
-    wget -N -P $path https://github.com/leorge/scripts/raw/master/downloader
-    bash downloader
-    wget -N -P $path https://github.com/leorge/data/raw/master/downloader
-    bash downloader
-popd
+if which random.awk && which inst_cmd; then
+    inst_cmd bc
+else
+    echo "Visit my site in the following URI, then install scripts and data."
+    echo "https://sites.google.com/site/qmisort/qmisort/evaluate"
+    echo "\nSearching downloaders ...."
+    find / -name downloader -print 2>/dev/null
+fi
