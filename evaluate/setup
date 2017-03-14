@@ -1,43 +1,39 @@
-#
-# To evaluate, install minimal commands and download scripts.
-#
-echo "Download documents"
-for doc in AsymmetricQuicksort; do
-    wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
-    chmod +x $doc.ods
-done
-
-echo "Download other files to evaluate in evaluate/"
-for i in evaluate evaluate.ods memsize; do
-    wget -N https://github.com/leorge/qmisort/wiki/evaluate/$i
-    chmod +x $i
-done
-
-echo "Download executable programs"
-for subdir in Debug Release; do
-    mkdir -p $subdir
-    wget -N -P $subdir https://github.com/leorge/qmisort/wiki/evaluate/$subdir/Sort
-    chmod +x $subdir/Sort
-done
-
-echo "Download files into src/"
-mkdir -p src
-for i in nmemb.awk rate.awk; do
-    wget -N -P src https://github.com/leorge/qmisort/raw/master/$i
-    chmod +x $path/$i
-done
-
-echo "Download new test script files"
-for scrpt in hole secure 3way random threshold medians asymmetric ; do
-    wget -N https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
-    chmod +x $scrpt
-done;
-
-if which random.awk && which inst_cmd; then
-    inst_cmd bc
+myName=`basename $0`
+# Try "bash setup" and "bash ./setup" for the following line.
+# echo -n $myName; [ $0 = $myName ] && echo "" || echo " in $0"
+INSTALLER=inst_cmd; NULL=/dev/null
+GUIDE="Visit https://github.com/leorge/REPO and read the README.md below in the page."
+if [ ! -x ~/bin/$INSTALLER ]; then
+    echo "Please install scripts and data generators."
+    echo $GUIDE | sed /REPO/scripts/
+elif ! which $INSTALLER > $NULL; then
+    echo "Please setup scripts and data generators."
+elif ! which random.awk > $NULL; then
+    echo "Please setup data generator."
+    echo $GUIDE | sed /REPO/data/
 else
-    echo "Visit my site in the following URI, then install scripts and data."
-    echo "https://sites.google.com/site/qmisort/qmisort/evaluate"
-    echo "\nSearching downloaders ...."
-    find / -name downloader -print 2>/dev/null
+    $INSTALLER bc
+    for doc in AsymmetricQuicksort; do  # download documents
+        wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
+        chmod +x $doc.ods
+    done
+    for i in evaluate evaluate.ods memsize; do  # scripts to evaluate
+        wget -N https://github.com/leorge/qmisort/wiki/evaluate/$i
+        chmod +x $i
+    done
+    for subdir in Debug Release; do # executable programs
+        mkdir -p $subdir
+        wget -N -P $subdir https://github.com/leorge/qmisort/wiki/evaluate/$subdir/Sort
+        chmod +x $subdir/Sort
+    done
+    mkdir -p src
+    for i in nmemb.awk rate.awk; do
+        wget -N -P src https://github.com/leorge/qmisort/raw/master/$i
+        chmod +x $path/$i
+    done
+    echo "Download test scripts"
+    for scrpt in hole secure 3way random threshold medians asymmetric ; do
+        wget -N https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
+        chmod +x $scrpt
+    done
 fi
