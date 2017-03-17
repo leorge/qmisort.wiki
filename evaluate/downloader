@@ -2,10 +2,10 @@ INSTALLER=inst_cmd; NULL=/dev/null
 GUIDE="Visit https://github.com/leorge/REPO and read the README.md below in the page."
 if ! which $INSTALLER > $NULL; then
     echo "Please setup scripts."
-    echo $GUIDE | sed /REPO/scripts/
+    echo $GUIDE | sed '#REPO#scripts#'
 elif ! which random.awk > $NULL; then
     echo "Please setup data generator."
-    echo $GUIDE | sed /REPO/data/
+    echo $GUIDE | sed '#REPO#data#'
 elif $INSTALLER bc gawk git perl > $NULL; then
     for doc in AsymmetricQuicksort; do  # download documents
         wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
