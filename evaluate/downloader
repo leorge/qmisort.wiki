@@ -7,7 +7,7 @@ elif ! which random.awk > $NULL; then
     echo "Please setup data generator."
     echo $GUIDE | sed '#REPO#data#'
 else
-    $INSTALLER bc perl 2>&1 > $NULL
+    $INSTALLER bc gawk perl 2>&1 > $NULL
     for doc in AsymmetricQuicksort; do  # download documents
         wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
         chmod +x $doc.ods
