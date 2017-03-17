@@ -6,7 +6,8 @@ if ! which $INSTALLER > $NULL; then
 elif ! which random.awk > $NULL; then
     echo "Please setup data generator."
     echo $GUIDE | sed '#REPO#data#'
-elif $INSTALLER bc gawk git perl > $NULL; then
+elif
+    $INSTALLER bc perl 2>&1 > $NULL
     for doc in AsymmetricQuicksort; do  # download documents
         wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
         chmod +x $doc.ods
@@ -20,7 +21,7 @@ elif $INSTALLER bc gawk git perl > $NULL; then
         wget -N -P $subdir https://github.com/leorge/qmisort/wiki/evaluate/$subdir/Sort
         chmod +x $subdir/Sort
     done
-    mkdir -p src	# sub-directory
+    mkdir -p src    # sub-directory
     for i in nmemb.awk rate.awk; do
         wget -N -P src https://github.com/leorge/qmisort/raw/master/$i
         chmod +x $path/$i
