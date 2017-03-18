@@ -29,8 +29,8 @@ else
 #    echo "Download all of test scripts"
     for scrpt in hole secure 3way random threshold medians asymmetric ; do
         wget https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
-        if diff $script $script.1; then rm $script.1; fi    # Delette a same file.
+        [ -f $script.1 ] && diff $script $script.1 && rm $script.1
         chmod +x $scrpt
     done
-    ls *.1
+    ls *.1  2> $NULL
 fi
