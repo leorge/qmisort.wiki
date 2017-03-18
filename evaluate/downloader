@@ -26,7 +26,7 @@ else
         wget -N -P src https://github.com/leorge/qmisort/raw/master/$i
         chmod +x $path/$i
     done
-#    echo "Download test scripts"
+#    echo "Download all of test scripts"
     for scrpt in hole secure 3way random threshold medians asymmetric ; do
         wget https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
         if diff $script $script.1; then rm $script.1; fi    # Delette a same file.
