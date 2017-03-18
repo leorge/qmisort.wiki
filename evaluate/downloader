@@ -29,7 +29,7 @@ else
 #    echo "Download all of test scripts"
     for scrpt in hole secure 3way random threshold medians asymmetric ; do
         wget https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
-        [ -f $scrpt.1 ] && diff $scrpt $scrpt.1 && rm $scrpt.1
+        [ -f $scrpt.1 ] && diff $scrpt $scrpt.1 > $NULL && rm $scrpt.1
         chmod +x $scrpt
     done
     ls *.1  2> $NULL
