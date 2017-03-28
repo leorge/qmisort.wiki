@@ -1,6 +1,6 @@
 INSTALLER=inst_cmd; NULL=/dev/null
 checkScripts || exit
-$INSTALLER bc gawk perl 2>&1 > $NULL
+$INSTALLER bc 2>&1 > $NULL
 for doc in AsymmetricQuicksort; do  # download documents
     wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
     chmod +x $doc.ods
