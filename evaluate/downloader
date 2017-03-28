@@ -1,36 +1,28 @@
 INSTALLER=inst_cmd; NULL=/dev/null
-GUIDE="Visit https://github.com/leorge/REPO and read the README.md below in the page."
-if ! which $INSTALLER > $NULL; then
-    echo "Please setup scripts."
-    echo $GUIDE | sed '#REPO#scripts#'
-elif ! which random.awk > $NULL; then
-    echo "Please setup data generator."
-    echo $GUIDE | sed '#REPO#data#'
-else
-    $INSTALLER bc gawk perl 2>&1 > $NULL
-    for doc in AsymmetricQuicksort; do  # download documents
-        wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
-        chmod +x $doc.ods
-    done
-    for i in evaluate evaluate.ods memsize; do  # scripts to evaluate
-        wget -N https://github.com/leorge/qmisort/wiki/evaluate/$i
-        chmod +x $i
-    done
-    for subdir in Debug Release; do # executable programs
-        mkdir -p $subdir
-        wget -N -P $subdir https://github.com/leorge/qmisort/wiki/evaluate/$subdir/Sort
-        chmod +x $subdir/Sort
-    done
-    mkdir -p src    # sub-directory
-    for i in nmemb.awk rate.awk; do
-        wget -N -P src https://github.com/leorge/qmisort/raw/master/$i
-        chmod +x $path/$i
-    done
-#    echo "Download all of test scripts"
-    for scrpt in hole secure 3way random threshold medians asymmetric ; do
-        wget https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
-        chmod +x $scrpt*
-        [ -f $scrpt.1 ] && diff $scrpt $scrpt.1 > $NULL && rm $scrpt.1
-    done
-    ls *.1  2> $NULL
-fi
+checkScripts || exit
+$INSTALLER bc gawk perl 2>&1 > $NULL
+for doc in AsymmetricQuicksort; do  # download documents
+    wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
+    chmod +x $doc.ods
+done
+for i in evaluate evaluate.ods memsize; do  # scripts to evaluate
+    wget -N https://github.com/leorge/qmisort/wiki/evaluate/$i
+    chmod +x $i
+done
+for subdir in Debug Release; do # executable programs
+    mkdir -p $subdir
+    wget -N -P $subdir https://github.com/leorge/qmisort/wiki/evaluate/$subdir/Sort
+    chmod +x $subdir/Sort
+done
+mkdir -p src    # sub-directory
+for i in nmemb.awk rate.awk; do
+    wget -N -P src https://github.com/leorge/qmisort/raw/master/$i
+    chmod +x $path/$i
+done
+#echo "Download all of test scripts"
+for scrpt in hole secure 3way random threshold medians asymmetric ; do
+    wget https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
+    chmod +x $scrpt*
+    [ -f $scrpt.1 ] && diff $scrpt $scrpt.1 > $NULL && rm $scrpt.1
+done
+ls *.1  2> $NULL
