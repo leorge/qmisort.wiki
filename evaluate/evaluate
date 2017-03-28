@@ -61,13 +61,16 @@
 #   with a text editor such as vi, nano, gedit and so on.
 #
 #
-
-LANG=C
-cat /proc/cpuinfo | egrep ' lm( |$)' > /dev/null || [ `getconf LONG_BIT` == 64 ]
-if [ ! $? ]; then
-    echo "You should run this script on x86_64 architecture."
+LANG=en_US.UTF-8; NULL=/dev/null
+if which checkScripts > $NULL 2>&1; then
+    checkScripts || exit
+    check64bits || exit
+    inst_cmd bc || exit
+else
+    echo 'Please setup scripts in "https://github.com/leorge/scripts".'
     exit
 fi
+
 if [ $# -lt 2 ]; then
     echo "usage : $0  identifier  log2(N)  [repeat]"
     exit
