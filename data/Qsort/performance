@@ -33,13 +33,19 @@ echo "option   : $log2N ${repeat:=1}" >> $script
 
 # Execute
 
-for i in `seq 1 $repeat`; do echo "$script $i/$repeat `date`" > /dev/stderr
+rm -f tmp[1-9]*
+tty | grep '/dev/tty' && setterm --blank 0 --powerdown 0
+SIGINT=2
+trap 'break 2' $SIGINT
+
+for i in `seq 1 $repeat`; do echo "$script $i / $repeat `date`" > /dev/stderr
     random.awk `echo 2^$log2N | bc` > data
     for j in `seq 12 $log2N`; do N=`echo 2^$j | bc`; echo "$i:$j" | tee /dev/stderr
         bash $script $N data
     done
 done > tmp$$
 echo "stop     : `date -u`" >> $script       # add a timestamp
+trap $SIGINT
 
 # Output result
 
