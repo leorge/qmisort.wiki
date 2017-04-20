@@ -1,0 +1,50 @@
+#!/bin/sh
+LANG=en_US.UTF-8
+
+# Check environment
+
+if checkScripts; then
+    check64bits || exit
+    checkUser 1000 || exit
+    inst_cmd bc setterm || exit
+fi
+
+# Check command parameters
+
+if [ $# -lt 2 ]; then
+    echo "usage : $0  script  log2(N)  [repeat]"
+    exit
+fi
+script=$1; shift    # script
+log2N=$1; shift     # log2(N)
+if [ $log2N -lt 12 ]; then log2N=12; fi
+if [ $# -gt 0 ]; then
+    repeat=$1; shift
+    if [ $repeat -le 0 ]; then repeat=1; fi
+fi
+
+# Output information
+
+sed -i -e '1,/^@/!d' $script    # Delete data part
+echo "start    : `date -u`" >> $script  # add a timestamp
+echo "computer : `uname -norpv`" >> $script
+echo "operator : `id -un`" >> $script
+echo "option   : $log2N ${repeat:=1}" >> $script
+
+# Execute
+
+for i in `seq 1 $repeat`; do echo "$script $i/$repeat `date`" > /dev/stderr
+    random.awk `echo 2^$log2N | bc` > data
+    for j in `seq 12 $log2N`; do N=`echo 2^$j | bc`; echo "$i:$j" | tee /dev/stderr
+        bash $script $N data
+    done
+done > tmp$$
+echo "stop     : `date -u`" >> $script       # add a timestamp
+
+# Output result
+
+OUT=tmp.`basename $script`
+et.awk -v 'x=log2(N)' tmp$$ > $OUT
+expand -t `col.awk $OUT` $OUT | tee -a $script
+echo "Raw data is in a file tmp$$"
+
