@@ -20,7 +20,7 @@ The following lines after @ are appended by a scirpt "performance".
 start    : Thu Apr 20 08:57:57 UTC 2017
 computer : archiso 4.8.6-1-ARCH #1 SMP PREEMPT Mon Oct 31 18:51:30 CET 2016 unknown GNU/Linux
 operator : root
-option   : 26 20
+option   : hole 26 20
 stop     : Thu Apr 20 18:32:44 UTC 2017
 1
 log2(N)       12  13   14   15   16    17    18    19     20     21     22      23      24      25       26
