@@ -21,7 +21,7 @@ for i in nmemb.awk rate.awk; do
 done
 #echo "Download all of test scripts"
 for scrpt in performance hole secure 3way random threshold medians asymmetric ; do
-    wget https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
+    wget -N https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
     chmod +x $scrpt*
     [ -f $scrpt.1 ] && diff $scrpt $scrpt.1 > $NULL && rm $scrpt.1
 done
