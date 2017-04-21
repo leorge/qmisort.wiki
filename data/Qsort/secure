@@ -9,7 +9,7 @@ if [ $# -eq 0 ]; then
     echo "Usage : $0  Number  [data_file]"
 else
     N=$1; shift
-    Release/Sort -N $N -hSZ 16 $*
+    Release/Sort -N $N -Z 16 -hS $*
 fi
 
 exit
