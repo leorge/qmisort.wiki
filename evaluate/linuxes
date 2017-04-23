@@ -99,7 +99,7 @@ echo "option   : $identifier $log2N ${repeat:=1}" >> $0
 #
 
 rm -f tmp[1-9]* || return
-setterm --blank 0 --powerdown 0
+tty | grep tty && setterm --blank 0 --powerdown 0
 SIGINT=2
 trap 'break 2' $SIGINT
 
