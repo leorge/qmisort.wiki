@@ -5,7 +5,7 @@ for doc in AsymmetricQuicksort; do  # download documents
     wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
     chmod +x $doc.ods
 done
-for i in evaluate LabNote.ods memsize; do  # scripts to evaluate
+for i in linuxes LabNote.ods memsize; do  # scripts to evaluate
     wget -N https://github.com/leorge/qmisort/wiki/evaluate/$i
     chmod +x $i
 done
