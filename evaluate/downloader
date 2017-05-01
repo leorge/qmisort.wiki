@@ -1,25 +1,43 @@
 INSTALLER=inst_cmd; NULL=/dev/null
 checkScripts || exit
 $INSTALLER bc 2>&1 > $NULL
-for doc in AsymmetricQuicksort; do  # download documents
-    wget -N https://github.com/leorge/qmisort/wiki/data/$doc.ods
-    chmod +x $doc.ods
+
+# Download files in DropBox
+
+for i in \
+    0d9wquz0jvjn56r:Sort:Debug  \
+    azgpta15xm05w5h:Sort:Release    \
+    t0rrdp119v77etf:AsymmetricQuicksort.ods:.	\
+    3fa4xd5p0m1nabw:LabNote.ods:.   \
+    lp5xpxndesb5396:Qsort.ods:.
+do
+        id=`echo $i | cut -d : -f 1`
+      file=`echo $i | cut -d : -f 2`
+    subdir=`echo $i | cut -d : -f 3`
+    mkdir -p $subdir
+    echo "Download $subdir/$file"
+    wget -N -P $subdir https://www.dropbox.com/s/$id/$file
+    chmod +x $subdir/$file
 done
-for i in linuxes LabNote.ods memsize; do  # scripts to evaluate
+
+
+# Download scripts to evaluate
+
+for i in linuxes memsize; do
     wget -N https://github.com/leorge/qmisort/wiki/evaluate/$i
     chmod +x $i
 done
-for subdir in Debug Release; do # executable programs
-    mkdir -p $subdir
-    wget -N -P $subdir https://github.com/leorge/qmisort/wiki/evaluate/$subdir/Sort
-    chmod +x $subdir/Sort
-done
+
+# Download scripts in a subdirectory src/
+
 mkdir -p src    # sub-directory
 for i in nmemb.awk rate.awk; do
     wget -N -P src https://github.com/leorge/qmisort/raw/master/$i
-    chmod +x $path/$i
+    chmod +x src/$i
 done
+
 #echo "Download all of test scripts"
+
 for scrpt in performance hole secure 3way random threshold medians asymmetric ; do
     wget -N https://github.com/leorge/qmisort/wiki/data/Qsort/$scrpt
     chmod +x $scrpt*
