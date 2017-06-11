@@ -1,12 +1,11 @@
-Welcome to the qmisort wiki!  
-
-This
-[project](https://github.com/leorge/qmisort)
-is a laboratory to improve
+Here is a laboratory to improve
 [Quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C language under Linux.  
 
-Please visit [my page in a Google Site](https://sites.google.com/site/qmisort/qmisort).
+Please setup [scripts](https://github.com/leorge/scripts/wiki)
+and [data](https://github.com/leorge/data/wiki) at first.  
+
+[Google site](https://sites.google.com/site/qmisort/qmisort).
 
 [**Rewriting below**]  
 ## Pendings
@@ -16,4 +15,3 @@ Please visit [my page in a Google Site](https://sites.google.com/site/qmisort/qm
 1. [QMI sort](https://github.com/leorge/qmisort/wiki/QMI-sort)
 1. [Java version](https://github.com/leorge/QuickJava/wiki)  
 1. [Stable sort](https://github.com/leorge/qmisort/wiki/Stable-sort)
-
