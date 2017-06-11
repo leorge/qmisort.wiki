@@ -5,7 +5,7 @@ written in C language under Linux.
 Please setup [scripts](https://github.com/leorge/scripts/wiki)
 and [data](https://github.com/leorge/data/wiki) at first.  
 
-[Google site](https://sites.google.com/site/qmisort/qmisort).
+Visit my [google site](https://sites.google.com/site/qmisort/qmisort).
 
 [**Rewriting below**]  
 ## Pendings
