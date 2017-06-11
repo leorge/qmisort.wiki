@@ -10,9 +10,9 @@ Therefore, amount of comparisons is about (N^2)/2 times.
 Quadratic time complexity is represented as *O*(*n*^2) in
 [big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
 
-    $ src/sorted.awk 12 | xargs echo
+    $ sorted.awk 12 | xargs echo
     00 01 02 03 04 05 06 07 08 09 10 11
-    $ for N in 1000 2000 3000; do src/sorted.awk $N |
+    $ for N in 1000 2000 3000; do sorted.awk $N |
     > Debug/Sort -N $N -fhV 1; done
     arguments : -N 1000 -fhV 1
     qsort(3)      usec = 262   call = 0    compare = 4932    copy = 0
@@ -26,9 +26,9 @@ Quadratic time complexity is represented as *O*(*n*^2) in
     qsort(3)      usec = 1276  call = 0    compare = 16828   copy = 0
     qsort_first() usec = 72553 call = 2999 compare = 4504498 copy = 0
     quick_hole()  usec = 60178 call = 2999 compare = 4498500 copy = 5998
-    $ src/reverse.awk 12 | xargs echo  # Sorted data in reverse order
+    $ reverse.awk 12 | xargs echo  # Sorted data in reverse order
     11 10 09 08 07 06 05 04 03 02 01 00
-    $ N=3000; src/reverse.awk $N | Debug/Sort -N $N -fhV 1
+    $ N=3000; reverse.awk $N | Debug/Sort -N $N -fhV 1
     arguments : -N 3000 -fhV 1
     qsort(3)      usec = 1052  call = 0    compare = 18076   copy = 0
     qsort_first() usec = 70917 call = 2999 compare = 4502998 copy = 4500
@@ -54,7 +54,7 @@ The number of comparisons in quick_hole() is exactly (N-1)+(N-2)+...+1=N(N-1)/2.
 Choice of another element resolves the issue.
 For example, middle, median-of-3, random etc.  
 
-    $ N=3000; src/sorted.awk $N | Debug/Sort -N $N -fd3hrP $N -V 1
+    $ N=3000; sorted.awk $N | Debug/Sort -N $N -fd3hrP $N -V 1
     arguments : -N 3000 -fd3hrV 1
     qsort(3)       usec = 1390  call = 0    compare = 16828   copy = 0
     qsort_first()  usec = 69254 call = 2999 compare = 4504498 copy = 0
@@ -76,9 +76,9 @@ However, qsort_middle() has a weak point.
 generates a killer data for it.  
 (1, 5001, 3, 7501, 5, ..., 4997, 7499, 4999, 9375, 0, 2, 4, 6, ... , 9994, 9996, 9998)  
 
-    $ src/middle.pl 12 | xargs echo
+    $ middle.pl 12 | xargs echo
     01 07 03 11 05 09 00 02 04 06 08 10
-    $ N=10000; src/middle.pl $N | Debug/Sort -N $N -dhrP $N -V 1
+    $ N=10000; middle.pl $N | Debug/Sort -N $N -dhrP $N -V 1
     arguments : -N 10000 -dhrP 10000 -V 1
     qsort(3)       usec = 3511    call = 0    compare = 95808         copy = 0
     qsort_middle() usec = 811314  call = 9999 compare = 50014998      copy = 29997
@@ -90,9 +90,9 @@ Also qsort_med3() has a weak point.
 generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
 
-    $ src/median3.awk 12 | xargs echo
+    $ median3.awk 12 | xargs echo
     01 02 03 04 05 06 07 08 09 10 11 00
-    $ N=10000; src/median3.awk $N | Debug/Sort -N $N -3hrP $N -l 1 -V 1
+    $ N=10000; median3.awk $N | Debug/Sort -N $N -3hrP $N -l 1 -V 1
     arguments : -N 10000 -3hrP 10000 -l 1 -V 1
     qsort(3)       usec = 1773   call = 0    compare = 64621    copy = 0
     qsort_med3()   usec = 348279 call = 5000 compare = 25025000 copy = 29997
@@ -106,9 +106,9 @@ This data sequence is the worst case for quick_hole().
 Valley data (n-1, n-3, n-5,..., 3, 1, 0, 2, 4,..., n-4, n-2)
 is inefficient for most quicksort algorithms.
 
-    $ src/valley.awk 16 | xargs echo   # sample
+    $ valley.awk 16 | xargs echo   # sample
     15 13 11 09 07 05 03 01 00 02 04 06 08 10 12 14
-    $ N=10000; src/valley.awk $N | Debug/Sort -N $N -fd3hrP $N -D $N -V 1
+    $ N=10000; valley.awk $N | Debug/Sort -N $N -fd3hrP $N -D $N -V 1
     arguments : -N 10000 -fd3hrP 10000 -D 10000 -V 1
     qsort(3)       usec = 1904  call = 0    compare = 71807   copy = 0
     qsort_first()  usec = 8795  call = 6720 compare = 380894  copy = 93984
@@ -116,7 +116,7 @@ is inefficient for most quicksort algorithms.
     qsort_med3()   usec = 6974  call = 5679 compare = 350823  copy = 105936
     quick_hole()   usec = 6792  call = 6649 compare = 403154  copy = 67196
     quick_random() usec = 3743  call = 6663 compare = 148604  copy = 75431
-    $ N=10000; src/random.awk $N | Debug/Sort -N $N -d -V 1 # Compare to above.
+    $ N=10000; random.awk $N | Debug/Sort -N $N -d -V 1 # Compare to above.
     arguments : -N 10000 -d -V 1
     qsort(3)       usec = 3994 call = 0    compare = 120424 copy = 0
     qsort_middle() usec = 4993 call = 6387 compare = 167942 copy = 111690
