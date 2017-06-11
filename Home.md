@@ -6,32 +6,7 @@ is a laboratory to improve
 [Quicksort](https://en.wikipedia.org/wiki/Quicksort)
 written in C language under Linux.  
 
-I recommend to install **git**,
-because it is easy to update files by the following command.  
-
-    $ git pull
-
-
-If you want to **read** source codes with this web browser,
-click the "**<> Code**" tab in this page.  
-
-If you want to **read** source codes with a text editor,
-download this project.  
-
-    $ git clone https://github.com/leorge/qmisort.git
-    $ cd qmisort
-If you want to **evaluate** algorithms,
-visit [here](https://sites.google.com/site/qmisort/qmisort).
-
-## Papers
-
-1. [Asymmetric Quicksort](http://vixra.org/abs/1608.0098) : 2016-08-09 : [summary](https://sites.google.com/site/qmisort/qmisort/asymmetric-quicksort)
-1. QM sort : Hybrid of Asymmetric **Q**uicksort and Indirect **M**ergesort. -- preparing to write a paper.
-1. QMx sort : Hybrid of **QM** sort and another. -- Investigating.
-
-## Topics
-
-1. Example of [malicious data sequences](https://github.com/leorge/qmisort/wiki/Malicious-data)
+Please visit [my page in a Google Site](https://sites.google.com/site/qmisort/qmisort).
 
 [**Rewriting below**]  
 ## Pendings
