@@ -1,9 +1,9 @@
 #!/bin/sh
 #
-#	Compare quicksorts.
+#   Compare quicksorts.
 #
 #       -h : quicksort - prototype with Hole.
-#   	-S : quicksort - Secured quick_hole()
+#       -S : quicksort - Secured quick_hole()
 #
 if [ $# -eq 0 ]; then
     echo "Usage : $0  Number  [data_file]"

@@ -3,7 +3,7 @@
 # Compare quick_asymm.c and quick_random.c
 #
 #   -h : quicksort with a pivot Hole.
-#	-t : quicksort : chose the median of several elements as a pivoT.
+#   -t : quicksort : chose the median of several elements as a pivoT.
 #   -P l,m,n,o : threshold to change the choice of Pivot.
 #       N <= l -- middle element.
 #       N <= m -- median of 3 elements.
