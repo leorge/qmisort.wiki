@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-#   Compare quicksorts.
+#   Compare quick_secure() to quick_hole().
 #
 #       -h : quicksort - prototype with Hole.
 #       -S : quicksort - Secured quick_hole()
