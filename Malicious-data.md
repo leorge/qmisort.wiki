@@ -150,7 +150,7 @@ Positions are almost `leftmost + i*N/8 (i = 0, 1,...,8)`.
         exch(a, ninther, lo);
     }
 
-[KillQuickX.pl](https://github.com/leorge/QuickJava/blob/master/KillQuickX.pl)
+[KillQuickX.pl](https://github.com/leorge/data/blob/master/KillQuickX.pl)
 is a perl script which
 [generates a killer data](https://github.com/leorge/QuickX)
 for QuickX.java.
