@@ -33,7 +33,7 @@ Quadratic time complexity is represented as *O*(*n*^2) in
     qsort(3)      usec = 1052  call = 0    compare = 18076   copy = 0
     qsort_first() usec = 70917 call = 2999 compare = 4502998 copy = 4500
     quick_hole()  usec = 61432 call = 2999 compare = 4498500 copy = 7498
-> [sorted.awk](https://github.com/leorge/qmisort/blob/master/sorted.awk) : 
+> [sorted.awk](https://github.com/leorge/data/blob/master/sorted.awk) : 
 Print a sequence of numbers [0, N).  
 [qsort(3)](http://man7.org/linux/man-pages/man3/qsort.3.html) : 
 [GNU C library](https://en.wikipedia.org/wiki/GNU_C_Library).
@@ -45,7 +45,7 @@ The simplest conventional quicksort using swaps called by **-f** option.
 [quick_hole()](https://github.com/leorge/qmisort/blob/master/quick_hole.c) :
 The simplest new quicksort called by **-h** option.  
 -V 1 : Tracing level in Debug build program.  
-[reverse.awk](https://github.com/leorge/qmisort/blob/master/reverse.awk) : 
+[reverse.awk](https://github.com/leorge/data/blob/master/reverse.awk) : 
 Print a sequence of numbers in reverse order ($N..0].  
 
 The number of comparisons in quick_hole() is exactly (N-1)+(N-2)+...+1=N(N-1)/2.  
@@ -72,7 +72,7 @@ Pivot is the median of the first, middle and last elements.
 The number of comparisons are reduced in qsort_middle(), qsort_med3() and quick_random().
 
 However, qsort_middle() has a weak point.
-[middle.pl](https://github.com/leorge/qmisort/blob/master/middle.pl)
+[middle.pl](https://github.com/leorge/data/blob/master/middle.pl)
 generates a killer data for it.  
 (1, 5001, 3, 7501, 5, ..., 4997, 7499, 4999, 9375, 0, 2, 4, 6, ... , 9994, 9996, 9998)  
 
@@ -86,7 +86,7 @@ generates a killer data for it.
     quick_random() usec = 6087    call = 6569 compare = 301262        copy = 53326
 
 Also qsort_med3() has a weak point.
-[median3.awk](https://github.com/leorge/qmisort/blob/master/median3.awk)
+[median3.awk](https://github.com/leorge/data/blob/master/median3.awk)
 generates a killer data for it.  
 (1, 2,..., n-2, n-1, 0)  
 
@@ -120,7 +120,7 @@ is inefficient for most quicksort algorithms.
     arguments : -N 10000 -d -V 1
     qsort(3)       usec = 3994 call = 0    compare = 120424 copy = 0
     qsort_middle() usec = 4993 call = 6387 compare = 167942 copy = 111690
-> [valley.awk](https://github.com/leorge/qmisort/blob/master/valley.awk) :
+> [valley.awk](https://github.com/leorge/data/blob/master/valley.awk) :
 Awk script to generate a valley data.  
 
 The number of comparisons is increased without quick_random().
