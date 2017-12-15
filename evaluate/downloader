@@ -5,7 +5,7 @@ $INSTALLER bc 2>&1 > $NULL
 # Download files in DropBox
 
 for i in \
-    0d9wquz0jvjn56r:Sort:Debug  \
+    sfe4nn9j7volubw:Sort:Debug  \
     azgpta15xm05w5h:Sort:Release    \
     t0rrdp119v77etf:AsymmetricQuicksort.ods:.	\
     3fa4xd5p0m1nabw:LabNote.ods:.   \
