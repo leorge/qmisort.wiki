@@ -1,4 +1,6 @@
-Indirect sort reduces the number of copies to about N.
+This page will be discarded because my new paper describe this.  
+
+Indirect sorting reduces the number of copies to about N.
 The procedure is below.
 
 1. Create an index which consists of pointers to each array element.
